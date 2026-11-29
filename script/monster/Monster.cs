@@ -546,8 +546,10 @@ namespace LKCamelot.script.monster
         public virtual short RangedSound { get { return 0; } }
         // 발사 가능한 거리(타일). MaxAggro보다 크면 사거리 안에서 대상을 놓치므로 그 이하로 둔다.
         public virtual int RangedRange { get { return 0; } }
-        // 발사 간격(ms). 기본은 DB의 ATTACKSPEED
-        public virtual int RangedAttackSpeed { get { return AttackSpeed; } }
+        // 이미 전투 중인 원거리 몬스터는 플레이어가 도망가도 사거리만큼 더 추격한다.
+        public int PursuitRange { get { return MaxAggro + (CanRanged ? RangedRange : 0); } }
+        // 발사 간격(ms). 기본은 DB ATTACKSPEED의 절반으로 빠르게 발사한다.
+        public virtual int RangedAttackSpeed { get { return Math.Max(1, AttackSpeed / 2); } }
         // 마법 피해. 기본은 DB의 DAM
         public virtual int RangedDam { get { return Dam; } }
 
@@ -566,6 +568,15 @@ namespace LKCamelot.script.monster
             World.SendToAll(new QueDele(m_Channel, m_Map, new ChangeFace(m_Serial, Face).Compile()));
 
             World.SendToAll(new QueDele(m_Channel, m_Map, new CurveMagic(m_Serial, (short)target.Loc.X, (short)target.Loc.Y, RangedSeq).Compile()));
+            // CurveMagic의 클라이언트 충돌 이펙트가 캐릭터 스프라이트 뒤에 가려지는 경우를 보정한다.
+            int impactEffect = Serial.NewMobile;
+            World.SendToAll(new QueDele(m_Channel, m_Map, new CreateMagicEffect(impactEffect, 1,
+                (short)target.Loc.X, (short)target.Loc.Y,
+                new byte[] { 4, 0, 0, 0, 0, 0, 0, 0, 0, (byte)RangedSeq.OnImpactSprite }, 0).Compile()));
+            var deleteEffect = new QueDele(LKCamelot.Server.tickcount.ElapsedMilliseconds + 1500,
+                m_Channel, m_Map, new DeleteObject(impactEffect).Compile());
+            deleteEffect.tempser = impactEffect;
+            World.TickQue.Add(deleteEffect);
             if (RangedSound != 0)
                 World.SendToSoundRange(new QueDele(m_Channel, m_Map, new model.EffectSound(RangedSound).Compile()), target);
 
