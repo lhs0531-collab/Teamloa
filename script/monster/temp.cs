@@ -28,7 +28,7 @@ namespace LKCamelot.script.monster
                 {
                     new LootPackEntry(0.5, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
 					new LootPackEntry(0.5, LKCamelot.script.Packs.NewVVArmorPack, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(15.0, typeof(script.item.Gold), "10d3000+25550", 40, 1, 1),
+                    new LootPackEntry(15.0, typeof(script.item.Gold), "1d20001+49999", 40, 1, 1),
 
                     //삭제리스트(15.02.01)
                     //new LootPackEntry(0.3, LKCamelot.script.Packs.ArmorPack110, "10d22+250", 40, 1, 1),
@@ -88,7 +88,7 @@ namespace LKCamelot.script.monster
                 {
                     new LootPackEntry(0.5, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
 					new LootPackEntry(0.5, LKCamelot.script.Packs.NewVVArmorPack, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(15.0, typeof(script.item.Gold), "10d12+15000", 40, 1, 1),
+                    new LootPackEntry(15.0, typeof(script.item.Gold), "1d20001+49999", 40, 1, 1),
                 });
             }
         }
@@ -144,7 +144,7 @@ namespace LKCamelot.script.monster
                     new LootPackEntry(0.5, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
 					new LootPackEntry(0.5, LKCamelot.script.Packs.VVArmorPack, "10d22+250", 40, 1, 1),
 					new LootPackEntry(0.5, LKCamelot.script.Packs.AccessorySet31, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(15.0, typeof(script.item.Gold), "10d12+15000", 40, 1, 1),
+                    new LootPackEntry(15.0, typeof(script.item.Gold), "1d20001+49999", 40, 1, 1),
                 });
             }
         }
@@ -201,7 +201,7 @@ namespace LKCamelot.script.monster
                     new LootPackEntry(0.5, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
 					new LootPackEntry(0.5, LKCamelot.script.Packs.VVArmorPack, "10d22+250", 40, 1, 1),
 					new LootPackEntry(0.5, LKCamelot.script.Packs.GreatWeaponPack, "10d22+250", 40, 1, 1),  
-					new LootPackEntry(15.0, typeof(script.item.Gold), "10d30+100000", 40, 1, 1),
+					new LootPackEntry(15.0, typeof(script.item.Gold), "1d20001+49999", 40, 1, 1),
                 });
             }
         }
@@ -258,7 +258,7 @@ namespace LKCamelot.script.monster
 					new LootPackEntry(1.0, LKCamelot.script.Packs.VVArmorPack, "10d22+250", 40, 1, 1),
                     new LootPackEntry(6.0, LKCamelot.script.Packs.AccessorySet31, "10d22+250", 40, 1, 1),
                     new LootPackEntry(3.0, LKCamelot.script.Packs.GreatWeaponPack, "10d22+250", 40, 1, 1),
-					new LootPackEntry(15.0, typeof(script.item.Gold), "10d30+100000", 40, 1, 1),
+					new LootPackEntry(15.0, typeof(script.item.Gold), "1d20001+49999", 40, 1, 1),
                 });
             }
         }
@@ -314,7 +314,7 @@ namespace LKCamelot.script.monster
                     new LootPackEntry(0.5, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),
                     new LootPackEntry(0.5, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
 					new LootPackEntry(0.5, LKCamelot.script.Packs.VVArmorPack, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(15.0, typeof(script.item.Gold), "10d12+15000", 40, 1, 1),
+                    new LootPackEntry(15.0, typeof(script.item.Gold), "1d20001+49999", 40, 1, 1),
                 });
             }
         }

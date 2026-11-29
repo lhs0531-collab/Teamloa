@@ -19,6 +19,7 @@ namespace LKCamelot.script.item
         public override int InitMinHits { get { return 80; } }
         public override int InitMaxHits { get { return 80; } }
         public override ulong BuyPrice { get { return 5000; } }
+        public override int SellPrice { get { return 70000; } }
         public override int ReduceCast { get { return 1150; } }
         public override int LevelReq { get { return 160; } }
 

@@ -494,7 +494,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Knight; } }
 
         public override ulong BuyPrice { get { return 1000; } }
-        public override int SellPrice { get { return 1000000; } }
+        public override int SellPrice { get { return 250000; } }
 
         public override spells.Spell SpellTaught { get { return new spells.FrameStrike(); } }
 
@@ -1231,7 +1231,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Wizard; } }
 
         public override ulong BuyPrice { get { return 1000; } }
-        public override int SellPrice { get { return 1000000; } }
+        public override int SellPrice { get { return 250000; } }
 
         public override spells.Spell SpellTaught { get { return new spells.CurveShock(); } }
 
@@ -1562,7 +1562,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Shaman; } }
 
         public override ulong BuyPrice { get { return 1000; } }
-        public override int SellPrice { get { return 1000000; } }
+        public override int SellPrice { get { return 250000; } }
 
         public override spells.Spell SpellTaught { get { return new spells.WindySpirit(); } }
 
