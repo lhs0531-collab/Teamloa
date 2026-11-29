@@ -104,6 +104,9 @@ namespace LKCamelot.io
 
             "#광부",
             "#대장장이",
+            "#만렙",
+            "#턴",
+            "#턴경험치",
         };
 
 
@@ -167,6 +170,12 @@ namespace LKCamelot.io
                         GMSubJobLevel(str2, true);  break;
                     case "#대장장이":
                         GMSubJobLevel(str2, false); break;
+                    case "#만렙":
+                        GMMaxLevel();       break;
+                    case "#턴":
+                        GMSetTurn(str2);    break;
+                    case "#턴경험치":
+                        GMSetTurnXP(str2);  break;
                     case "#아이템저장":
                         GMItemSave();       break;
                     case "#플레이어저장":
@@ -232,6 +241,7 @@ namespace LKCamelot.io
             UpdateChat("#이웃레벨, #이웃, #이웃벤, #뻐꾸기, #몹소환, #은신");
             UpdateChat("#몹디비갱신, #벤아이피, #길드해체");
             UpdateChat("#광부 [레벨], #대장장이 [레벨]");
+            UpdateChat("#만렙, #턴 [수량], #턴경험치 [횟수]");
         }
 
         #region GM Commands
@@ -723,6 +733,98 @@ namespace LKCamelot.io
             io.IOClient.WriteBug(string.Format("{0} [SubJobLevel] GM={1} job={2} level={3}",
                 DateTime.Now.ToString("[yyyy-MM-dd HH:mm:ss]"), player.Name, jobName, level));
             SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0} 레벨을 {1}(으)로 설정했습니다.", jobName, level)).Compile());
+        }
+
+        /// <summary>
+        /// #만렙. 명령을 친 GM 본인을 만렙(Settings.MaxLevel, 현재 7승 11)으로 만들고 턴 10회분 경험치를 준다.
+        /// 턴 보상 테스트용이라 레벨업 때 주는 속성 포인트는 주지 않는다.
+        /// </summary>
+        private void GMMaxLevel()
+        {
+            const int TurnCount = 10;
+
+            player.Level = Settings.MaxLevel;
+            player.m_XP = Settings.TrunXP * TurnCount;
+
+            SendPacket(new SetLevelGold(player).Compile());
+            SendPacket(new XPChange(player.m_XP).Compile());
+            SendPacket(new UpdateCharStats(player).Compile());
+
+            io.IOClient.WriteBug(string.Format("{0} [MaxLevel] GM={1} level={2} xp={3}",
+                DateTime.Now.ToString("[yyyy-MM-dd HH:mm:ss]"), player.Name, player.Level, player.m_XP));
+            SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("레벨 {0}({1}승), 턴 {2}회분 경험치로 설정했습니다.", player.Level, player.Promo, TurnCount)).Compile());
+        }
+
+        /// <summary>
+        /// #턴 [수량]. 명령을 친 GM 본인의 누적 턴을 지정한 수로 맞춘다.
+        /// 미분배 턴이 남아 있으면 아론이 경험치 턴 대신 재분배를 하므로, 모두 분배된 상태(힘부터 차례로)로 넣는다.
+        /// </summary>
+        private void GMSetTurn(string[] str2)
+        {
+            const uint MaxTurn = (uint)ushort.MaxValue * 4;
+
+            uint turn;
+            if (str2.Count() != 2
+                || !uint.TryParse(str2[1], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out turn)
+                || turn > MaxTurn)
+            {
+                SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("#턴 [수량: 0~{0}]", MaxTurn)).Compile());
+                return;
+            }
+
+            uint rest = turn;
+            player.b_Str = (ushort)Math.Min(rest, ushort.MaxValue); rest -= player.b_Str;
+            player.b_Men = (ushort)Math.Min(rest, ushort.MaxValue); rest -= player.b_Men;
+            player.b_Dex = (ushort)Math.Min(rest, ushort.MaxValue); rest -= player.b_Dex;
+            player.b_Vit = (ushort)Math.Min(rest, ushort.MaxValue);
+            player.b_Extra = 0;
+
+            // 턴이 줄면 최대치도 준다. 현재치가 최대치를 넘지 않게 맞춘다. (Player.ResetTurnStats와 같은 처리)
+            if (player.m_HPCur > player.HP)
+                player.m_HPCur = player.HP;
+            if (player.m_MPCur > player.MP)
+                player.m_MPCur = player.MP;
+
+            SendPacket(new UpdateCharStats(player).Compile());
+            SendPacket(new SetHP(player).Compile());
+            SendPacket(new SetMP(player).Compile());
+
+            io.IOClient.WriteBug(string.Format("{0} [SetTurn] GM={1} turn={2}",
+                DateTime.Now.ToString("[yyyy-MM-dd HH:mm:ss]"), player.Name, turn));
+            SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("누적 턴을 {0}(으)로 설정했습니다. (힘 {1}, 지력 {2}, 숙련 {3}, 생명 {4})",
+                turn, player.b_Str, player.b_Men, player.b_Dex, player.b_Vit)).Compile());
+        }
+
+        /// <summary>
+        /// #턴경험치 [횟수]. 명령을 친 GM 본인의 경험치를 턴을 그 횟수만큼 올릴 수 있는 양으로 맞춘다. 횟수를 생략하면 1회분.
+        /// 턴은 만렙에서만 올릴 수 있으므로 만렙이 아니면 거절한다(#만렙을 먼저 쓴다).
+        /// </summary>
+        private void GMSetTurnXP(string[] str2)
+        {
+            int maxCount = int.MaxValue / Settings.TrunXP;
+
+            int count = 1;
+            if (str2.Count() > 2
+                || (str2.Count() == 2
+                    && (!int.TryParse(str2[1], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out count)
+                        || count < 1 || count > maxCount)))
+            {
+                SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("#턴경험치 [횟수: 1~{0}]", maxCount)).Compile());
+                return;
+            }
+
+            if (player.Level != Settings.MaxLevel)
+            {
+                SendPacket(new UpdateChatBox(0x00, 0xff, 1, "만렙이 아닙니다. #만렙을 먼저 사용하세요.").Compile());
+                return;
+            }
+
+            player.m_XP = Settings.TrunXP * count;
+            SendPacket(new XPChange(player.m_XP).Compile());
+
+            io.IOClient.WriteBug(string.Format("{0} [SetTurnXP] GM={1} count={2} xp={3}",
+                DateTime.Now.ToString("[yyyy-MM-dd HH:mm:ss]"), player.Name, count, player.m_XP));
+            SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("경험치를 턴 {0}회분({1})으로 설정했습니다.", count, player.m_XP)).Compile());
         }
 
         private void GMMapInfo(string[] str2)

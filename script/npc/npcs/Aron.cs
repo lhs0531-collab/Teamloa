@@ -8,6 +8,30 @@ namespace LKCamelot.script.npc
 {
     public class Aron : BaseNPC
     {
+        // 누적 턴 보상을 지급한다. 지급 품목은 script.TurnRewardPolicy에서 정한다.
+        private void GiveTurnReward(Player player, string stat, int turn, Type[] reward)
+        {
+            var names = new List<string>();
+            foreach (var type in reward)
+            {
+                try
+                {
+                    var prize = ((script.item.Item)Activator.CreateInstance(type)).Inventory(player);
+                    if (prize != null)
+                        names.Add(prize.Name);
+                    else
+                        Console.WriteLine(string.Format("{0} : failed to add turn reward {1} ({2}턴)", player.Name, type.Name, turn));
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(string.Format("{0} : failed to add turn reward {1} ({2}턴) {3}", player.Name, type.Name, turn, e));
+                }
+            }
+
+            io.IOClient.WriteTurnLog(DateTime.Now.ToString("[yyyy/MM/dd HH:mm:ss]: ") + "[턴보상 " + turn + "] " + player.Name + " : " + string.Join(", ", names));
+            this.Event_Chat(string.Format("{0}속성이 올랐다네. {1}턴을 이루었으니 보상을 주겠네.", stat, turn), true);
+        }
+
         public override string Name { get { return "아론"; } }
         public override List<string> ChatString
         {
@@ -294,6 +318,23 @@ namespace LKCamelot.script.npc
                     return;
                 }
 
+                // 턴 속성은 ushort라 최대치에서 더 올리면 0으로 돌아간다.
+                ushort currentTurn = str2[0] == "힘" ? player.b_Str : str2[0] == "지력" ? player.b_Men : str2[0] == "숙련" ? player.b_Dex : player.b_Vit;
+                if (currentTurn == ushort.MaxValue)
+                {
+                    this.Event_Chat("그 속성은 더 올릴 수 없구나.", true);
+                    return;
+                }
+
+                // 이번 턴으로 보상 턴에 도달하면 받을 자리가 있어야 올려준다. (자리가 없어 보상을 놓치는 일을 막는다)
+                int nextTurn = player.TotalBounsStat + 1;
+                Type[] turnReward = script.TurnRewardPolicy.GetReward(nextTurn);
+                if (turnReward != null && player.GetFreeSlots() < turnReward.Length)
+                {
+                    this.Event_Chat(string.Format("{0}턴 보상을 받을 자리가 없구나. 소지품을 {1}칸 비우고 오게나.", nextTurn, turnReward.Length), true);
+                    return;
+                }
+
                 player.m_XP -= Settings.TrunXP;
                 io.IOClient.WriteTurnLog(DateTime.Now.ToString("[yyyy/MM/dd HH:mm:ss]: ") + "["+str2[0] +"] " + player.Name);
                 switch (str2[0])
@@ -314,7 +355,10 @@ namespace LKCamelot.script.npc
 
                 player.client.SendPacket(new XPChange(player.m_XP).Compile());
                 player.client.SendPacket(new UpdateCharStats(player).Compile());
-                this.Event_Chat(string.Format("{0}속성이 올랐다네", str2[0]), true);
+                if (turnReward != null)
+                    GiveTurnReward(player, str2[0], nextTurn, turnReward);
+                else
+                    this.Event_Chat(string.Format("{0}속성이 올랐다네", str2[0]), true);
             }
             #endregion
 
