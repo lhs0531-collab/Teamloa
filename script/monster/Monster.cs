@@ -30,6 +30,15 @@ namespace LKCamelot.script.monster
         Event = 16,
     }
 
+    /// <summary>
+    /// 몬스터 마법의 발사체 연출. 플레이어 마법(FireBall, ElectronicBall)의 Seq와 같은 값이다.
+    /// </summary>
+    public static class MonsterSpellSeq
+    {
+        public static readonly script.spells.SpellSequence FireBall = new script.spells.SpellSequence(40, 23, 15, 0, 0, 16, 0);
+        public static readonly script.spells.SpellSequence ElectronicBall = new script.spells.SpellSequence(45, 32, 18, 0, 0, 16, 0);
+    }
+
     public class Monster : BaseObject
     {
         public DataRow MonsterData
@@ -78,10 +87,10 @@ namespace LKCamelot.script.monster
         public int AC { get { return Convert.ToInt32(MonsterData["AC"]); } }
         public int Hit { get { return Convert.ToInt32(MonsterData["HIT"]); } }
         public int XP { get { return Convert.ToInt32(MonsterData["XP"]); } }
-        public library.Color Color { get { return (library.Color)Convert.ToInt32(MonsterData["COLOR"]); } }
+        public virtual library.Color Color { get { return (library.Color)Convert.ToInt32(MonsterData["COLOR"]); } }
         public int MinAggro { get { return Convert.ToInt32(MonsterData["MIN_AGGRO"]); } }
         public int MaxAggro { get { return Convert.ToInt32(MonsterData["MAX_AGGRO"]); } }
-        public int WalkSpeed { get { return Convert.ToInt32(MonsterData["WALKSPEED"]); } }
+        public virtual int WalkSpeed { get { return Convert.ToInt32(MonsterData["WALKSPEED"]); } }
         public int AttackSpeed { get { return Convert.ToInt32(MonsterData["ATTACKSPEED"]); } }
 
         /// <summary>
@@ -528,6 +537,59 @@ namespace LKCamelot.script.monster
                 if (take <= 0)
                     take = 1;
                 player.HPCur -= take;
+            }
+        }
+
+        // ---- 원거리(마법) 공격. RangedSeq가 null이면 근접 전용 몬스터다. ----
+        public virtual script.spells.SpellSequence RangedSeq { get { return null; } }
+        // library.EffectSound 상수. 0이면 소리를 내지 않는다.
+        public virtual short RangedSound { get { return 0; } }
+        // 발사 가능한 거리(타일). MaxAggro보다 크면 사거리 안에서 대상을 놓치므로 그 이하로 둔다.
+        public virtual int RangedRange { get { return 0; } }
+        // 대상을 처음 알아채는 거리. 원거리 몬스터는 DB의 MIN_AGGRO가 사거리보다 짧아도 사거리 안이면 알아챈다.
+        public int DetectRange { get { return CanRanged ? Math.Max(MinAggro, RangedRange) : MinAggro; } }
+        // 이미 전투 중인 원거리 몬스터는 플레이어가 도망가도 사거리만큼 더 추격한다.
+        public int PursuitRange { get { return MaxAggro + (CanRanged ? RangedRange : 0); } }
+        // 발사 간격(ms). 기본은 DB ATTACKSPEED의 절반으로 빠르게 발사한다.
+        public virtual int RangedAttackSpeed { get { return Math.Max(1, AttackSpeed / 2); } }
+        // 마법 피해. 기본은 DB의 DAM
+        public virtual int RangedDam { get { return Dam; } }
+
+        public bool CanRanged { get { return RangedSeq != null && RangedRange >= 2; } }
+
+        /// <summary>
+        /// 대상에게 마법 발사체를 쏜다. 명중 판정은 근접 공격(Attack)과 같고 피해만 RangedDam을 쓴다.
+        /// 플레이어용 Spell 객체는 시전자가 Player여야 하고 만들 때마다 아이템 시리얼을 쓰므로 사용하지 않는다.
+        /// </summary>
+        public virtual void RangedAttack(Player target)
+        {
+            if (target == null || target.Loc == null)
+                return;
+
+            Face = World.GetAngle((short)target.Loc.X, (short)target.Loc.Y, (short)m_Loc.X, (short)m_Loc.Y);
+            World.SendToAll(new QueDele(m_Channel, m_Map, new ChangeFace(m_Serial, Face).Compile()));
+
+            World.SendToAll(new QueDele(m_Channel, m_Map, new CurveMagic(m_Serial, (short)target.Loc.X, (short)target.Loc.Y, RangedSeq).Compile()));
+            // CurveMagic의 클라이언트 충돌 이펙트가 캐릭터 스프라이트 뒤에 가려지는 경우를 보정한다.
+            int impactEffect = Serial.NewMobile;
+            World.SendToAll(new QueDele(m_Channel, m_Map, new CreateMagicEffect(impactEffect, 1,
+                (short)target.Loc.X, (short)target.Loc.Y,
+                new byte[] { 4, 0, 0, 0, 0, 0, 0, 0, 0, (byte)RangedSeq.OnImpactSprite }, 0).Compile()));
+            var deleteEffect = new QueDele(LKCamelot.Server.tickcount.ElapsedMilliseconds + 1500,
+                m_Channel, m_Map, new DeleteObject(impactEffect).Compile());
+            deleteEffect.tempser = impactEffect;
+            World.TickQue.Add(deleteEffect);
+            if (RangedSound != 0)
+                World.SendToSoundRange(new QueDele(m_Channel, m_Map, new model.EffectSound(RangedSound).Compile()), target);
+
+            float h = ((float)Hit / ((float)target.Hit + (float)Hit)) * 200;
+
+            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            {
+                var take = RangedDam - target.AC;
+                if (take <= 0)
+                    take = 1;
+                target.HPCur -= take;
             }
         }
 

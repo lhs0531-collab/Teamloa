@@ -284,7 +284,7 @@ namespace LKCamelot.model
 
                             if (mob.Value.Target == 0)
                             {
-                                var LocalPlayers = PlayerList.Where(xe => xe.Value.client != null && !xe.Value.GMHidden && xe.Value.m_Channel == mob.Value.m_Channel && World.Dist2d(xe.Value.Loc, mob.Value.m_Loc) <= mob.Value.MinAggro).OrderBy(xe => xe.Value.Level).FirstOrDefault().Value;
+                                var LocalPlayers = PlayerList.Where(xe => xe.Value.client != null && !xe.Value.GMHidden && xe.Value.m_Channel == mob.Value.m_Channel && World.Dist2d(xe.Value.Loc, mob.Value.m_Loc) <= mob.Value.DetectRange).OrderBy(xe => xe.Value.Level).FirstOrDefault().Value;
 
                                 if (LocalPlayers == null)
                                 {
@@ -318,7 +318,18 @@ namespace LKCamelot.model
 
                             var mobdist = World.Dist2d(mob.Value.m_Loc.X, mob.Value.m_Loc.Y, mob.Value.TargetP.Loc.X, mob.Value.TargetP.Loc.Y);
 
-                            if (!wallHold && mobdist >= 2 && mobdist < mob.Value.MaxAggro && Server.tickcount.ElapsedMilliseconds - mob.Value.EffectiveWalkSpeed > mob.Value.LastAction)
+                            // 마법 몬스터: 사거리 안이면 다가가지 않고 제자리에서 쏜다. 붙으면(거리 1 이하) 아래의 근접 공격을 한다.
+                            if (mob.Value.CanRanged && mobdist >= 2 && mobdist <= mob.Value.RangedRange)
+                            {
+                                if (Server.tickcount.ElapsedMilliseconds - mob.Value.RangedAttackSpeed > mob.Value.LastAction)
+                                {
+                                    mob.Value.LastAction = LKCamelot.Server.tickcount.ElapsedMilliseconds;
+                                    mob.Value.RangedAttack(mob.Value.TargetP);
+                                }
+                                continue;
+                            }
+
+                            if (!wallHold && mobdist >= 2 && mobdist < mob.Value.PursuitRange && Server.tickcount.ElapsedMilliseconds - mob.Value.EffectiveWalkSpeed > mob.Value.LastAction)
                             {
                                 //이동
                                 mob.Value.LastAction = LKCamelot.Server.tickcount.ElapsedMilliseconds;
@@ -355,7 +366,7 @@ namespace LKCamelot.model
 
                                 World.SendToAll(new QueDele(mob.Value.m_Channel, mob.Value.m_Map, new SwingAnimation(mob.Value.m_Serial, World.AttackRange((short)mob.Value.TargetP.Loc.X, (short)mob.Value.TargetP.Loc.Y, (short)mob.Value.m_Loc.X, (short)mob.Value.m_Loc.Y)).Compile()));
                             }
-                            else if (!wallHold && mobdist > mob.Value.MaxAggro)
+                            else if (!wallHold && mobdist > mob.Value.PursuitRange)
                             {
                                 mob.Value.Target = 0;
                                 mob.Value.TargetP = null;
@@ -486,7 +497,7 @@ namespace LKCamelot.model
                             {
                                 //var LocalPlayers = w_server.OnlineConnections.Where(xe => xe.Client != null && xe.Client.player != null &&
                                 //xe.Client.player.Map != null && xe.Client.player.loggedIn && xe.Client.player.m_Map == mob.Value.m_Map).Select(xe => xe.Client.player);
-                                var LocalPlayers = PlayerHandler.getSingleton().add[i].Where(xe => xe.Value.client != null && xe.Value.loggedIn && !xe.Value.GMHidden && xe.Value.m_Channel == mob.Value.m_Channel && xe.Value.Map == mob.Value.m_Map && World.Dist2d(xe.Value.Loc, mob.Value.m_Loc) <= mob.Value.MinAggro).OrderBy(xe => xe.Value.Level).FirstOrDefault().Value;
+                                var LocalPlayers = PlayerHandler.getSingleton().add[i].Where(xe => xe.Value.client != null && xe.Value.loggedIn && !xe.Value.GMHidden && xe.Value.m_Channel == mob.Value.m_Channel && xe.Value.Map == mob.Value.m_Map && World.Dist2d(xe.Value.Loc, mob.Value.m_Loc) <= mob.Value.DetectRange).OrderBy(xe => xe.Value.Level).FirstOrDefault().Value;
 
                                 if (LocalPlayers == null)
                                 {
@@ -513,7 +524,7 @@ namespace LKCamelot.model
 
                             var mobdist = World.Dist2d(mob.Value.m_Loc.X, mob.Value.m_Loc.Y, mob.Value.TargetP.Loc.X, mob.Value.TargetP.Loc.Y);
 
-                            if (mobdist >= 2 && mobdist < mob.Value.MaxAggro && Server.tickcount.ElapsedMilliseconds - mob.Value.EffectiveWalkSpeed > mob.Value.LastAction)
+                            if (mobdist >= 2 && mobdist < mob.Value.PursuitRange && Server.tickcount.ElapsedMilliseconds - mob.Value.EffectiveWalkSpeed > mob.Value.LastAction)
                             {
                                 //이동
                                 mob.Value.LastAction = LKCamelot.Server.tickcount.ElapsedMilliseconds;
@@ -550,7 +561,7 @@ namespace LKCamelot.model
 
                                 World.SendToAll(new QueDele(mob.Value.m_Channel, mob.Value.m_Map, new SwingAnimation(mob.Value.m_Serial, World.AttackRange((short)mob.Value.TargetP.Loc.X, (short)mob.Value.TargetP.Loc.Y, (short)mob.Value.m_Loc.X, (short)mob.Value.m_Loc.Y)).Compile()));
                             }
-                            else if (mobdist > mob.Value.MaxAggro)
+                            else if (mobdist > mob.Value.PursuitRange)
                             {
                                 mob.Value.Target = 0;
                                 mob.Value.TargetP = null;
