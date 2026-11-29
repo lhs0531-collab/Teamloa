@@ -25,14 +25,7 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(10.5, typeof(script.item.Club), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(10.5, typeof(script.item.ShortStaff), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(10.5, typeof(script.item.ShortSpear), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(10.5, typeof(script.item.ShortSword), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(15.5, typeof(script.item.Surplice), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(15.5, typeof(script.item.FullDress), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(15.5, typeof(script.item.SmallShield), "15d10+225", 1, 1, 1),
-
+                    new LootPackEntry(0.5, LKCamelot.script.Packs.Lv010Park, "10d22+250", 40, 1, 1),
                     new LootPackEntry(16.0, typeof(script.item.Gold), "10d10+450", 40, 1, 1),
                 });
             }

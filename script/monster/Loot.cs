@@ -78,8 +78,7 @@ namespace LKCamelot.script.monster
         public bool TryDrop()
         {
             var roll = Util.Random(1, 10000); // 100.00
-            double chance = (double)Settings.DropRate[0] * m_Chance;
-            if (!double.IsNaN(chance) && chance > 0 && roll <= chance)
+            if (roll <= (int)(Settings.DropRate[0] * m_Chance))
                 return true;
             return false;
         }

@@ -8,8 +8,8 @@ namespace LKCamelot.script.item
 {
     public class ShamanBook : Item
     {
-        public override string Name { get { return "BOOK OF SHAMAN"; } }
-        public override ulong BuyPrice { get { return Settings.ClassBookPrice; } }
+        public override string Name { get { return "[베타]BOOK OF SHAMAN"; } }
+        public override ulong BuyPrice { get { return 85000000; } }
         public override int SellPrice { get { return 1; } }
 
         public ShamanBook()
@@ -28,13 +28,13 @@ namespace LKCamelot.script.item
                 return;
 
             this.Delete(player);
-            player.ChangeClassByBook(LKCamelot.library.Class.Shaman);
+            player.Class = LKCamelot.library.Class.Shaman;
         }
     }
     public class WizardBook : Item
     {
-        public override string Name { get { return "BOOK OF WIZARD"; } }
-        public override ulong BuyPrice { get { return Settings.ClassBookPrice; } }
+        public override string Name { get { return "[베타]BOOK OF WIZARD"; } }
+        public override ulong BuyPrice { get { return 85000000; } }
         public override int SellPrice { get { return 1; } }
 
         public WizardBook()
@@ -53,13 +53,13 @@ namespace LKCamelot.script.item
                 return;
 
             this.Delete(player);
-            player.ChangeClassByBook(LKCamelot.library.Class.Wizard);
+            player.Class = LKCamelot.library.Class.Wizard;
         }
     }
     public class SwordmanBook : Item
     {
-        public override string Name { get { return "BOOK OF SWORDMAN"; } }
-        public override ulong BuyPrice { get { return Settings.ClassBookPrice; } }
+        public override string Name { get { return "[베타]BOOK OF SWORDMAN"; } }
+        public override ulong BuyPrice { get { return 85000000; } }
         public override int SellPrice { get { return 1; } }
 
         public SwordmanBook()
@@ -78,13 +78,13 @@ namespace LKCamelot.script.item
                 return;
 
             this.Delete(player);
-            player.ChangeClassByBook(LKCamelot.library.Class.Swordsman);
+            player.Class = LKCamelot.library.Class.Swordsman;
         }
     }
     public class KnightBook : Item
     {
-        public override string Name { get { return "BOOK OF KNIGHT"; } }
-        public override ulong BuyPrice { get { return Settings.ClassBookPrice; } }
+        public override string Name { get { return "[베타]BOOK OF KNIGHT"; } }
+        public override ulong BuyPrice { get { return 85000000; } }
         public override int SellPrice { get { return 1; } }
 
         public KnightBook()
@@ -103,7 +103,7 @@ namespace LKCamelot.script.item
                 return;
 
             this.Delete(player);
-            player.ChangeClassByBook(LKCamelot.library.Class.Knight);
+            player.Class = LKCamelot.library.Class.Knight;
         }
     }
 
@@ -111,7 +111,7 @@ namespace LKCamelot.script.item
 
     public class BegginerBook : Item
     {
-        public override string Name { get { return "BOOK OF BEGINNER"; } }
+        public override string Name { get { return "[베타]BOOK OF BEGINNER"; } }
         public override ulong BuyPrice { get { return 3000000000000; } }
         public override int SellPrice { get { return 1; } }
 
@@ -128,7 +128,7 @@ namespace LKCamelot.script.item
         public override void Use(Player player)
         {
             this.Delete(player);
-            player.ChangeClassByBook(LKCamelot.library.Class.Knight);
+            player.Class = LKCamelot.library.Class.Knight;
         }
     }
 }

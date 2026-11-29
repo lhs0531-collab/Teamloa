@@ -25,24 +25,10 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.05, typeof(script.item.DarkPlate), "15d10+225", 1, 1, 1),           // 15.02.12 매찬 0.1 -> 0.05 (GM티리엘)
-                    new LootPackEntry(0.05, typeof(script.item.Protectoria), "15d10+225", 1, 1, 1),         // 15.02.12 매찬 0.1 -> 0.05 (GM티리엘)
-                    new LootPackEntry(0.05, typeof(script.item.PythonScale), "15d10+225", 1, 1, 1),         // 15.02.12 매찬 0.1 -> 0.05 (GM티리엘)
-                    new LootPackEntry(0.05, typeof(script.item.GoldPlate), "15d10+225", 1, 1, 1),           // 15.02.12 매찬 0.1 -> 0.05 (GM티리엘)
-                    new LootPackEntry(0.06, LKCamelot.script.Packs.AccessorySet21, "10d22+250", 40, 1, 1),  // 15.02.12 매찬 0.04 -> 0.06 (GM티리엘)
-                    new LootPackEntry(0.1, typeof(script.item.Wand), "15d10+225", 1, 1, 1),             // 15.01.25 매찬 0.001 -> 0.1 (GM티리엘)
-                    new LootPackEntry(0.1, typeof(script.item.WarPike), "15d10+225", 1, 1, 1),          // 15.01.25 매찬 0.001 -> 0.1 (GM티리엘)
-                    new LootPackEntry(0.1, typeof(script.item.WarStaff), "15d10+225", 1, 1, 1),         // 15.01.25 매찬 0.009 -> 0.1 (GM티리엘)
-                    new LootPackEntry(0.1, typeof(script.item.Javelin), "15d10+225", 1, 1, 1),          // 15.01.25 매찬 0.009 -> 0.1 (GM티리엘)
-                    new LootPackEntry(0.1, typeof(script.item.ThunderStormBook), "5d500+8000", 40, 1, 1),
-                    new LootPackEntry(0.1, typeof(script.item.BigBangBook), "5d500+8000", 40, 1, 1),
-                    new LootPackEntry(0.1, typeof(script.item.AssassinBook), "5d500+8000", 40, 1, 1),
-                    new LootPackEntry(0.1, typeof(script.item.RevelationBook), "5d500+8000", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.ExecutionBook), "5d500+8000", 40, 1, 1),  //15.01.27 추가 (GM티리엘)
-                    new LootPackEntry(0.2, typeof(script.item.SidewinderBook), "5d500+8000", 40, 1, 1),  //15.01.31 추가 (GM티리엘)
+                    new LootPackEntry(0.06, LKCamelot.script.Packs.AccessorySet21, "10d22+250", 40, 1, 1),					
+					new LootPackEntry(0.1, LKCamelot.script.Packs.BiggunPark, "15d10+225", 40, 1, 1),
+					new LootPackEntry(0.2, LKCamelot.script.Packs.BiggunBookPark, "15d10+225", 40, 1, 1),					
                     new LootPackEntry(20.0, typeof(script.item.Gold), "10d20+3000", 40, 1, 1),
-
-                    //new LootPackEntry(0.009, typeof(script.item.BraveRing), "5d500+8000", 40, 1, 1),    // 15.01.25 매찬 0.01 -> 0.009 (GM티리엘)
                 });
             }
         }
@@ -94,25 +80,11 @@ namespace LKCamelot.script.monster
             get
             {
                 return new LootPack(new LootPackEntry[]
-                {  
-                    new LootPackEntry(0.1, typeof(script.item.Wand), "15d10+225", 1, 1, 1),         // 15.01.25 매찬 0.001 -> 0.1 (GM티리엘)
-                    new LootPackEntry(0.1, typeof(script.item.WarPike), "15d10+225", 1, 1, 1),      // 15.01.25 매찬 0.001 -> 0.1 (GM티리엘)
-                    new LootPackEntry(0.1, typeof(script.item.WarStaff), "15d10+225", 1, 1, 1),     // 15.01.25 매찬 0.009 -> 0.1 (GM티리엘)
-                    new LootPackEntry(0.1, typeof(script.item.Javelin), "15d10+225", 1, 1, 1),      // 15.01.25 매찬 0.009 -> 0.1 (GM티리엘)
-                    new LootPackEntry(0.1, typeof(script.item.GoldPlate), "15d10+225", 1, 1, 1),    // 15.01.25 매찬 0.02 -> 0.1 (GM티리엘)
-                    new LootPackEntry(0.1, typeof(script.item.DarkPlate), "15d10+225", 1, 1, 1),    // 15.01.25 매찬 0.02 -> 0.1 (GM티리엘)
-                    new LootPackEntry(0.1, typeof(script.item.Protectoria), "15d10+225", 1, 1, 1),  // 15.01.25 매찬 0.02 -> 0.1 (GM티리엘)
-                    new LootPackEntry(0.1, typeof(script.item.PythonScale), "15d10+225", 1, 1, 1),  // 15.01.25 매찬 0.02 -> 0.1 (GM티리엘)
-                    new LootPackEntry(0.04, LKCamelot.script.Packs.AccessorySet21, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.1, typeof(script.item.ThunderStormBook), "5d500+8000", 40, 1, 1),
-                    new LootPackEntry(0.1, typeof(script.item.BigBangBook), "5d500+8000", 40, 1, 1),
-                    new LootPackEntry(0.1, typeof(script.item.AssassinBook), "5d500+8000", 40, 1, 1),
-                    new LootPackEntry(0.1, typeof(script.item.RevelationBook), "5d500+8000", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.ExecutionBook), "5d500+8000", 40, 1, 1),  //15.01.27 추가 (GM티리엘)
-                    new LootPackEntry(0.2, typeof(script.item.SidewinderBook), "5d500+8000", 40, 1, 1),  //15.01.31 추가 (GM티리엘)
-                    new LootPackEntry(20.0, typeof(script.item.Gold), "10d20+3500", 40, 1, 1),
-
-                    //new LootPackEntry(0.009, typeof(script.item.BraveRing), "5d500+8000", 40, 1, 1),// 15.01.25 매찬 0.01 -> 0.009 (GM티리엘)
+                {
+                    new LootPackEntry(0.06, LKCamelot.script.Packs.AccessorySet21, "10d22+250", 40, 1, 1),					
+					new LootPackEntry(0.1, LKCamelot.script.Packs.BiggunPark, "15d10+225", 40, 1, 1),
+					new LootPackEntry(0.2, LKCamelot.script.Packs.BiggunBookPark, "15d10+225", 40, 1, 1),
+					new LootPackEntry(20.0, typeof(script.item.Gold), "10d20+3500", 40, 1, 1),
                 });
             }
         }

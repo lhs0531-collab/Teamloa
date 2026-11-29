@@ -25,17 +25,9 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.1, typeof(script.item.Saber), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.1, typeof(script.item.Rapier), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.1, typeof(script.item.SpikedClub), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, typeof(script.item.Suit), "10d22+250", 40, 1, 1),//added
-                    new LootPackEntry(0.5, typeof(script.item.RoundShield), "10d22+250", 40, 1, 1),//added
-                    new LootPackEntry(0.5, typeof(script.item.ElectronicBallBook), "10d22+250", 40, 1, 1),//added
-                    new LootPackEntry(0.5, typeof(script.item.Cap), "10d22+250", 40, 1, 1),//added
-                    new LootPackEntry(0.5, typeof(script.item.Cape), "10d22+250", 40, 1, 1),//added
-                    new LootPackEntry(0.5, typeof(script.item.SmallAxe), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(15.0, typeof(script.item.Gold), "10d18+100", 40, 1, 1),
-                    
+					new LootPackEntry(0.5, LKCamelot.script.Packs.AccessorySet1, "10d22+250", 40, 1, 1),
+					new LootPackEntry(0.5, LKCamelot.script.Packs.SkelPark, "10d22+250", 40, 1, 1),
+					new LootPackEntry(15.0, typeof(script.item.Gold), "10d18+70", 40, 1, 1),
                     new LootPackEntry(30.0, typeof(script.item.DogBone), "15d10+225", 1, 1, 1),
                 });
             }

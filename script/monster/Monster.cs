@@ -84,103 +84,6 @@ namespace LKCamelot.script.monster
         public int WalkSpeed { get { return Convert.ToInt32(MonsterData["WALKSPEED"]); } }
         public int AttackSpeed { get { return Convert.ToInt32(MonsterData["ATTACKSPEED"]); } }
 
-        /// <summary>
-        /// 감속(Slow) 버프를 반영한 걷기 간격(ms). 이동속도가 N% 줄면 간격은 100/(100-N)배가 된다.
-        /// 감속이 여러 개 걸려 있으면 가장 강한 것 하나만 적용한다(합산하지 않음).
-        /// </summary>
-        public int EffectiveWalkSpeed
-        {
-            get
-            {
-                int walk = WalkSpeed;
-                if (m_Buffs.IsEmpty)
-                    return walk;
-
-                int slow = 0;
-                foreach (var buff in m_Buffs.Values)
-                {
-                    var effect = buff.BuffEffect;
-                    if (effect != null && effect.BuffType == script.spells.BuffCase.Slow && effect.MoveSlowPercent > slow)
-                        slow = effect.MoveSlowPercent;
-                }
-                if (slow <= 0)
-                    return walk;
-                if (slow > Settings.SlowPercentMax)
-                    slow = Settings.SlowPercentMax;
-
-                return (int)((long)walk * 100 / (100 - slow));
-            }
-        }
-
-        /// <summary>
-        /// 감속 마법을 건다. 같은 마법이 이미 걸려 있으면 지우고 다시 걸어 지속시간을 갱신한다.
-        /// (AddBuff는 같은 이름의 버프가 있으면 거부하므로 갱신이 되지 않는다)
-        /// </summary>
-        public void ApplySlow(script.spells.Spell spell)
-        {
-            RefreshBuff(spell);
-        }
-
-        /// <summary>
-        /// 버프를 건다. 같은 이름의 버프가 이미 있으면 지우고 다시 걸어 지속시간을 갱신한다.
-        /// </summary>
-        public void RefreshBuff(script.spells.Spell spell)
-        {
-            foreach (var old in m_Buffs.Where(xe => xe.Value.Name == spell.Name).ToList())
-            {
-                script.spells.Spell removed;
-                m_Buffs.TryRemove(old.Key, out removed);
-            }
-            AddBuff(spell);
-        }
-
-        // 다음 지속 피해 시각(ms)
-        public long NextDotTick;
-
-        /// <summary>
-        /// 지속 피해 마법을 건다. 첫 피해는 한 주기 뒤에 들어간다.
-        /// </summary>
-        public void ApplyDot(script.spells.Spell spell)
-        {
-            RefreshBuff(spell);
-            var effect = spell.BuffEffect;
-            if (effect != null && effect.TickInterval > 0)
-                NextDotTick = Server.tickcount.ElapsedMilliseconds + effect.TickInterval;
-        }
-
-        /// <summary>
-        /// 지속 피해 처리. 몬스터 AI 루프가 매번 호출한다.
-        /// 버프는 지속시간이 끝나거나 몬스터가 죽을 때까지 유지된다.
-        /// </summary>
-        public void ProcessDot()
-        {
-            if (!Alive || m_Buffs.IsEmpty)
-                return;
-
-            long now = Server.tickcount.ElapsedMilliseconds;
-            if (now < NextDotTick)
-                return;
-
-            foreach (var buff in m_Buffs)
-            {
-                var effect = buff.Value.BuffEffect;
-                if (effect == null || effect.TickInterval <= 0)
-                    continue;
-
-                NextDotTick = now + effect.TickInterval;
-
-                // 버프는 지속시간이 끝나거나 몬스터가 죽을 때까지 유지한다.
-                // 시전자가 접속 중이 아니면 피해와 경험치를 받을 대상이 없으므로 그 주기의 피해만 건너뛴다.
-                var caster = buff.Value.Caster;
-                if (caster == null || !caster.loggedIn || caster.client == null)
-                    continue;
-
-                TakeDamage(caster, buff.Value);
-                if (!Alive)
-                    break;
-            }
-        }
-
         public virtual int SpawnTime { get { return 30000; } }
         public virtual int AliveTime { get { return 0; } }
         public virtual Race Race { get { return 0; } }
@@ -342,13 +245,13 @@ namespace LKCamelot.script.monster
                         var inst = Activator.CreateInstance(Type.GetType(loot.t_item.ToString()));
                         if (inst is script.item.Gold)
                         {
-                            var amount = ScaleGoldQuantity(loot.m_Quantity.Roll(), Settings.GOLDRate[0]);
+                            var amount = (int)(loot.m_Quantity.Roll() * Settings.GOLDRate[0]);
                             (inst as script.item.Gold).Quantity = amount;
                         }
                         if (play.AutoLoot)
                         {
                             if (inst is script.item.Gold)
-                                AddGoldSafely(play, (inst as script.item.Item).Quantity);
+                                play.Gold += (uint)((inst as script.item.Item).Quantity);
                             else
                             {
                                 if (play.GetFreeSlots() > 0)
@@ -375,56 +278,6 @@ namespace LKCamelot.script.monster
                         return;
                     }
                 }
-            }
-        }
-
-        private static int ScaleGoldQuantity(int amount, float rate)
-        {
-            double scaled = (double)amount * rate;
-            if (double.IsNaN(scaled) || scaled <= 0)
-                return 0;
-            if (double.IsInfinity(scaled) || scaled >= int.MaxValue)
-                return int.MaxValue;
-            return (int)scaled;
-        }
-
-        private static void AddGoldSafely(Player player, int amount)
-        {
-            if (amount <= 0)
-                return;
-
-            ulong current = player.Gold;
-            ulong addition = (uint)amount;
-            player.Gold = ulong.MaxValue - current < addition ? ulong.MaxValue : current + addition;
-        }
-
-        private static void AwardExperience(Player recipient, float amount)
-        {
-            if (recipient == null || amount <= 0 || float.IsNaN(amount) || float.IsInfinity(amount))
-                return;
-
-            try
-            {
-                // Preserve the existing promotion reduction before applying the event multiplier.
-                if (recipient.Promo > 0)
-                    amount = (int)(amount * 0.01f);
-
-                double scaled = (double)amount * Settings.XPrate[0];
-                if (double.IsNaN(scaled) || scaled <= 0)
-                    return;
-
-                long current = recipient.XP;
-                long room = int.MaxValue - current;
-                if (room <= 0)
-                    return;
-
-                long gain = scaled >= room ? room : (long)scaled;
-                if (gain > 0)
-                    recipient.XP = (int)(current + gain);
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine("Experience award failed for {0}: {1}", recipient.Name, e);
             }
         }
 
@@ -531,57 +384,6 @@ namespace LKCamelot.script.monster
             }
         }
 
-        // 불벽·전기벽 위에서 가운데 몬스터를 공격할지 다음에 판정할 시각(ms)
-        public long NextInfightRoll;
-
-        /// <summary>
-        /// 다른 몬스터를 공격한다(불벽·전기벽의 가운데 자리 다툼).
-        /// 이 공격으로 죽은 몬스터는 아이템을 떨어뜨리지 않고, 경험치는 그때까지 유저가 준 피해만큼만 나뉜다.
-        /// </summary>
-        public void AttackMonster(Monster victim)
-        {
-            if (victim == null || !victim.Alive)
-                return;
-
-            World.SendToAll(new QueDele(this.m_Channel, this.m_Map, new SwingAnimation(m_Serial, World.AttackRange((short)victim.m_Loc.X, (short)victim.m_Loc.Y, (short)m_Loc.X, (short)m_Loc.Y)).Compile()));
-
-            float total = (float)Hit + (float)victim.Hit;
-            float h = total <= 0 ? 100 : ((float)Hit / total) * 200;
-            if (h < 100 && Util.Random(100) >= (int)h)
-                return;
-
-            int take = Dam - victim.AC;
-            if (take <= 0)
-                take = 1;
-            if (victim.HPCur - take <= 0)
-                take = victim.HPCur;
-
-            victim.HPCur -= take;
-            World.SendToAll(new QueDele(victim.m_Channel, victim.m_Map, new HitAnimation(victim.m_Serial,
-                Convert.ToByte(((float)victim.m_HPCur / (float)victim.HP) * 100)).Compile()));
-
-            if (victim.HPCur <= 0)
-            {
-                foreach (var p in victim.Exp)
-                {
-                    if (victim.m_Channel != p.Key.m_Channel || victim.m_Map != p.Key.Map)
-                        continue;
-                    if (World.Dist2d(victim.m_Loc.X, victim.m_Loc.Y, p.Key.Loc.X, p.Key.Loc.Y) > 12)
-                        continue;
-
-                    float temp = (float)p.Value / victim.HP;
-                    temp = victim.XP * temp;
-
-                    var currMap = model.Map.FullMaps[victim.m_Channel].Where(Xe => Xe.Key == victim.m_Map).FirstOrDefault().Value;
-                    if (p.Key.Level == Settings.MaxLevel && !currMap.isLegend)
-                        temp = 0;
-
-                    AwardExperience(p.Key, temp);
-                }
-                victim.Exp.Clear();
-            }
-        }
-
         public virtual void TakeDamage(Player player)
         {
             if (Target == 0)
@@ -647,7 +449,23 @@ namespace LKCamelot.script.monster
                         if (p.Key.Level == Settings.MaxLevel && !currMap.isLegend)
                             temp = 0;
 
-                        AwardExperience(p.Key, temp);
+                        try
+                        {
+                            checked
+                            {
+                                if (p.Key.Promo > 0)
+                                {
+                                    temp = (int)(temp * 0.01);
+                                    p.Key.XP += (int)(temp * Settings.XPrate[0]);
+                                }
+                                else
+                                    p.Key.XP += (int)(temp * Settings.XPrate[0]);
+                            }
+                        }
+                        catch (OverflowException)
+                        {
+                            p.Key.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, "더 이상 경험치를 누적할 수 없습니다.").Compile());
+                        }
                     }
                     Exp.Clear();
                     DropLoot(player);
@@ -712,7 +530,16 @@ namespace LKCamelot.script.monster
                         if (p.Key.Level == Settings.MaxLevel && !currMap.isLegend)
                             temp = 0;
 
-                        AwardExperience(p.Key, temp);
+                        checked
+                        {
+                            if (p.Key.Promo > 0)
+                            {
+                                temp = (int)(temp * 0.01);
+                                p.Key.XP += (int)(temp * Settings.XPrate[0]);
+                            }
+                            else
+                                p.Key.XP += (int)(temp * Settings.XPrate[0]);
+                        }
                     }
                     Exp.Clear();
                     DropLoot(player);
@@ -775,7 +602,16 @@ namespace LKCamelot.script.monster
                         if (p.Key.Level == Settings.MaxLevel && !currMap.isLegend)
                             temp = 0;
 
-                        AwardExperience(p.Key, temp);
+                        checked
+                        {
+                            if (p.Key.Promo > 0)
+                            {
+                                temp = (int)(temp * 0.01);
+                                p.Key.XP += (int)(temp * Settings.XPrate[0]);
+                            }
+                            else
+                                p.Key.XP += (int)(temp * Settings.XPrate[0]);
+                        }
                     }
                     Exp.Clear();
                     DropLoot(player);

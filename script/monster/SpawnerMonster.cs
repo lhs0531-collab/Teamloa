@@ -423,7 +423,7 @@ namespace LKCamelot.script.monster
                 model.Spawnere.AddMonster("SuperIronGolem", i, MapName, 10, true);
 
                 MapName = "Golem12";
-                model.Spawnere.AddMonster("Rioter", i, MapName, 70, true);
+                model.Spawnere.AddMonster("Rioter", i, MapName, 50, true);
 
 
 
@@ -441,28 +441,30 @@ namespace LKCamelot.script.monster
 
                 MapName = "지구라트1";
                 model.Spawnere.AddMonster("Gargoyle", i, MapName, 30, true);
-                model.Spawnere.AddMonster("SKELGIANT", i, MapName, 20, true);
-                model.Spawnere.AddMonster("DevilGuard", i, MapName, 8, true);
+                model.Spawnere.AddMonster("SKELGIANT", i, MapName, 30, true);
+                model.Spawnere.AddMonster("DevilGuard", i, MapName, 15, true);
                 
                 MapName = "지구라트2";
-                model.Spawnere.AddMonster("Gargoyle", i, MapName, 25, true);
-                model.Spawnere.AddMonster("SKELGIANT", i, MapName, 20, true);
-                model.Spawnere.AddMonster("DevilGuard", i, MapName, 15, true);
+                model.Spawnere.AddMonster("Gargoyle", i, MapName, 30, true);
+                model.Spawnere.AddMonster("SKELGIANT", i, MapName, 30, true);
+                model.Spawnere.AddMonster("DevilGuard", i, MapName, 25, true);
 
                 MapName = "지구라트3";
-                model.Spawnere.AddMonster("QueenSpriss", i, MapName, 65, true);
-                model.Spawnere.AddMonster("Centeur", i, MapName, 20, true);
-                
-                MapName = "지구라트4";
-                model.Spawnere.AddMonster("Bloodwing", i, MapName, 15, true);
+                model.Spawnere.AddMonster("Bloodwing", i, MapName, 20, true);
                 model.Spawnere.AddMonster("Necromancer", i, MapName, 30, true);
-                model.Spawnere.AddMonster("LoupGarou", i, MapName, 20, true);
-                model.Spawnere.AddMonster("Ninja", i, MapName, 20, true);
+                model.Spawnere.AddMonster("LoupGarou", i, MapName, 30, true);
+                model.Spawnere.AddMonster("Ninja", i, MapName, 30, true);
+
+                MapName = "지구라트4";
+                model.Spawnere.AddMonster("Bloodwing", i, MapName, 20, true);
+                model.Spawnere.AddMonster("Necromancer", i, MapName, 30, true);
+                model.Spawnere.AddMonster("LoupGarou", i, MapName, 30, true);
+                model.Spawnere.AddMonster("Ninja", i, MapName, 30, true);
                 
                 MapName = "지구라트5";
-                model.Spawnere.AddMonster("GhostKnight", i, MapName, 25, true);
-                model.Spawnere.AddMonster("Devil", i, MapName, 25, true);
-                model.Spawnere.AddMonster("BoneTrio1", i, MapName, 20, true);
+                model.Spawnere.AddMonster("GhostKnight", i, MapName, 10, true);
+                model.Spawnere.AddMonster("Devil", i, MapName, 10, true);
+                model.Spawnere.AddMonster("BoneTrio1", i, MapName, 10, true);
 
 
 
@@ -595,7 +597,7 @@ namespace LKCamelot.script.monster
 
 
                 MapName = Settings.VillageName.ElementAt(i) + ",23";
-                model.Spawnere.AddMonster("Leo", i, MapName, 3, true);
+                model.Spawnere.AddMonster("Leo", i, MapName, new Point2D(150, 51), 3, 8, true);
             }
         }
     }

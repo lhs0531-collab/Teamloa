@@ -766,7 +766,7 @@ namespace LKCamelot.script.item
 
         public virtual void Event_Give(Player player, Item itemdragdrop)
         {
-            string fail = "강화 실패!";
+            string fail = "Refining failed.";
             string succ = "Refining success.";
 
             if (this is script.item.BaseArmor && itemdragdrop is script.item.Zel
@@ -817,14 +817,9 @@ namespace LKCamelot.script.item
 
             item.Stage = this.Stage;
             item.Quantity = this.Quantity;
-            // A clone is temporary until its caller assigns an owner or drops it.
-            // Copying Parent makes ownerless, slotless clones reappear on login.
-            item.m_Parent = null;
-            item.ParSer = 0;
+            item.Parent = this.Parent;
             item.m_InvSlot = -1;
-            item.m_Map = null;
-            item.m_Loc = null;
-            item.DropTime = 0;
+            item.DropTime = LKCamelot.Server.tickcount.ElapsedMilliseconds;
 
             World.NewItems.TryAdd(item.m_Serial, item);
             return item;

@@ -26,44 +26,10 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    //하드보일드
-                    new LootPackEntry(0.05, typeof(script.item.DragonOfFireBook), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.1, typeof(script.item.RevelationBook), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.1, typeof(script.item.BigBangBook), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.1, typeof(script.item.AssassinBook), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.1, typeof(script.item.FlyingSwordBook), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.1, typeof(script.item.ThunderStormBook), "10d22+250", 40, 1, 1), 
-                    new LootPackEntry(0.2, typeof(script.item.MailPlate), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.Halberd), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.BastardSword), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.GreatSword), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.SevenStarSword), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.SamuraiPlate), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.WidePlate), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.GreatAxe), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.GreatMaul), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.FullPlate), "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.2, LKCamelot.script.Packs.Lv060Park, "10d22+250", 40, 1, 1),
+					new LootPackEntry(0.2, LKCamelot.script.Packs.ArmorPack110, "10d22+250", 40, 1, 1),
+					new LootPackEntry(0.2, LKCamelot.script.Packs.WeaponPack110, "10d22+250", 40, 1, 1),
                     new LootPackEntry(15.0, typeof(script.item.Gold), "10d30+5550", 40, 1, 1),
-
-                    //15.02.12 이전데이터
-                    //new LootPackEntry(0.05, typeof(script.item.UltraBigBangBook), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.05, typeof(script.item.MagmaHandBook), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.1, typeof(script.item.RevelationBook), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.1, typeof(script.item.BigBangBook), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.1, typeof(script.item.FlyingSwordBook), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.1, typeof(script.item.DragonOfFireBook), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.12, typeof(script.item.ThunderStormBook), "10d22+250", 40, 1, 1),   //15.02.12 매찬 0.1 -> 0.12 GM티리엘
-                    //new LootPackEntry(0.2, typeof(script.item.MailPlate), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.2, typeof(script.item.Halberd), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.2, typeof(script.item.BastardSword), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.2, typeof(script.item.GreatSword), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.2, typeof(script.item.SevenStarSword), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.2, typeof(script.item.SamuraiPlate), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.2, typeof(script.item.WidePlate), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.2, typeof(script.item.GreatAxe), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.2, typeof(script.item.GreatMaul), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.2, typeof(script.item.FullPlate), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(15.0, typeof(script.item.Gold), "10d30+5550", 40, 1, 1),
                 });
             }
         }
