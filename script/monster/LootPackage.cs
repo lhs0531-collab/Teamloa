@@ -400,6 +400,7 @@ namespace LKCamelot.script
 			typeof(script.item.ThunderCrossBook),
 			typeof(script.item.FireWallBook),
 			typeof(script.item.LightningWallBook),
+			typeof(script.item.IceWallBook),
 			typeof(script.item.TeleportBook),
 			typeof(script.item.RevelationBook),
 			typeof(script.item.FlameWaveBook),
@@ -614,6 +615,7 @@ namespace LKCamelot.script
 			typeof(script.item.FireShotBook),
 			typeof(script.item.FireWallBook),
 			typeof(script.item.LightningWallBook),
+			typeof(script.item.IceWallBook),
 			typeof(script.item.DemonDeathBook),
 			typeof(script.item.FlyingSwordBook),
 			typeof(script.item.ToughLeather),
@@ -774,6 +776,7 @@ namespace LKCamelot.script
 			typeof(script.item.TowerShield), 
 			typeof(script.item.FireWallBook), 
 			typeof(script.item.LightningWallBook),
+			typeof(script.item.IceWallBook),
 			typeof(script.item.FireShotBook), 
 			typeof(script.item.ThunderCrossBook), 
 		};			
