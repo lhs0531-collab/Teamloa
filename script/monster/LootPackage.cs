@@ -357,6 +357,8 @@ namespace LKCamelot.script
 			typeof(script.item.SkillAmulet),
 			typeof(script.item.HealthRing),
 			typeof(script.item.HealthAmulet),
+			typeof(script.item.SharpEyeBook),
+			typeof(script.item.TransparencyBook),
        };	
 	   
         public static Type[] ItemHardBoildPark = new Type[]{
@@ -373,7 +375,8 @@ namespace LKCamelot.script
 			typeof(script.item.GreatMaul),
 			typeof(script.item.FullPlate),
 			typeof(script.item.RainbowArmorBook),
-			//은신
+			typeof(script.item.SharpEyeBook),
+			typeof(script.item.TransparencyBook),
        };
 
         public static Type[] ItemMummyPark = new Type[]{
@@ -683,6 +686,7 @@ namespace LKCamelot.script
 			typeof(script.item.SmallShield),
 			typeof(script.item.FlameRoundBook), 
 			typeof(script.item.OblivionBook), 
+			typeof(script.item.IceBagBook),
 		};
 		
         public static Type[] WeaklyPark = new Type[]{
@@ -693,6 +697,7 @@ namespace LKCamelot.script
 			typeof(script.item.ViewBook),
 			typeof(script.item.LifeDrug),
 			typeof(script.item.FlameRoundBook),
+			typeof(script.item.IceBagBook),
 		};		
 		
         public static Type[] WeaklyBossPark = new Type[]{

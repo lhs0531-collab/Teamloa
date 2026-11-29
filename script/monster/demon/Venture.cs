@@ -611,8 +611,8 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-					new LootPackEntry(0.04, LKCamelot.script.Packs.AccessorySet26, "10d22+250", 40, 1, 1),
-					new LootPackEntry(0.05, LKCamelot.script.Packs.Venture3_IgPark, "15d10+225", 40, 1, 1),
+					new LootPackEntry(0.1, LKCamelot.script.Packs.AccessorySet26, "10d22+250", 40, 1, 1),
+					new LootPackEntry(0.2, LKCamelot.script.Packs.Venture3_IgPark, "15d10+225", 40, 1, 1),
                     new LootPackEntry(15.0, typeof(script.item.Gold), "5d1000+3000", 40, 1, 1),
                 });
             }
@@ -664,8 +664,8 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-					new LootPackEntry(0.04, LKCamelot.script.Packs.AccessorySet26, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.05, LKCamelot.script.Packs.Venture3_IgPark, "15d10+225", 40, 1, 1),
+					new LootPackEntry(0.1, LKCamelot.script.Packs.AccessorySet26, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.2, LKCamelot.script.Packs.Venture3_IgPark, "15d10+225", 40, 1, 1),
                     new LootPackEntry(15.0, typeof(script.item.Gold), "5d1000+3000", 40, 1, 1),
                 });
             }
@@ -773,8 +773,8 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {				
-					new LootPackEntry(0.04, LKCamelot.script.Packs.AccessorySet26, "10d22+250", 40, 1, 1),
-					new LootPackEntry(0.05, LKCamelot.script.Packs.Venture3_RiPark, "15d10+225", 40, 1, 1),	
+					new LootPackEntry(0.1, LKCamelot.script.Packs.AccessorySet26, "10d22+250", 40, 1, 1),
+					new LootPackEntry(0.2, LKCamelot.script.Packs.Venture3_RiPark, "15d10+225", 40, 1, 1),	
                     new LootPackEntry(15.0, typeof(script.item.Gold), "5d1000+3000", 40, 1, 1),
                 });
             }
@@ -826,8 +826,8 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-					new LootPackEntry(0.04, LKCamelot.script.Packs.AccessorySet26, "10d22+250", 40, 1, 1),
-					new LootPackEntry(0.05, LKCamelot.script.Packs.Venture3_RiPark, "15d10+225", 40, 1, 1),	
+					new LootPackEntry(0.1, LKCamelot.script.Packs.AccessorySet26, "10d22+250", 40, 1, 1),
+					new LootPackEntry(0.2, LKCamelot.script.Packs.Venture3_RiPark, "15d10+225", 40, 1, 1),	
                     new LootPackEntry(15.0, typeof(script.item.Gold), "10d1000+5000", 40, 1, 1),
                 });
             }

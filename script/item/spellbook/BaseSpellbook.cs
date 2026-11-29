@@ -725,7 +725,7 @@ namespace LKCamelot.script.item
 
         public override ulong BuyPrice { get { return 10000; } }
 
-        public override spells.Spell SpellTaught { get { return new spells.Transparency(); } }
+        public override spells.Spell SpellTaught { get { return new spells.SharpEye(); } }
 
         public SharpEyeBook()
             : base(3)
@@ -904,6 +904,31 @@ namespace LKCamelot.script.item
         }
 
         public FreezingBook(Serial serial)
+            : base(serial)
+        {
+        }
+    }
+    public class IceBagBook : BaseSpellbook
+    {
+        public override string Name { get { return "BOOK OF ICE BAG"; } }
+        public override int MenReq { get { return 275; } }
+        public override int MenReqPl { get { return 32; } }
+        public override int DexReq { get { return 0; } }
+        public override int DexReqPl { get { return 0; } }
+        public override int LevelReq { get { return 0; } }
+        public override int LevelReqPl { get { return 0; } }
+        public override Class ClassReq { get { return Class.Wizard; } }
+
+        public override ulong BuyPrice { get { return 50000; } }
+
+        public override spells.Spell SpellTaught { get { return new spells.IceBag(); } }
+
+        public IceBagBook()
+            : base(3)
+        {
+        }
+
+        public IceBagBook(Serial serial)
             : base(serial)
         {
         }

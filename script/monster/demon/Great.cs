@@ -26,9 +26,9 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.GreatArmorPack, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),  // 15.02.12 매찬 0.07 -> 0.09 GM티리엘
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.GreatArmorPack, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),  // 15.02.12 매찬 0.07 -> 0.09 GM티리엘
                     //new LootPackEntry(0.1, LKCamelot.script.Packs.GreatWeaponPack, "10d22+250", 40, 1, 1),
                     new LootPackEntry(15.0, typeof(script.item.Gold), "10d3000+25550", 40, 1, 1),
                 });
@@ -84,10 +84,9 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.GreatArmorPack, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
-					new LootPackEntry(0.5, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.1, LKCamelot.script.Packs.GreatWeaponPack, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.GreatArmorPack, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
+					new LootPackEntry(0.25, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),
                     new LootPackEntry(15.0, typeof(script.item.Gold), "10d3000+25550", 40, 1, 1),
 
                     //삭제리스트(15.02.01)
@@ -145,10 +144,9 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.GreatArmorPack, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.1, LKCamelot.script.Packs.GreatWeaponPack, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.GreatArmorPack, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),
                     new LootPackEntry(15.0, typeof(script.item.Gold), "10d3000+25550", 40, 1, 1),
 
                     //삭제리스트(15.02.01)
@@ -205,9 +203,9 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.GreatArmorPack, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.GreatArmorPack, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),
 					new LootPackEntry(15.0, typeof(script.item.Gold), "10d3000+25550", 40, 1, 1),
                 });
             }
@@ -273,7 +271,6 @@ namespace LKCamelot.script.monster
 					new LootPackEntry(1.0, LKCamelot.script.Packs.NewVVArmorPack, "10d22+250", 40, 1, 1),
                     new LootPackEntry(1.0, LKCamelot.script.Packs.AccessorySet41, "10d22+250", 40, 1, 1),
 					new LootPackEntry(1.0, typeof(script.item.Haemosu), "10d22+250", 40, 1, 1),
-					//new LootPackEntry(1.0, typeof(script.item.GoldVest), "10d22+250", 40, 1, 1),
 					new LootPackEntry(1.0, typeof(script.item.ShamanBook), "10d22+250", 40, 1, 1),
 					new LootPackEntry(1.0, typeof(script.item.WizardBook), "10d22+250", 40, 1, 1),
 					new LootPackEntry(1.0, typeof(script.item.SwordmanBook), "10d22+250", 40, 1, 1),
@@ -331,10 +328,10 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.GreatArmorPack, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.GreatWeaponPack, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.GreatArmorPack, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.GreatWeaponPack, "10d22+250", 40, 1, 1),
                     new LootPackEntry(15.0, typeof(script.item.Gold), "10d3000+25550", 40, 1, 1),
 
                     //삭제리스트(15.02.01)
@@ -392,9 +389,9 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.GreatArmorPack, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.GreatWeaponPack, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.GreatArmorPack, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.GreatWeaponPack, "10d22+250", 40, 1, 1),
                     new LootPackEntry(15.0, typeof(script.item.Gold), "1d20001+49999", 40, 1, 1),
 
                     //삭제리스트(15.02.01)
@@ -452,10 +449,10 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.GreatArmorPack, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.GreatWeaponPack, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.GreatArmorPack, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.25, LKCamelot.script.Packs.GreatWeaponPack, "10d22+250", 40, 1, 1),
                     new LootPackEntry(15.0, typeof(script.item.Gold), "1d20001+49999", 40, 1, 1),
 
                     //삭제리스트(15.02.01)
