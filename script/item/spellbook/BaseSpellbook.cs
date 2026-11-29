@@ -87,8 +87,8 @@ namespace LKCamelot.script.item
     public class IceBagBook : BaseSpellbook
     {
         public override string Name { get { return "BOOK OF ICE BAG"; } }
-        public override int MenReq { get { return 80; } }
-        public override int MenReqPl { get { return 6; } }
+        public override int MenReq { get { return 27; } }
+        public override int MenReqPl { get { return 7; } }
         public override Class ClassReq { get { return Class.Wizard | Class.Beginner | Class.Knight | Class.Shaman | Class.Swordsman; } }
 
         public override ulong BuyPrice { get { return 10000; } }
