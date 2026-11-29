@@ -90,7 +90,7 @@ namespace LKCamelot.script.monster
         public library.Color Color { get { return (library.Color)Convert.ToInt32(MonsterData["COLOR"]); } }
         public int MinAggro { get { return Convert.ToInt32(MonsterData["MIN_AGGRO"]); } }
         public int MaxAggro { get { return Convert.ToInt32(MonsterData["MAX_AGGRO"]); } }
-        public int WalkSpeed { get { return Convert.ToInt32(MonsterData["WALKSPEED"]); } }
+        public virtual int WalkSpeed { get { return Convert.ToInt32(MonsterData["WALKSPEED"]); } }
         public int AttackSpeed { get { return Convert.ToInt32(MonsterData["ATTACKSPEED"]); } }
 
         /// <summary>
