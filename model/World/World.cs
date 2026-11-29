@@ -329,7 +329,7 @@ namespace LKCamelot.model
                                 continue;
                             }
 
-                            if (!wallHold && mobdist >= 2 && mobdist < mob.Value.MaxAggro && Server.tickcount.ElapsedMilliseconds - mob.Value.EffectiveWalkSpeed > mob.Value.LastAction)
+                            if (!wallHold && mobdist >= 2 && mobdist < mob.Value.PursuitRange && Server.tickcount.ElapsedMilliseconds - mob.Value.EffectiveWalkSpeed > mob.Value.LastAction)
                             {
                                 //이동
                                 mob.Value.LastAction = LKCamelot.Server.tickcount.ElapsedMilliseconds;
@@ -366,7 +366,7 @@ namespace LKCamelot.model
 
                                 World.SendToAll(new QueDele(mob.Value.m_Channel, mob.Value.m_Map, new SwingAnimation(mob.Value.m_Serial, World.AttackRange((short)mob.Value.TargetP.Loc.X, (short)mob.Value.TargetP.Loc.Y, (short)mob.Value.m_Loc.X, (short)mob.Value.m_Loc.Y)).Compile()));
                             }
-                            else if (!wallHold && mobdist > mob.Value.MaxAggro)
+                            else if (!wallHold && mobdist > mob.Value.PursuitRange)
                             {
                                 mob.Value.Target = 0;
                                 mob.Value.TargetP = null;
@@ -524,7 +524,7 @@ namespace LKCamelot.model
 
                             var mobdist = World.Dist2d(mob.Value.m_Loc.X, mob.Value.m_Loc.Y, mob.Value.TargetP.Loc.X, mob.Value.TargetP.Loc.Y);
 
-                            if (mobdist >= 2 && mobdist < mob.Value.MaxAggro && Server.tickcount.ElapsedMilliseconds - mob.Value.EffectiveWalkSpeed > mob.Value.LastAction)
+                            if (mobdist >= 2 && mobdist < mob.Value.PursuitRange && Server.tickcount.ElapsedMilliseconds - mob.Value.EffectiveWalkSpeed > mob.Value.LastAction)
                             {
                                 //이동
                                 mob.Value.LastAction = LKCamelot.Server.tickcount.ElapsedMilliseconds;
@@ -561,7 +561,7 @@ namespace LKCamelot.model
 
                                 World.SendToAll(new QueDele(mob.Value.m_Channel, mob.Value.m_Map, new SwingAnimation(mob.Value.m_Serial, World.AttackRange((short)mob.Value.TargetP.Loc.X, (short)mob.Value.TargetP.Loc.Y, (short)mob.Value.m_Loc.X, (short)mob.Value.m_Loc.Y)).Compile()));
                             }
-                            else if (mobdist > mob.Value.MaxAggro)
+                            else if (mobdist > mob.Value.PursuitRange)
                             {
                                 mob.Value.Target = 0;
                                 mob.Value.TargetP = null;
