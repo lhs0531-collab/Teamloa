@@ -87,8 +87,8 @@ namespace LKCamelot.script.item
     public class IceBagBook : BaseSpellbook
     {
         public override string Name { get { return "BOOK OF ICE BAG"; } }
-        public override int MenReq { get { return 80; } }
-        public override int MenReqPl { get { return 6; } }
+        public override int MenReq { get { return 27; } }
+        public override int MenReqPl { get { return 7; } }
         public override Class ClassReq { get { return Class.Wizard | Class.Beginner | Class.Knight | Class.Shaman | Class.Swordsman; } }
 
         public override ulong BuyPrice { get { return 10000; } }
@@ -541,7 +541,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Knight; } }
 
         public override ulong BuyPrice { get { return 1000; } }
-        public override int SellPrice { get { return 1000000; } }
+        public override int SellPrice { get { return 250000; } }
 
         public override spells.Spell SpellTaught { get { return new spells.FrameStrike(); } }
 
@@ -1278,7 +1278,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Wizard; } }
 
         public override ulong BuyPrice { get { return 1000; } }
-        public override int SellPrice { get { return 1000000; } }
+        public override int SellPrice { get { return 250000; } }
 
         public override spells.Spell SpellTaught { get { return new spells.CurveShock(); } }
 
@@ -1609,7 +1609,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Shaman; } }
 
         public override ulong BuyPrice { get { return 1000; } }
-        public override int SellPrice { get { return 1000000; } }
+        public override int SellPrice { get { return 250000; } }
 
         public override spells.Spell SpellTaught { get { return new spells.WindySpirit(); } }
 

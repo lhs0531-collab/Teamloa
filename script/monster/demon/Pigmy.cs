@@ -28,17 +28,9 @@ namespace LKCamelot.script.monster
             { 
                 return new LootPack(new LootPackEntry[]
                 {
-                    
-                    //new LootPackEntry(0.1, typeof(script.item.FlameRoundBook), "15d10+225", 1, 1, 1),
-                    //new LootPackEntry(1.0, typeof(script.item.Hatchet), "15d10+225", 1, 1, 1),
-                    //new LootPackEntry(1.0, typeof(script.item.ExecutionBook), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(4.0, typeof(script.item.LifeDrug), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(4.0, typeof(script.item.ViewBook), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(5.0, typeof(script.item.Hood), "15d10+225", 1, 1, 1),//added
-                    new LootPackEntry(5.0, typeof(script.item.Buckler), "15d10+225", 1, 1, 1),//added
-                    new LootPackEntry(5.0, typeof(script.item.Rag), "15d10+225", 1, 1, 1),//added
-                    new LootPackEntry(15.0, typeof(script.item.Gold), "5d10+50", 40, 1, 1),
-                } );
+					new LootPackEntry(0.5, LKCamelot.script.Packs.WeaklyPark, "10d22+250", 40, 1, 1),					
+					new LootPackEntry(15.0, typeof(script.item.Gold), "5d10+50", 40, 1, 1),
+                });
             }
         }
 

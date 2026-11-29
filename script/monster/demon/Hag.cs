@@ -25,33 +25,8 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.05, typeof(script.item.TransparencyBook), "10d22+250", 40, 1, 1),   //은신
-                    //프리징
-                    //스톤커즈
-                    new LootPackEntry(0.05, typeof(script.item.SharpEyeBook), "10d22+250", 40, 1, 1),       //샤프아이
-                    new LootPackEntry(0.05, typeof(script.item.Troy), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.05, typeof(script.item.DemonDeathBook), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.05, typeof(script.item.BigBangBook), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.05, typeof(script.item.AssassinBook), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.BattleArmor), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.LargeAxe), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.FullHelmet), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.Claymore), "10d22+250", 40, 1, 1),
-                     new LootPackEntry(0.2, typeof(script.item.ChestGuard), "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.ThunderCrossBook), "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.2, LKCamelot.script.Packs.Lv070Park, "10d22+250", 40, 1, 1),
                     new LootPackEntry(15.0, typeof(script.item.Gold), "10d30+550", 40, 1, 1),
-
-
-                    // 15.02.12 이전데이터
-                    //new LootPackEntry(0.02, typeof(script.item.FireHawkBook), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.1, typeof(script.item.FireShotBook), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.1, typeof(script.item.ExecutionBook), "10d22+250", 40, 1, 1),,
-                    //new LootPackEntry(0.2, typeof(script.item.BattleArmor), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.2, typeof(script.item.LargeAxe), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.2, typeof(script.item.FullHelmet), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.2, typeof(script.item.Claymore), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(0.2, typeof(script.item.ThunderCrossBook), "10d22+250", 40, 1, 1),
-                    //new LootPackEntry(15.0, typeof(script.item.Gold), "10d30+550", 40, 1, 1),
                 });
             }
         }

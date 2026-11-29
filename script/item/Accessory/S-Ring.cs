@@ -10,7 +10,7 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return "U-RING OF GLORY"; } }
         public override AccessoryType Type { get { return AccessoryType.Ring; } }
-        public override int LevelReq { get { return 30; } }
+        public override int LevelReq { get { return 220; } }
         public override int InitMaxHits { get { return 1000; } }
         public override int InitMinHits { get { return 1000; } }
         public override int StrBonus { get { return 55; } }
@@ -35,7 +35,7 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return "U-AMULET OF GLORY"; } }
         public override AccessoryType Type { get { return AccessoryType.Amulet; } }
-        public override int LevelReq { get { return 30; } }
+        public override int LevelReq { get { return 220; } }
         public override int InitMaxHits { get { return 1000; } }
         public override int InitMinHits { get { return 1000; } }
         public override int StrBonus { get { return 55; } }

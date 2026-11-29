@@ -22,7 +22,7 @@ namespace LKCamelot.script.item
         public override int SellPrice { get { return 75000; } }
 
         public override Class ClassReq { get { return Class.Wizard; } }
-        public override WeaponType WeaponType { get { return WeaponType.Cane; } }
+        public override WeaponType WeaponType { get { return WeaponType.Cane2; } }
 
         public Wand()
             : base(33)

@@ -277,6 +277,7 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return string.Format("AMULET OF BRAVE"); } }
         public override AccessoryType Type { get { return AccessoryType.Amulet; } }
+        public override int LevelReq { get { return 150; } }
         public override int StrBonus { get { return 51 + this.Stage; } }
         public override int MenBonus { get { return 0; } }
         public override int DexBonus { get { return 0; } }
@@ -304,6 +305,7 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return string.Format("AMULET OF CHAMPION"); } }
         public override AccessoryType Type { get { return AccessoryType.Amulet; } }
+        public override int LevelReq { get { return 160; } }
         public override int StrBonus { get { return 56 + this.Stage; } }
         public override int MenBonus { get { return 0; } }
         public override int DexBonus { get { return 0; } }
@@ -330,6 +332,7 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return string.Format("AMULET OF SWORDMAN"); } }
         public override AccessoryType Type { get { return AccessoryType.Amulet; } }
+        public override int LevelReq { get { return 170; } }
         public override int StrBonus { get { return 61 + this.Stage; } }
         public override int MenBonus { get { return 0; } }
         public override int DexBonus { get { return 0; } }
@@ -356,6 +359,7 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return string.Format("AMULET OF KNIGHT"); } }
         public override AccessoryType Type { get { return AccessoryType.Amulet; } }
+        public override int LevelReq { get { return 180; } }
         public override int StrBonus { get { return 66 + this.Stage; } }
         public override int MenBonus { get { return 0; } }
         public override int DexBonus { get { return 0; } }
@@ -382,6 +386,7 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return string.Format("AMULET OF VALOR"); } }
         public override AccessoryType Type { get { return AccessoryType.Amulet; } }
+        public override int LevelReq { get { return 190; } }
         public override int StrBonus { get { return 71 + this.Stage; } }
         public override int MenBonus { get { return 0; } }
         public override int DexBonus { get { return 0; } }

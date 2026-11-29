@@ -26,32 +26,7 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    // 15.01.31 GM티리엘
-                    // 아이템 확률 전체 1 ~ 15 ~20 로 변경
-                    new LootPackEntry(8, typeof(script.item.MailPlate), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(8, typeof(script.item.BastardSword), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(8, typeof(script.item.GreatSword), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(8, typeof(script.item.SevenStarSword), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(8, typeof(script.item.DemonDeathBook), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(8, typeof(script.item.BigBangBook), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(8, typeof(script.item.RevelationBook), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(2, typeof(script.item.TransparencyBook), "15d10+225", 1, 1, 1),      //은신
-                    new LootPackEntry(8, typeof(script.item.SamuraiPlate), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(8, typeof(script.item.WidePlate), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(8, typeof(script.item.GreatAxe), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(8, typeof(script.item.GreatMaul), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(8, typeof(script.item.FullPlate), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(9, typeof(script.item.RainbowArmorBook), "15d10+225", 1, 1, 1),
-
-                    //new LootPackEntry(1, typeof(script.item.UltraBigBangBook), "15d10+225", 1, 1, 1),
-                    //new LootPackEntry(1, typeof(script.item.MagmaHandBook), "15d10+225", 1, 1, 1),
-                    //new LootPackEntry(1, typeof(script.item.Wand), "15d10+225", 1, 1, 1),
-                    //new LootPackEntry(1, typeof(script.item.WarPike), "15d10+225", 1, 1, 1),
-                    //new LootPackEntry(1, typeof(script.item.CoreaSword), "15d10+225", 1, 1, 1),
-                    //new LootPackEntry(3, typeof(script.item.DeadlyBoomBook), "15d10+225", 1, 1, 1),
-                    //new LootPackEntry(3, typeof(script.item.AssassinBook), "15d10+225", 1, 1, 1),
-
-                    new LootPackEntry(25.0, typeof(script.item.Gold), "10d20+3200", 40, 1, 1),
+					new LootPackEntry(100, LKCamelot.script.Packs.ItemHardBoildPark, "10d22+250", 40, 1, 1),
                 });
             }
         }

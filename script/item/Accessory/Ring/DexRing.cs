@@ -269,6 +269,7 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return string.Format("RING OF SPECIALIST"); } }
         public override AccessoryType Type { get { return AccessoryType.Ring; } }
+        public override int LevelReq { get { return 150; } }
         public override int StrBonus { get { return 0; } }
         public override int MenBonus { get { return 0; } }
         public override int DexBonus { get { return 51 + this.Stage; } }
@@ -294,6 +295,7 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return string.Format("RING OF MAESTRO"); } }
         public override AccessoryType Type { get { return AccessoryType.Ring; } }
+        public override int LevelReq { get { return 160; } }
         public override int StrBonus { get { return 0; } }
         public override int MenBonus { get { return 0; } }
         public override int DexBonus { get { return 56 + this.Stage; } }
@@ -319,6 +321,7 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return string.Format("RING OF PROFESSIONAL"); } }
         public override AccessoryType Type { get { return AccessoryType.Ring; } }
+        public override int LevelReq { get { return 170; } }
         public override int StrBonus { get { return 0; } }
         public override int MenBonus { get { return 0; } }
         public override int DexBonus { get { return 61 + this.Stage; } }
@@ -344,6 +347,7 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return string.Format("RING OF MASTER"); } }
         public override AccessoryType Type { get { return AccessoryType.Ring; } }
+        public override int LevelReq { get { return 180; } }
         public override int StrBonus { get { return 0; } }
         public override int MenBonus { get { return 0; } }
         public override int DexBonus { get { return 66 + this.Stage; } }
@@ -369,6 +373,7 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return string.Format("RING OF ACE"); } }
         public override AccessoryType Type { get { return AccessoryType.Ring; } }
+        public override int LevelReq { get { return 190; } }
         public override int StrBonus { get { return 0; } }
         public override int MenBonus { get { return 0; } }
         public override int DexBonus { get { return 71 + this.Stage; } }

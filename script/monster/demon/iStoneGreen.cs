@@ -26,15 +26,7 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.2, typeof(script.item.HailStormBook), "15d10+225", 1, 1, 1), //15.02.01 추가 (GM티리엘)
-                    new LootPackEntry(0.2, typeof(script.item.FireShotBook), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(0.2, typeof(script.item.AssassinBook), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(0.5, typeof(script.item.LongStaff), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(0.5, typeof(script.item.Harpoon), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(1.0, typeof(script.item.DemonDeathBook), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(1.5, typeof(script.item.ToughLeather), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(1.5, typeof(script.item.LargeShield), "15d10+225", 1, 1, 1),
-                    
+					new LootPackEntry(0.4, LKCamelot.script.Packs.iStonePark, "10d22+250", 40, 1, 1),                    
                     new LootPackEntry(15.0, typeof(script.item.Gold), "5d10+80", 40, 1, 1),
                 });
             }

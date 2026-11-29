@@ -27,20 +27,7 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    // 15.01.31 GM티리엘
-                    // 아이템 확률 전체 2.0 -> 15.0로 변경
-                    new LootPackEntry(15, typeof(script.item.FlameRoundBook), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(15, typeof(script.item.ComeBackBook), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(15, typeof(script.item.MorningStar), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(15, typeof(script.item.Cloak), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(15, typeof(script.item.Hanger), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(15, typeof(script.item.Mantle), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(15, typeof(script.item.Saber), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(15, typeof(script.item.ThunderCrossBook), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(15, typeof(script.item.Simitar), "15d10+225", 1, 1, 1),                    
-                    new LootPackEntry(25.0, typeof(script.item.Gold), "5d10+1200", 40, 1, 1),
-                    // shouldn't drop book of trace ,
-                    // should drop Book of Comeback
+					new LootPackEntry(100, LKCamelot.script.Packs.ItemZombiePark, "10d22+250", 40, 1, 1),
                 });
             }
         }
