@@ -29,7 +29,7 @@ namespace LKCamelot.script.item
 
          */
         public override float ValidTime { get { return 1 * Settings.Minute; } }
-        public override short Limit { get { return 48; } }
+        public override short Limit { get { return 200; } }
         public override void Event_Give(Player player, Item itemdragdrop){ }
 
         public override void Use(Player player)
@@ -71,7 +71,7 @@ namespace LKCamelot.script.item
 
             if (slot != -1)
             {
-                var item = player.Inventory.Where(xe => xe.Name == this.Name && xe.InvSlot < 48 && xe.Stage == this.Stage).FirstOrDefault();
+                var item = player.Inventory.Where(xe => xe.Name == this.Name && xe.InvSlot < 24 && xe.Stage == this.Stage).FirstOrDefault();
 
                 if (item != null && this.Stackable)
                 {
@@ -124,7 +124,7 @@ namespace LKCamelot.script.item
             int slot = play.GetFreeSlot();
             if (slot == -1) return null;
 
-            var item = play.Inventory.Where(xe => xe.Name == this.Name && xe.InvSlot < 48 && xe.Stage == this.Stage).FirstOrDefault();             //기존에 있던 템
+            var item = play.Inventory.Where(xe => xe.Name == this.Name && xe.InvSlot < 24 && xe.Stage == this.Stage).FirstOrDefault();             //기존에 있던 템
             if (item != null && this.Stackable)
             {
                 if (item.Quantity + this.Quantity > item.Limit)
