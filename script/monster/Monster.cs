@@ -87,7 +87,7 @@ namespace LKCamelot.script.monster
         public int AC { get { return Convert.ToInt32(MonsterData["AC"]); } }
         public int Hit { get { return Convert.ToInt32(MonsterData["HIT"]); } }
         public int XP { get { return Convert.ToInt32(MonsterData["XP"]); } }
-        public library.Color Color { get { return (library.Color)Convert.ToInt32(MonsterData["COLOR"]); } }
+        public virtual library.Color Color { get { return (library.Color)Convert.ToInt32(MonsterData["COLOR"]); } }
         public int MinAggro { get { return Convert.ToInt32(MonsterData["MIN_AGGRO"]); } }
         public int MaxAggro { get { return Convert.ToInt32(MonsterData["MAX_AGGRO"]); } }
         public virtual int WalkSpeed { get { return Convert.ToInt32(MonsterData["WALKSPEED"]); } }
@@ -546,6 +546,8 @@ namespace LKCamelot.script.monster
         public virtual short RangedSound { get { return 0; } }
         // 발사 가능한 거리(타일). MaxAggro보다 크면 사거리 안에서 대상을 놓치므로 그 이하로 둔다.
         public virtual int RangedRange { get { return 0; } }
+        // 대상을 처음 알아채는 거리. 원거리 몬스터는 DB의 MIN_AGGRO가 사거리보다 짧아도 사거리 안이면 알아챈다.
+        public int DetectRange { get { return CanRanged ? Math.Max(MinAggro, RangedRange) : MinAggro; } }
         // 이미 전투 중인 원거리 몬스터는 플레이어가 도망가도 사거리만큼 더 추격한다.
         public int PursuitRange { get { return MaxAggro + (CanRanged ? RangedRange : 0); } }
         // 발사 간격(ms). 기본은 DB ATTACKSPEED의 절반으로 빠르게 발사한다.
