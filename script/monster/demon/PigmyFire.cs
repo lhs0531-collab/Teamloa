@@ -24,9 +24,9 @@ namespace LKCamelot.script.monster
         public override short RangedSound { get { return LKCamelot.library.EffectSound.FireBall; } }
         public override int RangedRange { get { return 5; } }
         public override int RangedDam { get { return 12; } }
-        // 같은 INDEX의 기본 피그미보다 절반 속도: 걷기 간격과 마법 발사 간격을 DB 값의 2배로 한다. (근접 공격 간격은 그대로)
+        // 같은 INDEX의 기본 피그미보다 느리다: 걷기 간격은 DB 값의 2배, 마법 발사 간격은 1.5배로 한다. (근접 공격 간격은 그대로)
         public override int WalkSpeed { get { return base.WalkSpeed * 2; } }
-        public override int RangedAttackSpeed { get { return AttackSpeed * 2; } }
+        public override int RangedAttackSpeed { get { return AttackSpeed * 3 / 2; } }
 
         public override LootPack Loot
         {
