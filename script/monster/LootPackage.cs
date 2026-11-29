@@ -197,9 +197,8 @@ namespace LKCamelot.script
             typeof(script.item.GoliathPlate),
             typeof(script.item.DiamondArmor),
             typeof(script.item.GrandeurPride),
-            typeof(script.item.HolyDefender)
-            //typeof(script.item.UnicornProtectoria),// 15.01.29 드랍 언락(GM티리엘)
-            //typeof(script.item.GoldVest),            // 15.01.29 드랍 추가(GM티리엘)
+            typeof(script.item.HolyDefender),
+            typeof(script.item.GoldVest)
         };
 
         public static Type[] GreatWeaponPack = new Type[]{
@@ -207,7 +206,6 @@ namespace LKCamelot.script
             typeof(script.item.DaeungDaegum),
             typeof(script.item.Kassandra),
             typeof(script.item.TaegkFan),
-            typeof(script.item.GoldVest)
         };
 
         public static Type[] WeaponPack110 = new Type[]{
@@ -558,7 +556,6 @@ namespace LKCamelot.script
 			typeof(script.item.SquareShield),
 			typeof(script.item.Surplice),
 			typeof(script.item.Headgear),
-			typeof(script.item.SquareShield),
        };
 
         public static Type[] iZombiePark = new Type[]{
