@@ -30,6 +30,15 @@ namespace LKCamelot.script.monster
         Event = 16,
     }
 
+    /// <summary>
+    /// 몬스터 마법의 발사체 연출. 플레이어 마법(FireBall, ElectronicBall)의 Seq와 같은 값이다.
+    /// </summary>
+    public static class MonsterSpellSeq
+    {
+        public static readonly script.spells.SpellSequence FireBall = new script.spells.SpellSequence(40, 23, 15, 0, 0, 16, 0);
+        public static readonly script.spells.SpellSequence ElectronicBall = new script.spells.SpellSequence(45, 32, 18, 0, 0, 16, 0);
+    }
+
     public class Monster : BaseObject
     {
         public DataRow MonsterData
@@ -528,6 +537,46 @@ namespace LKCamelot.script.monster
                 if (take <= 0)
                     take = 1;
                 player.HPCur -= take;
+            }
+        }
+
+        // ---- 원거리(마법) 공격. RangedSeq가 null이면 근접 전용 몬스터다. ----
+        public virtual script.spells.SpellSequence RangedSeq { get { return null; } }
+        // library.EffectSound 상수. 0이면 소리를 내지 않는다.
+        public virtual short RangedSound { get { return 0; } }
+        // 발사 가능한 거리(타일). MaxAggro보다 크면 사거리 안에서 대상을 놓치므로 그 이하로 둔다.
+        public virtual int RangedRange { get { return 0; } }
+        // 발사 간격(ms). 기본은 DB의 ATTACKSPEED
+        public virtual int RangedAttackSpeed { get { return AttackSpeed; } }
+        // 마법 피해. 기본은 DB의 DAM
+        public virtual int RangedDam { get { return Dam; } }
+
+        public bool CanRanged { get { return RangedSeq != null && RangedRange >= 2; } }
+
+        /// <summary>
+        /// 대상에게 마법 발사체를 쏜다. 명중 판정은 근접 공격(Attack)과 같고 피해만 RangedDam을 쓴다.
+        /// 플레이어용 Spell 객체는 시전자가 Player여야 하고 만들 때마다 아이템 시리얼을 쓰므로 사용하지 않는다.
+        /// </summary>
+        public virtual void RangedAttack(Player target)
+        {
+            if (target == null || target.Loc == null)
+                return;
+
+            Face = World.GetAngle((short)target.Loc.X, (short)target.Loc.Y, (short)m_Loc.X, (short)m_Loc.Y);
+            World.SendToAll(new QueDele(m_Channel, m_Map, new ChangeFace(m_Serial, Face).Compile()));
+
+            World.SendToAll(new QueDele(m_Channel, m_Map, new CurveMagic(m_Serial, (short)target.Loc.X, (short)target.Loc.Y, RangedSeq).Compile()));
+            if (RangedSound != 0)
+                World.SendToSoundRange(new QueDele(m_Channel, m_Map, new model.EffectSound(RangedSound).Compile()), target);
+
+            float h = ((float)Hit / ((float)target.Hit + (float)Hit)) * 200;
+
+            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            {
+                var take = RangedDam - target.AC;
+                if (take <= 0)
+                    take = 1;
+                target.HPCur -= take;
             }
         }
 

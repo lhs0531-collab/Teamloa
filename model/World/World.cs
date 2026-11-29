@@ -318,6 +318,17 @@ namespace LKCamelot.model
 
                             var mobdist = World.Dist2d(mob.Value.m_Loc.X, mob.Value.m_Loc.Y, mob.Value.TargetP.Loc.X, mob.Value.TargetP.Loc.Y);
 
+                            // 마법 몬스터: 사거리 안이면 다가가지 않고 제자리에서 쏜다. 붙으면(거리 1 이하) 아래의 근접 공격을 한다.
+                            if (mob.Value.CanRanged && mobdist >= 2 && mobdist <= mob.Value.RangedRange)
+                            {
+                                if (Server.tickcount.ElapsedMilliseconds - mob.Value.RangedAttackSpeed > mob.Value.LastAction)
+                                {
+                                    mob.Value.LastAction = LKCamelot.Server.tickcount.ElapsedMilliseconds;
+                                    mob.Value.RangedAttack(mob.Value.TargetP);
+                                }
+                                continue;
+                            }
+
                             if (!wallHold && mobdist >= 2 && mobdist < mob.Value.MaxAggro && Server.tickcount.ElapsedMilliseconds - mob.Value.EffectiveWalkSpeed > mob.Value.LastAction)
                             {
                                 //이동

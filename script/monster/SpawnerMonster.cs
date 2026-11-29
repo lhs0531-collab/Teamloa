@@ -153,6 +153,11 @@ namespace LKCamelot.script.monster
 
 
 
+                // 아이템 빌리지(던전 입구가 모여 있는 맵): 마법을 쏘는 피그미
+                MapName = "ItemVillage";
+                model.Spawnere.AddMonster("PigmyFire", i, MapName, 5, true);        // 파이어볼
+                model.Spawnere.AddMonster("PigmyElec", i, MapName, 5, true);        // 일렉트릭볼
+
                 MapName = "ItemPigmy1";
                 model.Spawnere.AddMonster("Pigmy", i, MapName, 15, true);
 
