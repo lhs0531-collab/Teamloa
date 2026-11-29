@@ -554,6 +554,7 @@
     <Compile Include="script\npc\npcs\RockPaperScissors.cs" />
     <Compile Include="script\npc\npcs\Exchange.cs" />
     <Compile Include="script\npc\sign.cs" />
+    <Compile Include="script\npc\TurnRewardPolicy.cs" />
     <Compile Include="script\npc\npcs\Employee.cs" />
     <Compile Include="script\npc\npcs\Loen.cs" />
     <Compile Include="script\spells\base\Spell.cs" />
