@@ -47,7 +47,16 @@ namespace LKCamelot.script.spells
                 if (dist <= 3) dist = 4;
                 if (dist > 12) dist = 12;
 
-                if (model.World.Dist2d(castx, casty, (short)player.Loc.X, (short)player.Loc.Y) > dist)
+                // 대상은 같은 맵의 바닥 아이템이어야 한다.
+                // (시리얼만 맞으면 남의 인벤·장착·보관함·모루 안의 아이템도 집어 올 수 있던 문제)
+                if (Target.Parent != null || Target.InvSlot >= 0
+                    || Target.Loc == null || Target.m_Map == null
+                    || Target.m_Channel != player.m_Channel || Target.m_Map != player.Map)
+                    return;
+
+                // 거리는 클라이언트가 보낸 좌표가 아니라 아이템의 실제 위치로 잰다.
+                if (model.World.Dist2d(castx, casty, (short)player.Loc.X, (short)player.Loc.Y) > dist
+                    || model.World.Dist2d(Target.Loc, player.Loc) > dist)
                     return;
                 Target.PickUp(player);
                 player.Event_Chat("PICK UP!!!");
