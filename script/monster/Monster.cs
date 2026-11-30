@@ -89,9 +89,28 @@ namespace LKCamelot.script.monster
         public int Level { get { return Convert.ToInt32(MonsterData["LEVEL"]); }} 
         // AC·Hit는 소환수(Summon)가 DB 값 대신 자기 수치로 덮어쓴다. HP는 소환수도 DB 값을 쓴다.
         public virtual int HP { get { return Convert.ToInt32(MonsterData["HP"]); } }
-        public int Dam { get { return Convert.ToInt32(MonsterData["DAM"]); } }
-        public virtual int AC { get { return Convert.ToInt32(MonsterData["AC"]); } }
-        public virtual int Hit { get { return Convert.ToInt32(MonsterData["HIT"]); } }
+        public int Dam { get { return Math.Max(0, Convert.ToInt32(MonsterData["DAM"]) + BuffStat(2)); } }
+        // 데미지/방어/적중은 걸려 있는 마법(NOSEBLEED, RADIATION, FIREFLY)의 가감치를 반영한다. 데미지와 방어는 0, 적중은 1 밑으로 내려가지 않는다.
+        public virtual int AC { get { return Math.Max(0, Convert.ToInt32(MonsterData["AC"]) + BuffStat(0)); } }
+        public virtual int Hit { get { return Math.Max(1, Convert.ToInt32(MonsterData["HIT"]) + BuffStat(1)); } }
+        /// <param name="stat">0 방어, 1 적중, 2 데미지</param>
+        int BuffStat(int stat)
+        {
+            if (m_Buffs.IsEmpty)
+                return 0;
+            int sum = 0;
+            foreach (var buff in m_Buffs.Values)
+            {
+                var eff = buff.BuffEffect;
+                if (eff == null)
+                    continue;
+                int lv = buff.Level - 1;
+                if (stat == 0) sum += eff.AC + eff.ACpl * lv;
+                else if (stat == 1) sum += eff.Hit + eff.Hitpl * lv;
+                else sum += eff.Dam + eff.Dampl * lv;
+            }
+            return sum;
+        }
         public int XP { get { return Convert.ToInt32(MonsterData["XP"]); } }
         public virtual library.Color Color { get { return (library.Color)Convert.ToInt32(MonsterData["COLOR"]); } }
         public int MinAggro { get { return Convert.ToInt32(MonsterData["MIN_AGGRO"]); } }

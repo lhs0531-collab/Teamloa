@@ -72,7 +72,13 @@ namespace LKCamelot.script.npc
                 return true;
             }
 
-            ulong cost = player.Promo > 0 ? Settings.CitizenPassCostPromo : Settings.CitizenPassCost;
+            // 비승급은 고정, 승급은 1승 비용에서 승급 1단계마다 CitizenPassCostPromoStep씩 늘어난다(CitizenPassCostPromoMax승까지).
+            ulong cost = Settings.CitizenPassCost;
+            if (player.Promo > 0)
+            {
+                int promo = Math.Min((int)player.Promo, Settings.CitizenPassCostPromoMax);
+                cost = Settings.CitizenPassCostPromo + (ulong)(promo - 1) * Settings.CitizenPassCostPromoStep;
+            }
             if (player.Gold < cost)
             {
                 Say(player, "골드가 부족합니다.");

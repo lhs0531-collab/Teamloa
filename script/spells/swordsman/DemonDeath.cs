@@ -12,7 +12,8 @@ namespace LKCamelot.script.spells
         public override int ManaCost { get { return -30; } }
         public override int ManaCostPl { get { return 0; } }
         public override int Range { get { return 2; } }
-        public override int RecastTime { get { return 5000; } }
+        // 원작대로: 3초 안에는 다시 쓸 수 없고, 쓰고 나면 8초간 프리징에 걸린 것처럼 이동할 수 없다. (IOClient 시전 처리)
+        public override int RecastTime { get { return Settings.DemonDeathCastDelay; } }
         public override int Limit { get { return 5; } }
         public override SpellSequence Seq
         {
@@ -36,11 +37,30 @@ namespace LKCamelot.script.spells
         }
         public override void UseSpell(model.Player player, int castonid, short castx, short casty)
         {
-            Point2D Loc = CombatHandler2.AdjecentTile(player, player.Face);
-            var Target = DirTarget(player.m_Channel, Loc, player.Map, 1, player.PK);
+            // 찍은 대상이 Range(2칸) 안에 있으면 그 대상을 맞힌다.
+            Point2D Loc = null;
+            object Target = null;
+            if (castonid != 0)
+            {
+                var clicked = SerialTarget(player.m_Channel, castonid, player.PK);
+                if (clicked != null && clicked != player && clicked.m_Loc != null && clicked.m_Map == player.Map
+                    && !(clicked is Player && !(clicked as Player).loggedIn)
+                    && System.Math.Abs(clicked.m_Loc.X - player.Loc.X) <= Range
+                    && System.Math.Abs(clicked.m_Loc.Y - player.Loc.Y) <= Range)
+                {
+                    Target = clicked;
+                    Loc = new Point2D(clicked.m_Loc.X, clicked.m_Loc.Y);
+                }
+            }
+            else
+            {
+                // 대상을 찍지 않고 쓴 경우에는 전처럼 바라보는 바로 앞 칸을 친다.
+                Loc = CombatHandler2.AdjecentTile(player, player.Face);
+                Target = DirTarget(player.m_Channel, Loc, player.Map, 1, player.PK);
+            }
 
             if (Target == null)     return;
-            
+
             if (Target is script.monster.Monster)
                 (Target as script.monster.Monster).TakeDamage(player, this);
             else if (Target is Player)

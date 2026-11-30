@@ -14,6 +14,11 @@ namespace LKCamelot.script.npc
         int reqLevel = 0, GiveXP = 0;
         string Enable = string.Empty;
         script.item.Item Result;
+
+        // 강화는 첫 망치질에서 성공 여부만 정해 두고, 망치질이 끝났을 때 넣어 둔 아이템(Upgrade) 자체의 단수를 올린다.
+        // (예전에는 첫 망치질에서 한 단 높은 복제본을 미리 만들어 두어, 망치질이 끝나기 전에는 같은 아이템이 두 개 존재했다)
+        bool Upgrading = false, UpgradeSuccess = false;
+
         public Dictionary<string, script.item.Item> it = new Dictionary<string, item.Item>();
 
         public override string Name { get { return "모루"; } }
@@ -61,7 +66,8 @@ namespace LKCamelot.script.npc
 
             if ((giveitem is script.item.BaseArmor) || (giveitem is script.item.BaseWeapon))
             {
-                if (Upgrade != null)
+                // 이미 강화할 아이템이 있거나 제작이 진행 중이면 받지 않는다.
+                if (Upgrade != null || Enable != string.Empty)
                     return;
                 Upgrade = giveitem.Clone();
                 giveitem.Delete(player);
@@ -166,13 +172,30 @@ namespace LKCamelot.script.npc
                 #endregion
                 else if (Hits != 0 && Hits % 30 == 0)
                 {
-                    if (Result != null)
+                    if (Upgrading)
+                    {
+                        if (Upgrade != null && UpgradeSuccess)
+                        {
+                            Upgrade.Stage++;
+                            Upgrade.Drop(player);
+                            Event_Chat(Enable + " 제작에 성공하였습니다.", true);
+                        }
+                        else
+                        {
+                            if (Upgrade != null && Upgrade.Stage <= 3)
+                            {
+                                Upgrade.Stage = 0;
+                                Upgrade.Drop(player);
+                            }
+                            else if (Upgrade != null)
+                                Upgrade.Delete(player);
+                            Event_Chat("아이템 제작에 실패하였습니다.", true);
+                        }
+                    }
+                    else if (Result != null)
                     {
                         try
                         {
-                            if (Upgrade != null)
-                                Upgrade.Delete(player);
-
                             player.BSXP = checked(player.BSXP + GiveXP);
                             Result.Drop(player);
                             Event_Chat(Enable + " 제작에 성공하였습니다.", true);
@@ -183,17 +206,10 @@ namespace LKCamelot.script.npc
                         }
                     }
                     else
-                    {
-                        if (Upgrade != null && Upgrade.Stage <= 3)
-                        {
-                            Upgrade.Stage = 0;
-                            Upgrade.Drop(player);
-                        }
-                        else if (Upgrade != null)
-                            Upgrade.Delete(player);
                         Event_Chat("아이템 제작에 실패하였습니다.", true);
-                    }
+
                     Upgrade = Result = null;
+                    Upgrading = UpgradeSuccess = false;
                     Enable = string.Empty;
                     GiveXP = 0;
                     Hits = 0;
@@ -233,12 +249,8 @@ namespace LKCamelot.script.npc
                     if (item.Value.Quantity < 1)
                         it.Remove(item.Value.Name);
 
-                    Result = Upgrade.Clone();
-                    if (!Result.TryUpgrade())
-                    {
-                        Result.Delete(player);
-                        Result = null;
-                    }
+                    Upgrading = true;
+                    UpgradeSuccess = RollUpgrade(Upgrade.Stage);
                     return string.Format("{0} {1}", Upgrade.NPrefix(Upgrade.Stage + 1), Upgrade.Name);
                 }
                 #endregion
@@ -264,12 +276,8 @@ namespace LKCamelot.script.npc
                     if (item.Value.Quantity < 1)
                         it.Remove(item.Value.Name);
 
-                    Result = Upgrade.Clone();
-                    if (!Result.TryUpgrade())
-                    {
-                        Result.Delete(player);
-                        Result = null;
-                    }
+                    Upgrading = true;
+                    UpgradeSuccess = RollUpgrade(Upgrade.Stage);
                     return string.Format("{0} {1}", Upgrade.NPrefix(Upgrade.Stage + 1), Upgrade.Name);
                 }
                 #endregion
@@ -365,6 +373,28 @@ namespace LKCamelot.script.npc
 
             if (Upgrade != null)
                 Upgrade.Drop(this.m_Channel, this.m_Loc, this.m_Map);
+
+            // 제작 도중에 꺼지면 미리 만들어 둔 완성품은 지급하지 않고 없앤다. (주인 없는 아이템으로 남지 않게)
+            if (Result != null)
+            {
+                script.item.Item removed;
+                World.NewItems.TryRemove(Result.m_Serial, out removed);
+            }
+
+            Upgrade = Result = null;
+            Upgrading = UpgradeSuccess = false;
+            Enable = string.Empty;
+            GiveXP = 0;
+            Hits = 0;
+            reqLevel = 0;
+        }
+
+        /// <summary>
+        /// 강화 성공 여부. 확률은 Item.TryUpgrade와 같다(현재 단수 x 10% 확률로 실패).
+        /// </summary>
+        private static bool RollUpgrade(int stage)
+        {
+            return Util.Random(0, 100) >= 100 * (stage * 0.1);
         }
     }
 }

@@ -402,6 +402,25 @@ namespace LKCamelot.model
         public script.monster.Summon ActiveSummon;
         public ConcurrentDictionary<int, script.item.Item> Equipped2 = new ConcurrentDictionary<int, script.item.Item>();
 
+        // 데몬데스 사용 후 이동 패널티. Server.tickcount 기준 시각(ms). 저장하지 않는다.
+        public long MoveLockUntil;      // 이 시각까지 이동할 수 없다
+        public long MoveLockNoticeAt;   // 이동 불가 안내를 마지막으로 보낸 시각(도배 방지)
+
+        /// <summary>이동 패널티 중이면 true를 돌려주고, 1초에 한 번만 안내한다.</summary>
+        public bool CheckMoveLock()
+        {
+            long now = Server.tickcount.ElapsedMilliseconds;
+            if (now >= MoveLockUntil)
+                return false;
+
+            if (client != null && now - MoveLockNoticeAt >= Settings.Second)
+            {
+                MoveLockNoticeAt = now;
+                client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, "프리징 마법에 걸려 있습니다.").Compile());
+            }
+            return true;
+        }
+
         public List<Point2D> Move = new List<Point2D>();
         public ConcurrentDictionary<long, string> spelltrace = new ConcurrentDictionary<long, string>();
         public ConcurrentDictionary<long, Player> PKhistoryPlayer = new ConcurrentDictionary<long, Player>();
@@ -1648,6 +1667,9 @@ namespace LKCamelot.model
                         basac += (int)tfloat;
                     }
                 }
+                // 방어를 깎는 마법(RADIATION)에 걸려도 0 밑으로는 내려가지 않는다.
+                if (basac < 0)
+                    basac = 0;
                 return basac;
             }
         }
@@ -1690,6 +1712,9 @@ namespace LKCamelot.model
 
                 if (temp > ushort.MaxValue)
                     temp = ushort.MaxValue;
+                // 적중을 깎는 마법(FIREFLY)에 걸려도 1 밑으로는 내려가지 않는다.
+                if (temp < 1)
+                    temp = 1;
 
                 return temp;
             }
@@ -1732,6 +1757,9 @@ namespace LKCamelot.model
                         basdam += (int)tfloat;
                     }
                 }
+                // 데미지를 깎는 마법(NOSEBLEED)에 걸려도 0 밑으로는 내려가지 않는다.
+                if (basdam < 0)
+                    basdam = 0;
                 return basdam;
             }
         }
@@ -2659,6 +2687,7 @@ namespace LKCamelot.model
             SoundFlag = false;
             PK = false;
             ChatBlack = false;
+            MoveLockUntil = 0;
             ActiveSummon = null;        // 남아 있던 소환수는 다음 AI 차례에 스스로 사라진다
         }
     }

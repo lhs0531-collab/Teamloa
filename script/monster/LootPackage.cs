@@ -349,6 +349,7 @@ namespace LKCamelot.script
        };	   
 
         public static Type[] ItemGolemPark = new Type[]{
+			typeof(script.item.NosebleedBook),
 			typeof(script.item.FullPlate),
 			typeof(script.item.GrandeurHelmet),
 			typeof(script.item.FlyingSwordBook),
@@ -362,6 +363,7 @@ namespace LKCamelot.script
        };	
 	   
         public static Type[] ItemHardBoildPark = new Type[]{
+			typeof(script.item.NosebleedBook),
 			typeof(script.item.MailPlate),
 			typeof(script.item.BastardSword),
 			typeof(script.item.GreatSword),
@@ -541,6 +543,7 @@ namespace LKCamelot.script
 		
 		//Item Village
         public static Type[] iHardBoilPark = new Type[]{
+			typeof(script.item.NosebleedBook),
 			typeof(script.item.UltraBigBangBook),
 			typeof(script.item.RecallBook),
 			typeof(script.item.MagmaHandBook),
@@ -668,6 +671,7 @@ namespace LKCamelot.script
 		};
 
         public static Type[] iGolemPark = new Type[]{
+			typeof(script.item.NosebleedBook),
 			typeof(script.item.UltraBigBangBook),
 			typeof(script.item.MagmaHandBook),
 			typeof(script.item.BlackHandBook),

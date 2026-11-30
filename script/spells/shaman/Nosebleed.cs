@@ -1,50 +1,58 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
+﻿using LKCamelot.model;
 namespace LKCamelot.script.spells
 {
+    /// <summary>
+    /// 와콘다의 반대 마법. 대상(몬스터·유저)의 데미지를 와콘다가 올려 주는 만큼 깎는다.
+    /// </summary>
     public class Nosebleed : Spell
     {
         public override string Name { get { return "NOSEBLEED"; } }
-        public override int SpellLearnedIcon { get { return 15; } }
-        public override LKCamelot.library.MagicType mType { get { return LKCamelot.library.MagicType.Casted; } }
+        public override int SpellLearnedIcon { get { return 47; } }
+        public override LKCamelot.library.MagicType mType { get { return LKCamelot.library.MagicType.Target2; } }
 
         public override int DamBase { get { return 0; } }
         public override int DamPl { get { return 0; } }
-        public override int ManaCost { get { return -26; } }
-        public override int ManaCostPl { get { return -2; } }
+        // 마나 소모: 권수와 관계없이 66 고정
+        public override int ManaCost { get { return 66; } }
+        public override int ManaCostPl { get { return 0; } }
+
+        public override Buff BuffEffect
+        {
+            get
+            {
+                // 수치와 지속시간은 와콘다와 같고 부호만 반대다.
+                var tbuff = new Buff();
+                tbuff.Time = 180 * Settings.Second;
+                tbuff.TimePI = 10;
+                tbuff.Dam = -20;
+                tbuff.Dampl = -2;
+                return tbuff;
+            }
+        }
 
         public override SpellSequence Seq
         {
             get
             {
                 return new SpellSequence(
-                    70,   //oncast
+                    0,  //oncast
                     0,  //moving
-                    0,   //impact
-                    0,   //thickness
-                    0,   //type
-                    1,   //speed
-                    0    //streak
+                    8,  //impact
+                    0,  //thickness
+                    3,  //type
+                    30,  //speed
+                    0  //streak
                     );
             }
         }
-
-
-
-
-
 
         public Nosebleed()
             : base(new script.item.NosebleedBook(1))
         {
         }
-        public override void UseSpell(model.Player player)
+        public override void UseSpell(model.Player player, int castonid, short castx, short casty)
         {
-            player.m_Buffs.Clear();
+            CastDebuff(player, castonid);
         }
-
     }
 }

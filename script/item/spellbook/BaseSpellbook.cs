@@ -1504,7 +1504,8 @@ namespace LKCamelot.script.item
         public override int LevelReq { get { return 20; } }
         public override int LevelReqPl { get { return 12; } }
         public override Class ClassReq { get { return Class.Shaman; } }
-        public override ulong BuyPrice { get { return 4000; } }
+        // 노점상 판매가. 되파는 값(25000)보다 싸면 차익이 생기므로 다른 버프 책과 같은 값으로 둔다.
+        public override ulong BuyPrice { get { return 50000; } }
 
         public override int SellPrice { get { return 25000; } }
 

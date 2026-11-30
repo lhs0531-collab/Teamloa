@@ -588,8 +588,7 @@
     <Compile Include="script\spells\shaman\DeadlyMessenger.cs" />
     <Compile Include="script\spells\shaman\FireProtector.cs" />
     <Compile Include="script\spells\shaman\MagmaHand.cs" />
-    <Compile Include="script\spells\shaman\-Nosebleed.cs" />
-    <Compile Include="script\spells\shaman\-Radiation.cs" />
+    <Compile Include="script\spells\shaman\Radiation.cs" />
     <Compile Include="script\spells\shaman\Nosebleed.cs" />
     <Compile Include="script\spells\shaman\Revelation.cs" />
     <Compile Include="script\spells\shaman\StoneCurse.cs" />
@@ -615,7 +614,7 @@
     <Compile Include="script\spells\wizard\CurveShock.cs" />
     <Compile Include="script\spells\wizard\DeadlyBoom.cs" />
     <Compile Include="script\spells\wizard\DragonOfFire.cs" />
-    <Compile Include="script\spells\wizard\--Firefly.cs" />
+    <Compile Include="script\spells\wizard\Firefly.cs" />
     <Compile Include="script\spells\wizard\FireHawk.cs" />
     <Compile Include="script\spells\wizard\Freezing.cs" />
     <Compile Include="script\spells\wizard\GrandBigBang.cs" />
