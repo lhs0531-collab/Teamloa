@@ -89,7 +89,7 @@ namespace LKCamelot
         public static ulong CitizenPassCostPromoStep = 200000;  // 승급 1단계마다 추가 (2승 220만, 3승 240만 ... 7승 320만)
         public static int CitizenPassCostPromoMax = 7;      // 이 승급 이상은 비용이 더 늘지 않는다
         public static int CitizenPassBuffLevel = 12;        // 해제할 때 서비스로 걸어 주는 버프 3종(와콘다, 버터플라이, 실버스크린)의 권수
-        public static int CitizenPassBuffTime = 3 * Minute; // 서비스 버프 3종의 지속시간 (마법의 원래 지속시간과 무관하게 이 값을 쓴다)
+        public static int CitizenPassBuffTime = 10 * Minute; // 서비스 버프 3종의 지속시간 (마법의 원래 지속시간과 무관하게 이 값을 쓴다)
 
         public static int WallLureRange = 6;
 
