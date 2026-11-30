@@ -37,6 +37,7 @@ namespace LKCamelot.script.monster
     {
         public static readonly script.spells.SpellSequence FireBall = new script.spells.SpellSequence(40, 23, 15, 0, 0, 16, 0);
         public static readonly script.spells.SpellSequence ElectronicBall = new script.spells.SpellSequence(45, 32, 18, 0, 0, 16, 0);
+        public static readonly script.spells.SpellSequence FireShot = new script.spells.SpellSequence(41, 26, 16, 0, 0, 18, 0);
     }
 
     public class Monster : BaseObject
@@ -63,6 +64,10 @@ namespace LKCamelot.script.monster
         public bool SpawnReady, m_Alive = false;
         public Serial Target;
         public Player TargetP;
+        // 소환수 대상. 살아 있고 MaxAggro 안이면 플레이어 대상보다 먼저 쫓는다.
+        public Summon TargetS;
+        // 소환수에게 받은 누적 피해. HP/5를 넘으면 대상을 소환수로 바꾼다.
+        public int SummonAggro;
         public long LastAction = 0;
         public long LastSpawn = 0;
 
@@ -82,11 +87,12 @@ namespace LKCamelot.script.monster
 
         public string Name { get { return MonsterData["ENG_NAME"].ToString(); } }
         public int Level { get { return Convert.ToInt32(MonsterData["LEVEL"]); }} 
-        public int HP { get { return Convert.ToInt32(MonsterData["HP"]); } }
+        // AC·Hit는 소환수(Summon)가 DB 값 대신 자기 수치로 덮어쓴다. HP는 소환수도 DB 값을 쓴다.
+        public virtual int HP { get { return Convert.ToInt32(MonsterData["HP"]); } }
         public int Dam { get { return Math.Max(0, Convert.ToInt32(MonsterData["DAM"]) + BuffStat(2)); } }
         // 데미지/방어/적중은 걸려 있는 마법(NOSEBLEED, RADIATION, FIREFLY)의 가감치를 반영한다. 데미지와 방어는 0, 적중은 1 밑으로 내려가지 않는다.
-        public int AC { get { return Math.Max(0, Convert.ToInt32(MonsterData["AC"]) + BuffStat(0)); } }
-        public int Hit { get { return Math.Max(1, Convert.ToInt32(MonsterData["HIT"]) + BuffStat(1)); } }
+        public virtual int AC { get { return Math.Max(0, Convert.ToInt32(MonsterData["AC"]) + BuffStat(0)); } }
+        public virtual int Hit { get { return Math.Max(1, Convert.ToInt32(MonsterData["HIT"]) + BuffStat(1)); } }
         /// <param name="stat">0 방어, 1 적중, 2 데미지</param>
         int BuffStat(int stat)
         {
@@ -361,6 +367,14 @@ namespace LKCamelot.script.monster
 
         public virtual void DropLoot(Player play)
         {
+            DropLoot(play, false);
+        }
+
+        /// <summary>
+        /// forceGround면 play의 자동줍기 설정과 무관하게 몬스터 자리 바닥에 떨어뜨린다(소환수가 처치한 경우).
+        /// </summary>
+        public virtual void DropLoot(Player play, bool forceGround)
+        {
             if (Loot != null)
             {
                 foreach (var loot in Loot.m_Entries)
@@ -373,7 +387,7 @@ namespace LKCamelot.script.monster
                             var amount = ScaleGoldQuantity(loot.m_Quantity.Roll(), Settings.GOLDRate[0]);
                             (inst as script.item.Gold).Quantity = amount;
                         }
-                        if (play.AutoLoot)
+                        if (play.AutoLoot && !forceGround)
                         {
                             if (inst is script.item.Gold)
                                 AddGoldSafely(play, (inst as script.item.Item).Quantity);
@@ -476,6 +490,8 @@ namespace LKCamelot.script.monster
                 {
                     HPCur = HP;
                     Target = 0;
+                    TargetS = null;
+                    SummonAggro = 0;
                     
                     #region Random
                     int Rand = Util.RandomMinMax(0, this.SpawnLoc_List.Count() - 1);
@@ -559,6 +575,23 @@ namespace LKCamelot.script.monster
             }
         }
 
+        /// <summary>소환수를 공격한다. 명중·피해 공식은 Attack(Player)와 같다.</summary>
+        public virtual void Attack(Summon target)
+        {
+            if (target == null || !target.Alive)
+                return;
+
+            float h = ((float)Hit / ((float)target.Hit + (float)Hit)) * 200;
+
+            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            {
+                var take = Dam - target.AC;
+                if (take <= 0)
+                    take = 1;
+                target.TakeDamageFromMonster(this, take);
+            }
+        }
+
         // ---- 원거리(마법) 공격. RangedSeq가 null이면 근접 전용 몬스터다. ----
         public virtual script.spells.SpellSequence RangedSeq { get { return null; } }
         // library.EffectSound 상수. 0이면 소리를 내지 않는다.
@@ -585,21 +618,7 @@ namespace LKCamelot.script.monster
             if (target == null || target.Loc == null)
                 return;
 
-            Face = World.GetAngle((short)target.Loc.X, (short)target.Loc.Y, (short)m_Loc.X, (short)m_Loc.Y);
-            World.SendToAll(new QueDele(m_Channel, m_Map, new ChangeFace(m_Serial, Face).Compile()));
-
-            World.SendToAll(new QueDele(m_Channel, m_Map, new CurveMagic(m_Serial, (short)target.Loc.X, (short)target.Loc.Y, RangedSeq).Compile()));
-            // CurveMagic의 클라이언트 충돌 이펙트가 캐릭터 스프라이트 뒤에 가려지는 경우를 보정한다.
-            int impactEffect = Serial.NewMobile;
-            World.SendToAll(new QueDele(m_Channel, m_Map, new CreateMagicEffect(impactEffect, 1,
-                (short)target.Loc.X, (short)target.Loc.Y,
-                new byte[] { 4, 0, 0, 0, 0, 0, 0, 0, 0, (byte)RangedSeq.OnImpactSprite }, 0).Compile()));
-            var deleteEffect = new QueDele(LKCamelot.Server.tickcount.ElapsedMilliseconds + 1500,
-                m_Channel, m_Map, new DeleteObject(impactEffect).Compile());
-            deleteEffect.tempser = impactEffect;
-            World.TickQue.Add(deleteEffect);
-            if (RangedSound != 0)
-                World.SendToSoundRange(new QueDele(m_Channel, m_Map, new model.EffectSound(RangedSound).Compile()), target);
+            ShootEffect(target.Loc.X, target.Loc.Y, target);
 
             float h = ((float)Hit / ((float)target.Hit + (float)Hit)) * 200;
 
@@ -612,6 +631,29 @@ namespace LKCamelot.script.monster
             }
         }
 
+        /// <summary>
+        /// (x, y)를 향해 돌아서서 RangedSeq 발사체와 착탄 이펙트, 효과음을 보낸다. 피해는 주지 않는다.
+        /// 효과음은 listener 주변 플레이어에게 들린다.
+        /// </summary>
+        protected void ShootEffect(int x, int y, Player listener)
+        {
+            Face = World.GetAngle((short)x, (short)y, (short)m_Loc.X, (short)m_Loc.Y);
+            World.SendToAll(new QueDele(m_Channel, m_Map, new ChangeFace(m_Serial, Face).Compile()));
+
+            World.SendToAll(new QueDele(m_Channel, m_Map, new CurveMagic(m_Serial, (short)x, (short)y, RangedSeq).Compile()));
+            // CurveMagic의 클라이언트 충돌 이펙트가 캐릭터 스프라이트 뒤에 가려지는 경우를 보정한다.
+            int impactEffect = Serial.NewMobile;
+            World.SendToAll(new QueDele(m_Channel, m_Map, new CreateMagicEffect(impactEffect, 1,
+                (short)x, (short)y,
+                new byte[] { 4, 0, 0, 0, 0, 0, 0, 0, 0, (byte)RangedSeq.OnImpactSprite }, 0).Compile()));
+            var deleteEffect = new QueDele(LKCamelot.Server.tickcount.ElapsedMilliseconds + 1500,
+                m_Channel, m_Map, new DeleteObject(impactEffect).Compile());
+            deleteEffect.tempser = impactEffect;
+            World.TickQue.Add(deleteEffect);
+            if (RangedSound != 0 && listener != null)
+                World.SendToSoundRange(new QueDele(m_Channel, m_Map, new model.EffectSound(RangedSound).Compile()), listener);
+        }
+
         // 불벽·전기벽 위에서 가운데 몬스터를 공격할지 다음에 판정할 시각(ms)
         public long NextInfightRoll;
 
@@ -621,7 +663,8 @@ namespace LKCamelot.script.monster
         /// </summary>
         public void AttackMonster(Monster victim)
         {
-            if (victim == null || !victim.Alive)
+            // 소환수는 Monster.Attack(Summon)으로만 피해를 받는다.
+            if (victim == null || !victim.Alive || victim is Summon)
                 return;
 
             World.SendToAll(new QueDele(this.m_Channel, this.m_Map, new SwingAnimation(m_Serial, World.AttackRange((short)victim.m_Loc.X, (short)victim.m_Loc.Y, (short)m_Loc.X, (short)m_Loc.Y)).Compile()));
@@ -862,6 +905,63 @@ namespace LKCamelot.script.monster
                     DropLoot(player);
 
                 }
+            }
+        }
+
+        /// <summary>
+        /// 소환수에게 맞는다. 명중은 소환수의 Hit, 피해는 소환수의 AttackDam(소환 마법 수치)으로 계산한다.
+        /// 경험치 지분은 소유자(owner)에게 쌓이고, 어그로는 소환수가 받고, 죽으면 전리품은 바닥에 떨어진다.
+        /// </summary>
+        public virtual void TakeDamage(Player owner, Summon summon)
+        {
+            if (owner == null || summon == null || !Alive)
+                return;
+
+            float h = ((float)summon.Hit / ((float)summon.Hit + (float)Hit)) * 200;
+            if (h < 100 && new Random().Next(0, 100) >= (int)h)
+                return;
+
+            int take = summon.AttackDam - AC;
+            if (take < 1)
+                take = 1;
+            if (HPCur - take <= 0)
+                take = HPCur;
+
+            // 대상이 없으면 바로, 플레이어를 쫓는 중이면 누적 피해가 HP/5를 넘을 때 소환수로 돌아선다.
+            SummonAggro += take;
+            if (TargetS == null && Target == 0)
+                TargetS = summon;
+            else if (TargetS != summon && SummonAggro > (HP / 5))
+                TargetS = summon;
+
+            Exp.AddOrUpdate(owner, take, (key, oldValue) => oldValue + take);
+
+            HPCur -= take;
+            World.SendToAll(new QueDele(this.m_Channel, this.m_Map, new HitAnimation(m_Serial,
+                Convert.ToByte(((float)m_HPCur / (float)HP) * 100)).Compile()));
+
+            if (HPCur <= 0)
+            {
+                foreach (var p in Exp)
+                {
+                    if (this.m_Channel != p.Key.m_Channel || this.m_Map != p.Key.Map)
+                        continue;
+                    if (World.Dist2d(this.m_Loc.X, this.m_Loc.Y, p.Key.Loc.X, p.Key.Loc.Y) > 12)
+                        continue;
+
+                    float temp = (float)p.Value / this.HP;      // 피해입힌 체력 / 총 체력
+                    temp = XP * temp;                           // 총경험치를 나눔
+
+                    var currMap = model.Map.FullMaps[this.m_Channel].Where(Xe => Xe.Key == this.m_Map).FirstOrDefault().Value;
+                    if (p.Key.Level == Settings.MaxLevel && !currMap.isLegend)
+                        temp = 0;
+
+                    AwardExperience(p.Key, temp);
+                }
+                Exp.Clear();
+                SummonAggro = 0;
+                TargetS = null;
+                DropLoot(owner, true);
             }
         }
     }

@@ -142,6 +142,18 @@ namespace LKCamelot
         public static int DemonDeathCastDelay = 3 * Second;   // 데몬데스를 다시 쓸 수 있을 때까지의 시간(ms)
         public static int DemonDeathFreezeTime = 8 * Second;  // 걸어서 이동할 수 없는 시간(ms)
 
+        #region 소환수
+        public static int SummonDuration = 30 * Second;       // 소환 지속시간(ms). 마법 1레벨 기준
+        public static int SummonDurationPl = 1 * Second;      // 마법 레벨(권)당 늘어나는 지속시간(ms)
+        public static int SummonWalkSpeed = 450;              // 이동 간격(ms). 플레이어 이동 간격(Player.m_MoveSpeed)과 같다
+        public static int SummonMeleeAttackSpeed = 1000;      // 근접 공격 간격(ms)
+        public static int SummonRangedAttackSpeed = 1500;     // 원거리 공격 간격(ms)
+        public static int SummonRangedRange = 5;              // 원거리 사거리(타일)
+        public static int SummonFollowDist = 2;               // 소유자와 이 거리 이하면 따라가지 않는다
+        public static int SummonSearchRange = 7;              // 소유자 기준 대상 탐색 반경(타일)
+        public static int SummonLeashRange = 8;               // 소유자 기준 교전 허용 반경(타일). 경험치 분배 거리(12)보다 작아야 한다
+        #endregion
+
         //게임 설정
         public static int SaveTime = 30 * Minute;       // 저장 시간
         public static short MaxLevel = 231;             // 만렙 설정 (7승11->231, 12승20-> 340)
