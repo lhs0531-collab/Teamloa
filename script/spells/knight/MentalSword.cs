@@ -20,6 +20,9 @@
 
                 tbuff.fDam = 0.70f;
                 tbuff.fDampl = 0.10f;
+                // 방어력은 매직아머와 같은 수치: 16%에서 권당 1%씩 (1권 16%, 5권 20%, 9권 24%)
+                tbuff.fAC = 0.16f;
+                tbuff.fACpl = 0.01f;
                 return tbuff;
             }
         }
