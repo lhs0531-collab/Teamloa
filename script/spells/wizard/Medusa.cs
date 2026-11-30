@@ -4,7 +4,7 @@
     public class Medusa : Spell
     {
         public override string Name { get { return "MEDUSA"; } }
-        public override int SpellLearnedIcon { get { return 47; } }
+        public override int SpellLearnedIcon { get { return 46; } }
         public override LKCamelot.library.MagicType mType { get { return LKCamelot.library.MagicType.Casted; } }
 
         // 소환수의 공격력 = DamBase + DamPl * (마법 레벨 - 1)

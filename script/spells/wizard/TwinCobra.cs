@@ -4,7 +4,7 @@
     public class TwinCobra : Spell
     {
         public override string Name { get { return "TWIN COBRA"; } }
-        public override int SpellLearnedIcon { get { return 46; } }
+        public override int SpellLearnedIcon { get { return 39; } }
         public override LKCamelot.library.MagicType mType { get { return LKCamelot.library.MagicType.Casted; } }
 
         // 소환수의 공격력 = DamBase + DamPl * (마법 레벨 - 1)
