@@ -37,8 +37,14 @@ namespace LKCamelot.script.spells
         }
         public override void UseSpell(model.Player player, int castonid, short castx, short casty)
         {
+            // 바라보는 방향으로 2칸까지 닿는다. 가까운 칸부터 보고 먼저 걸린 대상 하나만 맞는다.
             Point2D Loc = CombatHandler2.AdjecentTile(player, player.Face);
             var Target = DirTarget(player.m_Channel, Loc, player.Map, 1, player.PK);
+            if (Target == null)
+            {
+                Loc = new Point2D(Loc.X * 2 - player.Loc.X, Loc.Y * 2 - player.Loc.Y);
+                Target = DirTarget(player.m_Channel, Loc, player.Map, 1, player.PK);
+            }
 
             if (Target == null)     return;
             
