@@ -398,6 +398,8 @@ namespace LKCamelot.model
 
         public ConcurrentDictionary<Serial, BaseObject> InstancedObjects = new ConcurrentDictionary<Serial, BaseObject>();
         public ConcurrentDictionary<Serial, BaseObject> InstancedRangeObjects = new ConcurrentDictionary<Serial, BaseObject>();
+        // 현재 소환수(1마리). 저장하지 않는다.
+        public script.monster.Summon ActiveSummon;
         public ConcurrentDictionary<int, script.item.Item> Equipped2 = new ConcurrentDictionary<int, script.item.Item>();
 
         public List<Point2D> Move = new List<Point2D>();
@@ -2657,6 +2659,7 @@ namespace LKCamelot.model
             SoundFlag = false;
             PK = false;
             ChatBlack = false;
+            ActiveSummon = null;        // 남아 있던 소환수는 다음 AI 차례에 스스로 사라진다
         }
     }
 }

@@ -445,6 +445,9 @@ namespace LKCamelot.script
 			typeof(script.item.TripleBook),
 			typeof(script.item.TwisterBook),
 			typeof(script.item.DemonDeathBook),
+			typeof(script.item.MedusaBook),
+			typeof(script.item.WildMonkBook),
+			typeof(script.item.DeadlyMessengerBook),
        };	   
 	   
         public static Type[] Venture3_IgPark = new Type[]{

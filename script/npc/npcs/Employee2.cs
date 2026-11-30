@@ -44,7 +44,7 @@ namespace LKCamelot.script.npc
         public override void RefreshItem()
         {
             SellList.Clear();
-            SellList.AddRange(TotalList.OrderBy(arg => Guid.NewGuid()).Take(5).ToList());
+            SellList.AddRange(TotalList.OrderBy(arg => Guid.NewGuid()).ToList());      // 전부 판다(순서만 섞는다)
             SellList.AddRange(StaticList.OrderBy(arg => Guid.NewGuid()).Take(2).ToList());    
         }
 
@@ -57,6 +57,7 @@ namespace LKCamelot.script.npc
                 new script.item.FireBallBook(1),                
 
                 new script.item.ZigZagBook(1),
+                new script.item.TwinCobraBook(1),
             };
         List<script.item.Item> StaticList = new List<item.Item>()
         {

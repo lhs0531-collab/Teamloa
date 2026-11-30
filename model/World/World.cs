@@ -263,6 +263,13 @@ namespace LKCamelot.model
                             }
                             #endregion
                             
+                            // 소환수는 자체 AI로 움직인다. 아래의 플레이어 대상 AI는 타지 않는다.
+                            if (mob.Value is script.monster.Summon)
+                            {
+                                (mob.Value as script.monster.Summon).SummonTick();
+                                continue;
+                            }
+
                             var PlayerList = PlayerHandler.getSingleton().add[i].Where(xe => xe.Value.loggedIn && xe.Value.Map == mob.Value.m_Map);
                             if (PlayerList.Count() == 0)
                                 continue;
@@ -280,6 +287,44 @@ namespace LKCamelot.model
                                         mob.Value.Alive = false;
                                 }
                                 continue;
+                            }
+
+                            // 소환수와 싸우는 중이면 플레이어보다 소환수를 먼저 쫓아가 근접 공격한다.
+                            // 소환수가 죽었거나 MaxAggro 밖으로 나가면 놓고 아래의 플레이어 대상 규칙으로 돌아간다.
+                            if (mob.Value.TargetS != null)
+                            {
+                                var summon = mob.Value.TargetS;
+                                if (!summon.Alive || summon.m_Map != mob.Value.m_Map || summon.m_Channel != mob.Value.m_Channel || summon.m_Loc == null
+                                    || World.Dist2d(mob.Value.m_Loc, summon.m_Loc) > mob.Value.MaxAggro)
+                                {
+                                    mob.Value.TargetS = null;
+                                    mob.Value.SummonAggro = 0;
+                                }
+                                else
+                                {
+                                    var sdist = World.Dist2d(mob.Value.m_Loc, summon.m_Loc);
+                                    if (sdist >= 2 && Server.tickcount.ElapsedMilliseconds - mob.Value.EffectiveWalkSpeed > mob.Value.LastAction)
+                                    {
+                                        mob.Value.LastAction = LKCamelot.Server.tickcount.ElapsedMilliseconds;
+                                        // AIStep이 좌표를 보정하며 값을 바꾸므로 복사본을 넘긴다.
+                                        var newp = mob.Value.AIStep(i, Map.loadedmaps[mob.Value.LoadMap], new Point2D(summon.m_Loc.X, summon.m_Loc.Y), mob.Value.m_Map);
+                                        if (!(newp.X == mob.Value.m_Loc.X && newp.Y == mob.Value.m_Loc.Y))
+                                        {
+                                            mob.Value.Face = World.GetAngle((short)newp.X, (short)newp.Y, (short)mob.Value.m_Loc.X, (short)mob.Value.m_Loc.Y);
+                                            World.SendToAll(new QueDele(mob.Value.m_Channel, mob.Value.m_Map, new MoveSpriteWalk(mob.Value.m_Serial, (short)mob.Value.Face, (short)mob.Value.m_Loc.X, (short)mob.Value.m_Loc.Y).Compile()));
+                                            mob.Value.m_Loc.X = newp.X;
+                                            mob.Value.m_Loc.Y = newp.Y;
+                                        }
+                                        newp.Dispose();
+                                    }
+                                    else if (sdist <= 1 && Server.tickcount.ElapsedMilliseconds - mob.Value.AttackSpeed > mob.Value.LastAction)
+                                    {
+                                        mob.Value.LastAction = LKCamelot.Server.tickcount.ElapsedMilliseconds;
+                                        World.SendToAll(new QueDele(mob.Value.m_Channel, mob.Value.m_Map, new SwingAnimation(mob.Value.m_Serial, World.AttackRange((short)summon.m_Loc.X, (short)summon.m_Loc.Y, (short)mob.Value.m_Loc.X, (short)mob.Value.m_Loc.Y)).Compile()));
+                                        mob.Value.Attack(summon);
+                                    }
+                                    continue;
+                                }
                             }
 
                             if (mob.Value.Target == 0)
