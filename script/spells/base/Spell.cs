@@ -312,6 +312,56 @@ namespace LKCamelot.script.spells
             return near ?? caster;
         }
 
+        /// <summary>
+        /// 디버프(FIREFLY, RADIATION, NOSEBLEED) 시전. 찍은 대상이 같은 맵의 몬스터면 그대로 걸고,
+        /// 유저면 쌍방 @대인공격 ON + PK 가능 맵일 때만 건다. 이미 걸려 있으면 실패한다.
+        /// </summary>
+        protected void CastDebuff(Player player, int castonid)
+        {
+            World.SendToAll(new QueDele(player.m_Channel, player.Map, new MagicMotion(player).Compile()));
+
+            var Target = castonid != 0 ? SerialTarget(player.m_Channel, castonid, true) : null;
+            if (Target == null || Target == player || Target.m_Map != player.Map)
+                return;
+
+            var TargetPlayer = Target as Player;
+            if (TargetPlayer != null)
+            {
+                if (!TargetPlayer.loggedIn)
+                    return;
+
+                if (!player.PK || !TargetPlayer.PK)
+                {
+                    player.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, "서로 대인공격이 ON인 상태에서만 사용할 수 있습니다.").Compile());
+                    return;
+                }
+
+                model.Map.MapAttribute currMap = null;
+                if (player.Map != null)
+                    model.Map.FullMaps[player.m_Channel].TryGetValue(player.Map, out currMap);
+                if (currMap == null || currMap.PKable == model.Map.PKType.ImpossiblePK)
+                {
+                    player.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, "이곳에서는 사용할 수 없습니다.").Compile());
+                    return;
+                }
+            }
+
+            if (!Target.AddBuff(this))
+            {
+                player.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0} 마법이 실패하였습니다", this.Name)).Compile());
+                return;
+            }
+
+            if (TargetPlayer != null)
+            {
+                TargetPlayer.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0} 마법에 걸렸습니다.", this.Name)).Compile());
+                player.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}님에게 {1} 마법을 사용하였습니다.", TargetPlayer.Name, this.Name)).Compile());
+            }
+            else
+                player.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0} 마법을 사용하였습니다.", this.Name)).Compile());
+            World.SendToAll(new QueDele(player.m_Channel, player.Map, new MagicEffect(Target.m_Serial, Seq.OnImpactSprite).Compile()));
+        }
+
         protected Player SerialPlayerTarget(int Channel, int castonid, int x, int y)
         {
             return PlayerHandler.getSingleton().add[Channel].Where(xe => xe.Value.loggedIn && 

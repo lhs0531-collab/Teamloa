@@ -66,6 +66,8 @@ namespace LKCamelot.script.npc
                 new script.item.WakondaBook(1),
                 new script.item.SilverscreenBook(1),
                 new script.item.ButterflyBook(1),
+                new script.item.FireflyBook(1),
+                new script.item.RadiationBook(1),
             };
         List<script.item.Item> StaticList = new List<item.Item>()
         {

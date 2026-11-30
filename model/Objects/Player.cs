@@ -1665,6 +1665,9 @@ namespace LKCamelot.model
                         basac += (int)tfloat;
                     }
                 }
+                // 방어를 깎는 마법(RADIATION)에 걸려도 0 밑으로는 내려가지 않는다.
+                if (basac < 0)
+                    basac = 0;
                 return basac;
             }
         }
@@ -1707,6 +1710,9 @@ namespace LKCamelot.model
 
                 if (temp > ushort.MaxValue)
                     temp = ushort.MaxValue;
+                // 적중을 깎는 마법(FIREFLY)에 걸려도 1 밑으로는 내려가지 않는다.
+                if (temp < 1)
+                    temp = 1;
 
                 return temp;
             }
@@ -1749,6 +1755,9 @@ namespace LKCamelot.model
                         basdam += (int)tfloat;
                     }
                 }
+                // 데미지를 깎는 마법(NOSEBLEED)에 걸려도 0 밑으로는 내려가지 않는다.
+                if (basdam < 0)
+                    basdam = 0;
                 return basdam;
             }
         }
