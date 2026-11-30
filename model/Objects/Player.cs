@@ -400,6 +400,25 @@ namespace LKCamelot.model
         public ConcurrentDictionary<Serial, BaseObject> InstancedRangeObjects = new ConcurrentDictionary<Serial, BaseObject>();
         public ConcurrentDictionary<int, script.item.Item> Equipped2 = new ConcurrentDictionary<int, script.item.Item>();
 
+        // 데몬데스 사용 후 이동 패널티. Server.tickcount 기준 시각(ms). 저장하지 않는다.
+        public long MoveLockUntil;      // 이 시각까지 이동할 수 없다
+        public long MoveLockNoticeAt;   // 이동 불가 안내를 마지막으로 보낸 시각(도배 방지)
+
+        /// <summary>이동 패널티 중이면 true를 돌려주고, 1초에 한 번만 안내한다.</summary>
+        public bool CheckMoveLock()
+        {
+            long now = Server.tickcount.ElapsedMilliseconds;
+            if (now >= MoveLockUntil)
+                return false;
+
+            if (client != null && now - MoveLockNoticeAt >= Settings.Second)
+            {
+                MoveLockNoticeAt = now;
+                client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, "프리징 마법에 걸려 있습니다.").Compile());
+            }
+            return true;
+        }
+
         public List<Point2D> Move = new List<Point2D>();
         public ConcurrentDictionary<long, string> spelltrace = new ConcurrentDictionary<long, string>();
         public ConcurrentDictionary<long, Player> PKhistoryPlayer = new ConcurrentDictionary<long, Player>();
@@ -2657,6 +2676,7 @@ namespace LKCamelot.model
             SoundFlag = false;
             PK = false;
             ChatBlack = false;
+            MoveLockUntil = 0;
         }
     }
 }

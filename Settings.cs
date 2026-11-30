@@ -136,6 +136,10 @@ namespace LKCamelot
         public static long PKRegesterTime = 10 * Minute;    // @신고 명령어 제한 시간
         public static float MacroKillXP = 0.0f;             // 매크로 사냥시 보상 피케이
 
+        // 데몬데스 사용 후 패널티
+        public static int DemonDeathCastDelay = 3 * Second;   // 데몬데스를 다시 쓸 수 있을 때까지의 시간(ms)
+        public static int DemonDeathFreezeTime = 8 * Second;  // 걸어서 이동할 수 없는 시간(ms)
+
         //게임 설정
         public static int SaveTime = 30 * Minute;       // 저장 시간
         public static short MaxLevel = 231;             // 만렙 설정 (7승11->231, 12승20-> 340)

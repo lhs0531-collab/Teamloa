@@ -319,6 +319,11 @@ namespace LKCamelot.io
         {
             if (!force && (player.PKCount >= Settings.PrisonCount || player.m_Buffs.Where(xe=>xe.Value.BuffEffect.BuffType == script.spells.BuffCase.Freezing).Any()))
                 return;
+            // 데몬데스 사용 후 이동 패널티. 사망 처리(force)는 패널티를 풀고 이동시킨다.
+            if (force)
+                player.MoveLockUntil = 0;
+            else if (player.CheckMoveLock())
+                return;
 
             var gotoMap = script.map.GotoCmd.Gotocmd[player.m_Channel].Where(xe=>xe.GoName == goloc.ToLower()).FirstOrDefault();
 
@@ -833,6 +838,18 @@ namespace LKCamelot.io
                         {
                             return;
                         }
+                        // 데몬데스 사용 후 이동 패널티 중에는 이동 마법도 쓸 수 없다. (마나를 빼기 전에 막는다)
+                        else if ((castspell is script.spells.Teleport || castspell is script.spells.Comeback || castspell is script.spells.Trace)
+                            && player.CheckMoveLock())
+                        {
+                            return;
+                        }
+                        // 데몬데스는 연속으로 쓸 수 없다(3초).
+                        else if (castspell is script.spells.DemonDeath && castspell.CastTime != 0
+                            && Server.tickcount.ElapsedMilliseconds - castspell.CastTime < castspell.RecastTime)
+                        {
+                            return;
+                        }
                         else if ( Settings.NoSpell.ContainsKey(castspell.Name) && Settings.NoSpell[castspell.Name].Contains(player.Map.Split(',')[0]) )
                         {
                             if (player.SystemBlock)
@@ -846,10 +863,12 @@ namespace LKCamelot.io
                         {
                             player.m_HPCur -= castspell.RealManaCost(player);
                             player.client.SendPacket(new SetHP(player).Compile());
+                            // 재사용 딜레이를 시작하고 8초간 이동을 막는다.
+                            castspell.CastTime = Server.tickcount.ElapsedMilliseconds;
+                            player.MoveLockUntil = castspell.CastTime + Settings.DemonDeathFreezeTime;
                         }
                         else
                             return;
-
 
                         //player.spelltrace.TryAdd(Server.tickcount.ElapsedMilliseconds, castspell.Name);
                         short castx, casty;
@@ -1360,6 +1379,12 @@ namespace LKCamelot.io
                     break;
                 case 0x15:
                     if (player.m_Buffs.Where(xe => xe.Value.BuffEffect.BuffType == script.spells.BuffCase.Freezing).Any())
+                    {
+                        player.client.SendPacket(new MoveSpriteTele(player.m_Serial, player.Face, (short)player.Loc.X, (short)player.Loc.Y).Compile());
+                        return;
+                    }
+                    // 데몬데스 사용 후 이동 패널티: 제자리로 되돌리고 안내한다.
+                    if (player.CheckMoveLock())
                     {
                         player.client.SendPacket(new MoveSpriteTele(player.m_Serial, player.Face, (short)player.Loc.X, (short)player.Loc.Y).Compile());
                         return;
