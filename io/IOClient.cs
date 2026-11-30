@@ -1197,6 +1197,14 @@ namespace LKCamelot.io
                             World.NewItems.TryGetValue(targetid, out targetitem);
                             if (targetitem != null)
                             {
+                                // 대상은 같은 맵의 가까운 바닥 아이템이어야 한다.
+                                // (시리얼만 맞으면 남의 인벤·장착·보관·교환창·모루 안의 아이템에도 젤/다이가 적용되던 문제)
+                                if (targetitem.Parent != null || targetitem.InvSlot >= 0
+                                    || targetitem.Loc == null || targetitem.m_Map == null
+                                    || targetitem.m_Channel != player.m_Channel || targetitem.m_Map != player.Map
+                                    || World.Dist2d(targetitem.Loc, player.Loc) > 12)
+                                    return;
+
                                 targetitem.Event_Give(player, itemdragdrop);
                                 return;
                             }
