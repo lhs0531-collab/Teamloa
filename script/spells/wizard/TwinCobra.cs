@@ -10,8 +10,9 @@
         // 소환수의 공격력 = DamBase + DamPl * (마법 레벨 - 1)
         public override int DamBase { get { return 182; } }
         public override int DamPl { get { return 8; } }
-        public override int ManaCost { get { return Settings.SummonManaCost; } }
-        public override int ManaCostPl { get { return 0; } }
+        // 마나 소모: 최대 MP의 55%에서 권당 3%씩 줄어 12권에 22%
+        public override int ManaCost { get { return -55; } }
+        public override int ManaCostPl { get { return 3; } }
         public override SpellSequence Seq
         {
             get

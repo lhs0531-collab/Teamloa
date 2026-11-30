@@ -8,10 +8,11 @@
         public override LKCamelot.library.MagicType mType { get { return LKCamelot.library.MagicType.Casted; } }
 
         // 소환수의 공격력 = DamBase + DamPl * (마법 레벨 - 1)
-        public override int DamBase { get { return 320; } }
-        public override int DamPl { get { return 10; } }
-        public override int ManaCost { get { return Settings.SummonManaCost; } }
-        public override int ManaCostPl { get { return 0; } }
+        public override int DamBase { get { return 270; } }
+        public override int DamPl { get { return 8; } }
+        // 마나 소모: 최대 MP의 76%에서 권당 4%씩 줄어 12권에 32%
+        public override int ManaCost { get { return -76; } }
+        public override int ManaCostPl { get { return 4; } }
         public override SpellSequence Seq
         {
             get

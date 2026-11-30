@@ -146,7 +146,6 @@ namespace LKCamelot
         public static int SummonFollowDist = 2;               // 소유자와 이 거리 이하면 따라가지 않는다
         public static int SummonSearchRange = 7;              // 소유자 기준 대상 탐색 반경(타일)
         public static int SummonLeashRange = 8;               // 소유자 기준 교전 허용 반경(타일). 경험치 분배 거리(12)보다 작아야 한다
-        public static int SummonManaCost = -40;               // 음수 = 최대 MP의 비율(%)
         #endregion
 
         //게임 설정

@@ -1127,7 +1127,9 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return "BOOK OF MEDUSA"; } }
         public override int MenReq { get { return 468; } }
-        public override int MenReqPl { get { return 40; } }
+        public override int MenReqPl { get { return 12; } }
+        public override int DexReq { get { return 132; } }
+        public override int DexReqPl { get { return 3; } }
         public override Class ClassReq { get { return Class.Wizard; } }
 
         public override ulong BuyPrice { get { return 10000; } }
