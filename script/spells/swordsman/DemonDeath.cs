@@ -37,17 +37,30 @@ namespace LKCamelot.script.spells
         }
         public override void UseSpell(model.Player player, int castonid, short castx, short casty)
         {
-            // 바라보는 방향으로 2칸까지 닿는다. 가까운 칸부터 보고 먼저 걸린 대상 하나만 맞는다.
-            Point2D Loc = CombatHandler2.AdjecentTile(player, player.Face);
-            var Target = DirTarget(player.m_Channel, Loc, player.Map, 1, player.PK);
-            if (Target == null)
+            // 찍은 대상이 Range(2칸) 안에 있으면 그 대상을 맞힌다.
+            Point2D Loc = null;
+            object Target = null;
+            if (castonid != 0)
             {
-                Loc = new Point2D(Loc.X * 2 - player.Loc.X, Loc.Y * 2 - player.Loc.Y);
+                var clicked = SerialTarget(player.m_Channel, castonid, player.PK);
+                if (clicked != null && clicked != player && clicked.m_Loc != null && clicked.m_Map == player.Map
+                    && !(clicked is Player && !(clicked as Player).loggedIn)
+                    && System.Math.Abs(clicked.m_Loc.X - player.Loc.X) <= Range
+                    && System.Math.Abs(clicked.m_Loc.Y - player.Loc.Y) <= Range)
+                {
+                    Target = clicked;
+                    Loc = new Point2D(clicked.m_Loc.X, clicked.m_Loc.Y);
+                }
+            }
+            else
+            {
+                // 대상을 찍지 않고 쓴 경우에는 전처럼 바라보는 바로 앞 칸을 친다.
+                Loc = CombatHandler2.AdjecentTile(player, player.Face);
                 Target = DirTarget(player.m_Channel, Loc, player.Map, 1, player.PK);
             }
 
             if (Target == null)     return;
-            
+
             if (Target is script.monster.Monster)
                 (Target as script.monster.Monster).TakeDamage(player, this);
             else if (Target is Player)
