@@ -1,7 +1,7 @@
 ﻿using LKCamelot.model;
 namespace LKCamelot.script.monster
 {
-    // 겉모습은 INDEX가 같은 동굴 몬스터(Donggul_*)의 monstermaster 행을 쓴다. HP·방어·명중은 Summon의 수치를 쓴다.
+    // 겉모습은 INDEX가 같은 동굴 몬스터(Donggul_*)의 monstermaster 행을 쓴다. HP도 그 행의 값을 쓴다. 방어·명중은 Summon의 수치를 쓴다.
 
     /// <summary>기사·위저드 소환수. 파이어볼 원거리 전용. monstermaster 105 TWIN COBRA</summary>
     public class SummonTwinCobra : Summon
@@ -12,7 +12,6 @@ namespace LKCamelot.script.monster
         public override script.spells.SpellSequence RangedSeq { get { return MonsterSpellSeq.FireBall; } }
         public override short RangedSound { get { return LKCamelot.library.EffectSound.FireBall; } }
 
-        public override int SummonHP { get { return 300; } }
         public override int SummonAC { get { return 50; } }
         public override int SummonACPl { get { return 1; } }
         public override int SummonHit { get { return 45; } }

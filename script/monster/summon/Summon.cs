@@ -7,7 +7,7 @@ namespace LKCamelot.script.monster
 {
     /// <summary>
     /// 플레이어 소환수. 겉모습은 monstermaster 행(INDEX)에서, 공격력은 소환 마법에서 받는다.
-    /// HP·방어·명중은 DB 값이 아니라 아래 Summon* 수치를 쓴다(방어·명중은 마법 레벨에 따라 오른다).
+    /// HP는 monstermaster 행의 원래 몬스터 값을 쓴다. 방어·명중은 DB 값이 아니라 아래 Summon* 수치를 쓴다(마법 레벨에 따라 오른다).
     /// World.spawnrun3가 차례마다 SummonTick()을 부른다.
     /// - 소유자를 따라다니며 주변 몬스터를 공격한다. 경험치는 소유자가 받고 전리품은 바닥에 떨어진다.
     /// - 몬스터에게 맞으면 HP가 줄고 0이 되면 사라진다. 회복·재생성은 없다.
@@ -25,13 +25,11 @@ namespace LKCamelot.script.monster
         long LastMove, LastAttack;
 
         // 소환수 능력치. 방어·명중 = 기본값 + 레벨당 증가 * (마법 레벨 - 1). 종류별로 덮어쓴다.
-        public virtual int SummonHP { get { return 800; } }
         public virtual int SummonAC { get { return 100; } }
         public virtual int SummonACPl { get { return 2; } }
         public virtual int SummonHit { get { return 100; } }
         public virtual int SummonHitPl { get { return 2; } }
 
-        public override int HP { get { return SummonHP; } }
         public override int AC { get { return SummonAC + SummonACPl * (SpellLevel - 1); } }
         public override int Hit { get { return SummonHit + SummonHitPl * (SpellLevel - 1); } }
 

@@ -87,7 +87,7 @@ namespace LKCamelot.script.monster
 
         public string Name { get { return MonsterData["ENG_NAME"].ToString(); } }
         public int Level { get { return Convert.ToInt32(MonsterData["LEVEL"]); }} 
-        // HP·AC·Hit는 소환수(Summon)가 DB 값 대신 자기 수치로 덮어쓴다.
+        // AC·Hit는 소환수(Summon)가 DB 값 대신 자기 수치로 덮어쓴다. HP는 소환수도 DB 값을 쓴다.
         public virtual int HP { get { return Convert.ToInt32(MonsterData["HP"]); } }
         public int Dam { get { return Convert.ToInt32(MonsterData["DAM"]); } }
         public virtual int AC { get { return Convert.ToInt32(MonsterData["AC"]); } }
