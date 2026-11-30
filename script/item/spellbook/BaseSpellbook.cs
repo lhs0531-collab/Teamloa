@@ -1123,6 +1123,53 @@ namespace LKCamelot.script.item
             m_ItemID = 3;
         }
     }
+    public class MedusaBook : BaseSpellbook
+    {
+        public override string Name { get { return "BOOK OF MEDUSA"; } }
+        public override int MenReq { get { return 468; } }
+        public override int MenReqPl { get { return 40; } }
+        public override Class ClassReq { get { return Class.Wizard; } }
+
+        public override ulong BuyPrice { get { return 10000; } }
+        public override int SellPrice { get { return 50000; } }
+
+        public override spells.Spell SpellTaught { get { return new script.spells.Medusa(); } }
+
+        public MedusaBook()
+            : base(3)
+        {
+        }
+
+        public MedusaBook(Serial serial)
+            : base(serial)
+        {
+            m_ItemID = 3;
+        }
+    }
+    public class TwinCobraBook : BaseSpellbook
+    {
+        public override string Name { get { return "BOOK OF TWIN COBRA"; } }
+        public override int MenReq { get { return 60; } }
+        public override int MenReqPl { get { return 18; } }
+        public override Class ClassReq { get { return Class.Knight | Class.Wizard; } }
+
+        // 점원이 5000에 판다. 되파는 값은 사는 값보다 낮아야 한다.
+        public override ulong BuyPrice { get { return 5000; } }
+        public override int SellPrice { get { return 2500; } }
+
+        public override spells.Spell SpellTaught { get { return new script.spells.TwinCobra(); } }
+
+        public TwinCobraBook()
+            : base(3)
+        {
+        }
+
+        public TwinCobraBook(Serial serial)
+            : base(serial)
+        {
+            m_ItemID = 3;
+        }
+    }
     public class DeadlyBoomBook : BaseSpellbook
     {
         public override string Name { get { return "BOOK OF DEADLY BOOM"; } }
