@@ -12,8 +12,9 @@ namespace LKCamelot.script.spells
 
         public override int DamBase { get { return 0; } }
         public override int DamPl { get { return 0; } }
-        public override int ManaCost { get { return -75; } }
-        public override int ManaCostPl { get { return 6; } }
+        // 마나 소모: 권수와 관계없이 66 고정
+        public override int ManaCost { get { return 66; } }
+        public override int ManaCostPl { get { return 0; } }
 
         public override Buff BuffEffect
         {
