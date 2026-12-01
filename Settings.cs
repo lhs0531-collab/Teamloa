@@ -95,7 +95,7 @@ namespace LKCamelot
 
         // 교환창이 열려 있는 동안 받은 패킷을 로그 폴더의 _Log_ExchangePacket.txt에 남긴다.
         // 골드·내리기·수량 패킷 형식을 확인하기 위한 임시 기록이며, 확인이 끝나면 false로 둔다.
-        public static bool ExchangePacketLog = true;
+        public static bool ExchangePacketLog = false;
 
         // 교환창 패킷의 이름 문자열 뒤에 칸별 아이템 설명을 붙여 보낸다(툴팁 표시 시도). 창이 깨지면 false.
         public static bool ExchangeTooltipText = true;
