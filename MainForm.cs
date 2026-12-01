@@ -165,15 +165,9 @@ namespace LKCamelot
             long minutes = (long)rateHoursInput.Value * 60 + (long)rateMinutesInput.Value;
             if (minutes <= 0)
             {
-                MessageBox.Show(this, "시간을 1분 이상으로 입력하세요.", "배율 적용", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                rateLogTextBox.AppendText("시간을 1분 이상으로 입력하세요." + Environment.NewLine);
                 return;
             }
-
-            string ask = string.Format("{0} 배율 x{1:0.##}을(를) {2} (시:분) 동안 적용할까요?\n전체 유저에게 공지가 나갑니다.", row.Name, rate, FormatHourMinute(minutes));
-            if (row.Setting == Settings.XPrate)
-                ask += "\n\n광부·대장장이 경험치에도 같은 배율이 함께 적용됩니다.";
-            if (MessageBox.Show(this, ask, "배율 적용", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
-                return;
 
             long duration = minutes * Settings.Minute;
             if (row.Setting == Settings.XPrate)
@@ -188,10 +182,6 @@ namespace LKCamelot
         private void StopRate(RateRow row)
         {
             if (row.Setting[1] == 0)
-                return;
-
-            string ask = row.Name + " 배율 이벤트를 지금 종료할까요?\n전체 유저에게 공지가 나갑니다.";
-            if (MessageBox.Show(this, ask, "배율 종료", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                 return;
 
             if (Settings.StopRateEvent(row.Setting, row.Name))
