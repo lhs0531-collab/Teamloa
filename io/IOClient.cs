@@ -1506,8 +1506,8 @@ namespace LKCamelot.io
                         case '6':
                             string PName = result.Remove(0, 1);
                             string requestedName = PName.Split(',')[0];
-                            // if (requestedName.Contains("GM") || Settings.GMS.Contains(requestedName))// 운영자 케릭터 생성 금지
-                            if (requestedName.Contains("GM"))
+                            if (requestedName.Contains("GM") || Settings.GMS.Contains(requestedName))// 운영자 케릭터 생성 금지
+                            // if (requestedName.Contains("GM"))
                             {
                                 SendPacket(new WrongID().Compile());
                                 return;
