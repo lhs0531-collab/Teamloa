@@ -161,8 +161,20 @@ namespace LKCamelot.Timer
 
             if (Settings.XPrate[1] != 0 && Settings.XPrate[1] < Server.tickcount.ElapsedMilliseconds)
             {
-                Settings.XPrate[0] = 1.0f; 
-                Settings.XPrate[1] = 0; 
+                // #경험치배율로 함께 걸린 광부·대장장이 배율은 여기서 같이 끝낸다(종료 안내는 한 번만).
+                // 그 뒤에 #광부배율/#대장배율로 따로 바꾼 것은 종료 시각이 달라서 건드리지 않는다.
+                if (Settings.MinerRate[1] == Settings.XPrate[1])
+                {
+                    Settings.MinerRate[0] = 1.0f;
+                    Settings.MinerRate[1] = 0;
+                }
+                if (Settings.BSRate[1] == Settings.XPrate[1])
+                {
+                    Settings.BSRate[0] = 1.0f;
+                    Settings.BSRate[1] = 0;
+                }
+                Settings.XPrate[0] = 1.0f;
+                Settings.XPrate[1] = 0;
                 World.SendToAll(new QueDele("all", new UpdateChatBox(0xff, 0x7e, 15461, string.Format("경험치 배율 이벤트가 종료되었습니다.")).Compile()));
             }
             if (Settings.GOLDRate[1] != 0 && Settings.GOLDRate[1] < Server.tickcount.ElapsedMilliseconds)
@@ -176,6 +188,18 @@ namespace LKCamelot.Timer
                 Settings.DropRate[0] = 1.0f;
                 Settings.DropRate[1] = 0;
                 World.SendToAll(new QueDele("all", new UpdateChatBox(0xff, 0x7e, 15461, string.Format("드랍 배율 이벤트가 종료되었습니다.")).Compile()));
+            }
+            if (Settings.MinerRate[1] != 0 && Settings.MinerRate[1] < Server.tickcount.ElapsedMilliseconds)
+            {
+                Settings.MinerRate[0] = 1.0f;
+                Settings.MinerRate[1] = 0;
+                World.SendToAll(new QueDele("all", new UpdateChatBox(0xff, 0x7e, 15461, "광부 경험치 배율 이벤트가 종료되었습니다.").Compile()));
+            }
+            if (Settings.BSRate[1] != 0 && Settings.BSRate[1] < Server.tickcount.ElapsedMilliseconds)
+            {
+                Settings.BSRate[0] = 1.0f;
+                Settings.BSRate[1] = 0;
+                World.SendToAll(new QueDele("all", new UpdateChatBox(0xff, 0x7e, 15461, "대장장이 경험치 배율 이벤트가 종료되었습니다.").Compile()));
             }
             if (Settings.ABALRate[1] != 0 && Settings.ABALRate[1] < Server.tickcount.ElapsedMilliseconds)
             {

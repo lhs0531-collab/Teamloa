@@ -53,12 +53,15 @@ namespace LKCamelot.script.monster
 
                         if (item != null)
                         {
+                            int gain;
                             if (item.Stage == 1)
-                                player.MinerXP = checked(player.MinerXP + this.XP);
+                                gain = this.XP;
                             else if (item.Stage == 2)
-                                player.MinerXP = checked(player.MinerXP + (int)(0.80 * this.XP) );
+                                gain = (int)(0.80 * this.XP);
                             else
-                                player.MinerXP = checked(player.MinerXP + (int)(0.60 * this.XP ) );
+                                gain = (int)(0.60 * this.XP);
+
+                            player.MinerXP = checked(player.MinerXP + Settings.ScaleSubJobXP(gain, Settings.MinerRate[0]));
                         }
 
                         if (Hits >= 100)

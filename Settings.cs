@@ -176,6 +176,23 @@ namespace LKCamelot
         public static float[] GOLDRate = new float[2] { 1.0f, 0 };            // 골드 배율
         public static float[] DropRate = new float[2] { 1.0f, 0 };            // 골드 배율
         public static float[] ABALRate = new float[2] { 1.0f, 0 };            // 아발론 배율
+        public static float[] MinerRate = new float[2] { 1.0f, 0 };           // 광부 경험치 배율 (#광부배율, #경험치배율)
+        public static float[] BSRate = new float[2] { 1.0f, 0 };              // 대장장이 경험치 배율 (#대장배율, #경험치배율)
+
+        /// <summary>
+        /// 광부/대장장이가 얻는 경험치에 배율을 적용한다. 얻는 경험치에만 쓰고, 깎이는 경험치에는 쓰지 않는다.
+        /// 배율이 1 미만이어도 원래 얻던 경험치가 있으면 최소 1은 준다.
+        /// </summary>
+        public static int ScaleSubJobXP(int xp, float rate)
+        {
+            if (xp <= 0 || float.IsNaN(rate) || rate <= 0)
+                return xp;
+
+            double scaled = (double)xp * rate;
+            if (scaled >= int.MaxValue)
+                return int.MaxValue;
+            return Math.Max(1, (int)scaled);
+        }
         public static long QuestTime = 30 * Minute;                         //퀘스트 입장 시간
 
 

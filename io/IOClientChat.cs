@@ -73,6 +73,8 @@ namespace LKCamelot.io
             "#얼음",
             "#돈",
             "#경험치배율",
+            "#광부배율",
+            "#대장배율",
             "#골드배율",
             "#드랍배율",
             "#아발론배율",
@@ -146,6 +148,10 @@ namespace LKCamelot.io
                         GMGold(str2);       break;
                     case "#경험치배율":
                         GMEXPRate(str2);    break;
+                    case "#광부배율":
+                        GMMinerRate(str2);  break;
+                    case "#대장배율":
+                        GMBSRate(str2);     break;
                     case "#드랍배율":
                         GMDropRate(str2);   break;
                     case "#골드배율":
@@ -240,7 +246,7 @@ namespace LKCamelot.io
             UpdateChat("#저장, #접속알림, #피케이알림, #맵정보, #강퇴");
             UpdateChat("#이웃레벨, #이웃, #이웃벤, #뻐꾸기, #몹소환, #은신");
             UpdateChat("#몹디비갱신, #벤아이피, #길드해체");
-            UpdateChat("#광부 [레벨], #대장장이 [레벨]");
+            UpdateChat("#광부 [레벨], #대장장이 [레벨], #광부배율, #대장배율");
             UpdateChat("#만렙, #턴 [수량], #턴경험치 [횟수]");
         }
 
@@ -509,7 +515,34 @@ namespace LKCamelot.io
             float rate;
             long duration;
             if (TryParseRateEvent(str2, "#경험치배율", 1000.0f, out rate, out duration))
+            {
+                // 광부·대장장이 경험치도 같은 배율·시간으로 함께 맞춘다. 안내는 한 번만 내보낸다.
+                long expiresAt = Server.tickcount.ElapsedMilliseconds + duration;
+                Settings.MinerRate[0] = rate;
+                Settings.MinerRate[1] = expiresAt;
+                Settings.BSRate[0] = rate;
+                Settings.BSRate[1] = expiresAt;
                 SetRateEvent(Settings.XPrate, rate, duration, "경험치");
+                Settings.XPrate[1] = expiresAt;
+            }
+        }
+
+        /// <summary>#광부배율 [배율] [시간]. 광부 경험치 배율만 따로 바꾼다.</summary>
+        private void GMMinerRate(string[] str2)
+        {
+            float rate;
+            long duration;
+            if (TryParseRateEvent(str2, "#광부배율", 1000.0f, out rate, out duration))
+                SetRateEvent(Settings.MinerRate, rate, duration, "광부 경험치");
+        }
+
+        /// <summary>#대장배율 [배율] [시간]. 대장장이 경험치 배율만 따로 바꾼다.</summary>
+        private void GMBSRate(string[] str2)
+        {
+            float rate;
+            long duration;
+            if (TryParseRateEvent(str2, "#대장배율", 1000.0f, out rate, out duration))
+                SetRateEvent(Settings.BSRate, rate, duration, "대장장이 경험치");
         }
 
         private void GMDropRate(string[] str2)
@@ -609,6 +642,10 @@ namespace LKCamelot.io
                 "골드 x{0:0.##}({1}분), 경험치 x{2:0.##}({3}분), 드랍 x{4:0.##}({5}분), 아발론 x{6:0.##}({7}분)",
                 Settings.GOLDRate[0], goldMinutes, Settings.XPrate[0], xpMinutes,
                 Settings.DropRate[0], dropMinutes, Settings.ABALRate[0], abalMinutes)).Compile());
+            SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format(
+                "광부 x{0:0.##}({1}분), 대장장이 x{2:0.##}({3}분)",
+                Settings.MinerRate[0], RemainingEventMinutes(Settings.MinerRate[1], now),
+                Settings.BSRate[0], RemainingEventMinutes(Settings.BSRate[1], now))).Compile());
         }
 
         private static long RemainingEventMinutes(float expiresAt, long now)
