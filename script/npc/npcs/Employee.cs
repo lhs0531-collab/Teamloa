@@ -71,8 +71,9 @@ namespace LKCamelot.script.npc
             };
         List<script.item.Item> StaticList = new List<item.Item>()
         {
-                new script.item.Dai(1),
-                new script.item.Zel(1),
+                // 젤·데이 판매 중단
+                //new script.item.Dai(1),
+                //new script.item.Zel(1),
         };
         public override void Buy(model.Player player, int buyslot)
         {
