@@ -2530,21 +2530,58 @@ namespace LKCamelot.model
             get { return _MinerXP; }
             set
             {
+                // 레벨보다 높은 광석을 캐면 경험치가 깎인다. 0 아래로는 내려가지 않게 한다.
+                if (value < 0) value = 0;
                 if (_MinerXP == value) return;
-                if (_MinerXP < 0)
-                {
-                    _MinerXP = 0;
-                    return;
-                }
                 _MinerXP = value;
 
-                if (MinerLevel < 99 && _MinerXP >= library.NextLevelC.NextLevelTable[MinerLevel])
-                    MinerLevel++;
-                if (MinerLevel > 1 && _MinerXP <= library.NextLevelC.NextLevelTable[MinerLevel-1])
-                    MinerLevel--;
+                MinerLevel = SubJobLevelFor(MinerLevel, _MinerXP);
                 client.SendPacket(new Attrib(this).Compile());
-                
             }
+        }
+
+        /// <summary>서브직업(광부/대장장이) 최대 레벨.</summary>
+        public const int SubJobMaxLevel = 99;
+
+        /// <summary>
+        /// 경험치에 맞는 서브직업 레벨을 구한다. 레벨 L의 구간은 NextLevelTable[L-1] 이상 NextLevelTable[L] 미만이다.
+        /// 경험치가 한 번에 여러 구간을 넘거나 깎여도 레벨이 경험치와 어긋나지 않도록 반복해서 맞춘다.
+        /// 한 번 1레벨이 되면 경험치가 0이 되어도 1레벨 아래로는 내려가지 않는다.
+        /// </summary>
+        public static int SubJobLevelFor(int level, int xp)
+        {
+            var table = library.NextLevelC.NextLevelTable;
+            if (level < 0) level = 0;
+            if (level > SubJobMaxLevel) level = SubJobMaxLevel;
+
+            while (level < SubJobMaxLevel && xp >= table[level])
+                level++;
+            while (level > 1 && xp < table[level - 1])
+                level--;
+            return level;
+        }
+
+        /// <summary>
+        /// 현재 레벨 구간에서의 경험치 진행도를 "37.5%" 형식으로 돌려준다(0.0% ~ 99.9%, 만렙은 100%).
+        /// 내림 처리라서 실제로 레벨이 오르기 전에는 100%로 보이지 않는다.
+        /// </summary>
+        public static string SubJobPercent(int level, int xp)
+        {
+            if (level >= SubJobMaxLevel)
+                return "100%";
+
+            var table = library.NextLevelC.NextLevelTable;
+            if (level < 0) level = 0;
+            long lower = level >= 1 ? table[level - 1] : 0;
+            long upper = table[level];
+            long span = upper - lower;
+            if (span <= 0)
+                return "0.0%";
+
+            long tenths = ((long)xp - lower) * 1000 / span;
+            if (tenths < 0) tenths = 0;
+            if (tenths > 999) tenths = 999;
+            return string.Format("{0}.{1}%", tenths / 10, tenths % 10);
         }
         public int BSLevel { get; set; }
         public int _BSXP;
@@ -2554,12 +2591,10 @@ namespace LKCamelot.model
             set
             {
                 if (_BSXP == value || BSLevel >= 99) return;
+                if (value < 0) value = 0;
                 _BSXP = value;
 
-                if (BSLevel < 99 && _BSXP >= library.NextLevelC.NextLevelTable[BSLevel])
-                    BSLevel++;
-                if (BSLevel > 1 && _BSXP <= library.NextLevelC.NextLevelTable[BSLevel -1])
-                    BSLevel--;
+                BSLevel = SubJobLevelFor(BSLevel, _BSXP);
                 client.SendPacket(new Attrib(this).Compile());
             }
         }

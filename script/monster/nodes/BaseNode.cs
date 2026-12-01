@@ -36,14 +36,14 @@ namespace LKCamelot.script.monster
             {
                 if (player.MinerLevel < Level - 5)
                 {
-                    try
-                    {
-                        player.MinerXP = checked(player.MinerXP - this.XP);
-                    }
-                    catch (OverflowException)
-                    {
-                        player.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("레벨이 부족합니다.")).Compile());
-                    }
+                    // 광부 레벨보다 6 이상 높은 광석: 경험치가 깎인다(0 아래로는 내려가지 않는다).
+                    int levelBefore = player.MinerLevel;
+                    player.MinerXP = Math.Max(0, player.MinerXP - this.XP);
+
+                    string msg = player.MinerLevel < levelBefore
+                        ? string.Format("레벨이 부족하여 광부 경험치가 감소했습니다. 광부 레벨이 {0}(으)로 내려갔습니다.", player.MinerLevel)
+                        : "레벨이 부족하여 광부 경험치가 감소했습니다.";
+                    player.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, msg).Compile());
                 }
                 else
                 {
