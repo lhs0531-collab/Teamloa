@@ -504,10 +504,7 @@ namespace LKCamelot.io
 
         private void SetRateEvent(float[] setting, float rate, long duration, string eventName)
         {
-            setting[0] = rate;
-            setting[1] = Server.tickcount.ElapsedMilliseconds + duration;
-            World.SendToAll(new QueDele("all", new UpdateChatBox(0xff, 0x7e, 15461,
-                string.Format("{0} 이벤트(x{1:0.##}배)가 {2}분 적용되었습니다.", eventName, rate, duration / Settings.Minute)).Compile()));
+            Settings.StartRateEvent(setting, rate, duration, eventName);
         }
 
         private void GMEXPRate(string[] str2)
@@ -515,16 +512,7 @@ namespace LKCamelot.io
             float rate;
             long duration;
             if (TryParseRateEvent(str2, "#경험치배율", 1000.0f, out rate, out duration))
-            {
-                // 광부·대장장이 경험치도 같은 배율·시간으로 함께 맞춘다. 안내는 한 번만 내보낸다.
-                long expiresAt = Server.tickcount.ElapsedMilliseconds + duration;
-                Settings.MinerRate[0] = rate;
-                Settings.MinerRate[1] = expiresAt;
-                Settings.BSRate[0] = rate;
-                Settings.BSRate[1] = expiresAt;
-                SetRateEvent(Settings.XPrate, rate, duration, "경험치");
-                Settings.XPrate[1] = expiresAt;
-            }
+                Settings.StartXPRateEvent(rate, duration);   // 광부·대장장이 경험치도 함께 맞춘다
         }
 
         /// <summary>#광부배율 [배율] [시간]. 광부 경험치 배율만 따로 바꾼다.</summary>

@@ -17,7 +17,215 @@ namespace LKCamelot
         public MainForm()
         {
             InitializeComponent();
+            BuildRateTab();
         }
+
+        #region 배율 탭 (운영자가 게임에 접속하지 않고 배율 이벤트를 걸고 끝내는 화면)
+        private class RateRow
+        {
+            public string Label;         // 화면에 보이는 이름
+            public string Name;          // 공지에 쓰는 이름
+            public float[] Setting;
+            public decimal MaxRate;
+            public Label Status;         // 현재 배율과 남은 시간
+            public Button Stop;
+
+            public override string ToString() { return Label; }
+        }
+
+        private readonly List<RateRow> rateRows = new List<RateRow>();
+        private ComboBox rateKindComboBox;
+        private NumericUpDown rateValueInput;
+        private NumericUpDown rateHoursInput;
+        private NumericUpDown rateMinutesInput;
+
+        /// <summary>분을 "66:00"(시:분) 형식으로 바꾼다.</summary>
+        private static string FormatHourMinute(long minutes)
+        {
+            return string.Format("{0}:{1:00}", minutes / 60, minutes % 60);
+        }
+        private TextBox rateLogTextBox;
+
+        private void BuildRateTab()
+        {
+            var page = new TabPage("배율");
+            page.Padding = new Padding(3);
+            page.UseVisualStyleBackColor = true;
+
+            rateRows.Add(new RateRow { Label = "경험치", Name = "경험치", Setting = Settings.XPrate, MaxRate = 1000 });
+            rateRows.Add(new RateRow { Label = "골드", Name = "골드", Setting = Settings.GOLDRate, MaxRate = 1000 });
+            rateRows.Add(new RateRow { Label = "드랍", Name = "드랍", Setting = Settings.DropRate, MaxRate = 1000 });
+            rateRows.Add(new RateRow { Label = "아발론", Name = "아발론", Setting = Settings.ABALRate, MaxRate = 50 });
+            rateRows.Add(new RateRow { Label = "광부", Name = "광부 경험치", Setting = Settings.MinerRate, MaxRate = 1000 });
+            rateRows.Add(new RateRow { Label = "대장장이", Name = "대장장이 경험치", Setting = Settings.BSRate, MaxRate = 1000 });
+
+            // 1) 적용: 종류를 고르고 배율·시간을 넣어 한 줄로 적용한다.
+            page.Controls.Add(new Label { Text = "종류", Location = new Point(8, 13), AutoSize = true });
+            rateKindComboBox = new ComboBox { Location = new Point(42, 9), Size = new Size(110, 20), DropDownStyle = ComboBoxStyle.DropDownList };
+            foreach (var row in rateRows)
+                rateKindComboBox.Items.Add(row);
+            page.Controls.Add(rateKindComboBox);
+
+            page.Controls.Add(new Label { Text = "배율", Location = new Point(170, 13), AutoSize = true });
+            rateValueInput = new NumericUpDown
+            {
+                Location = new Point(204, 9),
+                Size = new Size(66, 21),
+                DecimalPlaces = 1,
+                Increment = 0.5m,
+                Minimum = 0.1m,
+                Maximum = 1000,
+                Value = 2m
+            };
+            page.Controls.Add(rateValueInput);
+
+            // 시간은 인게임 명령어(#경험치배율 2 66:00)처럼 시:분으로 넣는다.
+            page.Controls.Add(new Label { Text = "시간", Location = new Point(288, 13), AutoSize = true });
+            rateHoursInput = new NumericUpDown
+            {
+                Location = new Point(322, 9),
+                Size = new Size(56, 21),
+                Minimum = 0,
+                Maximum = 365 * 24,
+                Value = 1,
+                TextAlign = HorizontalAlignment.Right
+            };
+            page.Controls.Add(rateHoursInput);
+
+            page.Controls.Add(new Label { Text = ":", Location = new Point(380, 13), AutoSize = true });
+            rateMinutesInput = new NumericUpDown
+            {
+                Location = new Point(392, 9),
+                Size = new Size(44, 21),
+                Minimum = 0,
+                Maximum = 59,
+                Increment = 10,
+                Value = 0,
+                TextAlign = HorizontalAlignment.Right
+            };
+            page.Controls.Add(rateMinutesInput);
+
+            var apply = new Button { Text = "적용", Location = new Point(468, 8), Size = new Size(76, 23) };
+            apply.Click += (s, e) => ApplyRate();
+            page.Controls.Add(apply);
+
+            // 종류마다 배율 상한이 다르다(아발론 50, 나머지 1000).
+            rateKindComboBox.SelectedIndexChanged += (s, e) =>
+            {
+                var row = rateKindComboBox.SelectedItem as RateRow;
+                if (row == null) return;
+                if (rateValueInput.Value > row.MaxRate) rateValueInput.Value = row.MaxRate;
+                rateValueInput.Maximum = row.MaxRate;
+            };
+            rateKindComboBox.SelectedIndex = 0;
+
+            // 2) 현재 상태: 종류별 배율과 남은 시간, 진행 중인 것은 종료 버튼으로 바로 끝낸다.
+            //    두 줄(열)로 놓는다: 왼쪽은 경험치 계열(경험치·광부·대장장이), 오른쪽은 골드·드랍·아발론.
+            var box = new GroupBox { Text = "현재 배율", Location = new Point(8, 40), Size = new Size(538, 124) };
+            var statusFont = new Font(this.Font, FontStyle.Bold);
+            int[] cellOrder = { 0, 4, 5, 1, 2, 3 };     // rateRows 순번을 화면 칸 순서(왼쪽 열 위→아래, 오른쪽 열 위→아래)로
+            for (int i = 0; i < cellOrder.Length; i++)
+            {
+                var row = rateRows[cellOrder[i]];
+                int x = 14 + (i / 3) * 266;
+                int y = 24 + (i % 3) * 31;
+
+                box.Controls.Add(new Label { Text = row.Label, Location = new Point(x, y + 4), Size = new Size(62, 16) });
+
+                row.Status = new Label { Text = "-", Location = new Point(x + 66, y + 4), Size = new Size(118, 16), Font = statusFont };
+                box.Controls.Add(row.Status);
+
+                row.Stop = new Button { Text = "종료", Location = new Point(x + 188, y), Size = new Size(56, 23), Enabled = false };
+                row.Stop.Click += (s, e) => StopRate(row);
+                box.Controls.Add(row.Stop);
+            }
+            page.Controls.Add(box);
+
+            // 3) 기록
+            rateLogTextBox = new TextBox
+            {
+                Location = new Point(8, 172),
+                Size = new Size(538, 126),
+                Multiline = true,
+                ReadOnly = true,
+                ScrollBars = ScrollBars.Vertical
+            };
+            page.Controls.Add(rateLogTextBox);
+
+            tabControl1.Controls.Add(page);
+        }
+
+        private void ApplyRate()
+        {
+            var row = rateKindComboBox.SelectedItem as RateRow;
+            if (row == null)
+                return;
+
+            float rate = (float)rateValueInput.Value;
+            long minutes = (long)rateHoursInput.Value * 60 + (long)rateMinutesInput.Value;
+            if (minutes <= 0)
+            {
+                MessageBox.Show(this, "시간을 1분 이상으로 입력하세요.", "배율 적용", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            string ask = string.Format("{0} 배율 x{1:0.##}을(를) {2} (시:분) 동안 적용할까요?\n전체 유저에게 공지가 나갑니다.", row.Name, rate, FormatHourMinute(minutes));
+            if (row.Setting == Settings.XPrate)
+                ask += "\n\n광부·대장장이 경험치에도 같은 배율이 함께 적용됩니다.";
+            if (MessageBox.Show(this, ask, "배율 적용", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
+            long duration = minutes * Settings.Minute;
+            if (row.Setting == Settings.XPrate)
+                Settings.StartXPRateEvent(rate, duration);
+            else
+                Settings.StartRateEvent(row.Setting, rate, duration, row.Name);
+
+            LogRate(string.Format("{0} 배율 x{1:0.##}, {2} 적용", row.Name, rate, FormatHourMinute(minutes)));
+            UpdateRateTab();
+        }
+
+        private void StopRate(RateRow row)
+        {
+            if (row.Setting[1] == 0)
+                return;
+
+            string ask = row.Name + " 배율 이벤트를 지금 종료할까요?\n전체 유저에게 공지가 나갑니다.";
+            if (MessageBox.Show(this, ask, "배율 종료", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
+            if (Settings.StopRateEvent(row.Setting, row.Name))
+                LogRate(row.Name + " 배율 종료");
+            UpdateRateTab();
+        }
+
+        private void LogRate(string message)
+        {
+            rateLogTextBox.AppendText(string.Format("[{0}] {1}" + Environment.NewLine, DateTime.Now.ToString("HH:mm:ss"), message));
+            this.EnqueueCmdChat("[서버창] " + message);     // CmdChat 탭과 로그 파일에도 남긴다
+        }
+
+        private void UpdateRateTab()
+        {
+            long now = Server.tickcount.ElapsedMilliseconds;
+            foreach (var row in rateRows)
+            {
+                float expiresAt = row.Setting[1];
+                bool running = expiresAt != 0 && expiresAt > now;
+                string text = running
+                    ? string.Format("x{0:0.##}  (남은 {1})", row.Setting[0], FormatHourMinute((long)Math.Ceiling((expiresAt - now) / Settings.Minute)))
+                    : string.Format("x{0:0.##}", row.Setting[0]);
+                Color color = running ? Color.RoyalBlue : SystemColors.GrayText;
+
+                if (row.Status.Text != text)
+                    row.Status.Text = text;
+                if (row.Status.ForeColor != color)
+                    row.Status.ForeColor = color;
+                if (row.Stop.Enabled != running)
+                    row.Stop.Enabled = running;
+            }
+        }
+        #endregion
 
         private static readonly ConcurrentQueue<string> ChatLog = new ConcurrentQueue<string>();
         private static readonly ConcurrentQueue<string> BubbleChatLog = new ConcurrentQueue<string>();
@@ -141,6 +349,8 @@ namespace LKCamelot
             int Sec = (int)((((Server.tickcount.ElapsedMilliseconds % Settings.Day) % Settings.Hour)  % Settings.Minute) / Settings.Second);
 
             Time.Text = Day + "일 " + Hour +"시 " + Min + "분 " +Sec  + "초";
+
+            UpdateRateTab();
             
             while (!ChatLog.IsEmpty)
             {
