@@ -95,7 +95,7 @@ namespace LKCamelot
 
         // 교환창이 열려 있는 동안 받은 패킷을 로그 폴더의 _Log_ExchangePacket.txt에 남긴다.
         // 골드·내리기·수량 패킷 형식을 확인하기 위한 임시 기록이며, 확인이 끝나면 false로 둔다.
-        public static bool ExchangePacketLog = true;
+        public static bool ExchangePacketLog = false;
 
         // 교환창 패킷의 이름 문자열 뒤에 칸별 아이템 설명을 붙여 보낸다(툴팁 표시 시도). 창이 깨지면 false.
         public static bool ExchangeTooltipText = true;
@@ -176,6 +176,70 @@ namespace LKCamelot
         public static float[] GOLDRate = new float[2] { 1.0f, 0 };            // 골드 배율
         public static float[] DropRate = new float[2] { 1.0f, 0 };            // 골드 배율
         public static float[] ABALRate = new float[2] { 1.0f, 0 };            // 아발론 배율
+        public static float[] MinerRate = new float[2] { 1.0f, 0 };           // 광부 경험치 배율 (#광부배율, #경험치배율)
+        public static float[] BSRate = new float[2] { 1.0f, 0 };              // 대장장이 경험치 배율 (#대장배율, #경험치배율)
+
+        /// <summary>
+        /// 배율 이벤트를 시작하고 전체 공지를 내보낸다. GM 명령어와 서버 창(배율 탭)이 같이 쓴다.
+        /// </summary>
+        public static void StartRateEvent(float[] setting, float rate, long duration, string eventName)
+        {
+            setting[0] = rate;
+            setting[1] = Server.tickcount.ElapsedMilliseconds + duration;
+            model.World.SendToAll(new model.QueDele("all", new model.UpdateChatBox(0xff, 0x7e, 15461,
+                string.Format("{0} 이벤트(x{1:0.##}배)가 {2}분 적용되었습니다.", eventName, rate, duration / Minute)).Compile()));
+        }
+
+        /// <summary>
+        /// 경험치 배율 이벤트. 광부·대장장이 경험치도 같은 배율·시간으로 함께 맞춘다. 안내는 한 번만 내보낸다.
+        /// </summary>
+        public static void StartXPRateEvent(float rate, long duration)
+        {
+            long expiresAt = Server.tickcount.ElapsedMilliseconds + duration;
+            MinerRate[0] = rate;
+            MinerRate[1] = expiresAt;
+            BSRate[0] = rate;
+            BSRate[1] = expiresAt;
+            StartRateEvent(XPrate, rate, duration, "경험치");
+            XPrate[1] = expiresAt;
+        }
+
+        /// <summary>
+        /// 진행 중인 배율 이벤트를 바로 끝내고 종료 공지를 내보낸다. 진행 중이 아니면 false.
+        /// </summary>
+        public static bool StopRateEvent(float[] setting, string eventName)
+        {
+            if (setting[1] == 0)
+                return false;
+
+            // #경험치배율로 함께 걸린 광부·대장장이 배율은 같이 끝낸다(따로 바꾼 것은 종료 시각이 달라서 그대로 둔다).
+            if (setting == XPrate)
+            {
+                if (MinerRate[1] == XPrate[1]) { MinerRate[0] = 1.0f; MinerRate[1] = 0; }
+                if (BSRate[1] == XPrate[1]) { BSRate[0] = 1.0f; BSRate[1] = 0; }
+            }
+
+            setting[0] = 1.0f;
+            setting[1] = 0;
+            model.World.SendToAll(new model.QueDele("all", new model.UpdateChatBox(0xff, 0x7e, 15461,
+                string.Format("{0} 배율 이벤트가 종료되었습니다.", eventName)).Compile()));
+            return true;
+        }
+
+        /// <summary>
+        /// 광부/대장장이가 얻는 경험치에 배율을 적용한다. 얻는 경험치에만 쓰고, 깎이는 경험치에는 쓰지 않는다.
+        /// 배율이 1 미만이어도 원래 얻던 경험치가 있으면 최소 1은 준다.
+        /// </summary>
+        public static int ScaleSubJobXP(int xp, float rate)
+        {
+            if (xp <= 0 || float.IsNaN(rate) || rate <= 0)
+                return xp;
+
+            double scaled = (double)xp * rate;
+            if (scaled >= int.MaxValue)
+                return int.MaxValue;
+            return Math.Max(1, (int)scaled);
+        }
         public static long QuestTime = 30 * Minute;                         //퀘스트 입장 시간
 
 

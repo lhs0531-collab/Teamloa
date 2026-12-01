@@ -124,9 +124,9 @@ namespace LKCamelot.model
             if (player.HelperLevel != 0)
                 name += "도우미:" + player.HelperLevel + ",";
             if (player.MinerXP != 0)
-                name += "광부:L" + player.MinerLevel + ":" + player.MinerXP + ",";
+                name += "광부:L" + player.MinerLevel + ":" + Player.SubJobPercent(player.MinerLevel, player.MinerXP) + ",";
             if (player.BSXP != 0)
-                name += "대장:L" + player.BSLevel + ":" + player.BSXP + ",";
+                name += "대장:L" + player.BSLevel + ":" + Player.SubJobPercent(player.BSLevel, player.BSXP) + ",";
             if (player.PKCount != 0)
                 name += "PK:" + player.PKCount;
 

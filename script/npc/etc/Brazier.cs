@@ -133,7 +133,7 @@ namespace LKCamelot.script.npc
                 World.NewItems.TryAdd(drop.m_Serial, drop);
                 try
                 {
-                    player.MinerXP = checked(player.MinerXP + (drop as script.item.BaseOre).XP);
+                    player.MinerXP = checked(player.MinerXP + Settings.ScaleSubJobXP((drop as script.item.BaseOre).XP, Settings.MinerRate[0]));
                     drop.Drop(player);
 
                     World.SendToAll(new QueDele(player.m_Channel, player.Map, new CreateItemGround2(drop, drop.m_Serial).Compile()));

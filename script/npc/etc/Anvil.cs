@@ -196,7 +196,7 @@ namespace LKCamelot.script.npc
                     {
                         try
                         {
-                            player.BSXP = checked(player.BSXP + GiveXP);
+                            player.BSXP = checked(player.BSXP + Settings.ScaleSubJobXP(GiveXP, Settings.BSRate[0]));
                             Result.Drop(player);
                             Event_Chat(Enable + " 제작에 성공하였습니다.", true);
                         }

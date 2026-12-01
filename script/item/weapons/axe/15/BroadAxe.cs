@@ -18,7 +18,7 @@ namespace LKCamelot.script.item
 		
 		public override int SellPrice { get { return 7500; } }
 
-		public override Class ClassReq { get { return Class.Knight | Class.Swordsman; } }
+		public override Class ClassReq { get { return Class.Beginner | Class.Knight | Class.Swordsman; } }
 		public override WeaponType WeaponType { get { return WeaponType.Axe; } }
 
 		public BroadAxe() : base (15)

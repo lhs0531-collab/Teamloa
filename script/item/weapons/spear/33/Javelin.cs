@@ -8,7 +8,7 @@ namespace LKCamelot.script.item
         public override string Name { get { return "Javelin"; } }
 
         public override int DamBase { get { return 145; } }
-        public override int ACBase { get { return 45; } }
+        public override int ACBase { get { return 104; } }
         public override int HitBonus { get { return 80; } }
         public override int MPBonus { get { return 99; } }
 

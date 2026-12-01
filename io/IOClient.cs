@@ -275,6 +275,8 @@ namespace LKCamelot.io
             SendPacket(new UpdateChatBox(0xff, 0x7e, 15461, Settings.Version).Compile());
             if (Settings.GOLDRate[0] != 1.0 || Settings.XPrate[0] != 1.0 || Settings.ABALRate[0] != 1.0)
                 SendPacket(new UpdateChatBox(0xf0, 0x7b, 27296, string.Format("골드배율:x{0:f}, 경험치배율:x{1:f},아발론배율:x{2:f}가 적용중입니다.", Settings.GOLDRate[0], Settings.XPrate[0], Settings.ABALRate[0])).Compile());
+            if (Settings.MinerRate[0] != 1.0 || Settings.BSRate[0] != 1.0)
+                SendPacket(new UpdateChatBox(0xf0, 0x7b, 27296, string.Format("광부배율:x{0:f}, 대장장이배율:x{1:f}가 적용중입니다.", Settings.MinerRate[0], Settings.BSRate[0])).Compile());
 
             SendPacket(new UpdateChatBox(0xB6, 0x56, 9, Settings.WelComeMessage).Compile());
             foreach (string str in Settings.WelComeNotice)
@@ -1504,8 +1506,8 @@ namespace LKCamelot.io
                         case '6':
                             string PName = result.Remove(0, 1);
                             string requestedName = PName.Split(',')[0];
-                            // if (requestedName.Contains("GM") || Settings.GMS.Contains(requestedName))// 운영자 케릭터 생성 금지
-                            if (requestedName.Contains("GM"))
+                            if (requestedName.Contains("GM") || Settings.GMS.Contains(requestedName))// 운영자 케릭터 생성 금지
+                            // if (requestedName.Contains("GM"))
                             {
                                 SendPacket(new WrongID().Compile());
                                 return;

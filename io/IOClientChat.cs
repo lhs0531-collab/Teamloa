@@ -73,6 +73,8 @@ namespace LKCamelot.io
             "#얼음",
             "#돈",
             "#경험치배율",
+            "#광부배율",
+            "#대장배율",
             "#골드배율",
             "#드랍배율",
             "#아발론배율",
@@ -98,6 +100,7 @@ namespace LKCamelot.io
             "#은신",
             "#강퇴",
             "#아이템",
+            "#마법",
             "#몹디비갱신",
             "#맵디비갱신",
             "#벤아이피",
@@ -146,6 +149,10 @@ namespace LKCamelot.io
                         GMGold(str2);       break;
                     case "#경험치배율":
                         GMEXPRate(str2);    break;
+                    case "#광부배율":
+                        GMMinerRate(str2);  break;
+                    case "#대장배율":
+                        GMBSRate(str2);     break;
                     case "#드랍배율":
                         GMDropRate(str2);   break;
                     case "#골드배율":
@@ -198,6 +205,8 @@ namespace LKCamelot.io
                         GMKick(str2);           break;
                     case "#아이템":
                         GMCreateItem(str2);     break;
+                    case "#마법":
+                        GMMagic(str2);          break;
                     case "#벤아이피":
                         GMBanIP(str2); break;
                     //알림
@@ -220,6 +229,23 @@ namespace LKCamelot.io
 
         }
 
+        /// <summary>#마법 [마법 클래스 이름]. 명령을 친 GM 본인에게 해당 마법을 12권으로 넣어 준다.</summary>
+        private void GMMagic(string[] str2)
+        {
+            try
+            {
+                string activatorstring = "LKCamelot.script.spells.";
+                var tempspell = Activator.CreateInstance(Type.GetType(activatorstring + str2[1]));
+                (tempspell as script.spells.Spell).Caster = player;
+                (tempspell as script.spells.Spell).Slot = player.GetFreeSpellSlot();
+                (tempspell as script.spells.Spell).SLevel2 = 99;
+                (tempspell as script.spells.Spell).Level = 12;
+                player.m_MagicLearned.Add((tempspell as script.spells.Spell));
+                SendPacket(new CreateSlotMagic2((tempspell as script.spells.Spell)).Compile());
+            }
+            catch { return; }
+        }
+
         private void GMfefreshMap()
         {
             model.Map.FullMapsLoad();
@@ -239,8 +265,8 @@ namespace LKCamelot.io
             UpdateChat("#경험치배율, #골드배율, #배율, #초기화, #얼음");
             UpdateChat("#저장, #접속알림, #피케이알림, #맵정보, #강퇴");
             UpdateChat("#이웃레벨, #이웃, #이웃벤, #뻐꾸기, #몹소환, #은신");
-            UpdateChat("#몹디비갱신, #벤아이피, #길드해체");
-            UpdateChat("#광부 [레벨], #대장장이 [레벨]");
+            UpdateChat("#몹디비갱신, #벤아이피, #길드해체, #마법");
+            UpdateChat("#광부 [레벨], #대장장이 [레벨], #광부배율, #대장배율");
             UpdateChat("#만렙, #턴 [수량], #턴경험치 [횟수]");
         }
 
@@ -498,10 +524,7 @@ namespace LKCamelot.io
 
         private void SetRateEvent(float[] setting, float rate, long duration, string eventName)
         {
-            setting[0] = rate;
-            setting[1] = Server.tickcount.ElapsedMilliseconds + duration;
-            World.SendToAll(new QueDele("all", new UpdateChatBox(0xff, 0x7e, 15461,
-                string.Format("{0} 이벤트(x{1:0.##}배)가 {2}분 적용되었습니다.", eventName, rate, duration / Settings.Minute)).Compile()));
+            Settings.StartRateEvent(setting, rate, duration, eventName);
         }
 
         private void GMEXPRate(string[] str2)
@@ -509,7 +532,25 @@ namespace LKCamelot.io
             float rate;
             long duration;
             if (TryParseRateEvent(str2, "#경험치배율", 1000.0f, out rate, out duration))
-                SetRateEvent(Settings.XPrate, rate, duration, "경험치");
+                Settings.StartXPRateEvent(rate, duration);   // 광부·대장장이 경험치도 함께 맞춘다
+        }
+
+        /// <summary>#광부배율 [배율] [시간]. 광부 경험치 배율만 따로 바꾼다.</summary>
+        private void GMMinerRate(string[] str2)
+        {
+            float rate;
+            long duration;
+            if (TryParseRateEvent(str2, "#광부배율", 1000.0f, out rate, out duration))
+                SetRateEvent(Settings.MinerRate, rate, duration, "광부 경험치");
+        }
+
+        /// <summary>#대장배율 [배율] [시간]. 대장장이 경험치 배율만 따로 바꾼다.</summary>
+        private void GMBSRate(string[] str2)
+        {
+            float rate;
+            long duration;
+            if (TryParseRateEvent(str2, "#대장배율", 1000.0f, out rate, out duration))
+                SetRateEvent(Settings.BSRate, rate, duration, "대장장이 경험치");
         }
 
         private void GMDropRate(string[] str2)
@@ -609,6 +650,10 @@ namespace LKCamelot.io
                 "골드 x{0:0.##}({1}분), 경험치 x{2:0.##}({3}분), 드랍 x{4:0.##}({5}분), 아발론 x{6:0.##}({7}분)",
                 Settings.GOLDRate[0], goldMinutes, Settings.XPrate[0], xpMinutes,
                 Settings.DropRate[0], dropMinutes, Settings.ABALRate[0], abalMinutes)).Compile());
+            SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format(
+                "광부 x{0:0.##}({1}분), 대장장이 x{2:0.##}({3}분)",
+                Settings.MinerRate[0], RemainingEventMinutes(Settings.MinerRate[1], now),
+                Settings.BSRate[0], RemainingEventMinutes(Settings.BSRate[1], now))).Compile());
         }
 
         private static long RemainingEventMinutes(float expiresAt, long now)
@@ -2108,23 +2153,6 @@ namespace LKCamelot.io
                     player.Loc = new Point2D(Convert.ToInt16(str2[2]), Convert.ToInt16(str2[3]));
                     player.Map = str2[1];
                 }
-            }
-            else if (str2[0] == "@마법")
-            {
-                if (!Settings.GMS.Contains(player.Name))
-                    return;
-                try
-                {
-                    string activatorstring = "LKCamelot.script.spells.";
-                    var tempspell = Activator.CreateInstance(Type.GetType(activatorstring + str2[1]));
-                    (tempspell as script.spells.Spell).Caster = player;
-                    (tempspell as script.spells.Spell).Slot = player.GetFreeSpellSlot();
-                    (tempspell as script.spells.Spell).SLevel2 = 99;
-                    (tempspell as script.spells.Spell).Level = 12;
-                    player.m_MagicLearned.Add((tempspell as script.spells.Spell));
-                    SendPacket(new CreateSlotMagic2((tempspell as script.spells.Spell)).Compile());
-                }
-                catch { return; }
             }
             else if (str2[0] == "@아이템")
             {

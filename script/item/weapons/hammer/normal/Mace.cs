@@ -7,11 +7,11 @@ namespace LKCamelot.script.item
 	{
 		public override string Name { get { return "Mace"; } }
 
-		public override int DamBase { get { return 37; } }
+		public override int DamBase { get { return 33; } }
 		public override int ACBase { get { return 0; } }
 
 		public override int StrReq { get { return 170; } }
-		public override int DexReq { get { return 50; } }
+		public override int DexReq { get { return 0; } }
 
 		public override int InitMinHits { get { return 400; } }
 		public override int InitMaxHits { get { return 400; } }
