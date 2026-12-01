@@ -8,6 +8,7 @@ namespace LKCamelot.script.item
         public override string Name { get { return "LaurelCrown"; } }
 
         public override int DamBase { get { return 0; } }
+        public override int LevelReq { get { return 100; } }
         public override int ACBase { get { return 90; } }
 
         public override int StrReq { get { return 325; } }

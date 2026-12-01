@@ -536,6 +536,7 @@ namespace LKCamelot.script
 			typeof(script.item.GrandBigBangBook),
 			typeof(script.item.LionHeart),
 			typeof(script.item.DragonBlade),
+			typeof(script.item.Haemosu),
 			typeof(script.item.Tomahawk),
 			typeof(script.item.GiantHammer),
        };	

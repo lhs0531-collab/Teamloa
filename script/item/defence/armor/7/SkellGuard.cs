@@ -33,7 +33,7 @@ namespace LKCamelot.script.item
             }
         }
 
-		public override Class ClassReq { get { return Class.Knight | Class.Swordsman | Class.Wizard | Class.Shaman; } }
+		public override Class ClassReq { get { return 0; } }
 		public override ArmorType ArmorType { get { return ArmorType.Armor; } }
 
 		public SkellGuard() : base (7)

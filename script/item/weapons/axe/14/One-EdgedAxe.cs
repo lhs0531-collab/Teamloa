@@ -11,8 +11,8 @@ namespace LKCamelot.script.item
 		public override int ACBase { get { return 0; } }
 
 		public override int StrReq { get { return 112; } }
-		public override int DexReq { get { return 34; } }
-		public override int LevelReq { get { return 10; } }
+		public override int DexReq { get { return 0; } }
+		public override int LevelReq { get { return 0; } }
 
 		public override int InitMinHits { get { return 300; } }
 		public override int InitMaxHits { get { return 300; } }
