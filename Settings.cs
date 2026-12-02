@@ -267,7 +267,9 @@ namespace LKCamelot
         public static HashSet<string> GMS = new HashSet<string>()
         {
             "서버관리자",
-            "박물관"
+            "박물관",
+            "신비도우미",
+            "새벽도우미"
         };
 
         public static HashSet<string> VillageName = new HashSet<string>()
