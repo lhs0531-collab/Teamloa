@@ -431,8 +431,7 @@
     <Compile Include="script\monster\demon\NeoWarDummy.cs" />
     <Compile Include="script\monster\demon\Pigmy.cs" />
     <Compile Include="script\monster\demon\PigmyBlue.cs" />
-    <Compile Include="script\monster\demon\PigmyElec.cs" />
-    <Compile Include="script\monster\demon\PigmyFire.cs" />
+    <Compile Include="script\monster\demon\PigmyCaster.cs" />
     <Compile Include="script\monster\demon\PigmyGreen.cs" />
     <Compile Include="script\monster\demon\PigmyKing.cs" />
     <Compile Include="script\monster\demon\PigmyRed.cs" />
