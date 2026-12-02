@@ -8,10 +8,10 @@ namespace LKCamelot.script.spells
         public override LKCamelot.library.MagicType mType { get { return LKCamelot.library.MagicType.Target2; } }
 
         public override int DamBase { get { return 500; } }
-        public override int DamPl { get { return 00; } }
+        public override int DamPl { get { return 30; } }
         public override int ManaCost { get { return -78; } }
         public override int ManaCostPl { get { return 6; } }
-        public override int Range { get { return 1; } }
+        public override int Range { get { return 3; } }
         public override int menCoff { get { return 10; } }
         public override SpellSequence Seq
         {
