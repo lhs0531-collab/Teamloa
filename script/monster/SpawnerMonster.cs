@@ -332,78 +332,28 @@ namespace LKCamelot.script.monster
                 #region Miro
                 MapName = "Miro1";
                 #region 1구역
-                for (int x = 0; x < 10; x++)
-                {
-                    Point2D tempmob = null;
-                    while ((tempmob = Map.SpawnPointFixed(i, MapName, 21, 23, 20)) == null) ;
-                    model.Spawnere.AddMonster(new script.monster.Cyclops(model.Spawnere.temps++, i, tempmob.X, tempmob.Y, MapName));
-                }
-                for (int x = 0; x < 10; x++)
-                {
-                    Point2D tempmob = null;
-                    while ((tempmob = Map.SpawnPointFixed(i, MapName, 21, 23, 20)) == null) ;
-                    model.Spawnere.AddMonster(new script.monster.OneEye(model.Spawnere.temps++, i, tempmob.X, tempmob.Y, MapName));
-                }
+                model.Spawnere.AddMonster("Cyclops", i, MapName, new Point2D(21, 23), 10, 20, true);
+                model.Spawnere.AddMonster("OneEye", i, MapName, new Point2D(21, 23), 10, 20, true);
                 #endregion
 
                 #region 2구역
-                for (int x = 0; x < 10; x++)
-                {
-                    Point2D tempmob = null;
-                    while ((tempmob = Map.SpawnPointFixed(i, MapName, 60, 60, 20)) == null) ;
-                    model.Spawnere.AddMonster(new script.monster.Cyclops(model.Spawnere.temps++, i, tempmob.X, tempmob.Y, MapName));
-                }
-                for (int x = 0; x < 10; x++)
-                {
-                    Point2D tempmob = null;
-                    while ((tempmob = Map.SpawnPointFixed(i, MapName, 60, 60, 20)) == null) ;
-                    model.Spawnere.AddMonster(new script.monster.OneEye(model.Spawnere.temps++, i, tempmob.X, tempmob.Y, MapName));
-                }
+                model.Spawnere.AddMonster("Cyclops", i, MapName, new Point2D(60, 60), 10, 20, true);
+                model.Spawnere.AddMonster("OneEye", i, MapName, new Point2D(60, 60), 10, 20, true);
                 #endregion
 
                 #region 3구역
-                for (int x = 0; x < 10; x++)
-                {
-                    Point2D tempmob = null;
-                    while ((tempmob = Map.SpawnPointFixed(i, MapName, 17, 95, 20)) == null) ;
-                    model.Spawnere.AddMonster(new script.monster.Cyclops(model.Spawnere.temps++, i, tempmob.X, tempmob.Y, MapName));
-                }
-                for (int x = 0; x < 10; x++)
-                {
-                    Point2D tempmob = null;
-                    while ((tempmob = Map.SpawnPointFixed(i, MapName, 17, 95, 20)) == null) ;
-                    model.Spawnere.AddMonster(new script.monster.OneEye(model.Spawnere.temps++, i, tempmob.X, tempmob.Y, MapName));
-                }
+                model.Spawnere.AddMonster("Cyclops", i, MapName, new Point2D(17, 95), 10, 20, true);
+                model.Spawnere.AddMonster("OneEye", i, MapName, new Point2D(17, 95), 10, 20, true);
                 #endregion
 
                 #region 4구역
-                for (int x = 0; x < 10; x++)
-                {
-                    Point2D tempmob = null;
-                    while ((tempmob = Map.SpawnPointFixed(i, MapName, 63, 115, 20)) == null) ;
-                    model.Spawnere.AddMonster(new script.monster.Cyclops(model.Spawnere.temps++, i, tempmob.X, tempmob.Y, MapName));
-                }
-                for (int x = 0; x < 10; x++)
-                {
-                    Point2D tempmob = null;
-                    while ((tempmob = Map.SpawnPointFixed(i, MapName, 63, 115, 20)) == null) ;
-                    model.Spawnere.AddMonster(new script.monster.OneEye(model.Spawnere.temps++, i, tempmob.X, tempmob.Y, MapName));
-                }
+                model.Spawnere.AddMonster("Cyclops", i, MapName, new Point2D(63, 115), 10, 20, true);
+                model.Spawnere.AddMonster("OneEye", i, MapName, new Point2D(63, 115), 10, 20, true);
                 #endregion
 
                 #region 5구역
-                for (int x = 0; x < 10; x++)
-                {
-                    Point2D tempmob = null;
-                    while ((tempmob = Map.SpawnPointFixed(i, MapName, 61, 171, 20)) == null) ;
-                    model.Spawnere.AddMonster(new script.monster.Cyclops(model.Spawnere.temps++, i, tempmob.X, tempmob.Y, MapName));
-                }
-                for (int x = 0; x < 10; x++)
-                {
-                    Point2D tempmob = null;
-                    while ((tempmob = Map.SpawnPointFixed(i, MapName, 61, 171, 20)) == null) ;
-                    model.Spawnere.AddMonster(new script.monster.OneEye(model.Spawnere.temps++, i, tempmob.X, tempmob.Y, MapName));
-                }
+                model.Spawnere.AddMonster("Cyclops", i, MapName, new Point2D(61, 171), 10, 20, true);
+                model.Spawnere.AddMonster("OneEye", i, MapName, new Point2D(61, 171), 10, 20, true);
                 #endregion
                 #endregion
 

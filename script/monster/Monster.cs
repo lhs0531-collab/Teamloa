@@ -58,6 +58,8 @@ namespace LKCamelot.script.monster
 
         public Point2D m_SpawnLoc;
         public List<Point2D> SpawnLoc_List = new List<Point2D>();
+        // 젠 될 때마다 처음 배치한 범위(맵 전체·반경·구역)에서 좌표를 새로 뽑는다. 없으면 기준 좌표 주변에서만 다시 나온다.
+        public Func<Point2D> RespawnPicker = null;
 
 
         private int m_HPCur;
@@ -510,7 +512,18 @@ namespace LKCamelot.script.monster
                     {
                         Point2D temp = null;
                         int count = 0;
-                        while ((temp = Map.SpawnPointFixed(this.m_Channel, this.m_Map, this.SpawnLoc_List[Rand].X, this.SpawnLoc_List[Rand].Y, 5)) == null)
+                        // 매번 리붓한 것처럼 배치를 섞는다. 광석은 제자리에서 다시 나온다.
+                        // 처음 배치된 땅과 걸어서 이어진 곳만 고른다. (갈 수 없는 섬에 몹이 쌓이는 것을 막는다)
+                        if (this.RespawnPicker != null && !(this is script.monster.BaseNode))
+                        {
+                            for (int tries = 0; tries < 200 && temp == null; tries++)
+                            {
+                                temp = this.RespawnPicker();
+                                if (temp != null && !Map.SameRegion(this.m_Channel, this.m_Map, this.SpawnLoc_List[Rand], temp))
+                                    temp = null;
+                            }
+                        }
+                        while (temp == null && (temp = Map.SpawnPointFixed(this.m_Channel, this.m_Map, this.SpawnLoc_List[Rand].X, this.SpawnLoc_List[Rand].Y, 5)) == null)
                         {
                             if (++count > 50)
                             {

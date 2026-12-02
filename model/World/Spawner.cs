@@ -94,14 +94,22 @@ namespace LKCamelot.model
             World.NewMonsters[mob.m_Channel].TryAdd(mob.m_Serial, mob);
         }
 
-        public static void AddMonster(string mob, int channel, string map, List<Point2D> list, bool randomLoc)
+        public static script.monster.Monster AddMonster(string mob, int channel, string map, List<Point2D> list, bool randomLoc)
         {
             script.monster.Monster Mob = (script.monster.Monster)Activator.CreateInstance(Type.GetType("LKCamelot.script.monster." + mob), (model.Serial)temps++, channel, map, list, randomLoc);
 
             if (Mob == null)
-                return;
+                return null;
 
             AddMonster(Mob);
+            return Mob;
+        }
+
+        // 랜덤젠 몬스터가 다시 나올 때 좌표를 뽑을 범위를 기억시킨다.
+        static void SetRespawnPicker(script.monster.Monster mob, bool randomLoc, Func<Point2D> picker)
+        {
+            if (mob != null && randomLoc)
+                mob.RespawnPicker = picker;
         }
 
         /// <summary>
@@ -112,10 +120,10 @@ namespace LKCamelot.model
         /// <param name="map">맵 이름</param>
         /// <param name="loc">위치</param>
         /// <param name="randomLoc">랜덤젠 여부</param>
-        public static void AddMonster(string mob, int channel, string map, Point2D loc, bool randomLoc)
+        public static script.monster.Monster AddMonster(string mob, int channel, string map, Point2D loc, bool randomLoc)
         {
             List<Point2D> list = new List<Point2D>(){ new Point2D(loc.X, loc.Y) };
-            AddMonster(mob, channel, map, list, randomLoc);
+            return AddMonster(mob, channel, map, list, randomLoc);
         }
 
         /// <summary>
@@ -135,7 +143,9 @@ namespace LKCamelot.model
                 Point2D tempmob = null;
                 while ((tempmob = Map.SpawnPointFixed(channel, map, loc.X, loc.Y, (int)range)) == null) ;
 
-                AddMonster(mob, channel, map, tempmob, randomLoc);
+                int baseX = loc.X, baseY = loc.Y;
+                SetRespawnPicker(AddMonster(mob, channel, map, tempmob, randomLoc), randomLoc,
+                    () => Map.SpawnPointFixed(channel, map, baseX, baseY, (int)range));
             }
         }
 
@@ -154,7 +164,8 @@ namespace LKCamelot.model
                 Point2D tempmob = null;
                 while ((tempmob = Map.SpawnPoint(channel, map)) == null) ;
 
-                AddMonster(mob, channel, map, tempmob, randomLoc);
+                SetRespawnPicker(AddMonster(mob, channel, map, tempmob, randomLoc), randomLoc,
+                    () => Map.SpawnPoint(channel, map));
             }
         }
 
@@ -175,7 +186,9 @@ namespace LKCamelot.model
                 Point2D tempmob = null;
                 while ((tempmob = Map.SpawnPointFixed(channel, map, from.X, from.Y, to.X, to.Y)) == null);
 
-                AddMonster(mob, channel, map, tempmob, randomLoc);
+                int fromX = from.X, fromY = from.Y, toX = to.X, toY = to.Y;
+                SetRespawnPicker(AddMonster(mob, channel, map, tempmob, randomLoc), randomLoc,
+                    () => Map.SpawnPointFixed(channel, map, fromX, fromY, toX, toY));
             }
         }
     }
