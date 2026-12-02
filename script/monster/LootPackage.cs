@@ -668,7 +668,9 @@ namespace LKCamelot.script
 			typeof(script.item.LargeAxe),
 			typeof(script.item.BattleArmor),
 			typeof(script.item.TripleBook),
-			typeof(script.item.TwisterBook),			
+			typeof(script.item.TwisterBook),
+			typeof(script.item.WarStaff),
+			typeof(script.item.Javelin),
 		};
 
         public static Type[] iGolemPark = new Type[]{
@@ -820,6 +822,8 @@ namespace LKCamelot.script
 			typeof(script.item.FlyingSwordBook),	
 			typeof(script.item.DragonOfFireBook),
 			typeof(script.item.DeadlyBoomBook),
+			typeof(script.item.WarStaff),
+			typeof(script.item.Javelin),
 		};	
 
         public static Type[] Lv070Park = new Type[]{
