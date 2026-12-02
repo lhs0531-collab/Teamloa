@@ -29,6 +29,62 @@ namespace LKCamelot.model
                 this.Type = Type;
                 tiles = new MyPathNode[sizeX, sizeY];
             }
+
+            // 걸어서 이어진 땅끼리 같은 번호를 갖는다. 벽은 -1. 처음 쓸 때 한 번만 계산한다.
+            int[,] regions;
+            readonly object regionLock = new object();
+
+            public int RegionOf(int x, int y)
+            {
+                if (x < 0 || y < 0 || x >= sizeX || y >= sizeY)
+                    return -1;
+                if (regions == null)
+                    lock (regionLock)
+                        if (regions == null)
+                            regions = BuildRegions();
+                return regions[x, y];
+            }
+
+            int[,] BuildRegions()
+            {
+                int[,] result = new int[sizeX, sizeY];
+                for (int x = 0; x < sizeX; x++)
+                    for (int y = 0; y < sizeY; y++)
+                        result[x, y] = -1;
+
+                int next = 0;
+                Queue<int> queue = new Queue<int>();
+                for (int sx = 0; sx < sizeX; sx++)
+                {
+                    for (int sy = 0; sy < sizeY; sy++)
+                    {
+                        if (result[sx, sy] != -1 || tiles[sx, sy] == null || tiles[sx, sy].IsWall)
+                            continue;
+
+                        result[sx, sy] = next;
+                        queue.Enqueue(sx); queue.Enqueue(sy);
+                        while (queue.Count > 0)
+                        {
+                            int cx = queue.Dequeue(), cy = queue.Dequeue();
+                            for (int dx = -1; dx <= 1; dx++)
+                            {
+                                for (int dy = -1; dy <= 1; dy++)
+                                {
+                                    int nx = cx + dx, ny = cy + dy;
+                                    if (nx < 0 || ny < 0 || nx >= sizeX || ny >= sizeY)
+                                        continue;
+                                    if (result[nx, ny] != -1 || tiles[nx, ny] == null || tiles[nx, ny].IsWall)
+                                        continue;
+                                    result[nx, ny] = next;
+                                    queue.Enqueue(nx); queue.Enqueue(ny);
+                                }
+                            }
+                        }
+                        next++;
+                    }
+                }
+                return result;
+            }
         }
         public class MapAttribute
         {
@@ -560,6 +616,22 @@ namespace LKCamelot.model
         public static Dictionary<string, bool[,]> WeakObjectList = new Dictionary<string, bool[,]>();
         public static Dictionary<string, bool[,]> BoneObjectList = new Dictionary<string, bool[,]>();
 
+
+        /// <summary>
+        /// 두 좌표가 걸어서 이어진 같은 땅인지 확인한다. (강 건너 섬, 막힌 공터는 다른 땅)
+        /// </summary>
+        public static bool SameRegion(int Channel, string map, Point2D a, Point2D b)
+        {
+            if (a == null || b == null)
+                return false;
+            var nmap = model.Map.FullMaps[Channel].Where(xe => xe.Key == map).FirstOrDefault().Value;
+            TiledMap curmap;
+            if (nmap == null || !loadedmaps.TryGetValue(nmap.Filename, out curmap) || curmap == null)
+                return false;
+
+            int region = curmap.RegionOf(a.X, a.Y);
+            return region != -1 && region == curmap.RegionOf(b.X, b.Y);
+        }
 
         public static Point2D SpawnPoint(int Channel, string map)
         {
