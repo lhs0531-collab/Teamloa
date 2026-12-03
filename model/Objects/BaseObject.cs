@@ -93,6 +93,51 @@ namespace LKCamelot.model
         //길드원 정보
         public Dictionary<Serial, int> Member = new Dictionary<Serial, int>();
 
+        // 이 길드가 적대를 건 길드 이름. 길드 키는 생성 직후와 재시작 후의 대소문자가 달라 대소문자 구분 없이 비교한다.
+        public HashSet<string> Hostile = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        // 길드별로 적대를 등록한 시각. Settings.GuildHostileDelay 동안은 해제할 수 없다.
+        public Dictionary<string, DateTime> HostileChanged = new Dictionary<string, DateTime>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>해당 길드에 건 적대를 해제할 수 있을 때까지 남은 시간. 해제할 수 있으면 0 이하.</summary>
+        public TimeSpan HostileWait(string guildName)
+        {
+            DateTime changed;
+            lock (Hostile)
+                if (!HostileChanged.TryGetValue(guildName, out changed))
+                    return TimeSpan.Zero;
+            return changed.AddMilliseconds(Settings.GuildHostileDelay) - DateTime.Now;
+        }
+
+        public bool IsHostileTo(BaseGuild other)
+        {
+            return other != null && other != this && Hostile.Contains(other.Name);
+        }
+
+        /// <summary>서로 적대를 건 상태인지</summary>
+        public static bool IsMutualHostile(BaseGuild a, BaseGuild b)
+        {
+            return a != null && b != null && a.IsHostileTo(b) && b.IsHostileTo(a);
+        }
+
+        /// <summary>접속 중인 길드원 전원에게 안내 메시지를 보낸다.</summary>
+        /// 기본 색은 하늘색(적대 등록·해제 안내), 사망 알림은 빨강(0x00, 0x7C)을 넘긴다.
+        public void Notify(string message, byte color1 = 0xFF, byte color2 = 0x03)
+        {
+            foreach (var member in PlayerHandler.getSingleton().Total.Values.Where(xe => xe != null && xe.Guild == this && xe.loggedIn && xe.client != null).ToList())
+                member.client.SendPacket(new UpdateChatBox(color1, color2, 1, message).Compile());
+        }
+
+        /// <summary>해체된 길드를 모든 길드의 적대 목록에서 지운다.</summary>
+        public static void RemoveHostileReferences(string guildName)
+        {
+            foreach (var guild in World.NewGuilds.Values)
+                lock (guild.Hostile)
+                {
+                    guild.Hostile.Remove(guildName);
+                    guild.HostileChanged.Remove(guildName);
+                }
+        }
+
 
         public BaseGuild()
         {

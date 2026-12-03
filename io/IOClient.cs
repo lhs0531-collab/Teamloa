@@ -1846,6 +1846,14 @@ namespace LKCamelot.io
                 if (PlayerHandler.getSingleton().Total.Where(xe => xe.Value.loggedIn && xe.Value.IP == connection.Socket.RemoteEndPoint.ToString().Split(':')[0]).ToList().Count > 0)
                     return "5" + test + "," + test2;
             }
+            // 같은 아이피에서 동시에 접속할 수 있는 클라이언트 수 제한. 운영자는 세지도 막지도 않는다.
+            if (Settings.MaxClientPerIP > 0 && !Settings.GMS.Contains(test))
+            {
+                string ip = connection.Socket.RemoteEndPoint.ToString().Split(':')[0];
+                int sameIp = PlayerHandler.getSingleton().Total.Values.Count(xe => xe != null && xe.loggedIn && xe.IP == ip && !Settings.GMS.Contains(xe.Name));
+                if (sameIp >= Settings.MaxClientPerIP)
+                    return "5" + test + "," + test2;
+            }
             //  var info = BinaryIO.LoadName(test);
             var infos = handler.GetPlayer(test);
             if (infos == null)
