@@ -107,6 +107,7 @@ namespace LKCamelot.io
 
             "#광부",
             "#대장장이",
+            "#대장",
             "#만렙",
             "#턴",
             "#턴경험치",
@@ -176,6 +177,7 @@ namespace LKCamelot.io
                     case "#광부":
                         GMSubJobLevel(str2, true);  break;
                     case "#대장장이":
+                    case "#대장":
                         GMSubJobLevel(str2, false); break;
                     case "#만렙":
                         GMMaxLevel();       break;
@@ -266,7 +268,7 @@ namespace LKCamelot.io
             UpdateChat("#저장, #접속알림, #피케이알림, #맵정보, #강퇴");
             UpdateChat("#이웃레벨, #이웃, #이웃벤, #뻐꾸기, #몹소환, #은신");
             UpdateChat("#몹디비갱신, #벤아이피, #길드해체, #마법");
-            UpdateChat("#광부 [레벨], #대장장이 [레벨], #광부배율, #대장배율");
+            UpdateChat("#광부 [레벨], #대장 [레벨], #광부배율, #대장배율");
             UpdateChat("#만렙, #턴 [수량], #턴경험치 [횟수]");
         }
 
