@@ -73,7 +73,76 @@ namespace LKCamelot
                     }
                 }
             }
+            SaveGuildHostile(Guilds);
             Console.WriteLine("Guild Save Complete");
+        }
+
+        // 길드 적대 목록. 길드 파일 형식을 건드리지 않도록 별도 파일에 둔다.
+        // 한 줄에 "길드명,상대길드,적대여부(1/0),등록 시각".
+        const string GuildHostileFile = "worldsaveGuildHostile.txt";
+        const string GuildHostileTimeFormat = "yyyy-MM-dd HH:mm:ss";
+
+        static void SaveGuildHostile(List<LKCamelot.model.BaseGuild> Guilds)
+        {
+            try
+            {
+                lock (readPlayerlock)
+                {
+                    using (StreamWriter sw = new StreamWriter(Settings.rootPath + GuildHostileFile))
+                    {
+                        foreach (var guild in Guilds)
+                        {
+                            lock (guild.Hostile)
+                            {
+                                foreach (string target in guild.Hostile.Union(guild.HostileChanged.Keys, StringComparer.OrdinalIgnoreCase).ToList())
+                                {
+                                    bool hostile = guild.Hostile.Contains(target);
+                                    DateTime changed;
+                                    if (!guild.HostileChanged.TryGetValue(target, out changed))
+                                        changed = DateTime.MinValue;
+                                    if (!hostile && changed.AddMilliseconds(Settings.GuildHostileDelay) <= DateTime.Now)
+                                        continue;
+                                    sw.WriteLine(string.Format("{0},{1},{2},{3}", guild.Name, target, hostile ? 1 : 0, changed.ToString(GuildHostileTimeFormat)));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("Guild Hostile Save Err : " + e.Message);
+            }
+        }
+
+        static void LoadGuildHostile(List<LKCamelot.model.BaseGuild> Guilds)
+        {
+            if (!File.Exists(Settings.rootPath + GuildHostileFile))
+                return;
+
+            int lineNo = 0;
+            foreach (string raw in File.ReadAllLines(Settings.rootPath + GuildHostileFile))
+            {
+                lineNo++;
+                if (string.IsNullOrWhiteSpace(raw))
+                    continue;
+                try
+                {
+                    string[] line = raw.Split(',');
+                    var guild = Guilds.FirstOrDefault(xe => string.Equals(xe.Name, line[0], StringComparison.OrdinalIgnoreCase));
+                    string target = line[1].ToUpper();
+                    // 없어진 길드는 버린다.
+                    if (guild == null || !Guilds.Any(xe => xe != guild && string.Equals(xe.Name, target, StringComparison.OrdinalIgnoreCase)))
+                        continue;
+
+                    if (line[2] == "1")
+                        guild.Hostile.Add(target);
+                    DateTime changed = DateTime.ParseExact(line[3], GuildHostileTimeFormat, System.Globalization.CultureInfo.InvariantCulture);
+                    if (changed != DateTime.MinValue)
+                        guild.HostileChanged[target] = changed;
+                }
+                catch (Exception e) { LogLoadError(GuildHostileFile, lineNo, raw, e); }
+            }
         }
 
         public static List<LKCamelot.model.BaseGuild> LoadGuilds()
@@ -103,6 +172,7 @@ namespace LKCamelot
                         }
                     }
                 }
+                LoadGuildHostile(temp);
                 return temp;
             }
         }
@@ -474,6 +544,12 @@ namespace LKCamelot
             try
             {
                 File.Copy(Settings.rootPath + "worldsaveGuild.txt", path + "\\Guild" + Path.DirectorySeparatorChar + "worldsaveGuild-" + DateTime.Now.ToString("HHmmss") + ".txt");
+            }
+            catch { }
+            try
+            {
+                if (File.Exists(Settings.rootPath + GuildHostileFile))
+                    File.Copy(Settings.rootPath + GuildHostileFile, path + "\\Guild" + Path.DirectorySeparatorChar + "worldsaveGuildHostile-" + DateTime.Now.ToString("HHmmss") + ".txt");
             }
             catch { }
         }

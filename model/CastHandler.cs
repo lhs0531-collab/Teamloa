@@ -59,7 +59,11 @@ namespace LKCamelot.model
 
                 
                 target.HPCur -= (take - target.AC);
-                if ( Settings.RestMap.Contains(target.Map) && target.Color != Color.Red)
+                if (Settings.RestMap.Contains(target.Map) && currMap.PKable != Map.PKType.PossiblePK_NoIncrease && target.GuildHostileKill(caster))
+                {
+                    // 쌍방적대: 피케이 수치를 올리지 않고 알림도 하지 않는다.
+                }
+                else if ( Settings.RestMap.Contains(target.Map) && target.Color != Color.Red)
                 {
                     //if (Settings.NotIncreasePKCountMap.Contains(caster.Map))
                     //    return;

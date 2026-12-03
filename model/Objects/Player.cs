@@ -2149,7 +2149,11 @@ namespace LKCamelot.model
                 }
                 HPCur -= take;
 
-                if (Settings.RestMap.Contains(this.Map) && this.PKCount < Settings.PKRedCount)
+                if (Settings.RestMap.Contains(this.Map) && currMap.PKable != model.Map.PKType.PossiblePK_NoIncrease && GuildHostileKill(player))
+                {
+                    // 쌍방적대: 피케이 알림과 신고 등록을 하지 않는다.
+                }
+                else if (Settings.RestMap.Contains(this.Map) && this.PKCount < Settings.PKRedCount)
                 {
                     //if (Settings.NotIncreasePKCountMap.Contains(player.Map.Split(',')[0]))
                     //    return false;
@@ -2281,7 +2285,11 @@ namespace LKCamelot.model
                 if (take < 0)
                     take = 0;
                 this.HPCur -= take;
-                if (Settings.RestMap.Contains(this.Map) && this.PKCount < Settings.PKRedCount)
+                if (Settings.RestMap.Contains(this.Map) && currMap.PKable != model.Map.PKType.PossiblePK_NoIncrease && GuildHostileKill(player))
+                {
+                    // 쌍방적대: 피케이 알림과 신고 등록을 하지 않는다.
+                }
+                else if (Settings.RestMap.Contains(this.Map) && this.PKCount < Settings.PKRedCount)
                 {
                     //if (Settings.NotIncreasePKCountMap.Contains(player.Map.Split(',')[0]))
                     //    return;
@@ -2329,7 +2337,11 @@ namespace LKCamelot.model
                     take += spell.DamBase + (spell.DamPl * spell.Level) + Convert.ToInt32((player.m_HPCur + (player.HP * 0.30)) * 0.5) + player.GetStat("dex");
 
                 this.HPCur -= (take - this.AC);
-                if (Settings.RestMap.Contains(this.Map) && this.PKCount < Settings.PKRedCount)
+                if (Settings.RestMap.Contains(this.Map) && currMap.PKable != model.Map.PKType.PossiblePK_NoIncrease && GuildHostileKill(player))
+                {
+                    // 쌍방적대: 피케이 알림과 신고 등록을 하지 않는다.
+                }
+                else if (Settings.RestMap.Contains(this.Map) && this.PKCount < Settings.PKRedCount)
                 {
                     //if (Settings.NotIncreasePKCountMap.Contains(player.Map.Split(',')[0]))
                     //    return;
@@ -2609,6 +2621,25 @@ namespace LKCamelot.model
                 client.SendPacket(new Attrib(this).Compile());
             }
         }
+        /// <summary>
+        /// 다른 길드원에게 죽었을 때의 적대 처리.
+        /// 쌍방적대면 true를 돌려준다(피케이 알림·신고 대상에서 뺀다).
+        /// 상대만 적대를 건 일방적대면 우리 길드원에게 알리고 false를 돌려준다.
+        /// </summary>
+        public bool GuildHostileKill(Player killer)
+        {
+            var mine = this.Guild;
+            var theirs = killer == null ? null : killer.Guild;
+            if (mine == null || theirs == null || mine == theirs || !theirs.IsHostileTo(mine))
+                return false;
+
+            if (mine.IsHostileTo(theirs))
+                return true;
+
+            mine.Notify(string.Format("길드원이 {0}길드(일방적대) 에게 죽임을 당했습니다.", theirs.Name));
+            return false;
+        }
+
         public int PKCount
         {
             get { return (int)Math.Ceiling((double)this.pkhistoryTime / Settings.PKDelay); }

@@ -118,6 +118,7 @@ namespace LKCamelot
         public static int GuildCreateLevel = 0;         // 길드 창설 레벨
         public static bool GuildCreateAlarm = true;     // 길드 창설 알림
         public static int GuildMemberLimit = 25;        // 길드 인원 제한 설정
+        public static long GuildHostileDelay = 24 * Hour;   // 적대를 등록한 뒤 해제할 수 있을 때까지의 시간(ms)
 
 
         //일반 설정
