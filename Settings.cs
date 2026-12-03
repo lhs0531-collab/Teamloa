@@ -253,6 +253,7 @@ namespace LKCamelot
         public static bool OverlapLogin = true;            // 아이피 중복 접속 여부 ( False : 중복접속 방지, True : 중복접속허용)
 
 #endif
+        public static int MaxClientPerIP = 2;              // 같은 아이피에서 동시에 접속할 수 있는 클라이언트 수 (0 : 제한 없음, 운영자는 예외)
 
 
         //이웃관련 설정
