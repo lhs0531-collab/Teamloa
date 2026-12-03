@@ -270,6 +270,16 @@ namespace LKCamelot.model
                                 continue;
                             }
 
+                            // 아발론의 돌: 10분 떠 있으면 사라졌다가 다른 자리에 다시 나온다.
+                            // 맵에 유저가 없어도 검사한다. (유저가 있을 때만 검사하면, 빈 아발론에 들어간 순간 밀린 돌이 한꺼번에 사라져 30초간 돌이 없다)
+                            if (mob.Value is script.monster.StrAbalStone || mob.Value is script.monster.MenAbalStone ||
+                                mob.Value is script.monster.DexAbalStone || mob.Value is script.monster.VitAbalStone)
+                            {
+                                if (mob.Value.LastSpawn + mob.Value.SpawnTime + mob.Value.AliveTime < Server.tickcount.ElapsedMilliseconds)
+                                    mob.Value.Alive = false;
+                                continue;
+                            }
+
                             var PlayerList = PlayerHandler.getSingleton().add[i].Where(xe => xe.Value.loggedIn && xe.Value.Map == mob.Value.m_Map);
                             if (PlayerList.Count() == 0)
                                 continue;
@@ -277,17 +287,9 @@ namespace LKCamelot.model
                             if (mob.Value.m_Buffs.Where(xe => xe.Value.GetType() == typeof(script.spells.Oblivion)).Any())
                                 continue;
 
-                            // 아발론
+                            // 광석은 움직이거나 공격하지 않는다.
                             if (mob.Value is script.monster.BaseNode)
-                            {
-                                if (mob.Value is script.monster.StrAbalStone || mob.Value is script.monster.MenAbalStone ||
-                                    mob.Value is script.monster.DexAbalStone || mob.Value is script.monster.VitAbalStone)
-                                {
-                                    if (mob.Value.Alive == true && (mob.Value.LastSpawn + mob.Value.SpawnTime + mob.Value.AliveTime < Server.tickcount.ElapsedMilliseconds))
-                                        mob.Value.Alive = false;
-                                }
                                 continue;
-                            }
 
                             // 소환수와 싸우는 중이면 플레이어보다 소환수를 먼저 쫓아가 근접 공격한다.
                             // 소환수가 죽었거나 MaxAggro 밖으로 나가면 놓고 아래의 플레이어 대상 규칙으로 돌아간다.
