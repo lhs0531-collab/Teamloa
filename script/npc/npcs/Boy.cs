@@ -45,6 +45,7 @@ namespace LKCamelot.script.npc
             new script.item.Village0Ticket(1),
             new script.item.Village1Ticket(1),
             new script.item.Village2Ticket(1),
+            new script.item.Village3Ticket(1),
         };
         List<script.item.Item> TotalList = new List<script.item.Item>()
             {

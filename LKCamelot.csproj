@@ -127,6 +127,7 @@
     <Compile Include="script\item\Accessory\Amulet\VitAmulet.cs" />
     <Compile Include="script\item\Accessory\S-Ring.cs" />
     <Compile Include="script\item\misc\Village2Ticket.cs" />
+    <Compile Include="script\item\misc\Village3Ticket.cs" />
     <Compile Include="script\monster\SpawnerMonster.cs" />
     <Compile Include="script\monster\summon\Summon.cs" />
     <Compile Include="script\monster\summon\Summons.cs" />
