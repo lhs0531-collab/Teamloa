@@ -107,6 +107,7 @@ namespace LKCamelot.io
 
             "#광부",
             "#대장장이",
+            "#대장",
             "#만렙",
             "#턴",
             "#턴경험치",
@@ -176,6 +177,7 @@ namespace LKCamelot.io
                     case "#광부":
                         GMSubJobLevel(str2, true);  break;
                     case "#대장장이":
+                    case "#대장":
                         GMSubJobLevel(str2, false); break;
                     case "#만렙":
                         GMMaxLevel();       break;
@@ -266,7 +268,7 @@ namespace LKCamelot.io
             UpdateChat("#저장, #접속알림, #피케이알림, #맵정보, #강퇴");
             UpdateChat("#이웃레벨, #이웃, #이웃벤, #뻐꾸기, #몹소환, #은신");
             UpdateChat("#몹디비갱신, #벤아이피, #길드해체, #마법");
-            UpdateChat("#광부 [레벨], #대장장이 [레벨], #광부배율, #대장배율");
+            UpdateChat("#광부 [레벨], #대장 [레벨], #광부배율, #대장배율");
             UpdateChat("#만렙, #턴 [수량], #턴경험치 [횟수]");
         }
 
@@ -728,6 +730,7 @@ namespace LKCamelot.io
 
             BaseGuild removed;
             World.NewGuilds.TryRemove(entry.Key, out removed);
+            BaseGuild.RemoveHostileReferences(entry.Key);
 
             // 길드맵 표지판이 있으면 함께 제거한다.
             if (guild.Board != null)
@@ -1126,6 +1129,7 @@ namespace LKCamelot.io
                 UpdateChat("@길드생성, @길드삭제, @길드가입, @길드탈퇴, @길드정보");
                 UpdateChat("@길드맵설정, @출두");
                 UpdateChat("@길드직책명, @길드직책변경, @길드양도");
+                UpdateChat("@적대등록, @적대해제, @적대");
             }
 
             #region @핑, @시간
@@ -2037,8 +2041,102 @@ namespace LKCamelot.io
                         BaseGuild guild;
                         script.npc.BaseNPC board;
                         World.NewGuilds.TryRemove(str2[1], out guild);
+                        BaseGuild.RemoveHostileReferences(str2[1]);
                         World.NewNpcs[guild.Board.m_Channel].TryRemove(guild.Board.m_Serial, out board);
                     }
+                }
+            }
+            #endregion
+
+            #region @적대등록 / @적대해제
+            else if (str2[0] == "@적대등록" || str2[0] == "@적대해제")
+            {
+                bool register = str2[0] == "@적대등록";
+
+                if (str2.Count() != 2)
+                    SendPacket(new UpdateChatBox(0x00, 0xff, 1, str2[0] + " [길드명]").Compile());
+                else if (player.Guild == null)
+                    SendPacket(new UpdateChatBox(0x00, 0xff, 1, "가입된 길드가 없습니다").Compile());
+                else if (!player.Guild.Member.Where(xe => xe.Value < 2 && xe.Key == player.m_Serial).Any())
+                    SendPacket(new UpdateChatBox(0x00, 0xff, 1, "권한이 없습니다. (수장, 부수장만 가능)").Compile());
+                else
+                {
+                    BaseGuild mine = player.Guild;
+                    BaseGuild target = World.NewGuilds.Values.FirstOrDefault(xe => string.Equals(xe.Name, str2[1], StringComparison.OrdinalIgnoreCase));
+                    TimeSpan wait = mine.HostileWait(str2[1]);
+
+                    // 등록한 뒤 일정 시간은 해제할 수 없다. 해제 후 재등록은 바로 할 수 있다.
+                    if (!register && wait > TimeSpan.Zero)
+                        SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0} 길드에 대한 적대는 {1}시간 {2}분 뒤에 해제할 수 있습니다.", str2[1].ToUpper(), (int)wait.TotalHours, wait.Minutes)).Compile());
+                    else if (register)
+                    {
+                        if (target == null)
+                            SendPacket(new UpdateChatBox(0x00, 0xff, 1, "해당 길드를 찾을 수 없습니다.").Compile());
+                        else if (target == mine)
+                            SendPacket(new UpdateChatBox(0x00, 0xff, 1, "자신의 길드에는 적대를 걸 수 없습니다.").Compile());
+                        else
+                        {
+                            bool added;
+                            lock (mine.Hostile)
+                            {
+                                added = mine.Hostile.Add(target.Name.ToUpper());
+                                if (added)
+                                    mine.HostileChanged[target.Name.ToUpper()] = DateTime.Now;
+                            }
+
+                            if (!added)
+                                SendPacket(new UpdateChatBox(0x00, 0xff, 1, "이미 적대를 건 길드입니다.").Compile());
+                            else
+                            {
+                                bool mutual = BaseGuild.IsMutualHostile(mine, target);
+                                target.Notify(string.Format("{0} 길드가 적대를 걸었습니다.{1}", mine.Name, mutual ? " (쌍방적대)" : ""));
+                                mine.Notify(string.Format("{0} 길드에 적대를 걸었습니다.{1}", target.Name, mutual ? " (쌍방적대)" : ""));
+                            }
+                        }
+                    }
+                    else
+                    {
+                        bool removed;
+                        lock (mine.Hostile)
+                        {
+                            removed = mine.Hostile.Remove(str2[1]);
+                            mine.HostileChanged.Remove(str2[1]);
+                        }
+
+                        if (!removed)
+                            SendPacket(new UpdateChatBox(0x00, 0xff, 1, "적대를 건 길드가 아닙니다.").Compile());
+                        else
+                        {
+                            if (target != null)
+                                target.Notify(string.Format("{0} 길드가 적대를 해제했습니다.", mine.Name));
+                            mine.Notify(string.Format("{0} 길드의 적대를 해제했습니다.", str2[1].ToUpper()));
+                        }
+                    }
+                }
+            }
+            #endregion
+
+            #region @적대
+            else if (str2[0] == "@적대")
+            {
+                if (player.Guild == null)
+                    SendPacket(new UpdateChatBox(0x00, 0xff, 1, "가입된 길드가 없습니다").Compile());
+                else
+                {
+                    BaseGuild mine = player.Guild;
+                    var others = World.NewGuilds.Values.Where(xe => xe != mine).ToList();
+
+                    // 쌍방적대: 서로 건 길드, 일방적대: 상대만 건 길드, 적대등록: 우리만 건 길드
+                    var mutual = others.Where(xe => mine.IsHostileTo(xe) && xe.IsHostileTo(mine)).Select(xe => xe.Name).ToList();
+                    var received = others.Where(xe => !mine.IsHostileTo(xe) && xe.IsHostileTo(mine)).Select(xe => xe.Name).ToList();
+                    var registered = others.Where(xe => mine.IsHostileTo(xe) && !xe.IsHostileTo(mine)).Select(xe => xe.Name).ToList();
+
+                    SendPacket(new UpdateChatBox(0x20, 0x02, 1, "쌍방적대").Compile());
+                    SendPacket(new UpdateChatBox(0x00, 0xff, 1, mutual.Count == 0 ? "없음" : string.Join(", ", mutual)).Compile());
+                    SendPacket(new UpdateChatBox(0x20, 0x02, 1, "일방적대").Compile());
+                    SendPacket(new UpdateChatBox(0x00, 0xff, 1, received.Count == 0 ? "없음" : string.Join(", ", received)).Compile());
+                    SendPacket(new UpdateChatBox(0x20, 0x02, 1, "적대등록").Compile());
+                    SendPacket(new UpdateChatBox(0x00, 0xff, 1, registered.Count == 0 ? "없음" : string.Join(", ", registered)).Compile());
                 }
             }
             #endregion

@@ -25,7 +25,7 @@ namespace LKCamelot
         public static string DB_Conn = string.Format("Server=127.0.0.1;Database={0};Uid={1};Pwd={2};", DB_TableName, DB_UserName, DB_Password);
 
         public static string ServerName = "The Last Kingdom";
-        public static string Version = "v2026.11.";
+        public static string Version = "v2026.12.2";
         public static string WelComeMessage = "마지막왕국에 오신걸 환영합니다.";
         public static string ServerIPAddress = "0.0.0.0";
         public static int CycleTime = 500;
@@ -118,6 +118,7 @@ namespace LKCamelot
         public static int GuildCreateLevel = 0;         // 길드 창설 레벨
         public static bool GuildCreateAlarm = true;     // 길드 창설 알림
         public static int GuildMemberLimit = 25;        // 길드 인원 제한 설정
+        public static long GuildHostileDelay = 24 * Hour;   // 적대를 등록한 뒤 해제할 수 있을 때까지의 시간(ms)
 
 
         //일반 설정
@@ -252,6 +253,7 @@ namespace LKCamelot
         public static bool OverlapLogin = true;            // 아이피 중복 접속 여부 ( False : 중복접속 방지, True : 중복접속허용)
 
 #endif
+        public static int MaxClientPerIP = 2;              // 같은 아이피에서 동시에 접속할 수 있는 클라이언트 수 (0 : 제한 없음, 운영자는 예외)
 
 
         //이웃관련 설정
