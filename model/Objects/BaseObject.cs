@@ -120,10 +120,11 @@ namespace LKCamelot.model
         }
 
         /// <summary>접속 중인 길드원 전원에게 안내 메시지를 보낸다.</summary>
-        public void Notify(string message)
+        /// 기본 색은 하늘색(적대 등록·해제 안내), 사망 알림은 빨강(0x00, 0x7C)을 넘긴다.
+        public void Notify(string message, byte color1 = 0xFF, byte color2 = 0x03)
         {
             foreach (var member in PlayerHandler.getSingleton().Total.Values.Where(xe => xe != null && xe.Guild == this && xe.loggedIn && xe.client != null).ToList())
-                member.client.SendPacket(new UpdateChatBox(0x94, 0x52, 1, message).Compile());
+                member.client.SendPacket(new UpdateChatBox(color1, color2, 1, message).Compile());
         }
 
         /// <summary>해체된 길드를 모든 길드의 적대 목록에서 지운다.</summary>

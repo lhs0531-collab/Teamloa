@@ -2634,9 +2634,14 @@ namespace LKCamelot.model
                 return false;
 
             if (mine.IsHostileTo(theirs))
+            {
+                // 쌍방적대: 전체 알림·신고는 없지만, 죽은 본인에게는 누구에게 죽었는지 알려 준다.
+                if (this.client != null)
+                    this.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}님에게 죽임을 당했습니다.", killer.Name)).Compile());
                 return true;
+            }
 
-            mine.Notify(string.Format("길드원이 {0}길드(일방적대) 에게 죽임을 당했습니다.", theirs.Name));
+            mine.Notify(string.Format("길드원이 {0}길드(일방적대) 에게 죽임을 당했습니다.", theirs.Name), 0x00, 0x7C);
             return false;
         }
 
