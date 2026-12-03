@@ -36,7 +36,8 @@ namespace LKCamelot.script.npc
         {
             SellList.Clear();
             SellList.AddRange(TotalList.OrderBy(arg => Guid.NewGuid()).Take(13).ToList());
-            SellList.AddRange(ticketList.Where(xe => xe.Name.Split(' ')[0].Contains(Settings.VillageName.ElementAt(m_Channel)) == false).ToList().OrderBy(arg => Guid.NewGuid()).Take(2).ToList());
+            // 자기 마을을 뺀 나머지 마을 티켓. 마을이 4개라 3장을 모두 진열한다. (상점 창은 16칸까지: 일반 12 + 티켓 3 = 15)
+            SellList.AddRange(ticketList.Where(xe => xe.Name.Split(' ')[0].Contains(Settings.VillageName.ElementAt(m_Channel)) == false).ToList().OrderBy(arg => Guid.NewGuid()).Take(3).ToList());
         }
 
         List<script.item.Item> SellList = new List<script.item.Item>();
