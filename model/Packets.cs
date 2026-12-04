@@ -693,6 +693,19 @@ namespace LKCamelot.model
         }
     }
 
+    /// <summary>
+    /// 접속 유지(0x34)에 대한 응답. 클라이언트는 내용을 보지 않고 받은 시각으로 핑을 계산해 표시한다.
+    /// </summary>
+    public sealed class KeepAliveReply : Packet
+    {
+        public KeepAliveReply()
+            : base(0xFD)
+        {
+            m_Stream.Write((byte)0x00);
+            m_Stream.Write((byte)0x00);
+        }
+    }
+
     public sealed class CloseLogin : Packet
     {
         public CloseLogin()

@@ -695,6 +695,9 @@ namespace LKCamelot.io
                     //    player.client.connection.Disconnect();
 
                     keepalive = Server.tickcount.ElapsedMilliseconds;
+                    // 클라이언트는 0x34를 보낸 시각을 적어 두고 화면 왼쪽 아래에 "Send"를 띄운다.
+                    // 0xFD를 받으면 그 사이 걸린 시간(ms)을 같은 자리에 표시한다(핑).
+                    SendPacket(new KeepAliveReply().Compile());
                     break;
                 //Identifiy
                 /*     case 0x37:
