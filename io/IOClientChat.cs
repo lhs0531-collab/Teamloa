@@ -120,6 +120,10 @@ namespace LKCamelot.io
             if (!Settings.GMS.Contains(player.Name))
                 return;
 
+            // 길드 대항전이 진행되는 동안의 운영자 명령어 제한 (대항전장 안에서는 #대항전만, 밖에서도 참가자 대상은 불가)
+            if (guildbattle.GuildBattleRules.BlocksGMCommand(player, str2, str))
+                return;
+
             if (str2[0][0] == '~')
             {
                 var message = str.Remove(0, 1);
@@ -148,6 +152,8 @@ namespace LKCamelot.io
                         GMFreeze();         break;
                     case "#돈":
                         GMGold(str2);       break;
+                    case "#대항전":
+                        guildbattle.GuildBattleManager.HandleGMCommand(player, str2);   break;
                     case "#경험치배율":
                         GMEXPRate(str2);    break;
                     case "#광부배율":
@@ -1031,10 +1037,17 @@ namespace LKCamelot.io
         }            
         public void HandleCommands(string[] str2, string str)
         {
+            // 길드 대항전장에서 막는 명령어 (이동, 출두, 대인공격, 교환 등)
+            if (guildbattle.GuildBattleRules.BlocksCommand(player, str2[0]))
+                return;
+
             if (str2[0] == "@이동")
             {
                 if (str2.Count() > 1)
                 {
+                    // 운영자 전용: 길드 대항전장 입장(관전·점검)
+                    if (str2[1] == "대항전장" && guildbattle.GuildBattleManager.GMEnter(player))
+                        return;
                     HandleGo(str2[1]);
                 }
             }
@@ -1857,6 +1870,12 @@ namespace LKCamelot.io
                     SendPacket(new UpdateChatBox(0x00, 0xff, 1, "@길드양도 [아이디]").Compile());
                     return;
                 }
+                // 길드 대항전을 신청한 뒤부터 끝날 때까지는 수장을 바꿀 수 없다.
+                else if (guildbattle.GuildBattleManager.IsGuildLocked(player.Guild))
+                {
+                    SendPacket(new UpdateChatBox(0x00, 0xff, 1, "길드 대항전을 신청한 뒤부터 끝날 때까지는 양도할 수 없습니다.").Compile());
+                    return;
+                }
 
                 var guild = player.Guild;
                 string targetName = str2[1].ToUpper();
@@ -2045,6 +2064,21 @@ namespace LKCamelot.io
                         World.NewNpcs[guild.Board.m_Channel].TryRemove(guild.Board.m_Serial, out board);
                     }
                 }
+            }
+            #endregion
+
+            #region @대항전
+            else if (str2[0] == "@대항전")
+            {
+                guildbattle.GuildBattleManager.SendStatus(player);
+            }
+            else if (str2[0] == "@대항전포기")
+            {
+                guildbattle.GuildBattleManager.Forfeit(player);
+            }
+            else if (str2[0] == "@길드사냥터")
+            {
+                guildbattle.GuildHuntingGround.Enter(player);
             }
             #endregion
 

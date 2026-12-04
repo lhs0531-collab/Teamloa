@@ -47,10 +47,15 @@ namespace LKCamelot.script.npc
                 base.Alive = value;
             }
         }
+        /// <summary>물약만 파는 로엔인지. (길드 대항전장의 진영 로엔)</summary>
+        protected virtual bool PotionsOnly { get { return false; } }
+
         public override void RefreshItem()
         {
             SellList.Clear();
             SellList.AddRange(TotalList);
+            if (PotionsOnly)
+                return;
             SellList.AddRange(ItemList1.OrderBy(arg => Guid.NewGuid()).Take(1).ToList());
             SellList.AddRange(ItemList2.OrderBy(arg => Guid.NewGuid()).Take(2).ToList());
         }

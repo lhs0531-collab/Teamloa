@@ -91,6 +91,13 @@
     <Compile Include="EnumerableExtensions.cs" />
     <Compile Include="Extractor.cs" />
     <Compile Include="GameData.cs" />
+    <Compile Include="GuildBattle\GuildBattleConfig.cs" />
+    <Compile Include="GuildBattle\GuildBattleManager.cs" />
+    <Compile Include="GuildBattle\GuildBattleMatch.cs" />
+    <Compile Include="GuildBattle\GuildBattleNPC.cs" />
+    <Compile Include="GuildBattle\GuildBattleRules.cs" />
+    <Compile Include="GuildBattle\DragonMode.cs" />
+    <Compile Include="GuildBattle\GuildHuntingGround.cs" />
     <Compile Include="io\IOClient.cs" />
     <Compile Include="io\IOClientChat.cs" />
     <Compile Include="io\IOThread.cs" />

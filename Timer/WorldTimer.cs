@@ -46,6 +46,7 @@ namespace LKCamelot.Timer
                 SafeRun("PlayerTick", PlayerTick);
                 SafeRun("Messages", Messages);
                 SafeRun("Quest", Quest);
+                SafeRun("GuildBattle", guildbattle.GuildBattleManager.Tick);
             }
             finally
             {

@@ -296,6 +296,10 @@ namespace LKCamelot.io
 
             if (Settings.LoginAlarm && !Settings.GMS.Contains(player.Name))
                 World.SendToAll(new QueDele(player.m_Serial, "all", new UpdateChatBox(0x94, 0x52, 1, string.Format("{0}님이 접속하였습니다.", player.Name)).Compile()));
+
+            // 진행 중인 길드 대항전의 참가자가 다시 접속하면 자기 진영으로 돌려보낸다.
+            if (first)
+                guildbattle.GuildBattleRules.OnLogin(player);
         }
 
         /// <summary>
@@ -319,6 +323,9 @@ namespace LKCamelot.io
         /// </param>
         public void HandleGo(string goloc, bool force = false)
         {
+            // 길드 대항전장의 참가자는 이동 명령어로 맵을 벗어날 수 없다. (종료·사망 처리의 강제 이동은 통과)
+            if (!force && guildbattle.GuildBattleRules.IsRestricted(player))
+                return;
             if (!force && (player.PKCount >= Settings.PrisonCount || player.m_Buffs.Where(xe=>xe.Value.BuffEffect.BuffType == script.spells.BuffCase.Freezing).Any()))
                 return;
             // 데몬데스 사용 후 이동 패널티. 사망 처리(force)는 패널티를 풀고 이동시킨다.
@@ -340,6 +347,10 @@ namespace LKCamelot.io
 
                 else if (GotoMap.LimitLevel > this.player.Level)
                     player.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, "레벨이 부족합니다.").Compile());
+
+                // 길드 대항전 대기실은 열려 있을 때만, 같은 IP에서 한 캐릭터만 들어갈 수 있다. (막으면 사유를 직접 안내한다)
+                else if (!guildbattle.GuildBattleManager.CheckGoto(player, gotoMap.Map))
+                    return;
 
                 else
                 {
@@ -852,7 +863,8 @@ namespace LKCamelot.io
                         {
                             return;
                         }
-                        else if ( Settings.NoSpell.ContainsKey(castspell.Name) && Settings.NoSpell[castspell.Name].Contains(player.Map.Split(',')[0]) )
+                        else if ( (Settings.NoSpell.ContainsKey(castspell.Name) && Settings.NoSpell[castspell.Name].Contains(player.Map.Split(',')[0]))
+                            || guildbattle.GuildBattleRules.IsSpellBanned(player, castspell.Name) )       // 길드 대항전장의 금지 마법
                         {
                             if (player.SystemBlock)
                                 player.client.SendPacket(new UpdateChatBox(0xff, 0xff, 1, string.Format("{0} 마법을 실패하였습니다.", castspell.Name)).Compile());
@@ -1079,7 +1091,7 @@ namespace LKCamelot.io
                     if (player.Exchange != null && player.Exchange.Contains(itemu.Value))
                         return;
 
-                    if (itemu.Value != null)
+                    if (itemu.Value != null && !guildbattle.GuildBattleRules.BlocksItemUse(player, itemu.Value))
                         itemu.Value.Use(player);
 
                     break;
@@ -1087,6 +1099,9 @@ namespace LKCamelot.io
 
                 #region 인벤토리 드랍
                 case 0x20: //drop
+                    // 길드 대항전장에서는 아이템을 바닥에 버릴 수 없다.
+                    if (guildbattle.GuildBattleRules.IsRestricted(player))
+                        return;
                     var item = World.NewItems.Where(xe => xe.Value.m_Parent == player && xe.Value.InvSlot == data[1]).FirstOrDefault();
 
                     if (item.Value == null)
@@ -1104,6 +1119,9 @@ namespace LKCamelot.io
 
                 #region 아이템 줍기
                 case 0x1F: //pickup
+                    // 길드 대항전장에서는 증표만 주울 수 있다. (울타리 조약돌은 줍지 못한다)
+                    if (guildbattle.GuildBattleRules.HandlePickup(player))
+                        break;
                     var item1 = World.NewItems.Where(xe => xe.Value.m_Map != null
                         && xe.Value.m_Channel == player.m_Channel
                         && xe.Value.m_Map == player.Map
@@ -1404,6 +1422,12 @@ namespace LKCamelot.io
                     
                     short xx = p.ReadInt16();
                     short yy = p.ReadInt16();
+                    // 길드 대항전장: 부활 대기 중에는 움직일 수 없고, 남의 진영 세이프존에는 들어갈 수 없다.
+                    if (!guildbattle.GuildBattleRules.CanWalk(player, xx, yy))
+                    {
+                        player.client.SendPacket(new MoveSpriteTele(player.m_Serial, player.Face, (short)player.Loc.X, (short)player.Loc.Y).Compile());
+                        return;
+                    }
                     World.SendToRange(new QueDele(player.m_Serial, player.m_Channel, player.Map, new MoveSpriteWalkChar(player.m_Serial, player.Face, (short)xx, (short)yy).Compile()), player);
                     parseFace(xx, yy, player.Face);
 

@@ -438,6 +438,9 @@ namespace LKCamelot.script.monster
                 model.Spawnere.AddMonster("Mercenary", i, MapName, 20, true);
                 model.Spawnere.AddMonster("Saxon", i, MapName, 20, true);
 
+                // 길드 대항전 우승 길드 전용 사냥터 (대항전을 여는 마을에만, 맵이 등록되어 있을 때만 배치한다)
+                guildbattle.GuildHuntingGround.Spawn(i);
+
 
 
 

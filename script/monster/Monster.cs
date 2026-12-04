@@ -453,7 +453,8 @@ namespace LKCamelot.script.monster
                 if (recipient.Promo > 0)
                     amount = (int)(amount * 0.01f);
 
-                double scaled = (double)amount * Settings.XPrate[0];
+                // 길드사냥터에서는 서버 경험치 배율에 사냥터 배율을 한 번 더 곱한다. (서버 2.0배면 2.4배)
+                double scaled = (double)amount * Settings.XPrate[0] * guildbattle.GuildHuntingGround.XPRateFor(recipient);
                 if (double.IsNaN(scaled) || scaled <= 0)
                     return;
 

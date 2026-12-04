@@ -819,7 +819,7 @@ namespace LKCamelot.model
             if (stat == "str")
             {
                 temp += m_Str;
-                temp += b_Str;          // 턴
+                if (!guildbattle.GuildBattleRules.IgnoreTurnStat(this)) temp += b_Str;          // 턴 (길드 대항전장에서는 빼고 계산)
                 if (m_Class == Class.Beginner)
                     temp += 5;
                 else if (m_Class == Class.Knight)
@@ -831,7 +831,7 @@ namespace LKCamelot.model
                 else if (m_Class == Class.Shaman)
                     temp += 15;
 
-                if (bas == false && IsNeighbor)
+                if (bas == false && IsNeighbor && !guildbattle.GuildBattleRules.FullCondition(this))
                     temp = (uint)Math.Round((double)(temp / 2));
 
                 if (bas == false)
@@ -844,7 +844,7 @@ namespace LKCamelot.model
             if (stat == "men")
             {
                 temp += m_Men;
-                temp += b_Men;          // 턴
+                if (!guildbattle.GuildBattleRules.IgnoreTurnStat(this)) temp += b_Men;          // 턴 (길드 대항전장에서는 빼고 계산)
                 if (m_Class == Class.Beginner)
                     temp += 5;
                 else if (m_Class == Class.Knight)
@@ -856,7 +856,7 @@ namespace LKCamelot.model
                 else if (m_Class == Class.Shaman)
                     temp += 25;
 
-                if (bas == false && IsNeighbor)
+                if (bas == false && IsNeighbor && !guildbattle.GuildBattleRules.FullCondition(this))
                     temp = (uint)Math.Round((double)(temp / 2));
 
                 if (bas == false)
@@ -869,7 +869,7 @@ namespace LKCamelot.model
             if (stat == "dex")
             {
                 temp += m_Dex;
-                temp += b_Dex;          // 턴
+                if (!guildbattle.GuildBattleRules.IgnoreTurnStat(this)) temp += b_Dex;          // 턴 (길드 대항전장에서는 빼고 계산)
                 if (m_Class == Class.Beginner)
                     temp += 5;
                 else if (m_Class == Class.Knight)
@@ -881,7 +881,7 @@ namespace LKCamelot.model
                 else if (m_Class == Class.Shaman)
                     temp += 20;
 
-                if (bas == false && IsNeighbor)
+                if (bas == false && IsNeighbor && !guildbattle.GuildBattleRules.FullCondition(this))
                     temp = (uint)Math.Round((double)(temp / 2));
 
                 if (bas == false)
@@ -894,13 +894,13 @@ namespace LKCamelot.model
             if (stat == "vit")
             {
                 temp += m_Vit;
-                temp += b_Vit;          // 턴
+                if (!guildbattle.GuildBattleRules.IgnoreTurnStat(this)) temp += b_Vit;          // 턴 (길드 대항전장에서는 빼고 계산)
                 if (m_Class == Class.Beginner)
                     temp += 5;
                 else
                     temp += 10;
 
-                if (bas == false && IsNeighbor)
+                if (bas == false && IsNeighbor && !guildbattle.GuildBattleRules.FullCondition(this))
                     temp = (uint)Math.Round( (double)(temp / 2));
 
                 if (bas == false)
@@ -1855,6 +1855,10 @@ namespace LKCamelot.model
                     }
                 }
 
+                // 길드 대항전장의 참가자는 죽으면 자기 진영에서 가득 찬 체력으로 부활한다. (드랍·휴게실 이동 없음)
+                if (value <= 0 && guildbattle.GuildBattleRules.HandleDeath(this))
+                    value = HP;
+
                 if (value <= 0)
                 {
 
@@ -2130,6 +2134,8 @@ namespace LKCamelot.model
             //    return false;
             //if ((Settings.PKProtectLevel >= Level && !Settings.NotIncreasePKCountMap.Contains(player.Map)) || player.PK == false)
             //    return false;
+            if (guildbattle.GuildBattleRules.BlocksPvP(player, this))       // 길드 대항전장: 같은 길드, 세이프존, 관전자
+                return false;
             var currMap = model.Map.FullMaps[player.m_Channel].Where(Xe => Xe.Key == player.Map).FirstOrDefault().Value;
             if (currMap.PKable == model.Map.PKType.ImpossiblePK)
                 return false;
@@ -2187,6 +2193,8 @@ namespace LKCamelot.model
             if (caster == null || caster == this || !caster.loggedIn || !caster.PK)
                 return false;
             if (caster.m_Channel != this.m_Channel || caster.Map == null || caster.Map != this.Map)
+                return false;
+            if (guildbattle.GuildBattleRules.BlocksPvP(caster, this))       // 길드 대항전장: 같은 길드, 세이프존, 관전자
                 return false;
 
             model.Map.MapAttribute currMap;
@@ -2260,6 +2268,8 @@ namespace LKCamelot.model
             //    return;
             //if ( (Settings.PKProtectLevel >= Level && !Settings.NotIncreasePKCountMap.Contains(player.Map)) || player.PK == false)
             //    return;
+            if (guildbattle.GuildBattleRules.BlocksPvP(player, this))       // 길드 대항전장: 같은 길드, 세이프존, 관전자
+                return;
             var currMap = model.Map.FullMaps[player.m_Channel].Where(Xe => Xe.Key == player.Map).FirstOrDefault().Value;
             if (currMap.PKable == model.Map.PKType.ImpossiblePK)
                 return;
@@ -2316,6 +2326,8 @@ namespace LKCamelot.model
             //    return;
             //if ((Settings.PKProtectLevel >= Level && !Settings.NotIncreasePKCountMap.Contains(player.Map)) || player.PK == false)
             //    return;
+            if (guildbattle.GuildBattleRules.BlocksPvP(player, this))       // 길드 대항전장: 같은 길드, 세이프존, 관전자
+                return;
             var currMap = model.Map.FullMaps[player.m_Channel].Where(Xe => Xe.Key == player.Map).FirstOrDefault().Value;
             if (currMap.PKable == model.Map.PKType.ImpossiblePK)
                 return;
