@@ -40,6 +40,8 @@ namespace LKCamelot.guildbattle
         /// <summary>드래곤 체력 = 입장 인원 × 이 값. 개전 후 10~15분쯤에 잡히도록 시험하면서 맞춘다.</summary>
         public static int DragonHPPerPlayer = 37500;
         public static int DragonHPMin = 150000;
+        /// <summary>드래곤이 가운데에서 이만큼(칸) 넘게 끌려가면 제자리로 되돌린다. 0이면 되돌리지 않는다.</summary>
+        public static int DragonLeashRange = 40;
 
         // 스톤커즈·프리징·리콜(운영자 지정), 컴백·트레이스(저장 위치로 순간이동), 은신, 소환 마법 4종, 텔레포트
         public static HashSet<string> BannedSpells = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
@@ -166,6 +168,8 @@ namespace LKCamelot.guildbattle
         {
             GuildBattleRules.Tick();
 
+            LeashDragon();
+
             script.monster.GuildBattleDragon dead = null;
             lock (sync)
             {
@@ -191,6 +195,29 @@ namespace LKCamelot.guildbattle
 
             GuildBattleManager.Broadcast("파이어드래곤이 쓰러졌습니다. 증표가 떨어졌습니다. 수장이 먼저 줍는 길드가 우승합니다.");
             GuildBattleManager.Log(string.Format("드래곤 사망. 증표 {0},{1}", item.Loc.X, item.Loc.Y));
+        }
+
+        /// <summary>
+        /// 드래곤을 진영 쪽으로 끌고 가는 것을 막는다. 가운데에서 일정 범위를 벗어나면 제자리로 되돌리고 쫓던 대상을 잊게 한다.
+        /// 체력은 그대로 둔다.
+        /// </summary>
+        void LeashDragon()
+        {
+            script.monster.GuildBattleDragon mob;
+            lock (sync)
+                mob = dragon;
+            if (mob == null || !mob.Alive || DragonLeashRange <= 0 || mob.m_Loc == null)
+                return;
+            if (Math.Max(Math.Abs(mob.m_Loc.X - Center.X), Math.Abs(mob.m_Loc.Y - Center.Y)) <= DragonLeashRange)
+                return;
+
+            mob.m_Loc = new Point2D(Center.X, Center.Y);
+            mob.Target = 0;
+            mob.TargetP = null;
+            mob.TargetS = null;
+            World.SendToAll(new QueDele(mob.m_Channel, mob.m_Map,
+                new MoveSpriteTele(mob.m_Serial, mob.Face, (short)Center.X, (short)Center.Y).Compile()));
+            GuildBattleManager.Log("드래곤 위치 초기화");
         }
 
         /// <summary>줍기 키. 증표 바로 위나 옆 칸에 있는 수장만 주울 수 있다.</summary>
