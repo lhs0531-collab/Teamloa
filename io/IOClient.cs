@@ -1378,7 +1378,8 @@ namespace LKCamelot.io
                     break;
 
                 case 0x48:
-                    if (player.WalkingMode == 0x02 || !Settings.GMS.Contains(player.Name))
+                    // 달리기(E키): 예전에는 운영자만 쓸 수 있었으나 모든 유저에게 연다.
+                    if (player.WalkingMode == 0x02)
                         return;
                     player.WalkingMode = 0x02;
                     World.SendToAll(new QueDele(player.m_Serial, player.m_Channel, player.Map, new SetObjectEffects(player).Compile()));
