@@ -3,7 +3,8 @@
 // ── 1편 ──────────────────────────────────────────────────────────────
 //  .map  "ATZMAP1"(16) "MAP"(16) 폭(i32) 높이(i32) 타일셋명(16) 오브젝트셋명(16) 오브젝트수(i32)
 //        셀[높이][폭] 4바이트: [0..2] 타일그룹 키, [3] 그룹 안 타일 번호
-//        오브젝트[n] 32바이트: x(i32) y(i32) 쓰레기(8) 이름(8) 미사용(8)  ※ (x, y)는 오브젝트 아래쪽 줄의 왼쪽 칸
+//        오브젝트[n] 32바이트: x(i32) y(i32) 미사용(8) 이름(16, 널 종료)  ※ (x, y)는 오브젝트 아래쪽 줄의 왼쪽 칸
+//        (서버 Map2.cs는 이름을 앞 8바이트만 읽는다: "계단올라4-1"과 "계단올라1"을 구분하지 못함)
 //  .til  "ATZTIL1"(8) 그룹수(i32), 그룹마다: 키(4) 종류(i32) 열(i32) 행(i32) 32(i32) 24(i32)
 //        RGB555 픽셀[열*행][24][32], 통행불가 플래그[열*행]
 //  .obj  "ATZOBJ1"(8) 개수(i32), 개수마다: 이름(16) tw th 폭 높이 offX offY(i32 x6)
@@ -226,6 +227,7 @@ namespace LKMapViewer
                     o.W = Bin.I32(d, p + 24); o.H = Bin.I32(d, p + 28);
                     o.OX = Bin.I32(d, p + 32); o.OY = Bin.I32(d, p + 36);
                     px = p + 40;
+                    o.Shadow = true;   // 1편에도 0x001F 그림자를 쓰는 오브젝트가 있다 (Bone 1개, 2편에서는 같은 그림이 그림자)
                     o.Attrs = new byte[o.TW * o.TH];
                     Buffer.BlockCopy(d, px + o.W * o.H * 2, o.Attrs, 0, o.Attrs.Length);
                     p = px + o.W * o.H * 2 + o.Attrs.Length;
@@ -299,11 +301,16 @@ namespace LKMapViewer
 
         public static MapFile Load(string path)
         {
-            byte[] d = File.ReadAllBytes(path);
+            var m = FromBytes(File.ReadAllBytes(path), System.IO.Path.GetFileName(path));
+            m.Path = path;
+            return m;
+        }
+
+        public static MapFile FromBytes(byte[] d, string fileName)
+        {
             string magic = d.Length >= 16 ? Bin.Str(d, 0, 16) : "";
             var m = new MapFile();
-            m.FileName = System.IO.Path.GetFileName(path);
-            m.Path = path;
+            m.FileName = fileName;
             if (magic == "ATZMAP1") m.Load1(d);
             else if (magic == "ATZMAP2") m.Load2(d);
             else throw new InvalidDataException(m.FileName + ": 맵 파일(ATZMAP1/2)이 아닙니다");
@@ -319,8 +326,9 @@ namespace LKMapViewer
             Cells = new uint[W * H];
             Buffer.BlockCopy(d, 76, Cells, 0, Cells.Length * 4);
             int p = 76 + Cells.Length * 4;
+            // 이름은 +16부터 16바이트 (널 뒤는 쓰레기). 서버 Map2.cs는 앞 8바이트만 읽는다.
             for (int i = 0; i < n; i++, p += 32)
-                Objs.Add(new MapObj { X = Bin.I32(d, p), Y = Bin.I32(d, p + 4), Name = Bin.StrTrimmed(d, p + 16, 8) });
+                Objs.Add(new MapObj { X = Bin.I32(d, p), Y = Bin.I32(d, p + 4), Name = Bin.StrTrimmed(d, p + 16, 16) });
         }
 
         void Load2(byte[] d)
@@ -522,6 +530,20 @@ namespace LKMapViewer
                 }
             }
             return c;
+        }
+
+        // root에 있는 타일셋 중 version 형식인 것 (예: 2편 폴더를 보면서 1편 타일셋이 필요할 때)
+        public static List<Theme> LoadThemes(string root, int version)
+        {
+            var list = new List<Theme>();
+            if (FindRoot(root) == null) return list;
+            foreach (var t in Definitions())
+                if (LoadTheme(t, root) && t.Ok && t.Version == version)
+                {
+                    t.Source = System.IO.Path.GetFileName(root.TrimEnd('\\', '/'));
+                    list.Add(t);
+                }
+            return list;
         }
 
         // 파일이 없으면 false. 파일이 있는데 읽지 못하면 Error를 채우고 true (목록에 "(오류)"로 보인다).

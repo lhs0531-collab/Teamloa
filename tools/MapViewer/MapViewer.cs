@@ -7,6 +7,7 @@
 //
 // 명령줄: LKMapViewer.exe [클라이언트폴더]
 //         LKMapViewer.exe --export <클라이언트폴더> <맵파일명> <출력.png> [타일셋 ID]
+//         LKMapViewer.exe --to-v1 <2편폴더> <맵파일명> <1편폴더> <출력.map>     2편 맵을 1편 형식으로 (Convert.cs)
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -26,6 +27,8 @@ namespace LKMapViewer
         {
             if (args.Length >= 4 && args[0] == "--export")
                 return Cli.Export(args);
+            if (args.Length >= 5 && args[0] == "--to-v1")
+                return Cli.ToV1(args);
 
             // 배율 확대로 타일이 흐려지지 않도록 DPI를 직접 처리한다
             try { SetProcessDPIAware(); } catch { }
@@ -66,6 +69,16 @@ namespace LKMapViewer
             {
                 Directory.CreateDirectory(Dir);
                 File.WriteAllText(Path.Combine(Dir, "lastdir.txt"), root);
+            }
+            catch { }
+            AddRecent(root);
+        }
+
+        public static void AddRecent(string root)
+        {
+            try
+            {
+                Directory.CreateDirectory(Dir);
                 var list = Recent().Where(s => !string.Equals(s, root, StringComparison.OrdinalIgnoreCase)).ToList();
                 list.Insert(0, root);
                 File.WriteAllLines(Path.Combine(Dir, "recent.txt"), list.Take(10).ToArray());
@@ -93,6 +106,32 @@ namespace LKMapViewer
                     bmp.Save(a[3], ImageFormat.Png);
                 Console.WriteLine("{0} {1}편 {2}x{3} 타일셋={4} 오브젝트={5} 지붕={6} 없는타일={7} 없는오브젝트={8} 통행불가칸={9} 배율={10:0.###}",
                     m.FileName, m.Version, m.W, m.H, t.Id, m.ObjectCount, m.RoofCount, v.MissingTiles, v.MissingObjs, v.WallCount, scale);
+                return 0;
+            }
+            catch (Exception e)
+            {
+                Console.Error.WriteLine(e.Message);
+                return 1;
+            }
+        }
+
+        public static int ToV1(string[] a)
+        {
+            try
+            {
+                string root = Client.FindRoot(a[1]) ?? a[1];
+                var c = Client.Open(root, new string[0]);
+                var m = MapFile.Load(Path.Combine(c.MapDir, a[2]));
+                string how;
+                Theme src = c.Detect(m, out how);
+                if (m.Version != 2 || src == null) { Console.Error.WriteLine("2편 형식 맵과 2편 타일셋이 필요합니다"); return 1; }
+                var v1 = Client.LoadThemes(Client.FindRoot(a[3]) ?? a[3], 1);
+                Theme dst = V1Converter.PickTarget(m, src, v1);
+                if (dst == null) { Console.Error.WriteLine("1편 타일셋을 찾지 못했습니다: " + a[3]); return 1; }
+                var r = V1Converter.Convert(m, src, dst);
+                File.WriteAllBytes(a[4], r.Data);
+                Console.WriteLine("{0} ({1}) → {2}", m.FileName, src.Id, a[4]);
+                Console.WriteLine(r.Report());
                 return 0;
             }
             catch (Exception e)
@@ -401,6 +440,8 @@ namespace LKMapViewer
         readonly ToolStripStatusLabel hoverInfo = new ToolStripStatusLabel { Spring = true, TextAlign = ContentAlignment.MiddleLeft };
         readonly ToolStripStatusLabel zoomInfo = new ToolStripStatusLabel();
         readonly ToolStripLabel rootLabel = new ToolStripLabel();
+        readonly ToolStripButton v1Btn = new ToolStripButton("1편 형식으로 저장…") { Enabled = false, ToolTipText = "2편 맵을 1편 타일셋을 가리키는 1편 맵 파일로 바꿔 저장합니다" };
+        List<Theme> v1Themes;          // 2편 폴더를 볼 때 변환에 쓰는 1편 타일셋 (한 번 읽어 둔다)
         string[] allMaps = new string[0];
         bool suppressSelect;
 
@@ -434,6 +475,7 @@ namespace LKMapViewer
             oneBtn.Click += delegate { canvas.SetZoom(1f, new Point(canvas.Width / 2, canvas.Height / 2)); };
             var saveBtn = new ToolStripButton("PNG 저장…");
             saveBtn.Click += delegate { SavePng(); };
+            v1Btn.Click += delegate { SaveAsV1(); };
 
             tools.Items.AddRange(new ToolStripItem[]
             {
@@ -441,7 +483,7 @@ namespace LKMapViewer
                 new ToolStripLabel("타일셋"), themeBox, new ToolStripSeparator(),
                 objBtn, roofBtn, wallBtn, gridBtn, boxBtn, new ToolStripSeparator(),
                 new ToolStripLabel("좌표"), gotoBox, gotoBtn, new ToolStripSeparator(),
-                fitBtn, oneBtn, saveBtn, new ToolStripSeparator(), rootLabel
+                fitBtn, oneBtn, saveBtn, v1Btn, new ToolStripSeparator(), rootLabel
             });
 
             var status = new StatusStrip();
@@ -614,6 +656,7 @@ namespace LKMapViewer
             }
 
             roofBtn.Enabled = currentMap.RoofCount > 0;
+            v1Btn.Enabled = currentMap.Version == 2;
             Cursor = Cursors.WaitCursor;
             MapView v;
             try { v = new MapView(currentMap, t, objBtn.Checked, roofBtn.Checked); }
@@ -717,6 +760,79 @@ namespace LKMapViewer
                 }
                 catch (Exception e) { MessageBox.Show(this, "저장 실패: " + e.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error); }
                 finally { Cursor = Cursors.Default; }
+            }
+        }
+
+        // 1편 타일셋: 지금 폴더 → 예전에 연 폴더 → 직접 고른 폴더 순으로 찾는다
+        List<Theme> FindV1Themes()
+        {
+            var list = client.Themes.Where(t => t.Ok && t.Version == 1).ToList();
+            if (list.Count > 0) return list;
+            if (v1Themes != null && v1Themes.Count > 0) return v1Themes;
+            foreach (var root in Config.Recent())
+            {
+                list = Client.LoadThemes(root, 1);
+                if (list.Count > 0) return v1Themes = list;
+            }
+            MessageBox.Show(this, "1편 타일셋이 필요합니다. 마지막왕국1 클라이언트 폴더를 골라 주세요.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            string picked;
+            try { picked = FolderPicker.Show(this, "마지막왕국1 클라이언트 폴더를 고르세요", null); }
+            catch (Exception) { picked = null; }
+            string r = Client.FindRoot(picked);
+            if (r == null) return new List<Theme>();
+            list = Client.LoadThemes(r, 1);
+            if (list.Count > 0) { Config.AddRecent(r); v1Themes = list; }
+            return list;
+        }
+
+        void SaveAsV1()
+        {
+            if (view == null || currentMap == null || currentMap.Version != 2) return;
+            Cursor = Cursors.WaitCursor;
+            var v1 = FindV1Themes();
+            Cursor = Cursors.Default;
+            if (v1.Count == 0)
+            {
+                MessageBox.Show(this, "1편 타일셋을 찾지 못해 바꿀 수 없습니다.", Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            ConvertResult r;
+            Cursor = Cursors.WaitCursor;
+            try
+            {
+                Theme dst = V1Converter.PickTarget(currentMap, view.Theme, v1);
+                r = V1Converter.Convert(currentMap, view.Theme, dst);
+            }
+            catch (Exception e)
+            {
+                Cursor = Cursors.Default;
+                MessageBox.Show(this, "바꾸기 실패: " + e.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            finally { Cursor = Cursors.Default; }
+
+            if (r.TilesNear + r.ObjectsDropped > 0 &&
+                MessageBox.Show(this, "1편 타일셋에 같은 그림이 없는 부분이 있습니다. 그래도 저장할까요?\n\n" + r.Report(), Text,
+                    MessageBoxButtons.OKCancel, MessageBoxIcon.Warning) != DialogResult.OK)
+                return;
+
+            using (var dlg = new SaveFileDialog
+            {
+                Filter = "1편 맵 파일|*.map",
+                Title = "1편 형식으로 저장 (기존 1편 맵을 덮어쓰지 않도록 주의)",
+                FileName = Path.GetFileNameWithoutExtension(currentMap.FileName).ToLowerInvariant() + "_lk2.map",
+                OverwritePrompt = true
+            })
+            {
+                if (dlg.ShowDialog(this) != DialogResult.OK) return;
+                try { File.WriteAllBytes(dlg.FileName, r.Data); }
+                catch (Exception e)
+                {
+                    MessageBox.Show(this, "저장 실패: " + e.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+                MessageBox.Show(this, "저장했습니다: " + dlg.FileName + "\n\n" + r.Report(), Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
