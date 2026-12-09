@@ -10,7 +10,8 @@ namespace LKCamelot.model
 {
     public static class Map
     {
-        public enum MapType { LK, VV, PS, Weak, Bone };
+        // M3burningplate: 포에버 '불타는 대지' 타일셋을 맵 뷰어(tools/MapViewer)로 1편 형식으로 내보낸 것
+        public enum MapType { LK, VV, PS, Weak, Bone, M3burningplate };
         public enum PKType { ImpossiblePK = 0, PossiblePK_NoIncrease = 1, PossiblePK_Increase = 2 }
         public class TiledMap
         {
@@ -605,6 +606,16 @@ namespace LKCamelot.model
             {"prison.map", MapType.PS },
             {"esoccer.map", MapType.LK },
             {"sell.map", MapType.LK },
+
+            // 포에버 불타는 대지 (맵 뷰어 '타일셋 포함 내보내기'로 만든 세트)
+            {"m3burningplate1.map", MapType.M3burningplate },
+            {"m3burningplate2.map", MapType.M3burningplate },
+            {"m3burningplate3.map", MapType.M3burningplate },
+            {"m3burningplate4.map", MapType.M3burningplate },
+            {"m3burningplategate.map", MapType.M3burningplate },
+            {"m3castleburningplate.map", MapType.M3burningplate },
+            {"m3guildcastle.map", MapType.M3burningplate },
+            {"m3guildcastlegreathall.map", MapType.M3burningplate },
         };
 
         public static Dictionary<string, TiledMap> loadedmaps = new Dictionary<string, TiledMap>();             // 맵파일 정보 저장
@@ -803,6 +814,12 @@ namespace LKCamelot.model
                                 else if (Mapsizes1[mapn] == MapType.Bone)
                                 {
                                     if (byteTile[0] == 1 && (byteTile[2] == 0x00 || byteTile[2] == 0x05 || byteTile[2] == 0x06 || byteTile[2] == 0x07 || byteTile[2] == 0x08))
+                                        tempp.IsWall = true;
+                                }
+                                else if (Mapsizes1[mapn] == MapType.M3burningplate)
+                                {
+                                    // 맵 뷰어가 원본(포에버)의 칸별 통행 속성을 셀 바이트[1]에 담았다: 1이면 벽. 오브젝트로 막히는 칸은 없다.
+                                    if (byteTile[1] == 1)
                                         tempp.IsWall = true;
                                 }
 

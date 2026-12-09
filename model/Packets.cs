@@ -599,6 +599,8 @@ namespace LKCamelot.model
                 str = "weaktil.til,weakobj.obj";
             else if (Type == Map.MapType.Bone)
                 str = "bonetil.Til,boneobj.Obj";
+            else if (Type == Map.MapType.M3burningplate)
+                str = "m3burningplatetil.til,m3burningplateobj.obj";   // 클라이언트 최상위 폴더에 있어야 한다
 
             m_Stream.Write((short)Encoding.Default.GetByteCount(str));         // 한글 문자 포함 가변 길이 체크;
             m_Stream.WriteEUCKR(str);
