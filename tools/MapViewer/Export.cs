@@ -11,6 +11,9 @@
 //  그룹 안 이미지: 1편 클라이언트는 그룹당 25장(원래 1편 최대 5×5)까지만 제대로 그린다 (2026-12-10 실제 클라이언트로 확인:
 //    번호 25 이상인 칸이 엉뚱한 그림으로 나왔다). 그래서 2편 그룹 하나를 25장씩 잘라 여러 1편 그룹으로 만들고,
 //    그룹 번호는 1부터 새로 매긴다. 각 그룹은 5열 × 최대 5행이다. 쓰인 조각만 넣는다.
+//  덧그림: 2편·포에버 칸에는 바닥 위에 겹치는 두 번째 타일(용암 가장자리 등)이 있는데 1편에는 그런 층이 없다.
+//    그래서 (바닥, 덧그림) 조합마다 둘을 합친 그림을 만들어 별도 그룹(역시 25장씩)에 넣는다.
+//  오브젝트 그림자: 2편·포에버 0x001F → 1편 0x0421. 원래 0x0421인 픽셀은 그림자가 되지 않게 0x0420으로 바꾼다.
 //  오브젝트 이름: "o번호", 지붕은 "r번호_칸수". 통행불가 플래그는 모두 0 (벽은 타일에 들어 있다). 애니메이션은 첫 프레임만.
 //  지붕: 1편은 모든 오브젝트를 (y, x) 순서로 그려 지붕이 집 벽에 가려진다. 그래서 기준 칸을 겹치는 오브젝트보다 아래로 옮기고
 //        그만큼 offY를 올린 변형을 만든다 (그림 자리는 같음).
@@ -28,6 +31,7 @@ namespace LKMapViewer
         public readonly List<string> Maps = new List<string>();
         public int Groups, WallGroups, Images, Objects, Roofs, MissingTiles, MissingObjs, WallMismatch;
         public long TilBytes, ObjBytes;
+        public int Composites;   // 바닥 + 덧그림을 합친 그림 수
         public Func<int, int, int, int> KeyOf;   // (2편 그룹, 벽, 이미지 번호) → 1편 새 그룹 번호
         public readonly List<string> Warnings = new List<string>();
 
@@ -36,6 +40,7 @@ namespace LKMapViewer
             var sb = new StringBuilder();
             sb.AppendFormat("내보낸 곳: {0}\n\n", Folder);
             sb.AppendFormat("타일 파일 {0} ({1:N0}KB): 그룹 {2} (벽 버전 {3}), 이미지 {4:N0}장\n", TilFile, TilBytes / 1024, Groups, WallGroups, Images);
+            if (Composites > 0) sb.AppendFormat("  바닥+덧그림을 합친 그림 {0:N0}장 포함\n", Composites);
             sb.AppendFormat("오브젝트 파일 {0} ({1:N0}KB): 오브젝트 {2}, 지붕 {3}\n", ObjFile, ObjBytes / 1024, Objects, Roofs);
             sb.AppendFormat("맵 {0}개: {1}\n\n", Maps.Count, string.Join(", ", Maps));
             sb.AppendFormat("다시 읽어 확인: 없는 타일 {0} · 없는 오브젝트 {1} · 2편과 통행불가가 다른 칸 {2}\n", MissingTiles, MissingObjs, WallMismatch);
@@ -49,6 +54,45 @@ namespace LKMapViewer
     {
         const int TW = TileSet.TW, TH = TileSet.TH;
         const int ChunkSize = 25;   // 1편 클라이언트가 그룹당 다루는 이미지 수
+
+        // 칸 하나가 1편에서 쓸 그림. 없는 타일은 빈 칸(0)으로, 없는 덧그림은 없는 것으로
+        struct CellPic
+        {
+            public int Key, Idx, OKey, OIdx;
+            public long Id { get { return ((long)Key << 40) | ((long)Idx << 32) | ((long)OKey << 8) | (uint)OIdx; } }
+        }
+
+        static CellPic Pic(MapFile m, Theme theme, int i)
+        {
+            var p = new CellPic();
+            TileGroup g;
+            m.TileRef(i, out p.Key, out p.Idx);
+            if (m.IsEmpty(p.Key) || theme.Til.Find(p.Key, p.Idx, out g) == null) { p.Key = 0; p.Idx = 0; }
+            if (!m.Overlay(i, out p.OKey, out p.OIdx) || theme.Til.Find(p.OKey, p.OIdx, out g) == null) { p.OKey = 0; p.OIdx = 0; }
+            return p;
+        }
+
+        static ushort[] Composite(Theme theme, CellPic p)
+        {
+            TileGroup g;
+            var px = new ushort[TW * TH];
+            if (p.Key != 0) Array.Copy(theme.Til.Find(p.Key, p.Idx, out g), px, px.Length);
+            ushort[] o = theme.Til.Find(p.OKey, p.OIdx, out g);
+            for (int k = 0; k < px.Length; k++) if (o[k] != 0) px[k] = o[k];
+            return px;
+        }
+
+        // 2편·포에버 그림자(0x001F) → 1편 그림자(0x0421). 원래 0x0421은 거의 같은 0x0420으로 피한다
+        static ushort[] ToV1Shadow(ObjDef o)
+        {
+            var px = (ushort[])o.Px.Clone();
+            for (int k = 0; k < px.Length; k++)
+            {
+                if (px[k] == 0x0421) px[k] = 0x0420;
+                else if (o.Shadow && px[k] == o.ShadowKey) px[k] = 0x0421;
+            }
+            return px;
+        }
 
         // (2편 그룹, 벽 여부, 조각) 묶음 키: 그룹 << 16 | 벽 << 8 | 조각
         static long ChunkKey(int gid, int wall, int chunk) { return ((long)gid << 16) | ((long)wall << 8) | (uint)chunk; }
@@ -85,6 +129,9 @@ namespace LKMapViewer
             var maps = new List<MapFile>();
             // 쓰인 (2편 그룹, 벽 여부, 25장 조각) → 그 조각 안에서 쓰인 가장 큰 이미지 번호
             var chunkMax = new Dictionary<long, int>();
+            var compSeq = new Dictionary<long, int>();   // (바닥, 덧그림) 조합 → 합친 그림 순번
+            var compList = new List<CellPic>();
+            var compWall = new SortedSet<int>();          // (합친 그림 그룹 순번 << 1) | 벽 여부
             var objIds = new SortedSet<int>();
             var roofIds = new SortedSet<int>();
             var roofVariants = new SortedSet<long>();   // (지붕 번호 << 16) | 아래로 옮긴 칸 수
@@ -97,12 +144,17 @@ namespace LKMapViewer
                 maps.Add(m);
                 for (int i = 0; i < m.Cells.Length; i++)
                 {
-                    int key, idx;
-                    m.TileRef(i, out key, out idx);
-                    TileGroup g;
-                    if (!m.IsEmpty(key) && theme.Til.Find(key, idx, out g) == null) key = 0;   // 없는 타일은 빈 칸으로
-                    if (m.IsEmpty(key)) { key = 0; idx = 0; }
-                    long ck = ChunkKey(key, m.Attr(i) != 0 ? 1 : 0, idx / ChunkSize);
+                    var pic = Pic(m, theme, i);
+                    int key = pic.Key, idx = pic.Idx, wall0 = m.Attr(i) != 0 ? 1 : 0;
+                    if (pic.OKey != 0)
+                    {
+                        long pk = pic.Id;
+                        int seq;
+                        if (!compSeq.TryGetValue(pk, out seq)) { seq = compList.Count; compSeq[pk] = seq; compList.Add(pic); }
+                        compWall.Add(((seq / ChunkSize) << 1) | wall0);
+                        continue;
+                    }
+                    long ck = ChunkKey(key, wall0, idx / ChunkSize);
                     int cur;
                     if (!chunkMax.TryGetValue(ck, out cur) || idx % ChunkSize > cur) chunkMax[ck] = idx % ChunkSize;
                 }
@@ -133,10 +185,12 @@ namespace LKMapViewer
                 if (newKey.ContainsKey(baseKey)) continue;
                 newKey[baseKey] = (ck >> 16) == 0 ? 0 : next++;
             }
+            int compBase = next;
+            next += (compList.Count + ChunkSize - 1) / ChunkSize;
             if (next > 0xFFFF) throw new InvalidOperationException("그룹이 너무 많습니다: " + next);
             r.KeyOf = (gid, wall, idx) => newKey[ChunkKey(gid, 0, idx / ChunkSize)];
 
-            tw.Write(chunkMax.Count);
+            tw.Write(chunkMax.Count + compWall.Count);
             var black = new ushort[TW * TH];
             foreach (var kv in chunkMax.OrderBy(k => newKey[k.Key & ~(1L << 8)]).ThenBy(k => (k.Key >> 8) & 1))
             {
@@ -155,6 +209,22 @@ namespace LKMapViewer
                 r.Groups++; if (wall == 1) r.WallGroups++;
                 r.Images += slots;
             }
+            // 바닥 + 덧그림을 합친 그림 그룹
+            foreach (int cw in compWall)
+            {
+                check();
+                int gi = cw >> 1, wall = cw & 1, key = compBase + gi;
+                int n = Math.Min(ChunkSize, compList.Count - gi * ChunkSize);
+                int cols = Math.Min(5, n), rows = (n + cols - 1) / cols, slots = cols * rows;
+                tw.Write((byte)(key & 0xFF)); tw.Write((byte)wall); tw.Write((byte)((key >> 8) & 0xFF)); tw.Write((byte)0);
+                tw.Write(0);
+                tw.Write(cols); tw.Write(rows); tw.Write(TW); tw.Write(TH);
+                for (int t = 0; t < slots; t++) WritePx(tw, t >= n ? black : Composite(theme, compList[gi * ChunkSize + t]));
+                for (int t = 0; t < slots; t++) tw.Write((byte)wall);
+                r.Groups++; if (wall == 1) r.WallGroups++;
+                r.Images += slots;
+            }
+            r.Composites = compList.Count;
             tw.Flush();
             byte[] tilData = tms.ToArray();
 
@@ -172,7 +242,7 @@ namespace LKMapViewer
                 ow.Write(Fixed(pair.Name, 16));
                 // 지붕: 기준 칸을 Shift칸 아래로 옮긴 만큼 그리는 위치를 위로 올린다 (그림 자리는 같고, (y, x) 순서상 집 벽보다 나중에 그려진다)
                 ow.Write(o.TW); ow.Write(o.TH); ow.Write(o.W); ow.Write(o.H); ow.Write(o.OX); ow.Write(o.OY - pair.Shift * TH);
-                WritePx(ow, o.Px);
+                WritePx(ow, ToV1Shadow(o));
                 ow.Write(new byte[o.TW * o.TH]);   // 통행불가는 타일에 들어 있다
             }
             r.Objects = objIds.Count; r.Roofs = roofVariants.Count;
@@ -195,12 +265,12 @@ namespace LKMapViewer
                 w.Write(recs.Count);
                 for (int i = 0; i < m.Cells.Length; i++)
                 {
-                    int key, idx;
-                    m.TileRef(i, out key, out idx);
-                    TileGroup g;
-                    if (m.IsEmpty(key) || theme.Til.Find(key, idx, out g) == null) { key = 0; idx = 0; }
+                    var pic = Pic(m, theme, i);
+                    int idx = pic.Idx;
                     int wall = m.Attr(i) != 0 ? 1 : 0;
-                    int nk = r.KeyOf(key, wall, idx);
+                    int nk;
+                    if (pic.OKey != 0) { int seq = compSeq[pic.Id]; nk = compBase + seq / ChunkSize; idx = seq; }
+                    else nk = r.KeyOf(pic.Key, wall, idx);
                     w.Write((byte)(nk & 0xFF)); w.Write((byte)wall); w.Write((byte)((nk >> 8) & 0xFF)); w.Write((byte)(idx % ChunkSize));
                 }
                 foreach (var x in recs)

@@ -12,13 +12,14 @@
 //
 // ── 2편 ──────────────────────────────────────────────────────────────
 //  .map  "ATZMAP2"(16) 40(i32) 폭(i32) 높이(i32), 이어서 40×40칸 구역마다(행 우선) 머리 20바이트 + 셀[40][40]
-//        셀 12바이트: w0 바닥 타일 ([0..1] 그룹 번호 0 = 빈 칸, [2] 그룹 안 이미지 번호, [3] 용도 모름)
-//                     w1 오브젝트 (상위 16비트 오브젝트 번호, 0 = 없음)
+//        셀 12바이트: w0 바닥 타일 ([0..1] 그룹 번호 0 = 빈 칸, [2] 그룹 안 이미지 번호, [3] 덧그림 그룹 번호 하위 8비트)
+//                     w1 [0] 덧그림 그룹 번호 상위 8비트, [1] 덧그림 이미지 번호, [2..3] 오브젝트 번호 (0 = 없음)
+//                     덧그림 = 바닥 위에 투명(0)을 빼고 겹쳐 그리는 두 번째 타일 (용암 가장자리 등, 주로 종류 2 그룹)
 //                     w2 [1..2] 지붕 오브젝트 번호(*rof.obj), [3] 통행 속성 (0 = 통과, 그 밖 = 막힘)
 //  .til  "ATZTIL2"(8) 그룹수(i32) 예약(4096), 그룹마다: 번호(u16) 0(u16) 종류(u8) 열 행 변형수 32 24(i32 x5)
 //        플래그 영역(84) 쓰레기(4) RGB555 픽셀[열*행*변형수][24][32]
 //  .obj  "ATZOBJ2"(8) 개수(i32), 개수마다: 번호 tw th 폭 높이 offX offY(i32 x7) 플래그 영역(276) 쓰레기(4)
-//        RGB555 픽셀[높이][폭] (0 = 투명, 0x001F = 반투명 그림자)
+//        RGB555 픽셀[높이][폭] (0 = 투명, 0x0421 = 반투명 그림자 / 2편·포에버는 0x001F)
 //  맵에는 어느 타일셋을 쓰는지 들어 있지 않다. 파일 이름 규칙과 내용 일치 정도로 짝을 정한다.
 using System;
 using System.Collections.Generic;
@@ -196,7 +197,8 @@ namespace LKMapViewer
         public int TW, TH, W, H, OX, OY;
         public ushort[] Px;
         public byte[] Attrs;
-        public bool Shadow;        // 0x001F 픽셀을 그림자로 그린다 (2편)
+        public bool Shadow;        // ShadowKey 픽셀을 그림자로 그린다
+        public ushort ShadowKey = 0x001F;   // 2편·포에버 0x001F, 1편 0x0421 (같은 그림을 비교해 확인. 1편 클라이언트는 0x001F를 파란색 그대로 그린다)
     }
 
     class ObjSet
@@ -231,7 +233,7 @@ namespace LKMapViewer
                     o.W = Bin.I32(d, p + 24); o.H = Bin.I32(d, p + 28);
                     o.OX = Bin.I32(d, p + 32); o.OY = Bin.I32(d, p + 36);
                     px = p + 40;
-                    o.Shadow = true;   // 1편에도 0x001F 그림자를 쓰는 오브젝트가 있다 (Bone 1개, 2편에서는 같은 그림이 그림자)
+                    o.Shadow = true; o.ShadowKey = 0x0421;   // 2편 석상3·기둥의 0x001F 자리가 1편에서는 모두 0x0421
                     o.Attrs = new byte[o.TW * o.TH];
                     Buffer.BlockCopy(d, px + o.W * o.H * 2, o.Attrs, 0, o.Attrs.Length);
                     p = px + o.W * o.H * 2 + o.Attrs.Length;
@@ -395,7 +397,7 @@ namespace LKMapViewer
                 }
         }
 
-        // 2편 w0: [0..1] 그룹 번호 (0 = 빈 칸), [2] 그룹 안 이미지 번호, [3] 용도 모름 (warri·m2miner 등에서 쓰임)
+        // 2편 w0: [0..1] 그룹 번호 (0 = 빈 칸), [2] 그룹 안 이미지 번호, [3] 덧그림 그룹 번호 하위 8비트
         public void TileRef(int i, out int key, out int idx)
         {
             uint c = Cells[i];
@@ -404,6 +406,16 @@ namespace LKMapViewer
         }
 
         public bool IsEmpty(int key) { return Version == 2 && key == 0; }
+
+        // 2편 덧그림 타일 (없으면 false). 그룹 = w0[3] | w1[0] << 8, 번호 = w1[1]
+        public bool Overlay(int i, out int key, out int idx)
+        {
+            key = 0; idx = 0;
+            if (Version != 2) return false;
+            key = (int)(Cells[i] >> 24) | (int)((ObjWord[i] & 0xFF) << 8);
+            idx = (int)((ObjWord[i] >> 8) & 0xFF);
+            return key != 0;
+        }
 
         // 2편: 칸의 통행 속성 (0 = 통과)
         public int Attr(int i) { return Version == 2 ? (int)(AttrWord[i] >> 24) : 0; }
