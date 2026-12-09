@@ -8,6 +8,7 @@
 // 명령줄: LKMapViewer.exe [클라이언트폴더]
 //         LKMapViewer.exe --export <클라이언트폴더> <맵파일명> <출력.png> [타일셋 ID]
 //         LKMapViewer.exe --to-v1 <2편폴더> <맵파일명> <1편폴더> <출력.map>     2편 맵을 1편 형식으로 (Convert.cs)
+//         LKMapViewer.exe --export-set <2편폴더> <맵파일명> <출력폴더>          타일셋 + 맵 세트를 1편 형식으로 (Export.cs)
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -29,6 +30,8 @@ namespace LKMapViewer
                 return Cli.Export(args);
             if (args.Length >= 5 && args[0] == "--to-v1")
                 return Cli.ToV1(args);
+            if (args.Length >= 4 && args[0] == "--export-set")
+                return Cli.ExportSet(args);
 
             // 배율 확대로 타일이 흐려지지 않도록 DPI를 직접 처리한다
             try { SetProcessDPIAware(); } catch { }
@@ -115,6 +118,28 @@ namespace LKMapViewer
             }
         }
 
+        public static int ExportSet(string[] a)
+        {
+            try
+            {
+                string root = Client.FindRoot(a[1]) ?? a[1];
+                var c = Client.Open(root, new string[0]);
+                var m = MapFile.Load(Path.Combine(c.MapDir, a[2]));
+                string how;
+                Theme t = c.Detect(m, out how);
+                if (m.Version != 2 || t == null) { Console.Error.WriteLine("2편 형식 맵과 2편 타일셋이 필요합니다"); return 1; }
+                var maps = SetExporter.MapsOf(c, t, null);
+                var r = SetExporter.Run(c, t, maps, a[3], null);
+                Console.WriteLine(r.Report());
+                return 0;
+            }
+            catch (Exception e)
+            {
+                Console.Error.WriteLine(e.Message);
+                return 1;
+            }
+        }
+
         public static int ToV1(string[] a)
         {
             try
@@ -126,8 +151,10 @@ namespace LKMapViewer
                 Theme src = c.Detect(m, out how);
                 if (m.Version != 2 || src == null) { Console.Error.WriteLine("2편 형식 맵과 2편 타일셋이 필요합니다"); return 1; }
                 var v1 = Client.LoadThemes(Client.FindRoot(a[3]) ?? a[3], 1);
-                Theme dst = V1Converter.PickTarget(m, src, v1);
-                if (dst == null) { Console.Error.WriteLine("1편 타일셋을 찾지 못했습니다: " + a[3]); return 1; }
+                double coverage;
+                Theme dst = V1Converter.PickTarget(m, src, v1, out coverage);
+                string why = V1Converter.WhyNot(m, src, dst, coverage);
+                if (why != null) { Console.Error.WriteLine(why); return 1; }
                 var r = V1Converter.Convert(m, src, dst);
                 File.WriteAllBytes(a[4], r.Data);
                 Console.WriteLine("{0} ({1}) → {2}", m.FileName, src.Id, a[4]);
@@ -419,6 +446,41 @@ namespace LKMapViewer
         }
     }
 
+    // 오래 걸리는 작업을 작업 스레드에서 돌리고, 그동안 취소 버튼이 있는 작은 창을 띄운다. 취소했으면 true.
+    static class Progress
+    {
+        public static bool Run(IWin32Window owner, string message, Action<Func<bool>> work)
+        {
+            bool cancel = false;
+            using (var f = new Form
+            {
+                Text = "마지막왕국 맵 뷰어", FormBorderStyle = FormBorderStyle.FixedDialog, StartPosition = FormStartPosition.CenterParent,
+                ControlBox = false, ShowInTaskbar = false, Font = new Font("맑은 고딕", 9f), AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                Padding = new Padding(16)
+            })
+            {
+                var panel = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, Dock = DockStyle.Fill };
+                var label = new Label { Text = message, AutoSize = true, Margin = new Padding(0, 0, 0, 10) };
+                var bar = new ProgressBar { Style = ProgressBarStyle.Marquee, Width = 320, Height = 16, Margin = new Padding(0, 0, 0, 10) };
+                var btn = new Button { Text = "취소", AutoSize = true, Anchor = AnchorStyles.Right };
+                btn.Click += delegate { cancel = true; btn.Enabled = false; label.Text = "취소하는 중…"; };
+                panel.Controls.AddRange(new Control[] { label, bar, btn });
+                f.Controls.Add(panel);
+                f.Shown += delegate
+                {
+                    var t = new System.Threading.Thread(() =>
+                    {
+                        work(() => cancel);
+                        try { f.BeginInvoke((Action)f.Close); } catch (InvalidOperationException) { }
+                    }) { IsBackground = true };
+                    t.Start();
+                };
+                f.ShowDialog(owner);
+            }
+            return cancel;
+        }
+    }
+
     class MainForm : Form
     {
         Client client;
@@ -440,6 +502,7 @@ namespace LKMapViewer
         readonly ToolStripStatusLabel hoverInfo = new ToolStripStatusLabel { Spring = true, TextAlign = ContentAlignment.MiddleLeft };
         readonly ToolStripStatusLabel zoomInfo = new ToolStripStatusLabel();
         readonly ToolStripLabel rootLabel = new ToolStripLabel();
+        readonly ToolStripButton setBtn = new ToolStripButton("타일셋 포함 내보내기…") { Enabled = false, ToolTipText = "이 맵의 타일셋과 그 타일셋을 쓰는 모든 맵을 1편 형식 한 세트(클라이언트·서버 폴더 구조)로 내보냅니다" };
         readonly ToolStripButton v1Btn = new ToolStripButton("1편 형식으로 저장…") { Enabled = false, ToolTipText = "2편 맵을 1편 타일셋을 가리키는 1편 맵 파일로 바꿔 저장합니다" };
         List<Theme> v1Themes;          // 2편 폴더를 볼 때 변환에 쓰는 1편 타일셋 (한 번 읽어 둔다)
         string[] allMaps = new string[0];
@@ -476,6 +539,7 @@ namespace LKMapViewer
             var saveBtn = new ToolStripButton("PNG 저장…");
             saveBtn.Click += delegate { SavePng(); };
             v1Btn.Click += delegate { SaveAsV1(); };
+            setBtn.Click += delegate { ExportSet(); };
 
             tools.Items.AddRange(new ToolStripItem[]
             {
@@ -483,7 +547,7 @@ namespace LKMapViewer
                 new ToolStripLabel("타일셋"), themeBox, new ToolStripSeparator(),
                 objBtn, roofBtn, wallBtn, gridBtn, boxBtn, new ToolStripSeparator(),
                 new ToolStripLabel("좌표"), gotoBox, gotoBtn, new ToolStripSeparator(),
-                fitBtn, oneBtn, saveBtn, v1Btn, new ToolStripSeparator(), rootLabel
+                fitBtn, oneBtn, saveBtn, v1Btn, setBtn, new ToolStripSeparator(), rootLabel
             });
 
             var status = new StatusStrip();
@@ -657,6 +721,7 @@ namespace LKMapViewer
 
             roofBtn.Enabled = currentMap.RoofCount > 0;
             v1Btn.Enabled = currentMap.Version == 2;
+            setBtn.Enabled = currentMap.Version == 2;
             Cursor = Cursors.WaitCursor;
             MapView v;
             try { v = new MapView(currentMap, t, objBtn.Checked, roofBtn.Checked); }
@@ -797,20 +862,34 @@ namespace LKMapViewer
                 return;
             }
 
-            ConvertResult r;
+            // 1편에 없는 타일셋이면 시작하지 않는다 (예전에는 비슷한 그림을 끝없이 찾느라 멈춘 것처럼 보였다)
+            double coverage;
+            Theme dst;
             Cursor = Cursors.WaitCursor;
-            try
+            try { dst = V1Converter.PickTarget(currentMap, view.Theme, v1, out coverage); }
+            finally { Cursor = Cursors.Default; }
+            string why = V1Converter.WhyNot(currentMap, view.Theme, dst, coverage);
+            if (why != null)
             {
-                Theme dst = V1Converter.PickTarget(currentMap, view.Theme, v1);
-                r = V1Converter.Convert(currentMap, view.Theme, dst);
-            }
-            catch (Exception e)
-            {
-                Cursor = Cursors.Default;
-                MessageBox.Show(this, "바꾸기 실패: " + e.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, why, Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            finally { Cursor = Cursors.Default; }
+
+            ConvertResult r = null;
+            Exception error = null;
+            var map = currentMap; var src = view.Theme;
+            bool cancelled = Progress.Run(this, "1편 형식으로 바꾸는 중… (" + map.FileName + ")", isCancelled =>
+            {
+                try { r = V1Converter.Convert(map, src, dst, isCancelled); }
+                catch (OperationCanceledException) { }
+                catch (Exception e) { error = e; }
+            });
+            if (cancelled || (r == null && error == null)) return;
+            if (error != null)
+            {
+                MessageBox.Show(this, "바꾸기 실패: " + error.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             if (r.TilesNear + r.ObjectsDropped > 0 &&
                 MessageBox.Show(this, "1편 타일셋에 같은 그림이 없는 부분이 있습니다. 그래도 저장할까요?\n\n" + r.Report(), Text,
@@ -834,6 +913,48 @@ namespace LKMapViewer
                 }
                 MessageBox.Show(this, "저장했습니다: " + dlg.FileName + "\n\n" + r.Report(), Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+        }
+
+        string lastExportDir;
+
+        void ExportSet()
+        {
+            if (view == null || currentMap == null || currentMap.Version != 2) return;
+            Theme theme = view.Theme;
+            string outDir;
+            try { outDir = FolderPicker.Show(this, "세트를 내보낼 폴더를 고르세요 (그 안에 '" + theme.Id + "_1편' 폴더가 생깁니다)", lastExportDir); }
+            catch (Exception)
+            {
+                using (var dlg = new FolderBrowserDialog { Description = "세트를 내보낼 폴더를 고르세요" })
+                    outDir = dlg.ShowDialog(this) == DialogResult.OK ? dlg.SelectedPath : null;
+            }
+            if (outDir == null) return;
+            lastExportDir = outDir;
+            string target = Path.Combine(outDir, theme.Id + "_1편");
+            if (Directory.Exists(target) && MessageBox.Show(this, target + "\n폴더가 이미 있습니다. 같은 이름의 파일을 덮어쓸까요?", Text,
+                    MessageBoxButtons.OKCancel, MessageBoxIcon.Warning) != DialogResult.OK)
+                return;
+
+            ExportResult r = null;
+            Exception error = null;
+            var c = client;
+            bool cancelled = Progress.Run(this, "'" + theme.Id + "' 타일셋과 맵을 1편 형식으로 내보내는 중…", isCancelled =>
+            {
+                try
+                {
+                    var maps = SetExporter.MapsOf(c, theme, isCancelled);
+                    r = SetExporter.Run(c, theme, maps, outDir, isCancelled);
+                }
+                catch (OperationCanceledException) { }
+                catch (Exception e) { error = e; }
+            });
+            if (cancelled || (r == null && error == null)) return;
+            if (error != null)
+            {
+                MessageBox.Show(this, "내보내기 실패: " + error.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            MessageBox.Show(this, r.Report(), Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)

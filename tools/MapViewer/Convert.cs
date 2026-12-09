@@ -109,20 +109,44 @@ namespace LKMapViewer
             return d;
         }
 
+        // 변환을 시작해도 되는 최소 비율: 맵이 쓰는 타일 그림 중 1편 타일셋에서 똑같은 그림을 찾은 비율.
+        // 이보다 낮으면 1편에 없는 타일셋(포에버 m3soul 등)이라 결과가 쓸모없고, 비슷한 그림 찾기에 아주 오래 걸린다.
+        public const double MinTileCoverage = 0.90;
+
         // 1편 타일셋 후보 중 이 맵의 타일 그림을 가장 많이 가진 것 (같은 Id가 있으면 그것을 먼저 본다)
         public static Theme PickTarget(MapFile m, Theme src, IEnumerable<Theme> v1Themes)
         {
+            double coverage;
+            return PickTarget(m, src, v1Themes, out coverage);
+        }
+
+        public static Theme PickTarget(MapFile m, Theme src, IEnumerable<Theme> v1Themes, out double coverage)
+        {
             var list = v1Themes.Where(t => t.Ok && t.Version == 1).ToList();
             Theme best = null; double bestScore = -1;
+            coverage = 0;
             var used = UsedImages(m, src);
             foreach (var t in list)
             {
                 var hashes = new HashSet<ulong>(t.Til.Groups.Values.SelectMany(g => g.Tiles).Select(Hash));
                 double s = used.Count == 0 ? 0 : used.Count(px => hashes.Contains(Hash(px))) / (double)used.Count;
-                if (t.Id == src.Id) s += 0.001;   // 같으면 이름이 같은 쪽
-                if (s > bestScore) { bestScore = s; best = t; }
+                double score = s + (t.Id == src.Id ? 0.001 : 0);   // 같으면 이름이 같은 쪽
+                if (score > bestScore) { bestScore = score; best = t; coverage = s; }
             }
+            if (best == null) coverage = 0;
             return best;
+        }
+
+        // 변환할 수 없는 이유 (없으면 null)
+        public static string WhyNot(MapFile m, Theme src, Theme dst, double coverage)
+        {
+            if (m.Version != 2) return "2편 형식 맵만 바꿀 수 있습니다.";
+            if (dst == null) return "1편 타일셋을 찾지 못했습니다.";
+            if (coverage < MinTileCoverage)
+                return string.Format("이 맵은 '{0}' 타일셋을 쓰는데, 1편 타일셋에서 같은 그림을 찾은 비율이 {1:0}%뿐입니다 (가장 가까운 1편 타일셋: {2}).\n" +
+                    "1편에 없는 그림이라 이 기능으로는 바꿀 수 없습니다. 대신 '타일셋 포함 내보내기'로 타일셋과 맵을 한 세트로 내보내 클라이언트에 배포하세요.",
+                    src.Id, coverage * 100, dst.Id);
+            return null;
         }
 
         static List<ushort[]> UsedImages(MapFile m, Theme src)
@@ -143,6 +167,13 @@ namespace LKMapViewer
 
         public static ConvertResult Convert(MapFile m, Theme src, Theme dst)
         {
+            return Convert(m, src, dst, null);
+        }
+
+        // cancel이 true를 돌려주면 OperationCanceledException으로 멈춘다 (화면의 취소 버튼)
+        public static ConvertResult Convert(MapFile m, Theme src, Theme dst, Func<bool> cancel)
+        {
+            Action check = () => { if (cancel != null && cancel()) throw new OperationCanceledException(); };
             if (m.Version != 2) throw new InvalidOperationException("2편 형식 맵만 바꿀 수 있습니다");
             if (dst == null || dst.Version != 1) throw new InvalidOperationException("1편 타일셋이 필요합니다");
 
@@ -175,6 +206,7 @@ namespace LKMapViewer
             TileGroup sg;
             for (int i = 0; i < cells.Length; i++)
             {
+                if ((i & 1023) == 0) check();
                 int key, idx;
                 m.TileRef(i, out key, out idx);
                 bool wantWall = m.Attr(i) != 0;
@@ -210,7 +242,7 @@ namespace LKMapViewer
             }
 
             // ── 오브젝트 ──
-            var matcher = new ObjMatcher(dst.Obj);
+            var matcher = new ObjMatcher(dst.Obj) { Cancel = check };
             var plans = new Dictionary<int, ObjMatcher.Plan>();
             var placed = new List<Placed>();
 
@@ -347,6 +379,7 @@ namespace LKMapViewer
 
         readonly ObjSet set;
         double lastCoverage;
+        public Action Cancel;   // 조합 찾기는 오래 걸릴 수 있어 중간중간 취소를 확인한다
         readonly Dictionary<ulong, List<ObjDef>> byHash = new Dictionary<ulong, List<ObjDef>>();
         readonly Dictionary<ObjDef, int[]> opaque = new Dictionary<ObjDef, int[]>();
 
@@ -472,6 +505,7 @@ namespace LKMapViewer
             var plan = new Plan { Kind = Combined };
             for (int round = 0; round < MaxPieces && coveredN < total * Coverage; round++)
             {
+                if (Cancel != null) Cancel();
                 ObjDef bt = null; int bdx = 0, bdy = 0, bgain = 0;
                 foreach (var t in set.List)
                 {

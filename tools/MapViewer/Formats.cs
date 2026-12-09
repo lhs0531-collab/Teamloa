@@ -112,9 +112,10 @@ namespace LKMapViewer
         public int Version;
         public readonly Dictionary<int, TileGroup> Groups = new Dictionary<int, TileGroup>();
 
-        public static TileSet Load(string path)
+        public static TileSet Load(string path) { return Load(File.ReadAllBytes(path), path); }
+
+        public static TileSet Load(byte[] d, string path)
         {
-            byte[] d = File.ReadAllBytes(path);
             string magic = Bin.Str(d, 0, 8);
             var ts = new TileSet();
             if (magic == "ATZTIL1") { ts.Version = 1; ts.Load1(d, path); }
@@ -200,20 +201,23 @@ namespace LKMapViewer
 
     class ObjSet
     {
-        public int Version;
+        public int Version;        // 1 = 이름으로 찾음, 2 = 번호로 찾음 (ATZOBJ2·ATZOBJ3)
+        public int Format;         // 파일 형식 번호 (ATZOBJ1/2/3)
         public readonly List<ObjDef> List = new List<ObjDef>();
         readonly Dictionary<string, ObjDef> byName = new Dictionary<string, ObjDef>();
         readonly Dictionary<int, ObjDef> byId = new Dictionary<int, ObjDef>();
         readonly Dictionary<string, ObjDef> findCache = new Dictionary<string, ObjDef>();
 
-        public static ObjSet Load(string path)
+        public static ObjSet Load(string path) { return Load(File.ReadAllBytes(path), path); }
+
+        public static ObjSet Load(byte[] d, string path)
         {
-            byte[] d = File.ReadAllBytes(path);
             string magic = Bin.Str(d, 0, 8);
             var os = new ObjSet();
-            if (magic == "ATZOBJ1") os.Version = 1;
-            else if (magic == "ATZOBJ2") os.Version = 2;
-            else throw new InvalidDataException(Path.GetFileName(path) + ": 오브젝트 파일(ATZOBJ1/2)이 아닙니다");
+            if (magic == "ATZOBJ1") os.Version = os.Format = 1;
+            else if (magic == "ATZOBJ2") os.Version = os.Format = 2;
+            else if (magic == "ATZOBJ3") { os.Version = 2; os.Format = 3; }
+            else throw new InvalidDataException(Path.GetFileName(path) + ": 오브젝트 파일(ATZOBJ1/2/3)이 아닙니다");
 
             int cnt = Bin.I32(d, 8), p = 12;
             for (int i = 0; i < cnt; i++)
@@ -231,6 +235,25 @@ namespace LKMapViewer
                     o.Attrs = new byte[o.TW * o.TH];
                     Buffer.BlockCopy(d, px + o.W * o.H * 2, o.Attrs, 0, o.Attrs.Length);
                     p = px + o.W * o.H * 2 + o.Attrs.Length;
+                }
+                else if (os.Format == 3)
+                {
+                    // 포에버: 0(4) 번호(4) 애니메이션(1) tw 또는 간격(4) th(4) 프레임수(4) 연결번호(4) 0(4) 폭 높이 offX offY(4 x4)
+                    //         플래그 영역(276) 쓰레기(4) 픽셀[프레임수][높이][폭]. 첫 프레임만 쓴다.
+                    o.Id = Bin.I32(d, p + 4);
+                    o.Name = "#" + o.Id;
+                    bool anim = d[p + 8] != 0;
+                    o.TH = Bin.I32(d, p + 13);
+                    int frames = Bin.I32(d, p + 17);
+                    o.W = Bin.I32(d, p + 29); o.H = Bin.I32(d, p + 33);
+                    o.OX = Bin.I32(d, p + 37); o.OY = Bin.I32(d, p + 41);
+                    o.TW = anim ? (o.W + 31) / 32 : Bin.I32(d, p + 9);
+                    Bin.Check(frames >= 1 && o.TW >= 0 && o.TW * o.TH <= 276, path, "오브젝트 정보가 잘못되었습니다 (" + i + ")");
+                    o.Attrs = new byte[o.TW * o.TH];
+                    Buffer.BlockCopy(d, p + 45, o.Attrs, 0, o.Attrs.Length);
+                    px = p + 329;
+                    p = px + o.W * o.H * 2 * frames;
+                    o.Shadow = true;
                 }
                 else
                 {
@@ -419,10 +442,11 @@ namespace LKMapViewer
         public List<Theme> Themes = new List<Theme>();
         public Dictionary<string, int> MapVersions = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
-        // 1편·2편에서 본 타일셋 묶음. 같은 이름이라도 폴더에 따라 1편 또는 2편 형식이다.
-        static List<Theme> Definitions()
+        // 1편·2편에서 본 타일셋 묶음 + 폴더에서 찾은 "xxxtil.til / xxxobj.obj (/ xxxrof.obj)" 짝 (포에버의 m3fear 등).
+        // 같은 이름이라도 폴더에 따라 1편 또는 2편 형식이다.
+        static List<Theme> Definitions(string root)
         {
-            return new List<Theme>
+            var list = new List<Theme>
             {
                 new Theme("LK",      "LK (일반)",          "LkTil.Til",    "LkObj.Obj",    null),
                 new Theme("VV",      "VV (지구라트)",      "VV.Til",       "VV.Obj",       null),
@@ -435,6 +459,28 @@ namespace LKMapViewer
                 new Theme("M2Neo",   "M2Neo (마을)",       "m2neotil.til", "m2neoobj.obj", "m2neorof.obj"),
                 new Theme("Warri",   "Warri (전쟁터)",     "warri.til",    "warri.Obj",    "warrirof.obj"),
             };
+            var used = new HashSet<string>(list.SelectMany(t => new[] { t.TilFile, t.ObjFile, t.RoofFile }).Where(x => x != null), StringComparer.OrdinalIgnoreCase);
+            foreach (var dir in SearchDirs(root))
+            {
+                if (!Directory.Exists(dir)) continue;
+                foreach (var f in Directory.GetFiles(dir))
+                {
+                    string name = System.IO.Path.GetFileName(f);
+                    if (!name.EndsWith("til.til", StringComparison.OrdinalIgnoreCase) || used.Contains(name)) continue;
+                    string prefix = name.Substring(0, name.Length - "til.til".Length);
+                    string obj = prefix + "obj.obj", rof = prefix + "rof.obj";
+                    if (prefix.Length == 0 || used.Contains(obj) || !File.Exists(System.IO.Path.Combine(dir, obj))) continue;
+                    if (list.Any(t => t.Id.Equals(prefix, StringComparison.OrdinalIgnoreCase))) continue;
+                    used.Add(name); used.Add(obj);
+                    list.Add(new Theme(prefix, prefix, name, obj, File.Exists(System.IO.Path.Combine(dir, rof)) ? rof : null));
+                }
+            }
+            return list;
+        }
+
+        static string[] SearchDirs(string root)
+        {
+            return new[] { System.IO.Path.Combine(root, "tiles"), root, System.IO.Path.Combine(root, "Data") };
         }
 
         // 서버 model/World/Map2.cs 의 Mapsizes1 표 (1편)
@@ -506,7 +552,7 @@ namespace LKMapViewer
                 if (f.EndsWith(".map", StringComparison.OrdinalIgnoreCase))
                     c.MapVersions[System.IO.Path.GetFileName(f)] = Bin.Version(f, "MAP");
 
-            foreach (var t in Definitions())
+            foreach (var t in Definitions(root))
                 if (LoadTheme(t, root)) c.Themes.Add(t);
 
             foreach (int v in c.MapVersions.Values.Where(v => v != 0).Distinct().ToList())
@@ -516,7 +562,7 @@ namespace LKMapViewer
                 {
                     if (string.Equals(other, root, StringComparison.OrdinalIgnoreCase) || FindRoot(other) == null) continue;
                     bool any = false;
-                    foreach (var def in Definitions())
+                    foreach (var def in Definitions(other))
                     {
                         var t = def.Clone();
                         if (LoadTheme(t, other) && t.Version == v)
@@ -537,7 +583,7 @@ namespace LKMapViewer
         {
             var list = new List<Theme>();
             if (FindRoot(root) == null) return list;
-            foreach (var t in Definitions())
+            foreach (var t in Definitions(root))
                 if (LoadTheme(t, root) && t.Ok && t.Version == version)
                 {
                     t.Source = System.IO.Path.GetFileName(root.TrimEnd('\\', '/'));
@@ -570,7 +616,7 @@ namespace LKMapViewer
 
         static string Locate(string root, string file)
         {
-            foreach (var dir in new[] { System.IO.Path.Combine(root, "tiles"), root })
+            foreach (var dir in SearchDirs(root))
             {
                 string p = System.IO.Path.Combine(dir, file);
                 if (File.Exists(p)) return p;
@@ -598,8 +644,13 @@ namespace LKMapViewer
             else
             {
                 string name = m.FileName.ToLowerInvariant();
-                foreach (var r in v2Rules)
-                    if (name.StartsWith(r[0], StringComparison.Ordinal)) { id = r[1]; break; }
+                // 맵 이름이 타일셋 이름으로 시작하면 가장 긴 것 (m3beginerZomby → m3beginerZomby, m3fear1 → m3fear)
+                var byPrefix = usable.Where(t => name.StartsWith(t.Id.ToLowerInvariant(), StringComparison.Ordinal))
+                                     .OrderByDescending(t => t.Id.Length).FirstOrDefault();
+                if (byPrefix != null) id = byPrefix.Id;
+                else
+                    foreach (var r in v2Rules)
+                        if (name.StartsWith(r[0], StringComparison.Ordinal)) { id = r[1]; break; }
                 if (id != null) how = "이름 규칙";
             }
             if (id != null)
