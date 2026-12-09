@@ -1,6 +1,6 @@
 // 마지막왕국 스프라이트 뷰어 (.atz). 1편·2편·포에버 클라이언트 폴더를 열어 캐릭터·몬스터·마법·아이템 그림을 본다.
 //
-//  왼쪽: 폴더 안 .atz 파일 목록 (이름 거르기)
+//  왼쪽: 폴더 안 .atz 파일 목록 (이름 거르기, 종류 체크박스: 캐릭터·NPC·몬스터·기타)
 //  가운데: 프레임 목록 (작은 그림). "한 줄 프레임 수"를 정하면 그 수만큼 끊어 줄을 바꾼다 (방향별 동작 보기)
 //  오른쪽: 고른 프레임 크게 보기. 기준점(초록 +)에 맞춰 그리므로 재생하면 실제 게임처럼 제자리에서 움직인다.
 //          재생 범위: 한 줄 프레임 수를 정했으면 고른 프레임이 있는 줄, 아니면 전체
@@ -9,7 +9,8 @@
 //  1편용 변환: 1편에 같은 표가 없는 포에버 스프라이트(★)를 1편 동작 표(N.atd)와 함께 실행 폴더\out\날짜\에 낸다 (Convert.cs)
 //
 //  명령줄: LKSpriteViewer.exe --sheet <파일.atz> <out.png> [열 수]                  (확인용)
-//          LKSpriteViewer.exe --convert <클라이언트 폴더> <시작 atd 번호> [파일 이름…]   (없으면 ★ 전부)
+//          LKSpriteViewer.exe --convert <클라이언트 폴더> <새 번호 시작> [파일 이름…]   (없으면 ★ 전부)
+//          atd 번호는 프로그램 폴더의 atd목록.txt(번호 대장)로 정한다: 같은 표는 늘 같은 번호, 새 표는 빈 번호
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -86,6 +87,8 @@ namespace LKSpriteViewer
     class MainForm : Form
     {
         readonly TextBox pathBox = new TextBox(), filterBox = new TextBox();
+        // 종류 거르기: 파일 이름 첫 글자로 나눈다 (Kind 참고)
+        readonly CheckBox[] kindBoxes = { new CheckBox { Text = "캐릭터" }, new CheckBox { Text = "NPC" }, new CheckBox { Text = "몬스터" }, new CheckBox { Text = "기타" } };
         readonly ListView files = new ListView();
         readonly FrameGrid grid = new FrameGrid();
         readonly Preview preview = new Preview();
@@ -175,7 +178,15 @@ namespace LKSpriteViewer
             split2.Panel1.Controls.Add(grid);
             split2.Panel2.Controls.Add(right);
             var split1 = new SplitContainer { Dock = DockStyle.Fill, SplitterDistance = 360, FixedPanel = FixedPanel.Panel1 };
+            var kindBar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 30, Padding = new Padding(2, 4, 2, 0), WrapContents = false };
+            foreach (var cb in kindBoxes)
+            {
+                cb.AutoSize = true; cb.Checked = true;
+                cb.CheckedChanged += (s, e) => FillList();
+                kindBar.Controls.Add(cb);
+            }
             split1.Panel1.Controls.Add(files);
+            split1.Panel1.Controls.Add(kindBar);
             split1.Panel2.Controls.Add(split2);
 
             var bar = new StatusStrip();
@@ -259,8 +270,12 @@ namespace LKSpriteViewer
             string f = filterBox.Text.Trim();
             files.BeginUpdate();
             files.Items.Clear();
+            var counts = new int[kindBoxes.Length];
+            foreach (var r in allFiles) counts[Kind(r[0])]++;
+            for (int k = 0; k < kindBoxes.Length; k++) kindBoxes[k].Text = kindNames[k] + " " + counts[k];
             foreach (var r in allFiles)
             {
+                if (!kindBoxes[Kind(r[0])].Checked) continue;
                 if (f.Length > 0 && r[0].IndexOf(f, StringComparison.OrdinalIgnoreCase) < 0) continue;
                 var it = new ListViewItem(r) { Tag = Path.Combine(root, r[0]) };
                 files.Items.Add(it);
@@ -301,6 +316,23 @@ namespace LKSpriteViewer
             return list;
         }
 
+        static readonly string[] kindNames = { "캐릭터", "NPC", "몬스터", "기타" };
+
+        // 0 캐릭터 (숫자로 시작: 00000000.atz 등, 장비 조합) · 1 NPC (n + 숫자) · 2 몬스터 (m + 숫자) · 3 기타 (e 이펙트, o 오브젝트, G, item·magic 등)
+        static int Kind(string path)
+        {
+            string n = Path.GetFileName(path);
+            if (n.Length == 0) return 3;
+            if (char.IsDigit(n[0])) return 0;
+            if (n.Length > 1 && char.IsDigit(n[1]))
+            {
+                char c = char.ToLowerInvariant(n[0]);
+                if (c == 'n') return 1;
+                if (c == 'm') return 2;
+            }
+            return 3;
+        }
+
         static bool IsMonster(string f)
         {
             string n = Path.GetFileName(f);
@@ -325,20 +357,19 @@ namespace LKSpriteViewer
                 return;
             }
             if (targets == null || targets.Count == 0) { MessageBox.Show(this, tables.Forever ? "변환할 스프라이트가 없습니다." : "포에버 클라이언트 폴더(ClKings.ofs가 있는 곳)를 열어야 변환할 수 있습니다.", Text); return; }
-            int start = NextAtdNo();
-            using (var dlg = new Form { Text = "1편용으로 변환", Width = 460, Height = 210, FormBorderStyle = FormBorderStyle.FixedDialog, StartPosition = FormStartPosition.CenterParent, MinimizeBox = false, MaximizeBox = false })
+            int start = AtdLedger.Load().Next;
+            using (var dlg = new Form { Text = "1편용으로 변환", Width = 520, Height = 250, FormBorderStyle = FormBorderStyle.FixedDialog, StartPosition = FormStartPosition.CenterParent, MinimizeBox = false, MaximizeBox = false })
             {
-                var msg = new Label { Left = 12, Top = 12, Width = 420, Height = 70, Text = string.Format("{0}개를 변환합니다{1}.\n결과: {2}\n\n시작할 atd 번호 (7~100, 동작 표마다 하나씩 늘어남):", targets.Count, targets.Count == 1 ? " (" + Path.GetFileName(targets[0]) + ")" : "", Lk1Converter.OutDir) };
-                var num = new NumericUpDown { Left = 12, Top = 90, Width = 80, Minimum = 7, Maximum = 100, Value = Math.Min(100, start) };
-                var ok = new Button { Text = "변환", Left = 260, Top = 130, Width = 80, DialogResult = DialogResult.OK };
-                var cancel = new Button { Text = "취소", Left = 350, Top = 130, Width = 80, DialogResult = DialogResult.Cancel };
-                dlg.Controls.AddRange(new Control[] { msg, num, ok, cancel });
+                var msg = new Label { Left = 12, Top = 12, Width = 480, Height = 110, Text = string.Format("{0}개를 변환합니다{1}.\n결과: {2}\n\natd 번호는 번호 대장({3})으로 자동으로 정합니다.\n대장에 같은 표가 있으면 그 번호를 그대로 쓰고, 새 표는 아래 번호 이상의 빈 번호를 씁니다.", targets.Count, targets.Count == 1 ? " (" + Path.GetFileName(targets[0]) + ")" : "", Lk1Converter.OutDir, AtdLedger.FilePath) };
+                var lbl = new Label { Left = 12, Top = 132, AutoSize = true, Text = "새 번호 시작 (보통 그대로):" };
+                var num = new NumericUpDown { Left = 200, Top = 128, Width = 70, Minimum = AtdLedger.MinNo, Maximum = AtdLedger.MaxNo, Value = Math.Min(AtdLedger.MaxNo, start) };
+                var ok = new Button { Text = "변환", Left = 320, Top = 170, Width = 80, DialogResult = DialogResult.OK };
+                var cancel = new Button { Text = "취소", Left = 410, Top = 170, Width = 80, DialogResult = DialogResult.Cancel };
+                dlg.Controls.AddRange(new Control[] { msg, lbl, num, ok, cancel });
                 dlg.AcceptButton = ok; dlg.CancelButton = cancel;
                 if (dlg.ShowDialog(this) != DialogResult.OK) return;
                 start = (int)num.Value;
             }
-            int tableCount = targets.Select(f => tables.For(f)).Where(t => t != null).Select(t => t.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count();   // 내용이 같은 표는 더 묶이므로 실제로는 이보다 적다
-            if (start + tableCount - 1 > 100) { MessageBox.Show(this, "atd 번호가 100을 넘습니다. 시작 번호를 낮추거나 나눠서 변환하세요.", Text); return; }
             var errors = new List<string>();
             List<ConvertResult> results;
             Cursor = Cursors.WaitCursor;
@@ -349,23 +380,9 @@ namespace LKSpriteViewer
             foreach (var r in results.Take(15)) sb.AppendFormat("  {0} → {1}\n", r.Sprite, r.AtdFile);
             if (results.Count > 15) sb.AppendLine("  …");
             foreach (var e in errors) sb.AppendLine("실패 " + e);
-            sb.Append("\n서버에 붙이는 방법은 그 폴더의 '적용방법.txt'를 보세요.");
+            sb.Append("\n서버에 붙이는 방법은 그 폴더의 '적용방법.txt'를 보세요.\n번호 대장: " + AtdLedger.FilePath);
             MessageBox.Show(this, sb.ToString(), Text);
             if (results.Count > 0) try { System.Diagnostics.Process.Start("explorer.exe", "\"" + Lk1Converter.OutDir + "\""); } catch { }
-        }
-
-        // 오늘 결과 폴더에 이미 있는 atd 다음 번호 (처음이면 10)
-        static int NextAtdNo()
-        {
-            int next = 10;
-            string dir = Path.Combine(Lk1Converter.OutDir, "클라이언트");
-            if (Directory.Exists(dir))
-                foreach (var f in Directory.GetFiles(dir, "*.atd"))
-                {
-                    int k;
-                    if (int.TryParse(Path.GetFileNameWithoutExtension(f), out k)) next = Math.Max(next, k + 1);
-                }
-            return next;
         }
 
         // 고른 동작·방향의 프레임 순서를 만든다. "(프레임 순서대로)"면 null

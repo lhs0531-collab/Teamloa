@@ -28,6 +28,71 @@ namespace LKSpriteViewer
         public int AtdNo, Frames;
     }
 
+    // atd 번호 대장: 프로그램 폴더(LKSpriteViewer.exe가 있는 곳)의 atd목록.txt
+    //   한 줄에 하나: 번호 <탭> 표 내용 지문(SHA-1) <탭> 이 번호를 쓰는 스프라이트(쉼표) <탭> 처음 만든 날짜
+    //   번호마다 표 내용이 하나로 정해지므로, 같은 내용은 언제 변환해도 같은 번호가 되고 다른 내용끼리는 번호가 겹치지 않는다.
+    //   배포한 번호를 잃지 않도록 이 파일은 지우지 말고 함께 보관하세요 (git에 올려도 됨).
+    class AtdLedger
+    {
+        class Entry { public int No; public string Key, Date; public readonly List<string> Sprites = new List<string>(); }
+        readonly List<Entry> entries = new List<Entry>();
+        public const int MinNo = 7, MaxNo = 100;   // 0~6은 1편 기본 표, 클라이언트는 100번까지 읽음
+
+        public static string FilePath { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "atd목록.txt"); } }
+
+        public static string Key(byte[] atd)
+        {
+            using (var sha = System.Security.Cryptography.SHA1.Create())
+                return BitConverter.ToString(sha.ComputeHash(atd)).Replace("-", "");
+        }
+
+        public static AtdLedger Load()
+        {
+            var l = new AtdLedger();
+            if (!File.Exists(FilePath)) return l;
+            foreach (var line in File.ReadAllLines(FilePath, Encoding.UTF8))
+            {
+                if (line.StartsWith("#") || line.Trim().Length == 0) continue;
+                var f = line.Split('\t');
+                int no;
+                if (f.Length < 2 || !int.TryParse(f[0], out no)) continue;
+                var e = new Entry { No = no, Key = f[1], Date = f.Length > 3 ? f[3] : "" };
+                if (f.Length > 2) e.Sprites.AddRange(f[2].Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim()));
+                l.entries.Add(e);
+            }
+            return l;
+        }
+
+        public int Find(string key) { var e = entries.FirstOrDefault(x => x.Key == key); return e == null ? -1 : e.No; }
+
+        // 대장에 없는 번호 중 from 이상에서 가장 작은 것
+        public int Free(int from)
+        {
+            for (int n = Math.Max(MinNo, from); n <= MaxNo; n++)
+                if (!entries.Any(e => e.No == n)) return n;
+            throw new InvalidOperationException("atd 번호가 모자랍니다 (" + MinNo + "~" + MaxNo + "을 모두 씀). atd목록.txt를 확인하세요");
+        }
+
+        public int Next { get { try { return Free(10); } catch (InvalidOperationException) { return MaxNo; } } }
+
+        public void Add(int no, string key, string sprite)
+        {
+            var e = entries.FirstOrDefault(x => x.No == no);
+            if (e == null) { e = new Entry { No = no, Key = key, Date = DateTime.Now.ToString("yyyy-MM-dd") }; entries.Add(e); }
+            if (!e.Sprites.Contains(sprite, StringComparer.OrdinalIgnoreCase)) e.Sprites.Add(sprite);
+        }
+
+        public void Save()
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("# 스프라이트 뷰어 atd 번호 대장. 같은 내용의 표는 언제 변환해도 같은 번호를 씁니다. 지우지 마세요.");
+            sb.AppendLine("# 번호\t표 내용 지문\t스프라이트\t처음 만든 날");
+            foreach (var e in entries.OrderBy(x => x.No))
+                sb.AppendLine(e.No + "\t" + e.Key + "\t" + string.Join(",", e.Sprites) + "\t" + e.Date);
+            File.WriteAllText(FilePath, sb.ToString(), new UTF8Encoding(true));
+        }
+    }
+
     static class Lk1Converter
     {
         // 결과 폴더: 실행 파일 폴더\out\yyyy-MM-dd
@@ -106,29 +171,29 @@ namespace LKSpriteViewer
             return raw;
         }
 
-        // 여러 개를 한 번에: 만들어질 1편 표의 내용이 같으면 atd 번호 하나를 같이 쓴다 (클라이언트는 100번까지만 읽음).
-        // 포에버 표 이름이 달라도 내용이 같을 수 있다 (예: m162·m163)
-        public static List<ConvertResult> RunMany(IEnumerable<string> files, ActionTables tables, int startNo, List<string> errors)
+        // 여러 개를 한 번에. atd 번호는 번호 대장(AtdLedger, 프로그램 폴더의 atd목록.txt)으로 정한다:
+        //   만들어질 1편 표와 내용이 같은 것이 대장에 있으면 그 번호를 그대로 (다시 변환해도, 날짜가 바뀌어도 같은 번호)
+        //   없으면 대장에 없는 번호 중 minNew 이상에서 가장 작은 것 (포에버 표 이름이 달라도 내용이 같으면 같은 번호. 예: m162·m163)
+        public static List<ConvertResult> RunMany(IEnumerable<string> files, ActionTables tables, int minNew, List<string> errors)
         {
             var results = new List<ConvertResult>();
-            var byContent = new Dictionary<string, int>();
-            int next = startNo;
+            var ledger = AtdLedger.Load();
             foreach (var f in files)
             {
                 try
                 {
                     var t = tables.For(f);
                     if (t == null) throw new InvalidDataException(tables.Forever ? "포에버 ClKings.ofs에 이 스프라이트의 동작 표가 없습니다" : "포에버 동작 표(ClKings.ofs)를 찾지 못했습니다. 포에버 클라이언트 폴더를 여세요");
-                    int no;
-                    string ignore, key = Convert.ToBase64String(MakeTable(t, 0, out ignore).ToLk1());
-                    bool fresh = !byContent.TryGetValue(key, out no);
-                    if (fresh) no = next;
-                    results.Add(Run(AtzFile.Load(f), t, no));
-                    if (fresh) { byContent[key] = no; next++; }
+                    string ignore, key = AtdLedger.Key(MakeTable(t, 0, out ignore).ToLk1());
+                    int no = ledger.Find(key);
+                    if (no < 0) no = ledger.Free(minNew);
+                    var r = Run(AtzFile.Load(f), t, no);
+                    ledger.Add(no, key, r.Sprite);
+                    results.Add(r);
                 }
                 catch (Exception e) { errors.Add(Path.GetFileName(f) + ": " + e.Message); }
             }
-            if (results.Count > 0) AppendGuide(results);
+            if (results.Count > 0) { ledger.Save(); AppendGuide(results); }
             return results;
         }
 
