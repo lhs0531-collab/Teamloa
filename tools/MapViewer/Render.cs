@@ -45,6 +45,7 @@ namespace LKMapViewer
                 if (m.IsEmpty(key)) { }
                 else if (t.Til.Find(key, idx, out g) == null) MissingTiles++;
                 else if (m.Version == 1 && g.Attrs[idx] != 0) WallKind[i] = 1;
+                if (m.Overlay(i, out key, out idx) && t.Til.Find(key, idx, out g) == null) MissingTiles++;
                 if (m.Version == 2 && m.Attr(i) != 0) WallKind[i] = 3;
             }
 
@@ -140,6 +141,19 @@ namespace LKMapViewer
                                 for (int xx = 0; xx < TW; xx++)
                                     dst[yy * stride + xx] = (((xx >> 3) + (yy >> 3)) & 1) == 0 ? unchecked((int)0xFFFF00FF) : unchecked((int)0xFF400040);
                         }
+
+                        // 2편 덧그림 타일: 투명(0)을 빼고 바닥 위에 겹친다
+                        if (Map.Overlay(y * W + x, out key, out idx))
+                        {
+                            ushort[] op = Theme.Til.Find(key, idx, out g);
+                            if (op != null)
+                                for (int yy = 0; yy < TH; yy++)
+                                {
+                                    int* row = dst + yy * stride;
+                                    int o = yy * TW;
+                                    for (int xx = 0; xx < TW; xx++) { ushort v = op[o + xx]; if (v != 0) row[xx] = Bin.Rgb(v); }
+                                }
+                        }
                     }
 
                 var list = chunkObjs[cy * ChunksX + cx];
@@ -159,7 +173,7 @@ namespace LKMapViewer
                             {
                                 ushort v = d.Px[src + xx];
                                 if (v == 0) continue;
-                                if (v == 0x001F && d.Shadow) row[xx] = unchecked((int)0xFF000000) | ((row[xx] >> 1) & 0x7F7F7F);
+                                if (v == d.ShadowKey && d.Shadow) row[xx] = unchecked((int)0xFF000000) | ((row[xx] >> 1) & 0x7F7F7F);
                                 else row[xx] = Bin.Rgb(v);
                             }
                         }

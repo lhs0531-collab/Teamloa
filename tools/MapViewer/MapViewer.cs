@@ -766,11 +766,14 @@ namespace LKMapViewer
             else
                 sb.AppendFormat("   셀 {0:X8} {1:X8} {2:X8}   바닥 {3}:{4}", m.Cells[i], m.ObjWord[i], m.AttrWord[i], key, idx);
 
+            int okey, oidx;
+            bool hasOverlay = m.Overlay(i, out okey, out oidx);
             if (m.IsEmpty(key)) sb.Append("   (빈 칸)");
             else if (v.Theme.Til.Find(key, idx, out g) != null)
                 sb.AppendFormat("   그룹 {0}x{1}{2} 종류{3}", g.Cols, g.Rows, g.Variants > 1 ? "x" + g.Variants : "", g.Kind);
             else sb.Append("   (타일셋에 없는 타일)");
 
+            if (hasOverlay) sb.AppendFormat("   덧그림 {0}:{1}{2}", okey, oidx, v.Theme.Til.Find(okey, oidx, out g) == null ? "(없음)" : "");
             switch (v.WallKind[i])
             {
                 case 1: sb.Append("   ■ 통행불가(타일)"); break;
