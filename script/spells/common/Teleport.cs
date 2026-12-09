@@ -1,5 +1,6 @@
 ﻿using LKCamelot.model;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace LKCamelot.script.spells
@@ -70,6 +71,10 @@ namespace LKCamelot.script.spells
                     return;
                 }
                 if (randomtile.IsWall)
+                    return;
+
+                HashSet<Tuple<int, int>> noTeleport;
+                if (Settings.NoTeleportCells.TryGetValue(nmap.Filename, out noTeleport) && noTeleport.Contains(Tuple.Create((int)X, (int)Y)))
                     return;
 
                 player.Loc = new Point2D(X, Y);

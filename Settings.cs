@@ -314,7 +314,13 @@ namespace LKCamelot
         {
             { "TELEPORT", new List<string>{ "동굴 1층", "동굴 2층", "동굴 3층", 
                                             "아발론", "교환",
-                                            "Qweak1", "Qweak2"} },  
+                                            "Qweak1", "Qweak2"} },
+        };
+        // 텔레포트로 도착할 수 없는 칸 (맵 파일명 → x, y). 걸어서 지나가는 것은 막지 않는다.
+        // 좌표는 tools/MapViewer 로 확인할 수 있다.
+        public static Dictionary<string, HashSet<Tuple<int, int>>> NoTeleportCells = new Dictionary<string, HashSet<Tuple<int, int>>>(StringComparer.OrdinalIgnoreCase)
+        {
+            { "vv5.map", new HashSet<Tuple<int, int>> { Tuple.Create(178, 156) } },   // 지구라트5 계단 입구
         };
         public static HashSet<string> RestMap = new HashSet<string>()
         {
