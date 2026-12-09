@@ -8,6 +8,6 @@ if not exist "%CSC%" set CSC=%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe
 "%CSC%" /nologo /codepage:65001 /target:winexe /optimize+ /platform:anycpu ^
   /out:"%~dp0LKSpriteViewer.exe" ^
   /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll ^
-  "%~dp0SpriteViewer.cs" "%~dp0Atz.cs" "%~dp0..\MapViewer\FolderPicker.cs"
+  "%~dp0SpriteViewer.cs" "%~dp0Atz.cs" "%~dp0Actions.cs" "%~dp0Convert.cs" "%~dp0..\MapViewer\FolderPicker.cs"
 if errorlevel 1 (echo BUILD FAILED & exit /b 1)
 echo OK: %~dp0LKSpriteViewer.exe

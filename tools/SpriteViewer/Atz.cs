@@ -5,7 +5,7 @@
 //  프레임마다: 폭 int, 높이 int, 기준점 X int, 기준점 Y int, 모름 int (클라이언트가 쓰는 자리) → 픽셀
 //    ATZ0: 1바이트 팔레트 번호 × 폭 × 높이. 팔레트 색이 (0, 0, 0)이면 투명.
 //    ATZ1: 2바이트 RGB555 × 폭 × 높이. 0이면 투명.
-//    ATZ0이라고 적혀 있는데 길이가 2바이트 픽셀에 맞는 파일이 있다 (포에버 m182·n026·O018). 그런 파일은 2바이트로 읽는다.
+//    포에버 m182·n026·O018은 같은 내용이 파일 안에 두 번 들어 있다 (앞 절반 = 뒤 절반). 앞 절반만 읽는다.
 //  기준점: 프레임 왼쪽 위가 (기준점 X, 기준점 Y)만큼 떨어진 곳에 그려진다 (캐릭터라면 발 밑 칸이 (0, 0)).
 using System;
 using System.Collections.Generic;
@@ -27,7 +27,8 @@ namespace LKSpriteViewer
     {
         public string Path, Magic;
         public bool Wide;              // 2바이트 픽셀
-        public bool WideByLength;      // 표시(ATZ0)와 달리 길이로 2바이트라고 판단함
+        public bool Doubled;           // 같은 내용이 두 번 들어 있는 파일 (앞 절반만 씀)
+        public int Length;             // 쓰는 길이 (Doubled면 절반)
         public readonly int[] Pal = new int[256];   // ARGB, 0 = 투명
         public readonly List<AtzFrame> Frames = new List<AtzFrame>();
         public Rectangle Bounds;       // 모든 프레임을 기준점에 맞춰 겹친 범위 (기준점 = (0, 0))
@@ -71,10 +72,12 @@ namespace LKSpriteViewer
             }
 
             bool wide = a.Magic == "ATZ1";
+            a.Length = d.Length;
             if (!Walk(a, n, wide ? 2 : 1))
             {
-                if (!wide && Walk(a, n, 2)) { wide = true; a.WideByLength = true; }
-                else throw new InvalidDataException(System.IO.Path.GetFileName(path) + ": 파일 길이가 프레임 정보와 맞지 않습니다");
+                if (IsDoubled(d)) { a.Length = d.Length / 2; a.Doubled = true; }
+                if (!a.Doubled || !Walk(a, n, wide ? 2 : 1))
+                    throw new InvalidDataException(System.IO.Path.GetFileName(path) + ": 파일 길이가 프레임 정보와 맞지 않습니다");
             }
             a.Wide = wide;
 
@@ -88,6 +91,14 @@ namespace LKSpriteViewer
             return a;
         }
 
+        static bool IsDoubled(byte[] d)
+        {
+            if (d.Length % 2 != 0) return false;
+            int h = d.Length / 2;
+            for (int i = 0; i < h; i++) if (d[i] != d[h + i]) return false;
+            return true;
+        }
+
         static bool Walk(AtzFile a, int n, int bpp)
         {
             a.Frames.Clear();
@@ -95,17 +106,17 @@ namespace LKSpriteViewer
             long p = 0x40C;
             for (int i = 0; i < n; i++)
             {
-                if (p + 20 > d.Length) return false;
+                if (p + 20 > a.Length) return false;
                 var f = new AtzFrame();
                 f.W = BitConverter.ToInt32(d, (int)p); f.H = BitConverter.ToInt32(d, (int)p + 4);
                 f.OX = BitConverter.ToInt32(d, (int)p + 8); f.OY = BitConverter.ToInt32(d, (int)p + 12);
                 if (f.W < 0 || f.H < 0 || f.W > 4096 || f.H > 4096) return false;
                 f.Offset = (int)p + 20;
                 p += 20 + (long)f.W * f.H * bpp;
-                if (p > d.Length) return false;
+                if (p > a.Length) return false;
                 a.Frames.Add(f);
             }
-            return p == d.Length;
+            return p == a.Length;
         }
 
         public Bitmap Image(int i)
