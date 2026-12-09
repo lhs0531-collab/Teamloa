@@ -117,7 +117,7 @@ namespace LKSpriteViewer
                 try
                 {
                     var t = tables.For(f);
-                    if (t == null) throw new InvalidDataException("동작 표가 없습니다");
+                    if (t == null) throw new InvalidDataException(tables.Forever ? "포에버 ClKings.ofs에 이 스프라이트의 동작 표가 없습니다" : "포에버 동작 표(ClKings.ofs)를 찾지 못했습니다. 포에버 클라이언트 폴더를 여세요");
                     int no;
                     bool fresh = !byTable.TryGetValue(t.Name, out no);
                     if (fresh) no = next;

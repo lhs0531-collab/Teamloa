@@ -309,6 +309,11 @@ namespace LKSpriteViewer
 
         void ConvertFiles(List<string> targets)
         {
+            if (!tables.Forever)
+            {
+                MessageBox.Show(this, "포에버 동작 표(ClKings.ofs)를 찾지 못해 변환할 수 없습니다. 포에버 클라이언트 폴더(또는 그 안의 sprite 폴더)를 여세요.", Text);
+                return;
+            }
             if (targets != null && targets.Any(f => !IsMonster(f)))
             {
                 MessageBox.Show(this, "1편용 변환은 몬스터(m으로 시작하는 파일)만 됩니다.\n캐릭터는 장비별 여러 파일이 표 하나를 같이 쓰고, NPC·오브젝트는 걷지 않는 다른 구조입니다.", Text);

@@ -189,11 +189,19 @@ namespace LKSpriteViewer
         public string Source;   // "포에버 ClKings.ofs" / "1편 *.atd" / null
         public bool Forever;
 
+        // 연 폴더와 그 위 두 단계까지 찾는다 (클라이언트의 sprite 폴더를 열어도 표는 클라이언트 최상위에 있다)
+        static IEnumerable<string> UpDirs(string root)
+        {
+            var d = new DirectoryInfo(root);
+            for (int i = 0; i < 3 && d != null; i++, d = d.Parent) yield return d.FullName;
+        }
+
         public static ActionTables Load(string root)
         {
             var t = new ActionTables();
-            string ofs = Path.Combine(root, "ClKings.ofs");
-            if (File.Exists(ofs))
+            string ofs = UpDirs(root).Select(x => Path.Combine(x, "ClKings.ofs")).FirstOrDefault(File.Exists);
+            string atdDir = UpDirs(root).FirstOrDefault(x => File.Exists(Path.Combine(x, "1.atd")));
+            if (ofs != null)
             {
                 var files = Ofs.Load(ofs);
                 var kor = Encoding.GetEncoding(949);
@@ -211,14 +219,15 @@ namespace LKSpriteViewer
                         var f = line.Split(',');
                         if (f.Length >= 2 && f[0].Length > 0 && f[1].Length > 0) t.spriteToTable[f[0]] = f[1];
                     }
-                t.Source = "포에버 ClKings.ofs"; t.Forever = true;
+                t.Source = "포에버 " + ofs; t.Forever = true;
                 return t;
             }
-            foreach (var f in Directory.GetFiles(root, "*.atd"))
+            if (atdDir == null) return t;
+            foreach (var f in Directory.GetFiles(atdDir, "*.atd"))
             {
                 try { t.Tables[Path.GetFileName(f)] = ActionTable.LoadLk1(f); } catch { }
             }
-            if (t.Tables.Count > 0) t.Source = "1편 *.atd";
+            if (t.Tables.Count > 0) t.Source = "1편 " + Path.Combine(atdDir, "*.atd");
             return t;
         }
 
