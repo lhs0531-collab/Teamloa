@@ -4,11 +4,13 @@
 // 한 세트 = 타일셋 하나 + 같은 폴더에서 그 타일셋을 쓰는 모든 맵 (m3burningplate1~4는 타일 파일을 함께 쓴다).
 // 실제로 쓰인 그룹·오브젝트만 넣는다.
 //
-//  타일 그룹 키 (1편 셀 [0..2]): [0] 2편 그룹 번호 하위 8비트, [1] 벽 표시 (0 통과 / 1 막힘), [2] 그룹 번호 상위 8비트
+//  타일 그룹 키 (1편 셀 [0..2]): [0] 새 그룹 번호 하위 8비트, [1] 벽 표시 (0 통과 / 1 막힘), [2] 새 그룹 번호 상위 8비트
 //    2편은 칸마다 통행 속성이 있는데 1편 맵에는 담을 곳이 없다. 그래서 막힌 칸에 쓰인 그룹은 "벽 버전"(키[1] = 1, 플래그 모두 1)을
 //    하나 더 만든다. 클라이언트는 타일 플래그로, 서버는 "셀 바이트[1] == 1이면 벽" 규칙으로 2편과 똑같이 막힌다.
 //    (원래 1편 그룹은 키[1]이 항상 0이다.) 2편 빈 칸(그룹 0)은 검은 타일 그룹 0으로 둔다.
-//  그룹 안 이미지: 2편 맵이 1바이트(0~255)로 가리키므로 쓰인 번호까지만 넣는다. 열 = 이미지 수, 행 = 1.
+//  그룹 안 이미지: 1편 클라이언트는 그룹당 25장(원래 1편 최대 5×5)까지만 제대로 그린다 (2026-12-10 실제 클라이언트로 확인:
+//    번호 25 이상인 칸이 엉뚱한 그림으로 나왔다). 그래서 2편 그룹 하나를 25장씩 잘라 여러 1편 그룹으로 만들고,
+//    그룹 번호는 1부터 새로 매긴다. 각 그룹은 5열 × 최대 5행이다. 쓰인 조각만 넣는다.
 //  오브젝트 이름: "o번호", 지붕은 "r번호_칸수". 통행불가 플래그는 모두 0 (벽은 타일에 들어 있다). 애니메이션은 첫 프레임만.
 //  지붕: 1편은 모든 오브젝트를 (y, x) 순서로 그려 지붕이 집 벽에 가려진다. 그래서 기준 칸을 겹치는 오브젝트보다 아래로 옮기고
 //        그만큼 offY를 올린 변형을 만든다 (그림 자리는 같음).
@@ -26,6 +28,7 @@ namespace LKMapViewer
         public readonly List<string> Maps = new List<string>();
         public int Groups, WallGroups, Images, Objects, Roofs, MissingTiles, MissingObjs, WallMismatch;
         public long TilBytes, ObjBytes;
+        public Func<int, int, int, int> KeyOf;   // (2편 그룹, 벽, 이미지 번호) → 1편 새 그룹 번호
         public readonly List<string> Warnings = new List<string>();
 
         public string Report()
@@ -45,6 +48,10 @@ namespace LKMapViewer
     static class SetExporter
     {
         const int TW = TileSet.TW, TH = TileSet.TH;
+        const int ChunkSize = 25;   // 1편 클라이언트가 그룹당 다루는 이미지 수
+
+        // (2편 그룹, 벽 여부, 조각) 묶음 키: 그룹 << 16 | 벽 << 8 | 조각
+        static long ChunkKey(int gid, int wall, int chunk) { return ((long)gid << 16) | ((long)wall << 8) | (uint)chunk; }
 
         // 같은 폴더에서 이 타일셋을 쓰는 2편 맵 목록 (Detect 결과가 같은 것)
         public static List<string> MapsOf(Client c, Theme theme, Func<bool> cancel)
@@ -76,9 +83,8 @@ namespace LKMapViewer
 
             // ── 1. 맵을 읽고 쓰인 그룹·이미지·오브젝트를 모은다 ──
             var maps = new List<MapFile>();
-            var maxIdx = new Dictionary<int, int>();          // 그룹 → 쓰인 가장 큰 이미지 번호
-            var needNormal = new HashSet<int>();
-            var needWall = new HashSet<int>();
+            // 쓰인 (2편 그룹, 벽 여부, 25장 조각) → 그 조각 안에서 쓰인 가장 큰 이미지 번호
+            var chunkMax = new Dictionary<long, int>();
             var objIds = new SortedSet<int>();
             var roofIds = new SortedSet<int>();
             var roofVariants = new SortedSet<long>();   // (지붕 번호 << 16) | 아래로 옮긴 칸 수
@@ -95,9 +101,10 @@ namespace LKMapViewer
                     m.TileRef(i, out key, out idx);
                     TileGroup g;
                     if (!m.IsEmpty(key) && theme.Til.Find(key, idx, out g) == null) key = 0;   // 없는 타일은 빈 칸으로
+                    if (m.IsEmpty(key)) { key = 0; idx = 0; }
+                    long ck = ChunkKey(key, m.Attr(i) != 0 ? 1 : 0, idx / ChunkSize);
                     int cur;
-                    if (!maxIdx.TryGetValue(key, out cur) || idx > cur) maxIdx[key] = m.IsEmpty(key) ? 0 : idx;
-                    if (m.Attr(i) != 0) needWall.Add(key); else needNormal.Add(key);
+                    if (!chunkMax.TryGetValue(ck, out cur) || idx % ChunkSize > cur) chunkMax[ck] = idx % ChunkSize;
                 }
                 foreach (var o in m.Objs)
                 {
@@ -117,29 +124,36 @@ namespace LKMapViewer
             var tms = new MemoryStream();
             var tw = new BinaryWriter(tms);
             tw.Write(Fixed("ATZTIL1", 8));
-            var groupsOut = new List<KeyValuePair<int, int>>();   // (그룹, 벽 여부)
-            foreach (int key in maxIdx.Keys.OrderBy(k => k))
+            // 새 그룹 번호: 빈 칸은 0, 나머지는 (2편 그룹, 조각) 순서로 1부터. 같은 조각의 통과·벽 버전은 같은 번호(키[1]만 다름)
+            var newKey = new Dictionary<long, int>();   // (2편 그룹, 0, 조각) → 새 번호
+            int next = 1;
+            foreach (long ck in chunkMax.Keys.OrderBy(k => k))
             {
-                if (needNormal.Contains(key)) groupsOut.Add(new KeyValuePair<int, int>(key, 0));
-                if (needWall.Contains(key)) groupsOut.Add(new KeyValuePair<int, int>(key, 1));
+                long baseKey = ck & ~(1L << 8);   // 벽 비트를 뺀 것
+                if (newKey.ContainsKey(baseKey)) continue;
+                newKey[baseKey] = (ck >> 16) == 0 ? 0 : next++;
             }
-            tw.Write(groupsOut.Count);
+            if (next > 0xFFFF) throw new InvalidOperationException("그룹이 너무 많습니다: " + next);
+            r.KeyOf = (gid, wall, idx) => newKey[ChunkKey(gid, 0, idx / ChunkSize)];
+
+            tw.Write(chunkMax.Count);
             var black = new ushort[TW * TH];
-            foreach (var kv in groupsOut)
+            foreach (var kv in chunkMax.OrderBy(k => newKey[k.Key & ~(1L << 8)]).ThenBy(k => (k.Key >> 8) & 1))
             {
                 check();
-                int key = kv.Key, wall = kv.Value;
-                if (key > 0xFFFF) throw new InvalidOperationException("그룹 번호가 너무 큽니다: " + key);
-                TileGroup g;
-                theme.Til.Groups.TryGetValue(key, out g);
-                int n = key == 0 ? 1 : Math.Min(256, Math.Min(maxIdx[key] + 1, g.Tiles.Length));
+                int gid = (int)(kv.Key >> 16), wall = (int)((kv.Key >> 8) & 1), chunk = (int)(kv.Key & 0xFF);
+                int key = newKey[kv.Key & ~(1L << 8)];
+                TileGroup g = null;
+                if (gid != 0) theme.Til.Groups.TryGetValue(gid, out g);
+                int n = gid == 0 ? 1 : Math.Min(kv.Value + 1, g.Tiles.Length - chunk * ChunkSize);
+                int cols = Math.Min(5, n), rows = (n + cols - 1) / cols, slots = cols * rows;
                 tw.Write((byte)(key & 0xFF)); tw.Write((byte)wall); tw.Write((byte)((key >> 8) & 0xFF)); tw.Write((byte)0);
-                tw.Write(key == 0 ? 0 : g.Kind);
-                tw.Write(n); tw.Write(1); tw.Write(TW); tw.Write(TH);
-                for (int t = 0; t < n; t++) WritePx(tw, key == 0 ? black : g.Tiles[t]);
-                for (int t = 0; t < n; t++) tw.Write((byte)wall);
+                tw.Write(g == null ? 0 : g.Kind);
+                tw.Write(cols); tw.Write(rows); tw.Write(TW); tw.Write(TH);
+                for (int t = 0; t < slots; t++) WritePx(tw, g == null || t >= n ? black : g.Tiles[chunk * ChunkSize + t]);
+                for (int t = 0; t < slots; t++) tw.Write((byte)wall);
                 r.Groups++; if (wall == 1) r.WallGroups++;
-                r.Images += n;
+                r.Images += slots;
             }
             tw.Flush();
             byte[] tilData = tms.ToArray();
@@ -177,7 +191,7 @@ namespace LKMapViewer
                                  .OrderBy(x => x.O.Y + x.Shift).ThenBy(x => x.O.X).ToList();
                 w.Write(Fixed("ATZMAP1", 16)); w.Write(Fixed("MAP", 16));
                 w.Write(m.W); w.Write(m.H);
-                w.Write(Fixed(tilName, 16)); w.Write(Fixed(objName, 16));
+                w.Write(Fixed("HpTile.Til", 16)); w.Write(Fixed("HpObject.Obj", 16));   // 원래 1편 맵과 같게 (클라이언트는 서버가 보낸 이름으로 읽는다)
                 w.Write(recs.Count);
                 for (int i = 0; i < m.Cells.Length; i++)
                 {
@@ -186,7 +200,8 @@ namespace LKMapViewer
                     TileGroup g;
                     if (m.IsEmpty(key) || theme.Til.Find(key, idx, out g) == null) { key = 0; idx = 0; }
                     int wall = m.Attr(i) != 0 ? 1 : 0;
-                    w.Write((byte)(key & 0xFF)); w.Write((byte)wall); w.Write((byte)((key >> 8) & 0xFF)); w.Write((byte)idx);
+                    int nk = r.KeyOf(key, wall, idx);
+                    w.Write((byte)(nk & 0xFF)); w.Write((byte)wall); w.Write((byte)((nk >> 8) & 0xFF)); w.Write((byte)(idx % ChunkSize));
                 }
                 foreach (var x in recs)
                 {
@@ -323,8 +338,11 @@ namespace LKMapViewer
             foreach (var m in maps)
                 sb.AppendLine("  INSERT INTO `mapmaster` VALUES ('새IDX', '-1', '" + Path.GetFileNameWithoutExtension(m.FileName) + "', '" + m.FileName + "', '0', '1001', '0', '0', 'TRUE', 'TRUE', 'FALSE', 'FALSE');");
             sb.AppendLine();
-            sb.AppendLine("■ 확인되지 않은 것 (작은 맵 하나로 먼저 시험하세요)");
-            sb.AppendLine("  · 1편 클라이언트가 처음 보는 타일셋 파일 이름을 받아들이는지");
+            sb.AppendLine("■ 1편 클라이언트로 확인된 것 (2026-12-10, 불타는 대지)");
+            sb.AppendLine("  · 서버가 보낸 새 타일셋 파일 이름을 받아 읽는다");
+            sb.AppendLine("  · 타일 그룹은 25장(5×5)까지만 제대로 그린다 → 그룹을 25장 단위로 나눠 내보낸다");
+            sb.AppendLine();
+            sb.AppendLine("■ 아직 확인되지 않은 것");
             sb.AppendLine("  · 그룹 키의 두 번째 바이트(벽 표시)를 1편 클라이언트가 문제없이 다루는지 (원래 1편 맵은 항상 0)");
             sb.AppendLine("  · 200×200보다 큰 맵, 그룹·오브젝트 수가 많은 타일셋을 감당하는지");
             sb.AppendLine("  · 애니메이션 오브젝트는 첫 프레임만 들어갔습니다");
