@@ -481,13 +481,60 @@ namespace LKMapViewer
                     if (!name.EndsWith("til.til", StringComparison.OrdinalIgnoreCase) || used.Contains(name)) continue;
                     string prefix = name.Substring(0, name.Length - "til.til".Length);
                     string obj = prefix + "obj.obj", rof = prefix + "rof.obj";
-                    if (prefix.Length == 0 || used.Contains(obj) || !File.Exists(System.IO.Path.Combine(dir, obj))) continue;
+                    if (prefix.Length == 0) continue;
+                    if (!File.Exists(System.IO.Path.Combine(dir, obj)))
+                    {
+                        // 뷰어가 내보낸 1편 세트: 맵마다 "맵이름til.til" + 함께 쓰는 "세트obj.obj".
+                        // 같은 이름의 맵(map\맵이름.map)에 놓인 오브젝트가 모두 들어 있는 obj 파일을 찾는다
+                        string shared = SharedObjFor(root, dir, prefix);
+                        if (shared == null || list.Any(t => t.Id.Equals(prefix, StringComparison.OrdinalIgnoreCase))) continue;
+                        used.Add(name);
+                        list.Add(new Theme(prefix, prefix, name, shared, null));
+                        continue;
+                    }
+                    if (used.Contains(obj)) continue;
                     if (list.Any(t => t.Id.Equals(prefix, StringComparison.OrdinalIgnoreCase))) continue;
                     used.Add(name); used.Add(obj);
                     list.Add(new Theme(prefix, prefix, name, obj, File.Exists(System.IO.Path.Combine(dir, rof)) ? rof : null));
                 }
             }
             return list;
+        }
+
+        static readonly Dictionary<string, KeyValuePair<DateTime, ObjSet>> objCache = new Dictionary<string, KeyValuePair<DateTime, ObjSet>>(StringComparer.OrdinalIgnoreCase);
+
+        static ObjSet LoadObjCached(string path)
+        {
+            DateTime t = File.GetLastWriteTimeUtc(path);
+            KeyValuePair<DateTime, ObjSet> kv;
+            if (objCache.TryGetValue(path, out kv) && kv.Key == t) return kv.Value;
+            var o = ObjSet.Load(path);
+            objCache[path] = new KeyValuePair<DateTime, ObjSet>(t, o);
+            return o;
+        }
+
+        static string SharedObjFor(string root, string dir, string mapName)
+        {
+            string mapPath = System.IO.Path.Combine(System.IO.Path.Combine(root, "map"), mapName + ".map");
+            if (!File.Exists(mapPath)) return null;
+            List<string> names;
+            try
+            {
+                var m = MapFile.Load(mapPath);
+                if (m.Version != 1) return null;
+                names = m.Objs.Select(o => o.Name).Distinct().ToList();
+            }
+            catch (Exception) { return null; }
+            string best = null; int bestMiss = int.MaxValue;
+            foreach (var f in Directory.GetFiles(dir, "*obj.obj"))
+            {
+                ObjSet os;
+                try { os = LoadObjCached(f); } catch (Exception) { continue; }
+                if (os.Version != 1) continue;
+                int miss = names.Count(n => os.Find(n) == null);
+                if (miss < bestMiss) { bestMiss = miss; best = System.IO.Path.GetFileName(f); }
+            }
+            return bestMiss == 0 ? best : null;
         }
 
         static string[] SearchDirs(string root)
@@ -612,7 +659,7 @@ namespace LKMapViewer
             try
             {
                 t.Til = TileSet.Load(til);
-                t.Obj = ObjSet.Load(obj);
+                t.Obj = LoadObjCached(obj);
                 t.Version = t.Til.Version;
                 if (t.Obj.Version != t.Til.Version) throw new InvalidDataException(t.TilFile + "와 " + t.ObjFile + "의 형식(1편/2편)이 다릅니다");
                 string roof = t.RoofFile != null ? Locate(root, t.RoofFile) : null;
@@ -652,6 +699,13 @@ namespace LKMapViewer
             {
                 if (!known.TryGetValue(m.FileName, out id) && lkMaps.Contains(m.FileName)) id = "LK";
                 if (id != null) how = "서버 표";
+                // 뷰어가 내보낸 세트: 맵 이름과 같은 타일셋 (맵이름til.til)
+                string own = System.IO.Path.GetFileNameWithoutExtension(m.FileName);
+                if (usable.Any(t => t.Id.Equals(own, StringComparison.OrdinalIgnoreCase)))
+                {
+                    id = usable.First(t => t.Id.Equals(own, StringComparison.OrdinalIgnoreCase)).Id;
+                    how = "맵 전용 타일셋";
+                }
             }
             else
             {
