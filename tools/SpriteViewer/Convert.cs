@@ -106,11 +106,12 @@ namespace LKSpriteViewer
             return raw;
         }
 
-        // 여러 개를 한 번에: 같은 동작 표를 쓰는 스프라이트는 atd 번호 하나를 같이 쓴다 (클라이언트는 100번까지만 읽음)
+        // 여러 개를 한 번에: 만들어질 1편 표의 내용이 같으면 atd 번호 하나를 같이 쓴다 (클라이언트는 100번까지만 읽음).
+        // 포에버 표 이름이 달라도 내용이 같을 수 있다 (예: m162·m163)
         public static List<ConvertResult> RunMany(IEnumerable<string> files, ActionTables tables, int startNo, List<string> errors)
         {
             var results = new List<ConvertResult>();
-            var byTable = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            var byContent = new Dictionary<string, int>();
             int next = startNo;
             foreach (var f in files)
             {
@@ -119,10 +120,11 @@ namespace LKSpriteViewer
                     var t = tables.For(f);
                     if (t == null) throw new InvalidDataException(tables.Forever ? "포에버 ClKings.ofs에 이 스프라이트의 동작 표가 없습니다" : "포에버 동작 표(ClKings.ofs)를 찾지 못했습니다. 포에버 클라이언트 폴더를 여세요");
                     int no;
-                    bool fresh = !byTable.TryGetValue(t.Name, out no);
+                    string ignore, key = Convert.ToBase64String(MakeTable(t, 0, out ignore).ToLk1());
+                    bool fresh = !byContent.TryGetValue(key, out no);
                     if (fresh) no = next;
                     results.Add(Run(AtzFile.Load(f), t, no));
-                    if (fresh) { byTable[t.Name] = no; next++; }
+                    if (fresh) { byContent[key] = no; next++; }
                 }
                 catch (Exception e) { errors.Add(Path.GetFileName(f) + ": " + e.Message); }
             }

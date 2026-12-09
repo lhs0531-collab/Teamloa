@@ -337,7 +337,7 @@ namespace LKSpriteViewer
                 if (dlg.ShowDialog(this) != DialogResult.OK) return;
                 start = (int)num.Value;
             }
-            int tableCount = targets.Select(f => tables.For(f)).Where(t => t != null).Select(t => t.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count();
+            int tableCount = targets.Select(f => tables.For(f)).Where(t => t != null).Select(t => t.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count();   // 내용이 같은 표는 더 묶이므로 실제로는 이보다 적다
             if (start + tableCount - 1 > 100) { MessageBox.Show(this, "atd 번호가 100을 넘습니다. 시작 번호를 낮추거나 나눠서 변환하세요.", Text); return; }
             var errors = new List<string>();
             List<ConvertResult> results;
