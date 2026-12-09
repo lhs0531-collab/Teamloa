@@ -586,7 +586,8 @@ namespace LKCamelot.model
 
     public sealed class LoadTile : Packet
     {
-        public LoadTile(Map.MapType Type):base(0x35)
+        // mapFile: 맵 파일 이름. 맵 뷰어로 내보낸 타입은 맵마다 타일셋이 따로 있다 (1편 클라이언트 타일 한도 때문)
+        public LoadTile(Map.MapType Type, string mapFile):base(0x35)
         {
             string str = string.Empty;
             if (Type == Map.MapType.LK)
@@ -600,7 +601,7 @@ namespace LKCamelot.model
             else if (Type == Map.MapType.Bone)
                 str = "bonetil.Til,boneobj.Obj";
             else if (Type == Map.MapType.M3burningplate)
-                str = "m3burningplatetil.til,m3burningplateobj.obj";   // 클라이언트 최상위 폴더에 있어야 한다
+                str = System.IO.Path.GetFileNameWithoutExtension(mapFile) + "til.til,m3burningplateobj.obj";   // 예: m3burningplate1til.til. 클라이언트 최상위 폴더에 있어야 한다
 
             m_Stream.Write((short)Encoding.Default.GetByteCount(str));         // 한글 문자 포함 가변 길이 체크;
             m_Stream.WriteEUCKR(str);

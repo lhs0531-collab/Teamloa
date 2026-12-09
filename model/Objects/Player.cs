@@ -1324,7 +1324,7 @@ namespace LKCamelot.model
                 }
                 
                 client.SendPacket(new PlayMusic(filename.SoundTrack).Compile());
-                client.SendPacket(new LoadTile(model.Map.Mapsizes1[filename.Filename]).Compile());
+                client.SendPacket(new LoadTile(model.Map.Mapsizes1[filename.Filename], filename.Filename).Compile());
                 // 은신 중인 운영자에게는 맵을 밝게(안개 0) 보여 준다. 순찰용. 다른 유저의 화면에는 영향이 없다.
                 client.SendPacket(new LoadWorld(this, GMHidden ? (byte)0 : filename.Dark).Compile());
 
