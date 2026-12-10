@@ -143,8 +143,31 @@ namespace LKCamelot.script.spells
                 return temp;
         }
 
+        /// <summary>숙련도(SLevel2) 범위. 저장 파일에서 읽을 때도 이 범위로 맞춘다.</summary>
+        public const int MinSLevel2 = 1, MaxSLevel2 = 99;
+
+        /// <summary>
+        /// 숙련도 보정을 더한 피해. 방어력을 빼기 전의 피해(take)를 넘긴다.
+        /// 데몬데스는 체력 기반 공식이라 비율 대신 고정값을, 나머지 공격 마법은 비율을 더한다.
+        /// </summary>
+        public int ApplyProficiency(int take)
+        {
+            int steps = Math.Max(0, Math.Min(MaxSLevel2, SLevel2) - MinSLevel2);
+            if (steps == 0 || take <= 0)
+                return take;
+            if (this is DemonDeath)
+                return take + Settings.ProficiencyDemonDeathBonus * steps;
+            return (int)(take * (1.0 + Settings.ProficiencyDamagePercent / 100.0 * steps));
+        }
+
+        /// <summary>
+        /// 숙련도를 올릴 기회. 몬스터에게 마법이 맞았을 때 부른다(Monster.TakeDamage).
+        /// 확률은 1/(50 × 지금 숙련도)이고, 99에서 멈춘다.
+        /// </summary>
         public virtual void CheckLevelUp(Player player)
         {
+            if (player == null || player.client == null || SLevel2 >= MaxSLevel2)
+                return;
             if (Util.Random(0, (50 * SLevel2)) == 5)
             {
                 SLevel2++;

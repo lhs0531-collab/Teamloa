@@ -805,6 +805,7 @@ namespace LKCamelot.script.monster
 
             if (h >= 100 || new Random().Next(0, 100) < (int)h)
             {
+                spell.CheckLevelUp(player);     // 숙련도는 몬스터에게 맞았을 때만 오를 기회가 생긴다
                 int take = spell.DamBase + (spell.DamPl * spell.Level-1);// + (spell.DamPl * spell.SLevel2);
                 if (spell.ManaCostPl != 0)
                 {
@@ -814,6 +815,7 @@ namespace LKCamelot.script.monster
                 }
                 if (spell is script.spells.DemonDeath)
                     take = Convert.ToInt32( (player.m_HPCur + (player.HP * 0.30)) * 0.5) + player.GetStat("dex");
+                take = spell.ApplyProficiency(take);     // 숙련도 보정 (방어력 빼기 전)
 
                 take = (take - AC);
                 if (take < 0)
@@ -869,6 +871,7 @@ namespace LKCamelot.script.monster
 
             if (h >= 100 || new Random().Next(0, 100) < (int)h)
             {
+                spell.CheckLevelUp(player);     // 숙련도는 몬스터에게 맞았을 때만 오를 기회가 생긴다
                 int take = spell.DamBase + (spell.DamPl * spell.Level - 1);// + (spell.DamPl * spell.SLevel2);
                 if (spell.ManaCostPl != 0)
                 {
@@ -878,6 +881,7 @@ namespace LKCamelot.script.monster
                 }
                 if (spell is script.spells.DemonDeath)
                     take = Convert.ToInt32((player.m_HPCur + (player.HP * 0.30)) * 0.5) + player.GetStat("dex");
+                take = spell.ApplyProficiency(take);     // 숙련도 보정 (방어력 빼기 전)
 
                 take = (take - AC);
                 if (take < 0)

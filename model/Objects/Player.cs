@@ -986,7 +986,7 @@ namespace LKCamelot.model
                     catch { continue; }
                     (tempspell as script.spells.Spell).Caster = this;
                     (tempspell as script.spells.Spell).Slot = Convert.ToInt32(temp2[1]);
-                    (tempspell as script.spells.Spell).SLevel2 = Convert.ToInt32(temp2[2]);
+                    (tempspell as script.spells.Spell).SLevel2 = Math.Max(script.spells.Spell.MinSLevel2, Math.Min(script.spells.Spell.MaxSLevel2, Convert.ToInt32(temp2[2])));    // 숙련도 1~99
                     (tempspell as script.spells.Spell).m_Level = Convert.ToInt32(temp2[3]);
 
                     if (!Settings.GMS.Contains(this.Name) && (tempspell as script.spells.Spell).Limit < Convert.ToInt32(temp2[3]))
@@ -2279,6 +2279,7 @@ namespace LKCamelot.model
                 }
                 if (spell is script.spells.DemonDeath)
                     take += spell.DamBase + (spell.DamPl * spell.Level) + Convert.ToInt32((player.m_HPCur + (player.HP * 0.30)) * 0.5) + player.GetStat("dex");
+                take = spell.ApplyProficiency(take);     // 숙련도 보정 (방어력 빼기 전)
 
                 // 방어력이 피해보다 높으면 0으로 처리한다. (보정이 없으면 피해가 음수가 되어 맞은 쪽이 회복된다)
                 take -= this.AC;
@@ -2335,6 +2336,7 @@ namespace LKCamelot.model
                 }
                 if (spell is script.spells.DemonDeath)
                     take += spell.DamBase + (spell.DamPl * spell.Level) + Convert.ToInt32((player.m_HPCur + (player.HP * 0.30)) * 0.5) + player.GetStat("dex");
+                take = spell.ApplyProficiency(take);     // 숙련도 보정 (방어력 빼기 전)
 
                 this.HPCur -= (take - this.AC);
                 if (Settings.RestMap.Contains(this.Map) && currMap.PKable != model.Map.PKType.PossiblePK_NoIncrease && GuildHostileKill(player))

@@ -217,7 +217,7 @@ namespace LKCamelot.model
             m_Stream.Write((short)spell.SpellLearnedIcon);
             m_Stream.Fill(3);
             m_Stream.Write((byte)1);
-            m_Stream.WriteAsciiNull(spell.Name + " :S" + spell.m_Level);
+            m_Stream.WriteAsciiNull(spell.Name + " :S" + spell.m_Level + ":" + spell.SLevel2);    // 예) ULTRA BIG BANG :S12:5 (권수:숙련도)
         }
     }
 
