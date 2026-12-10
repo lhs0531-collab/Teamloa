@@ -16,7 +16,11 @@ namespace LKCamelot.script.npc
             {
                 try
                 {
-                    var prize = ((script.item.Item)Activator.CreateInstance(type)).Inventory(player);
+                    var rewardItem = (script.item.Item)Activator.CreateInstance(type);
+                    // 반지·목걸이는 만들 때 옵션 단계(+0~+4)가 무작위로 정해진다. 턴 보상은 최대(+4)로 고정해 준다.
+                    if (rewardItem is script.item.BaseAccessory)
+                        rewardItem.Stage = 4;
+                    var prize = rewardItem.Inventory(player);
                     if (prize != null)
                         names.Add(prize.Name);
                     else
