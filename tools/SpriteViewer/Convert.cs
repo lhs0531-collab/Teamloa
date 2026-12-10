@@ -42,10 +42,16 @@ namespace LKSpriteViewer
 
         // 공격 동작에서 쓸 구간 (포에버 표 이름 → 몇 번째 장부터 몇 번째 장까지, 0부터). 없으면 전체.
         //   m139: HIT 7장 = 준비, 들어올림 2, 내려침 2, 원위치 2 → 들어올림~내려침만 (DR_3 기준 86~89)
+        //   m140: HIT 9장 = 준비 2, 불 붙여 들어올림 3, 불 휘두름 2, 불 꺼진 원위치 2 → 불 붙은 구간만 (DR_1 기준 307~311)
         static readonly Dictionary<string, int[]> HitRange = new Dictionary<string, int[]>(StringComparer.OrdinalIgnoreCase)
         {
             { "m139.sdb", new[] { 1, 4 } },
+            { "m140.sdb", new[] { 2, 6 } },
         };
+
+        // 서 있기 그림을 TURN 대신 걷기 첫 장으로 쓸 표.
+        //   m140: 포에버 TURN이 걷기와 방향이 한 칸 어긋나 있다 (TURN DR_0 = 걷기 DR_1 쪽). 1편은 걸음 사이에 서 있기를 끼우므로 뒤뚱거린다
+        static readonly HashSet<string> StandFromMove = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "m140.sdb" };
 
         // 1 = 1.atd 배치 (몬스터 번호 200 미만), 2 = 2.atd 배치 (200 이상)
         public static int FrameCount(int layout) { return layout == 2 ? 80 : 56; }
@@ -56,7 +62,7 @@ namespace LKSpriteViewer
             if (layout != 1 && layout != 2) throw new ArgumentException("배치는 1(1.atd) 또는 2(2.atd)입니다");
             Func<string[], string> pick = names => names.FirstOrDefault(src.Has);
             string move = pick(new[] { "MOVE", "RUN" });
-            string turn = pick(new[] { "TURN" });
+            string turn = StandFromMove.Contains(src.Name) ? null : pick(new[] { "TURN" });
             string hit = pick(new[] { "HIT", "HIT1", "HIT2", "Bow", "MAGIC", "Magic1" });
             string magic = pick(new[] { "MAGIC", "Magic1", "MAGIC2", "STRUCTED", "HIT", "HIT1" });
             if (move == null) throw new InvalidDataException(src.Name + ": 걷기(MOVE·RUN) 동작이 없습니다");
