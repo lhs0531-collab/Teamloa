@@ -732,7 +732,7 @@ namespace LKCamelot.script.monster
 
             if (h >= 100 || new Random().Next(0, 100) < (int)h)
             {
-                var take = (player.Dam - AC);
+                var take = (player.Dam - player.MeleeTargetAC(AC, m_Loc));     // 멘탈소드: 바라보는 방향 대상만 방어 일부 무시
                 if (take <= 0)
                     take = 1;
 

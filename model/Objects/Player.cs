@@ -483,22 +483,28 @@ namespace LKCamelot.model
         }
         public int CastSpeed
         {
-            get
-            {
-                var temp = m_CastSpeed;
-                foreach (var item in Equipped2.Values)
-                    temp -= item.ReduceCast;
-
-                if (Class == Class.Swordsman || Class == Class.Knight)
-                    temp -= GetStat("men") / 10;
-
-
-                if (temp <= 600)
-                    temp = 600;
-
-                return temp;
-            }
+            get { return GetCastSpeed(null); }
             set { m_CastSpeed = value; }
+        }
+
+        /// <summary>
+        /// 이 마법을 쓸 때의 시전 간격(ms).
+        /// 검객·기사의 지력/10 감소는 텔레포트에만 적용한다.
+        /// (기사가 힘+지력만 찍어 프레임스트라이크를 0.6초마다 쓰는 빌드를 막는다)
+        /// </summary>
+        public int GetCastSpeed(script.spells.Spell spell)
+        {
+            var temp = m_CastSpeed;
+            foreach (var item in Equipped2.Values)
+                temp -= item.ReduceCast;
+
+            if ((Class == Class.Swordsman || Class == Class.Knight) && spell is script.spells.Teleport)
+                temp -= GetStat("men") / 10;
+
+            if (temp <= 600)
+                temp = 600;
+
+            return temp;
         }
 
         public List<script.item.Item> Inventory
@@ -1630,11 +1636,34 @@ namespace LKCamelot.model
             }
         }
 
+        public bool IsKnight { get { return (m_Class & Class.Knight) != 0; } }
+
+        /// <summary>이번 근접 공격에서 바라보는 방향의 칸. CombatHandler2.HandleMelee가 휘두를 때마다 정한다.</summary>
+        public Point2D MeleeFrontTile;
+
+        /// <summary>
+        /// 근접 공격 때 적용할 대상 방어. 멘탈소드가 걸려 있으면 대상(유저·몬스터) 방어의 일부를 무시한다.
+        /// 바라보는 방향의 대상만 무시하고, 트위스터·트리플로 함께 맞는 다른 방향 대상은 방어를 그대로 쓴다.
+        /// </summary>
+        public int MeleeTargetAC(int targetAC, Point2D targetLoc)
+        {
+            if (targetAC <= 0)
+                return targetAC;
+            if (MeleeFrontTile != null && (targetLoc == null || targetLoc.X != MeleeFrontTile.X || targetLoc.Y != MeleeFrontTile.Y))
+                return targetAC;
+            var mental = m_Buffs.Values.FirstOrDefault(xe => xe is script.spells.MentalSword);
+            if (mental == null)
+                return targetAC;
+            double pct = Settings.MentalSwordIgnoreAcBase + Settings.MentalSwordIgnoreAcPerLevel * (mental.Level - 1);
+            pct = Math.Max(0, Math.Min(100, pct));
+            return (int)(targetAC * (1.0 - pct / 100.0));
+        }
+
         public int AC
         {
             get
             {
-                int basac = 0;//GetStat("dex") / 10;
+                int basac = (IsKnight && Settings.KnightStrAcDiv > 0) ? GetStat("str") / Settings.KnightStrAcDiv : 0;   // 기사는 힘으로 방어도 오른다
 
 
                 #region V2
@@ -1723,7 +1752,7 @@ namespace LKCamelot.model
         {
             get
             {
-                int basdam = GetStat("str") / 5;
+                int basdam = GetStat("str") / (IsKnight ? Settings.KnightStrDamDiv : 5);     // 기사는 힘 계수 보정
 
                 #region V2
                 //int basdam = 0;
@@ -1768,7 +1797,7 @@ namespace LKCamelot.model
         {
             get
             {
-                var temp = 30 + (GetStat("vit") * 3) + (Level * 4);
+                var temp = 30 + (GetStat("vit") * (IsKnight ? Settings.KnightVitHpMul : 3)) + (Level * 4);    // 기사는 생명 계수 보정
 
                 #region V2
                 //int temp = 0;

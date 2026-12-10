@@ -172,6 +172,14 @@ namespace LKCamelot
         public static int DieDropGoldPercent = 5;       // 죽을 때 떨구는 골드 비율(%). 기존 10
         public static ulong DieDropGoldMax = 0;         // 한 번에 떨구는 골드 상한. 0이면 상한 없음
 
+        // 기사 보정 (기사만 적용. 다른 직업은 근접 피해 힘/5, 체력 생명×3, 힘으로 방어 없음)
+        public static int KnightStrDamDiv = 4;                  // 근접 피해 = 힘 / N
+        public static int KnightStrAcDiv = 20;                  // 방어 += 힘 / N (0이면 미적용)
+        public static int KnightVitHpMul = 5;                   // 체력 = 생명 × N
+        // 멘탈소드: 근접 공격 시 대상(유저·몬스터) 방어 일부 무시. 1권 10%에서 권당 2%씩 (12권 32%)
+        public static double MentalSwordIgnoreAcBase = 10.0;
+        public static double MentalSwordIgnoreAcPerLevel = 2.0;
+
         // 마법 숙련도(1~99) 보정. 숙련도 1을 기준으로 1 오를 때마다 적용한다. (99면 98번 적용)
         public static double ProficiencyDamagePercent = 0.3;    // 공격 마법 피해 +0.3% (99에서 +29.4%)
         public static int ProficiencyDemonDeathBonus = 10;      // 데몬데스 피해 +10 (99에서 +980). 0이면 숙련도가 데몬데스 피해에 영향 없음

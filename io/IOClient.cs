@@ -829,7 +829,16 @@ namespace LKCamelot.io
                 case 0x3D:
                 case 0x19:          // 픽업
                 case 0x18:
-                    if (LKCamelot.Server.tickcount.ElapsedMilliseconds - player.CastSpeed > LastCast && !player.m_Buffs.Where(xe=>xe.Value.BuffEffect.BuffType == script.spells.BuffCase.Freezing).Any()) 
+                    // 시전 간격은 마법마다 다를 수 있어(검객·기사 텔레포트) 어떤 마법인지 먼저 본다.
+                    script.spells.Spell castPeek = null;
+                    try
+                    {
+                        var peekReader = new PacketReader(data, data.Count(), true);
+                        int peekSlot = peekReader.ReadInt16();
+                        castPeek = player.MagicLearned.Where(xe => xe.Slot == peekSlot && xe.Level > 0).FirstOrDefault();
+                    }
+                    catch { }
+                    if (LKCamelot.Server.tickcount.ElapsedMilliseconds - player.GetCastSpeed(castPeek) > LastCast && !player.m_Buffs.Where(xe=>xe.Value.BuffEffect.BuffType == script.spells.BuffCase.Freezing).Any())
                     {
                         p = new PacketReader(data, data.Count(), true);
                         int spellslot = p.ReadInt16();

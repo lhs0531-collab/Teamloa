@@ -28,6 +28,7 @@ namespace LKCamelot.model
             if (target == null)
                 return;
             var take = play.Dam;
+            play.MeleeFrontTile = AdjecentTile(play, swingdir);     // 멘탈소드 방어 무시는 이 칸의 대상에만 적용한다
 
             // 트리플/트위스터의 추가 방향 모션. 시리얼 없는 QueDele로 보내 시전자 본인에게도 전송한다.
             // (시리얼을 넣으면 SendToAll이 본인을 건너뛰어 본인 화면에는 한 방향만 보였다)
@@ -47,10 +48,11 @@ namespace LKCamelot.model
             {
                 if (tar is Player)
                 {
-                    take -= (tar as Player).AC;
-                    if (take <= 0)
-                        take = 1;
-                    (tar as Player).TakeDamage(play, take);
+                    // 대상마다 따로 계산한다. (예전에는 take에서 방어를 계속 빼 여러 명을 치면 뒤 대상일수록 피해가 줄었다)
+                    int ptake = play.Dam - play.MeleeTargetAC((tar as Player).AC, (tar as Player).Loc);     // 멘탈소드: 바라보는 방향 대상만 방어 일부 무시
+                    if (ptake <= 0)
+                        ptake = 1;
+                    (tar as Player).TakeDamage(play, ptake);
                 }
 
 
