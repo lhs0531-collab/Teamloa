@@ -877,7 +877,7 @@ namespace LKCamelot.io
                         {
                             player.m_HPCur -= castspell.RealManaCost(player);
                             player.client.SendPacket(new SetHP(player).Compile());
-                            // 재사용 딜레이를 시작하고 8초간 이동을 막는다.
+                            // 재사용 딜레이를 시작하고 이동을 막는다(Settings.DemonDeathFreezeTime, 3초).
                             castspell.CastTime = Server.tickcount.ElapsedMilliseconds;
                             player.MoveLockUntil = castspell.CastTime + Settings.DemonDeathFreezeTime;
                         }

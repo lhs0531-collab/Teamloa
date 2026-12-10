@@ -141,7 +141,7 @@ namespace LKCamelot
 
         // 데몬데스 사용 후 패널티
         public static int DemonDeathCastDelay = 3 * Second;   // 데몬데스를 다시 쓸 수 있을 때까지의 시간(ms)
-        public static int DemonDeathFreezeTime = 8 * Second;  // 걸어서 이동할 수 없는 시간(ms)
+        public static int DemonDeathFreezeTime = 3 * Second;  // 걸어서 이동할 수 없는 시간(ms). 재사용 대기(DemonDeathCastDelay)와 맞춤
 
         #region 소환수
         public static int SummonDuration = 30 * Second;       // 소환 지속시간(ms). 마법 1레벨 기준
@@ -176,9 +176,9 @@ namespace LKCamelot
         public static int KnightStrDamDiv = 4;                  // 근접 피해 = 힘 / N
         public static int KnightStrAcDiv = 20;                  // 방어 += 힘 / N (0이면 미적용)
         public static int KnightVitHpMul = 5;                   // 체력 = 생명 × N
-        // 멘탈소드: 근접 공격 시 대상(유저·몬스터) 방어 일부 무시. 1권 10%에서 권당 2%씩 (12권 32%)
-        public static double MentalSwordIgnoreAcBase = 10.0;
-        public static double MentalSwordIgnoreAcPerLevel = 2.0;
+        // 멘탈소드: 근접 공격 시 바라보는 방향 대상(유저·몬스터) 방어 일부 무시. 1권 1%에서 권당 1%씩 (12권 12%)
+        public static double MentalSwordIgnoreAcBase = 1.0;
+        public static double MentalSwordIgnoreAcPerLevel = 1.0;
 
         // 마법 숙련도(1~99) 보정. 숙련도 1을 기준으로 1 오를 때마다 적용한다. (99면 98번 적용)
         public static double ProficiencyDamagePercent = 0.3;    // 공격 마법 피해 +0.3% (99에서 +29.4%)

@@ -12,7 +12,8 @@ namespace LKCamelot.script.spells
         public override int ManaCost { get { return -30; } }
         public override int ManaCostPl { get { return 0; } }
         public override int Range { get { return 2; } }
-        // 원작대로: 3초 안에는 다시 쓸 수 없고, 쓰고 나면 8초간 프리징에 걸린 것처럼 이동할 수 없다. (IOClient 시전 처리)
+        // 3초 안에는 다시 쓸 수 없고, 쓰고 나면 3초간 프리징에 걸린 것처럼 이동할 수 없다. (IOClient 시전 처리)
+        // 원작은 이동 불가 8초였으나 재사용 대기와 같은 3초로 줄였다. (Settings.DemonDeathCastDelay / DemonDeathFreezeTime)
         public override int RecastTime { get { return Settings.DemonDeathCastDelay; } }
         public override int Limit { get { return 5; } }
         public override SpellSequence Seq
