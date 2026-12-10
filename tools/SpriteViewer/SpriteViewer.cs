@@ -6,11 +6,11 @@
 //          재생 범위: 한 줄 프레임 수를 정했으면 고른 프레임이 있는 줄, 아니면 전체
 //  저장: 현재 프레임 PNG, 전체를 기준점에 맞춘 시트 PNG
 //  동작 표: 포에버 폴더(ClKings.ofs)나 1편 폴더(*.atd)를 열면 파일마다 동작 표를 보여 주고, "동작"을 고르면 그 동작만 재생한다.
-//  1편용 변환: 1편에 같은 표가 없는 포에버 스프라이트(★)를 1편 동작 표(N.atd)와 함께 실행 폴더\out\날짜\에 낸다 (Convert.cs)
+//  1편용 변환: 1편에 같은 표가 없는 포에버 몬스터(★)의 프레임을 1편 기본 표(1.atd·2.atd) 순서로 다시 늘어놓아 실행 폴더\out\날짜\에 낸다 (Convert.cs)
 //
 //  명령줄: LKSpriteViewer.exe --sheet <파일.atz> <out.png> [열 수]                  (확인용)
-//          LKSpriteViewer.exe --convert <클라이언트 폴더> <새 번호 시작> [파일 이름…]   (없으면 ★ 전부)
-//          atd 번호는 프로그램 폴더의 atd목록.txt(번호 대장)로 정한다: 같은 표는 늘 같은 번호, 새 표는 빈 번호
+//          LKSpriteViewer.exe --convert <클라이언트 폴더> <배치 1|2> [파일 이름…]     (없으면 ★ 전부)
+//          배치 1 = 1.atd (몬스터 번호 200 미만), 2 = 2.atd (200 이상). 새 .atd는 만들지 않는다
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -32,12 +32,12 @@ namespace LKSpriteViewer
                 try
                 {
                     var tables = ActionTables.Load(args[1]);
-                    int no = int.Parse(args[2]);
+                    int layout = int.Parse(args[2]);
                     var targets = args.Length > 3 ? args.Skip(3).Select(x => FindSprite(args[1], x)).ToList() : MainForm.NeedConvert(args[1], tables);
                     var errors = new List<string>();
-                    var results = Lk1Converter.RunMany(targets, tables, no, errors);
+                    var results = Lk1Converter.RunMany(targets, tables, layout, errors);
                     foreach (var e in errors) Console.Error.WriteLine("실패 " + e);
-                    foreach (var r in results) Console.WriteLine("{0} {1} → {2} 프레임 {3} : {4}", r.Sprite, r.SourceTable, r.AtdFile, r.Frames, r.Mapping);
+                    foreach (var r in results) Console.WriteLine("{0} {1} → {2} 프레임 {3}→{4} : {5}", r.Sprite, r.SourceTable, r.Layout, r.SourceFrames, r.Frames, r.Mapping);
                     Console.WriteLine("→ " + Lk1Converter.OutDir);
                     return 0;
                 }
@@ -357,30 +357,31 @@ namespace LKSpriteViewer
                 return;
             }
             if (targets == null || targets.Count == 0) { MessageBox.Show(this, tables.Forever ? "변환할 스프라이트가 없습니다." : "포에버 클라이언트 폴더(ClKings.ofs가 있는 곳)를 열어야 변환할 수 있습니다.", Text); return; }
-            int start = AtdLedger.Load().Next;
-            using (var dlg = new Form { Text = "1편용으로 변환", Width = 520, Height = 250, FormBorderStyle = FormBorderStyle.FixedDialog, StartPosition = FormStartPosition.CenterParent, MinimizeBox = false, MaximizeBox = false })
+            int layout;
+            using (var dlg = new Form { Text = "1편용으로 변환", Width = 560, Height = 260, FormBorderStyle = FormBorderStyle.FixedDialog, StartPosition = FormStartPosition.CenterParent, MinimizeBox = false, MaximizeBox = false })
             {
-                var msg = new Label { Left = 12, Top = 12, Width = 480, Height = 110, Text = string.Format("{0}개를 변환합니다{1}.\n결과: {2}\n\natd 번호는 번호 대장({3})으로 자동으로 정합니다.\n대장에 같은 표가 있으면 그 번호를 그대로 쓰고, 새 표는 아래 번호 이상의 빈 번호를 씁니다.", targets.Count, targets.Count == 1 ? " (" + Path.GetFileName(targets[0]) + ")" : "", Lk1Converter.OutDir, AtdLedger.FilePath) };
-                var lbl = new Label { Left = 12, Top = 132, AutoSize = true, Text = "새 번호 시작 (보통 그대로):" };
-                var num = new NumericUpDown { Left = 200, Top = 128, Width = 70, Minimum = AtdLedger.MinNo, Maximum = AtdLedger.MaxNo, Value = Math.Min(AtdLedger.MaxNo, start) };
-                var ok = new Button { Text = "변환", Left = 320, Top = 170, Width = 80, DialogResult = DialogResult.OK };
-                var cancel = new Button { Text = "취소", Left = 410, Top = 170, Width = 80, DialogResult = DialogResult.Cancel };
-                dlg.Controls.AddRange(new Control[] { msg, lbl, num, ok, cancel });
+                var msg = new Label { Left = 12, Top = 12, Width = 520, Height = 80, Text = string.Format("{0}개를 변환합니다{1}.\n결과: {2}\n\n프레임을 1편 기본 동작 표 순서로 다시 늘어놓습니다. 새 .atd 파일도, 서버 수정도 필요 없습니다.", targets.Count, targets.Count == 1 ? " (" + Path.GetFileName(targets[0]) + ")" : "", Lk1Converter.OutDir) };
+                var r1 = new RadioButton { Left = 12, Top = 100, Width = 520, Checked = true, Text = "1.atd 배치 (몬스터 번호 200 미만) - 걷기 2장, 공격 3장, 마법 1장" };
+                var r2 = new RadioButton { Left = 12, Top = 128, Width = 520, Text = "2.atd 배치 (몬스터 번호 200 이상) - 걷기 4장, 공격 5장, 마법은 공격과 같은 그림" };
+                var ok = new Button { Text = "변환", Left = 360, Top = 180, Width = 80, DialogResult = DialogResult.OK };
+                var cancel = new Button { Text = "취소", Left = 450, Top = 180, Width = 80, DialogResult = DialogResult.Cancel };
+                dlg.Controls.AddRange(new Control[] { msg, r1, r2, ok, cancel });
                 dlg.AcceptButton = ok; dlg.CancelButton = cancel;
                 if (dlg.ShowDialog(this) != DialogResult.OK) return;
-                start = (int)num.Value;
+                layout = r2.Checked ? 2 : 1;
             }
             var errors = new List<string>();
             List<ConvertResult> results;
             Cursor = Cursors.WaitCursor;
-            try { results = Lk1Converter.RunMany(targets, tables, start, errors); }
+            try { results = Lk1Converter.RunMany(targets, tables, layout, errors); }
             finally { Cursor = Cursors.Default; }
             var sb = new System.Text.StringBuilder();
             sb.AppendFormat("변환 {0}개 → {1}\n", results.Count, Lk1Converter.OutDir);
-            foreach (var r in results.Take(15)) sb.AppendFormat("  {0} → {1}\n", r.Sprite, r.AtdFile);
+            foreach (var r in results.Take(15)) sb.AppendFormat("  {0} → {1} 배치, 프레임 {2}→{3}\n", r.Sprite, r.Layout, r.SourceFrames, r.Frames);
             if (results.Count > 15) sb.AppendLine("  …");
             foreach (var e in errors) sb.AppendLine("실패 " + e);
-            sb.Append("\n서버에 붙이는 방법은 그 폴더의 '적용방법.txt'를 보세요.\n번호 대장: " + AtdLedger.FilePath);
+            sb.Append(layout == 1 ? "\n몬스터 번호는 200 미만으로 쓰세요 (1편은 M100~M199가 비어 있음)." : "\n몬스터 번호는 200 이상으로 쓰세요.");
+            sb.Append("\n자세한 내용은 그 폴더의 '적용방법.txt'를 보세요.");
             MessageBox.Show(this, sb.ToString(), Text);
             if (results.Count > 0) try { System.Diagnostics.Process.Start("explorer.exe", "\"" + Lk1Converter.OutDir + "\""); } catch { }
         }
