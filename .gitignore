@@ -13,3 +13,4 @@ packages/
 # Production database dump contains personal account information
 /lastking.sql
 /tools/MapViewer/out
+/tools/SpriteViewer/out
