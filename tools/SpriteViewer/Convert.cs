@@ -40,6 +40,13 @@ namespace LKSpriteViewer
             get { return Path.Combine(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "out"), DateTime.Now.ToString("yyyy-MM-dd")); }
         }
 
+        // 공격 동작에서 쓸 구간 (포에버 표 이름 → 몇 번째 장부터 몇 번째 장까지, 0부터). 없으면 전체.
+        //   m139: HIT 7장 = 준비, 들어올림 2, 내려침 2, 원위치 2 → 들어올림~내려침만 (DR_3 기준 86~89)
+        static readonly Dictionary<string, int[]> HitRange = new Dictionary<string, int[]>(StringComparer.OrdinalIgnoreCase)
+        {
+            { "m139.sdb", new[] { 1, 4 } },
+        };
+
         // 1 = 1.atd 배치 (몬스터 번호 200 미만), 2 = 2.atd 배치 (200 이상)
         public static int FrameCount(int layout) { return layout == 2 ? 80 : 56; }
 
@@ -55,7 +62,9 @@ namespace LKSpriteViewer
             if (move == null) throw new InvalidDataException(src.Name + ": 걷기(MOVE·RUN) 동작이 없습니다");
 
             var map = new List<string> { "서 있기←" + (turn ?? move + " 첫 장"), "걷기←" + move };
-            map.Add("공격←" + (hit ?? "서 있기"));
+            int[] range;
+            if (hit == null || !HitRange.TryGetValue(src.Name, out range)) range = null;
+            map.Add("공격←" + (hit ?? "서 있기") + (range != null ? " " + (range[0] + 1) + "~" + (range[1] + 1) + "번째 장" : ""));
             if (layout == 1) map.Add("마법←" + (magic ?? "서 있기"));
 
             var order = new int[FrameCount(layout)];
@@ -65,6 +74,7 @@ namespace LKSpriteViewer
                 var tn = turn != null ? Steps(src, turn, d) : null;
                 int stand = tn != null && tn.Count > 0 ? tn[0] : mv[0];
                 var ht = hit != null ? Steps(src, hit, d) : null;
+                if (ht != null && range != null) ht = ht.Skip(range[0]).Take(range[1] - range[0] + 1).ToList();
                 if (ht == null || ht.Count == 0) ht = new List<int> { stand };
 
                 if (layout == 1)
