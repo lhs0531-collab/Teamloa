@@ -558,6 +558,7 @@ namespace LKCamelot.model
             {"istone4.map", MapType.LK },
 
             {"estart.map", MapType.LK },
+            {"estart0.map", MapType.LK },
             {"estart1.map", MapType.LK },
             {"estart2.map", MapType.LK },
             {"estart3.map", MapType.LK },
