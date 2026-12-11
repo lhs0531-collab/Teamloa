@@ -182,7 +182,14 @@ namespace LKCamelot.model
                 {
                     play.Value.autohittick = LKCamelot.Server.tickcount.ElapsedMilliseconds;
                     play.Value.client.LastAttack = LKCamelot.Server.tickcount.ElapsedMilliseconds;
-                    World.SendToSoundRange(new QueDele(play.Value.m_Channel, play.Value.Map, new EffectSound(library.EffectSound.Attack).Compile()), play.Value);
+                    // 운영자 은신 중에는 주변 유저에게 공격 소리를 내지 않는다. 본인에게만 들려 준다.
+                    if (play.Value.GMHidden)
+                    {
+                        if (play.Value.SoundFlag)
+                            play.Value.client.SendPacket(new EffectSound(library.EffectSound.Attack).Compile());
+                    }
+                    else
+                        World.SendToSoundRange(new QueDele(play.Value.m_Channel, play.Value.Map, new EffectSound(library.EffectSound.Attack).Compile()), play.Value);
                     World.SendToRange(new QueDele(play.Value.m_Channel, play.Value.Map, new SwingAnimation(play.Value.m_Serial, play.Value.Face).Compile()), play.Value);
                     play.Value.client.combatHandler.HandleMelee(play.Value, play.Value.Face);
                 }

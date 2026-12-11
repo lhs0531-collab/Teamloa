@@ -79,7 +79,14 @@ namespace LKCamelot.script.spells
 
                 player.Loc = new Point2D(X, Y);
 
-                World.SendToSoundRange(new QueDele(player.m_Channel, player.Map, new EffectSound(library.EffectSound.Teleport).Compile()), player);
+                // 운영자 은신 중에는 주변 유저에게 텔레포트 소리를 내지 않는다. 본인에게만 들려 준다.
+                if (player.GMHidden)
+                {
+                    if (player.SoundFlag && player.client != null)
+                        player.client.SendPacket(new EffectSound(library.EffectSound.Teleport).Compile());
+                }
+                else
+                    World.SendToSoundRange(new QueDele(player.m_Channel, player.Map, new EffectSound(library.EffectSound.Teleport).Compile()), player);
                 World.SendToAll(new QueDele(player.m_Channel, player.Map, new MoveSpriteTele(player.m_Serial, player.Face, (short)player.Loc.X, (short)player.Loc.Y).Compile()));
                 World.SendToAll(new QueDele(player.m_Channel, player.Map, new MagicMotion(player).Compile()));
                 

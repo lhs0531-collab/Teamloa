@@ -985,7 +985,14 @@ namespace LKCamelot.io
                     if (LKCamelot.Server.tickcount.ElapsedMilliseconds - player.AttackSpeed > LastAttack)
                     {
                         LastAttack = LKCamelot.Server.tickcount.ElapsedMilliseconds;
-                        World.SendToSoundRange(new QueDele(player.m_Channel, player.Map, new EffectSound(library.EffectSound.Attack).Compile()), player);
+                        // 운영자 은신 중에는 주변 유저에게 공격 소리를 내지 않는다. 본인에게만 들려 준다.
+                        if (player.GMHidden)
+                        {
+                            if (player.SoundFlag)
+                                SendPacket(new EffectSound(library.EffectSound.Attack).Compile());
+                        }
+                        else
+                            World.SendToSoundRange(new QueDele(player.m_Channel, player.Map, new EffectSound(library.EffectSound.Attack).Compile()), player);
 
                         World.SendToRange(new QueDele(player.m_Serial, player.m_Channel, player.Map, new SwingAnimation(player.m_Serial, player.Face).Compile()), player);
                         combatHandler.HandleMelee(player, data[1]);
