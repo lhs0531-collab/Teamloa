@@ -19,12 +19,12 @@ namespace LKCamelot.script
             //  누적 턴     지급 품목
             { 1000,   new Type[] { typeof(item.VeteranRing), typeof(item.VeteranAmulet) } },    // S-악세 숙련 세트 (S-RING/S-AMULET OF VETERAN)
             { 3000,   new Type[] { typeof(item.ExpertRing), typeof(item.ExpertAmulet) } },      // H-악세 숙련 세트 (H-RING/H-AMULET OF EXPERT)
-            { 5000,   new Type[] { typeof(item.BSRing) } },                                     // BS링
-            { 7000,   new Type[] { typeof(item.BSAmulet) } },                                   // BS아뮬렛
+            { 5000,   new Type[] { typeof(item.SpecialistRing), typeof(item.SpecialistAmulet) } },  // H 다음 단계 숙련 세트 (RING/AMULET OF SPECIALIST, 150레벨)
+            { 7000,   new Type[] { typeof(item.MaestroRing), typeof(item.MaestroAmulet) } },        // 그다음 단계 숙련 세트 (RING/AMULET OF MAESTRO, 160레벨)
             { 10000,  new Type[] { typeof(item.UGloryAmulet) } },                               // U아뮬렛
             { 30000,  new Type[] { typeof(item.UGloryRing) } },                                 // U링
-            { 50000,  new Type[] { typeof(item.UGloryAmulet) } },                               // U아뮬렛
-            { 70000,  new Type[] { typeof(item.UGloryRing) } },                                 // U링
+            { 50000,  new Type[] { typeof(item.BSRing) } },                                     // BS링
+            { 70000,  new Type[] { typeof(item.BSAmulet) } },                                   // BS아뮬렛
             { 100000, new Type[] { typeof(item.AmityPlate) } },                                 // 아미티플레이트
         };
 

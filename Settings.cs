@@ -320,7 +320,13 @@ namespace LKCamelot
         // 좌표는 tools/MapViewer 로 확인할 수 있다.
         public static Dictionary<string, HashSet<Tuple<int, int>>> NoTeleportCells = new Dictionary<string, HashSet<Tuple<int, int>>>(StringComparer.OrdinalIgnoreCase)
         {
-            { "vv5.map", new HashSet<Tuple<int, int>> { Tuple.Create(178, 156) } },   // 지구라트5 계단 입구
+            // 지구라트5. 텔레포트로 들어가면 몬스터가 공격하지 못하는 자리.
+            // (181,153), (131,156): 서버 벽 데이터에서 사방이 벽인 외딴 칸이다. 클라이언트에는 조형물(벽)로 보여 걸어서는 못 가지만
+            //                       서버는 벽으로 보지 않아 조형물을 찍어 텔레포트하면 들어가지고, 몬스터는 길이 없어 닿지 못한다.
+            // (178,156), (179,157), (180,155): 계단 입구 주변 (게임에서 확인). (179,157)은 4층에서 올라올 때 도착하는 칸이지만 계단 이동은 막히지 않는다.
+            { "vv5.map", new HashSet<Tuple<int, int>> {
+                Tuple.Create(181, 153), Tuple.Create(131, 156),
+                Tuple.Create(178, 156), Tuple.Create(179, 157), Tuple.Create(180, 155) } },
         };
         public static HashSet<string> RestMap = new HashSet<string>()
         {
