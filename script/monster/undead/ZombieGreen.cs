@@ -27,7 +27,7 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-					new LootPackEntry(0.2, LKCamelot.script.Packs.iZombiePark, "10d22+250", 40, 1, 1),	
+					new LootPackEntry(1.2, LKCamelot.script.Packs.iZombiePark, "10d22+250", 40, 1, 1),	
                     new LootPackEntry(15.0, typeof(script.item.Gold), "10d19+200", 40, 1, 1),
                 });
             }

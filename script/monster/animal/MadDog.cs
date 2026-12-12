@@ -28,13 +28,8 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(1.0, typeof(script.item.ViewBook), "15d10+225", 1, 1, 1),//added
-                    new LootPackEntry(10.0, typeof(script.item.LifeDrug), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(10.0, typeof(script.item.MagicDrug), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(15.0, typeof(script.item.Gold), "5d10+50", 40, 1, 1),
-                    
-                    new LootPackEntry(30.0, typeof(script.item.DogBone), "15d10+225", 1, 1, 1),
-                    new LootPackEntry(100.0, typeof(script.item.조약돌), "15d10+225", 1, 1, 1),//added
+					new LootPackEntry(5.0, LKCamelot.script.Packs.BeginPark, "10d22+250", 40, 1, 1),			
+                    new LootPackEntry(20.0, typeof(script.item.Gold), "5d10+50", 40, 1, 1),
                 });
             }
         }
@@ -90,13 +85,8 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.01, typeof(script.item.Gold), "10d10+450", 40, 1, 1),
-                    new LootPackEntry(1.0, typeof(script.item.Rag), "15d10+225", 1, 1, 1),//added
-                    new LootPackEntry(1.0, typeof(script.item.Buckler), "15d10+225", 1, 1, 1),//added
-                    new LootPackEntry(1.0, typeof(script.item.ViewBook), "15d10+225", 1, 1, 1),//added
-                    new LootPackEntry(5.0, typeof(script.item.LifeDrug), "15d10+225", 1, 1, 1),//added
-                    new LootPackEntry(5.0, typeof(script.item.조약돌), "15d10+225", 1, 1, 1),//added
-                    new LootPackEntry(5.0, typeof(script.item.DogBone), "15d10+225", 1, 1, 1)
+					new LootPackEntry(2.5, LKCamelot.script.Packs.BeginPark, "10d22+250", 40, 1, 1),			
+                    new LootPackEntry(20, typeof(script.item.Gold), "10d10+450", 40, 1, 1),
                 });
             }
         }

@@ -586,6 +586,8 @@ namespace LKCamelot.script
 		};
 
         public static Type[] iSkeletonPark = new Type[]{
+            typeof(script.item.SpikedClub),
+            typeof(script.item.Rapier), 
 			typeof(script.item.Crown),
 			typeof(script.item.Robe),
 			typeof(script.item.Helmet),
@@ -701,6 +703,20 @@ namespace LKCamelot.script
 			typeof(script.item.IceBagBook),
 		};
 		
+        public static Type[] BeginPark = new Type[]{
+			typeof(script.item.ViewBook),
+			typeof(script.item.LifeDrug),
+			typeof(script.item.MagicDrug),               
+	        typeof(script.item.Rag),
+            typeof(script.item.Buckler),
+			typeof(script.item.DogBone),
+			typeof(script.item.조약돌),
+            typeof(script.item.SmallShield),
+            typeof(script.item.Hood),
+            typeof(script.item.WoodenSword),
+            typeof(script.item.BambooKnife),
+		};		
+
         public static Type[] WeaklyPark = new Type[]{
 			typeof(script.item.Hatchet),
 			typeof(script.item.Hood),

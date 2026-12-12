@@ -25,7 +25,7 @@ namespace LKCamelot
         public static string DB_Conn = string.Format("Server=127.0.0.1;Database={0};Uid={1};Pwd={2};", DB_TableName, DB_UserName, DB_Password);
 
         public static string ServerName = "The Last Kingdom";
-        public static string Version = "v2026.12.2";
+        public static string Version = "v2026.12.4";
         public static string WelComeMessage = "마지막왕국에 오신걸 환영합니다.";
         public static string ServerIPAddress = "0.0.0.0";
         public static int CycleTime = 500;

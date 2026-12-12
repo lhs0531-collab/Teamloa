@@ -25,7 +25,7 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.2, LKCamelot.script.Packs.Lv040Park, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(2.6, LKCamelot.script.Packs.Lv040Park, "10d22+250", 40, 1, 1),
                     new LootPackEntry(5.0, typeof(script.item.통뼈), "15d10+225", 1, 1, 1),                   //15.03.08 통뼈추가 GM티리엘
                     new LootPackEntry(15.0, typeof(script.item.Gold), "10d24+300", 40, 1, 1),
                 });

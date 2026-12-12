@@ -28,8 +28,8 @@ namespace LKCamelot.script.monster
             { 
                 return new LootPack(new LootPackEntry[]
                 {
-					new LootPackEntry(0.5, LKCamelot.script.Packs.WeaklyPark, "10d22+250", 40, 1, 1),					
-					new LootPackEntry(15.0, typeof(script.item.Gold), "5d10+50", 40, 1, 1),
+					new LootPackEntry(5.0, LKCamelot.script.Packs.WeaklyPark, "10d22+250", 40, 1, 1),					
+					new LootPackEntry(20.0, typeof(script.item.Gold), "5d10+50", 40, 1, 1),
                 });
             }
         }
