@@ -446,7 +446,7 @@
     <Compile Include="script\monster\demon\WarBadGirl.cs" />
     <Compile Include="script\monster\demon\WarButcher.cs" />
     <Compile Include="script\monster\demon\WarDummy.cs" />
-    <Compile Include="script\monster\demon\ZombieBlue.cs" />
+    <Compile Include="script\monster\undead\ZombieBlue.cs" />
     <Compile Include="script\monster\Event.cs" />
     <Compile Include="script\monster\Loot.cs" />
     <Compile Include="script\monster\LootPackage.cs" />
