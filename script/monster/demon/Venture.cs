@@ -341,7 +341,7 @@ namespace LKCamelot.script.monster
                 return new LootPack(new LootPackEntry[]
                 {				
 					new LootPackEntry(1.0, LKCamelot.script.Packs.Venture9Park, "10d22+250", 40, 1, 1),
-					new LootPackEntry(0.9, LKCamelot.script.Packs.Venture9_BookPark, "10d22+250", 40, 1, 1),					
+					new LootPackEntry(1.2, LKCamelot.script.Packs.Venture9_BookPark, "10d22+250", 40, 1, 1),					
                     new LootPackEntry(15.0, typeof(script.item.Gold), "5d10+80", 40, 1, 1),
                 });
             }
@@ -395,7 +395,7 @@ namespace LKCamelot.script.monster
                 return new LootPack(new LootPackEntry[]
                 {
 					new LootPackEntry(1.0, LKCamelot.script.Packs.Venture9Park, "10d22+250", 40, 1, 1),
-					new LootPackEntry(0.9, LKCamelot.script.Packs.Venture9_BookPark, "10d22+250", 40, 1, 1),
+					new LootPackEntry(1.2, LKCamelot.script.Packs.Venture9_BookPark, "10d22+250", 40, 1, 1),
                     new LootPackEntry(15.0, typeof(script.item.Gold), "5d10+80", 40, 1, 1),
                 });
             }
@@ -454,7 +454,7 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-					new LootPackEntry(0.5, LKCamelot.script.Packs.Venture12Park, "10d22+250", 40, 1, 1),					
+					new LootPackEntry(0.9, LKCamelot.script.Packs.Venture12Park, "10d22+250", 40, 1, 1),					
                     new LootPackEntry(15.0, typeof(script.item.Gold), "5d30+400", 40, 1, 1),
                 });
             }
@@ -505,7 +505,7 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.Venture12Park, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.9, LKCamelot.script.Packs.Venture12Park, "10d22+250", 40, 1, 1),
                     new LootPackEntry(15.0, typeof(script.item.Gold), "5d30+400", 40, 1, 1),
                 });
             }
@@ -557,7 +557,7 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.5, LKCamelot.script.Packs.Venture12Park, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.9, LKCamelot.script.Packs.Venture12Park, "10d22+250", 40, 1, 1),
                     new LootPackEntry(15.0, typeof(script.item.Gold), "5d10+400", 40, 1, 1),
                 });
             }
