@@ -404,7 +404,7 @@ namespace LKCamelot.script
 			typeof(script.item.LightningWallBook),
 			typeof(script.item.IceWallBook),
 			typeof(script.item.TeleportBook),
-			typeof(script.item.RevelationBook),
+			typeof(script.item.FireShotBook),
 			typeof(script.item.FlameWaveBook),
 			typeof(script.item.ThunderStrokeBook),
        };
@@ -425,10 +425,10 @@ namespace LKCamelot.script
         public static Type[] Venture9_BookPark = new Type[]{
 			typeof(script.item.MentalSwordBook),
 			typeof(script.item.ThunderCrossBook),
-			typeof(script.item.ThunderStormBook),
+			typeof(script.item.DeadlyBoomBook),
+			typeof(script.item.FireHawkBook),
 			typeof(script.item.RevelationBook),
 			typeof(script.item.AssassinBook),
-			typeof(script.item.TeleportBook),
        };
 	   
         public static Type[] Venture6Park = new Type[]{
