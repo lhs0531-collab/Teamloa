@@ -30,7 +30,7 @@ namespace LKCamelot.script.spells
         }
 
         public FlameWave()
-            : base(new script.item.FlameRoundBook(1))
+            : base(new script.item.FlameWaveBook(1))
         {
         }
 
