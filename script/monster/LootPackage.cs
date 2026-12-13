@@ -423,7 +423,8 @@ namespace LKCamelot.script
        };
 
         public static Type[] Venture9_BookPark = new Type[]{
-			typeof(script.item.MentalSwordBook),
+			typeof(script.item.MentalSwordBook),			
+			typeof(script.item.ExecutionBook),
 			typeof(script.item.ThunderCrossBook),
 			typeof(script.item.DeadlyBoomBook),
 			typeof(script.item.FireHawkBook),
@@ -558,7 +559,7 @@ namespace LKCamelot.script
 
         public static Type[] iButcherPark = new Type[]{
 			typeof(script.item.TeleportBook),
-			typeof(script.item.ExecutionBook),
+			typeof(script.item.ShokeBook),
 			typeof(script.item.HealBook),
 			typeof(script.item.MagicArmorBook),
 			typeof(script.item.ZigZagBook),
