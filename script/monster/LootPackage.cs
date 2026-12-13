@@ -281,8 +281,7 @@ namespace LKCamelot.script
 			typeof(script.item.Gladius),
 			typeof(script.item.StoneCurseBook),
 			typeof(script.item.FreezingBook),
-			//샤프아이
-			//라디에이션			
+			typeof(script.item.SharpEyeBook),
        };	
 	   
         public static Type[] ItemWarDummyPark = new Type[]{
@@ -584,6 +583,7 @@ namespace LKCamelot.script
 			typeof(script.item.OblivionBook), 
 			typeof(script.item.FlameWaveBook),
 			typeof(script.item.ThunderStrokeBook),
+			typeof(script.item.ViewBook),
 		};
 
         public static Type[] iSkeletonPark = new Type[]{
@@ -603,6 +603,7 @@ namespace LKCamelot.script
 			typeof(script.item.OblivionBook), 
 			typeof(script.item.FlameWaveBook),
 			typeof(script.item.ThunderStrokeBook),
+			typeof(script.item.ViewBook),
 		};		
 		
         public static Type[] iPigmyPark = new Type[]{
@@ -617,6 +618,7 @@ namespace LKCamelot.script
 			typeof(script.item.Buckler),
 			typeof(script.item.Rag),
 			typeof(script.item.Hood), 
+			typeof(script.item.ViewBook),
 		};
 
         public static Type[] iStonePark = new Type[]{
@@ -640,6 +642,7 @@ namespace LKCamelot.script
 			typeof(script.item.LargeAxe),
 			typeof(script.item.Skewer),
 			typeof(script.item.ThunderCrossBook),		
+			typeof(script.item.ViewBook),
 		};		
 		
         public static Type[] iDummyPark = new Type[]{
@@ -702,6 +705,7 @@ namespace LKCamelot.script
 			typeof(script.item.FlameRoundBook), 
 			typeof(script.item.OblivionBook), 
 			typeof(script.item.IceBagBook),
+			typeof(script.item.ViewBook),
 		};
 		
         public static Type[] BeginPark = new Type[]{
