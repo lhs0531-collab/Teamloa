@@ -9,7 +9,7 @@ namespace LKCamelot.script.item
     public class 조약돌 : Item
     {
         public override string Name { get { return "조약돌"; } }
-        public override int SellPrice { get { return 10; } }
+        public override int SellPrice { get { return 100; } }
         public override short Limit { get { return 200; } }
 
         public 조약돌() : base(128)

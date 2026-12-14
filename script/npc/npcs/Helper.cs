@@ -8,7 +8,7 @@ namespace LKCamelot.script.npc
 {
     /// <summary>
     /// 도우미. 클릭하면 골드를 받고 이웃마을 백성을 해제해 마지막왕국 백성으로 만들어 준다.
-    /// 해제는 접속을 끊을 때까지 유지된다(맵·마을 이동과 무관). 비용은 Settings.CitizenPassCost.
+    /// 해제는 접속을 끊을 때까지 유지된다(맵·마을 이동과 무관). 비용은 CitizenPassCostNoPromo(비승급, 레벨 구간별)와 Settings.CitizenPassCostPromo(승급).
     /// </summary>
     public class Helper : BaseNPC
     {
@@ -72,8 +72,8 @@ namespace LKCamelot.script.npc
                 return true;
             }
 
-            // 비승급은 고정, 승급은 1승 비용에서 승급 1단계마다 CitizenPassCostPromoStep씩 늘어난다(CitizenPassCostPromoMax승까지).
-            ulong cost = Settings.CitizenPassCost;
+            // 비승급은 레벨 구간마다, 승급은 1승 비용에서 승급 1단계마다 CitizenPassCostPromoStep씩 늘어난다(CitizenPassCostPromoMax승까지).
+            ulong cost = CitizenPassCostNoPromo(player.Level);
             if (player.Promo > 0)
             {
                 int promo = Math.Min((int)player.Promo, Settings.CitizenPassCostPromoMax);
@@ -103,6 +103,19 @@ namespace LKCamelot.script.npc
             Say(player, "접속을 끊으면 다시 이웃 나라 백성이 됩니다.");
             Say(player, "WAKONDA, BUTTERFLY, SILVER SCREEN 마법을 받았습니다.");
             return true;
+        }
+
+        /// <summary>
+        /// 비승급 해제 비용. NeighborLevel 구간에서 CitizenPassCost로 시작해
+        /// CitizenPassCostStepLevel 레벨마다 CitizenPassCostStep씩 늘고, CitizenPassCostMax에서 멈춘다.
+        /// (기본값: 30대 20만, 40대 25만, 50대 30만, 60대 35만, 70대 40만, 80대 45만, 90대 이상 50만)
+        /// </summary>
+        private static ulong CitizenPassCostNoPromo(int level)
+        {
+            int stepLevel = Math.Max(1, Settings.CitizenPassCostStepLevel);
+            int steps = Math.Max(0, (level - Settings.NeighborLevel) / stepLevel);
+            ulong cost = Settings.CitizenPassCost + (ulong)steps * Settings.CitizenPassCostStep;
+            return Math.Min(cost, Settings.CitizenPassCostMax);
         }
 
         /// <summary>

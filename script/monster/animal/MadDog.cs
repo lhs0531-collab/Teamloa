@@ -28,7 +28,7 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-					new LootPackEntry(5.0, LKCamelot.script.Packs.BeginPark, "10d22+250", 40, 1, 1),			
+					new LootPackEntry(6.0, LKCamelot.script.Packs.BeginPark, "10d22+250", 40, 1, 1),			
                     new LootPackEntry(20.0, typeof(script.item.Gold), "5d10+50", 40, 1, 1),
                 });
             }
@@ -85,7 +85,7 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-					new LootPackEntry(2.5, LKCamelot.script.Packs.BeginPark, "10d22+250", 40, 1, 1),			
+					new LootPackEntry(6.0, LKCamelot.script.Packs.BeginPark, "10d22+250", 40, 1, 1),			
                     new LootPackEntry(20, typeof(script.item.Gold), "10d10+450", 40, 1, 1),
                 });
             }

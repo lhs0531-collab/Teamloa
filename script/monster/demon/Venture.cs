@@ -331,7 +331,7 @@ namespace LKCamelot.script.monster
         //public override int Hit { get { return 230; } }
         //public override int XP { get { return 22500; } }
         //public override int Color { get { return 0; } }
-        public override int SpawnTime { get { return 30000; } }
+        public override int SpawnTime { get { return 20000; } }
         public override Race Race { get { return Race.Demon; } }
 
         public override LootPack Loot
@@ -385,7 +385,7 @@ namespace LKCamelot.script.monster
         //public override int Hit { get { return 200; } }
         //public override int XP { get { return 16500; } }
         //public override int Color { get { return 0; } }
-        public override int SpawnTime { get { return 30000; } }
+        public override int SpawnTime { get { return 20000; } }
         public override Race Race { get { return Race.Demon; } }
 
         public override LootPack Loot

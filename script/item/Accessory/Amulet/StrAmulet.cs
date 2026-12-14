@@ -115,7 +115,7 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return string.Format("AMULET OF FORCE"); } }
         public override AccessoryType Type { get { return AccessoryType.Amulet; } }
-        public override int LevelReq { get { return 7; } }
+        public override int LevelReq { get { return 70; } }
         public override int StrBonus { get { return 21 + this.Stage; } }
         public override int MenBonus { get { return 0; } }
         public override int DexBonus { get { return 0; } }
