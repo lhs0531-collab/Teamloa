@@ -25,7 +25,7 @@ namespace LKCamelot
         public static string DB_Conn = string.Format("Server=127.0.0.1;Database={0};Uid={1};Pwd={2};", DB_TableName, DB_UserName, DB_Password);
 
         public static string ServerName = "The Last Kingdom";
-        public static string Version = "v2026.12.2";
+        public static string Version = "v2026.12.5";
         public static string WelComeMessage = "마지막왕국에 오신걸 환영합니다.";
         public static string ServerIPAddress = "0.0.0.0";
         public static int CycleTime = 500;
@@ -84,7 +84,11 @@ namespace LKCamelot
 
         // 불벽·전기벽의 몬스터 유인. 어그로가 끌린 몬스터가 벽 가운데에서 이 범위(칸) 안에 있으면 벽으로 들어간다.
         // 도우미: 클릭하면 이 골드를 받고 이웃마을 백성을 해제해 준다(접속을 끊을 때까지).
-        public static ulong CitizenPassCost = 500000;       // 비승급
+        // 비승급은 레벨 구간별로 늘어난다: NeighborLevel(30)대 20만, 10레벨마다 5만씩 (40대 25만 ... 90대 이상 50만)
+        public static ulong CitizenPassCost = 200000;       // 비승급, NeighborLevel 구간의 비용
+        public static ulong CitizenPassCostStep = 50000;    // 비승급, 구간 하나마다 추가
+        public static int CitizenPassCostStepLevel = 10;    // 비승급, 구간 크기(레벨)
+        public static ulong CitizenPassCostMax = 500000;    // 비승급, 이 비용 이상은 늘지 않는다
         public static ulong CitizenPassCostPromo = 2000000; // 1승
         public static ulong CitizenPassCostPromoStep = 200000;  // 승급 1단계마다 추가 (2승 220만, 3승 240만 ... 7승 320만)
         public static int CitizenPassCostPromoMax = 7;      // 이 승급 이상은 비용이 더 늘지 않는다

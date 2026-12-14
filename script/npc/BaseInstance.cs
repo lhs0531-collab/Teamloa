@@ -84,6 +84,21 @@ namespace LKCamelot.script.npc
         {
 
         }
+
+        /// <summary>
+        /// 뷰(VIEW) 마법으로 보았을 때 채팅창에 보여 줄 내용(한 줄씩). 화덕·모루는 안에 든 재료를 덧붙인다.
+        /// </summary>
+        public virtual List<string> ViewInfo()
+        {
+            return new List<string>() { Name, RemainTimeText() };
+        }
+
+        /// <summary>꺼질 때까지 남은 시간. 장작을 넣으면 늘어난다.</summary>
+        protected string RemainTimeText()
+        {
+            long gap = Math.Max(0, (LastSpawn + Time) - Server.tickcount.ElapsedMilliseconds);
+            return string.Format("남은 시간 : {0}분 {1}초", gap / Settings.Minute, gap % Settings.Minute / Settings.Second);
+        }
         public virtual void Dispose()
         {
 

@@ -224,7 +224,6 @@ namespace LKCamelot.script
             typeof(script.item.SamuraiPlate),
             typeof(script.item.GrandShield),
             typeof(script.item.MailPlate),
-            typeof(script.item.ShineHelmet),
             typeof(script.item.KiteShield),
             typeof(script.item.PigBasket),
             typeof(script.item.GrandeurHelmet),
@@ -281,8 +280,7 @@ namespace LKCamelot.script
 			typeof(script.item.Gladius),
 			typeof(script.item.StoneCurseBook),
 			typeof(script.item.FreezingBook),
-			//샤프아이
-			//라디에이션			
+			typeof(script.item.SharpEyeBook),
        };	
 	   
         public static Type[] ItemWarDummyPark = new Type[]{
@@ -404,7 +402,7 @@ namespace LKCamelot.script
 			typeof(script.item.LightningWallBook),
 			typeof(script.item.IceWallBook),
 			typeof(script.item.TeleportBook),
-			typeof(script.item.RevelationBook),
+			typeof(script.item.FireShotBook),
 			typeof(script.item.FlameWaveBook),
 			typeof(script.item.ThunderStrokeBook),
        };
@@ -423,12 +421,13 @@ namespace LKCamelot.script
        };
 
         public static Type[] Venture9_BookPark = new Type[]{
-			typeof(script.item.MentalSwordBook),
+			typeof(script.item.MentalSwordBook),			
+			typeof(script.item.ExecutionBook),
 			typeof(script.item.ThunderCrossBook),
-			typeof(script.item.ThunderStormBook),
+			typeof(script.item.DeadlyBoomBook),
+			typeof(script.item.FireHawkBook),
 			typeof(script.item.RevelationBook),
 			typeof(script.item.AssassinBook),
-			typeof(script.item.TeleportBook),
        };
 	   
         public static Type[] Venture6Park = new Type[]{
@@ -558,7 +557,7 @@ namespace LKCamelot.script
 
         public static Type[] iButcherPark = new Type[]{
 			typeof(script.item.TeleportBook),
-			typeof(script.item.ExecutionBook),
+			typeof(script.item.ShokeBook),
 			typeof(script.item.HealBook),
 			typeof(script.item.MagicArmorBook),
 			typeof(script.item.ZigZagBook),
@@ -583,9 +582,12 @@ namespace LKCamelot.script
 			typeof(script.item.OblivionBook), 
 			typeof(script.item.FlameWaveBook),
 			typeof(script.item.ThunderStrokeBook),
+			typeof(script.item.ViewBook),
 		};
 
         public static Type[] iSkeletonPark = new Type[]{
+            typeof(script.item.SpikedClub),
+            typeof(script.item.Rapier), 
 			typeof(script.item.Crown),
 			typeof(script.item.Robe),
 			typeof(script.item.Helmet),
@@ -600,6 +602,7 @@ namespace LKCamelot.script
 			typeof(script.item.OblivionBook), 
 			typeof(script.item.FlameWaveBook),
 			typeof(script.item.ThunderStrokeBook),
+			typeof(script.item.ViewBook),
 		};		
 		
         public static Type[] iPigmyPark = new Type[]{
@@ -614,6 +617,7 @@ namespace LKCamelot.script
 			typeof(script.item.Buckler),
 			typeof(script.item.Rag),
 			typeof(script.item.Hood), 
+			typeof(script.item.ViewBook),
 		};
 
         public static Type[] iStonePark = new Type[]{
@@ -637,6 +641,7 @@ namespace LKCamelot.script
 			typeof(script.item.LargeAxe),
 			typeof(script.item.Skewer),
 			typeof(script.item.ThunderCrossBook),		
+			typeof(script.item.ViewBook),
 		};		
 		
         public static Type[] iDummyPark = new Type[]{
@@ -699,8 +704,23 @@ namespace LKCamelot.script
 			typeof(script.item.FlameRoundBook), 
 			typeof(script.item.OblivionBook), 
 			typeof(script.item.IceBagBook),
+			typeof(script.item.ViewBook),
 		};
 		
+        public static Type[] BeginPark = new Type[]{
+			typeof(script.item.ViewBook),
+			typeof(script.item.LifeDrug),
+			typeof(script.item.MagicDrug),               
+	        typeof(script.item.Rag),
+            typeof(script.item.Buckler),
+			typeof(script.item.DogBone),
+			typeof(script.item.조약돌),
+            typeof(script.item.SmallShield),
+            typeof(script.item.Hood),
+            typeof(script.item.WoodenSword),
+            typeof(script.item.BambooKnife),
+		};		
+
         public static Type[] WeaklyPark = new Type[]{
 			typeof(script.item.Hatchet),
 			typeof(script.item.Hood),
@@ -730,7 +750,6 @@ namespace LKCamelot.script
 			typeof(script.item.ShortSword),
 			typeof(script.item.Surplice),
 			typeof(script.item.FullDress),
-			typeof(script.item.BambooHat), 
 			typeof(script.item.SmallShield),
 			typeof(script.item.Headgear),
 			typeof(script.item.QuiltedArmor),
@@ -756,7 +775,6 @@ namespace LKCamelot.script
 			typeof(script.item.Mask),
 			typeof(script.item.SquareShield),
 			typeof(script.item.Epee),
-			typeof(script.item.HornHelmet),
 			typeof(script.item.BroadAxe),
 			typeof(script.item.MentalSwordBook),
 		};	
@@ -768,7 +786,6 @@ namespace LKCamelot.script
 			typeof(script.item.ThunderCrossBook),
 			typeof(script.item.TriangleShield),
 			typeof(script.item.Cape),
-			typeof(script.item.HornHelmet),
 			typeof(script.item.SmallAxe), 
 			typeof(script.item.Saber), 
 			typeof(script.item.Cutlass),
@@ -792,26 +809,28 @@ namespace LKCamelot.script
 		};			
 		
         public static Type[] Lv050Park = new Type[]{
-			typeof(script.item.FireHawkBook),
-			typeof(script.item.AssassinBook),
-			typeof(script.item.FlyingSwordBook),
-			typeof(script.item.DragonOfFireBook),
 			typeof(script.item.BroadAxe),	
 			typeof(script.item.FieldCap),			
-			typeof(script.item.FireShotBook),
-			typeof(script.item.ExecutionBook),
 			typeof(script.item.ChestGuard), 
 			typeof(script.item.EnamelLeather), 
-			typeof(script.item.RevelationBook),
 			typeof(script.item.LargeShield), 
 			typeof(script.item.TowerShield), 
 			typeof(script.item.LeatherArmor), 
 			typeof(script.item.HardLeather),  
 			typeof(script.item.LargeAxe),  
 			typeof(script.item.Claymore),  
-			typeof(script.item.ThunderStormBook), 
 			typeof(script.item.WarStaff), 
 			typeof(script.item.Javelin), 
+		};	
+        public static Type[] Lv050BookPark = new Type[]{
+			typeof(script.item.FireHawkBook),
+			typeof(script.item.AssassinBook),
+			typeof(script.item.FlyingSwordBook),
+			typeof(script.item.DragonOfFireBook),			
+			typeof(script.item.FireShotBook),
+			typeof(script.item.ExecutionBook),
+			typeof(script.item.RevelationBook),
+			typeof(script.item.ThunderStormBook), 
 		};	
 
         public static Type[] Lv060Park = new Type[]{

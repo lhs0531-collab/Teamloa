@@ -25,9 +25,9 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.06, LKCamelot.script.Packs.AccessorySet21, "10d22+250", 40, 1, 1),					
-					new LootPackEntry(0.1, LKCamelot.script.Packs.BiggunPark, "15d10+225", 40, 1, 1),
-					new LootPackEntry(0.2, LKCamelot.script.Packs.BiggunBookPark, "15d10+225", 40, 1, 1),					
+                    new LootPackEntry(1.1, LKCamelot.script.Packs.AccessorySet21, "10d22+250", 40, 1, 1),					
+					new LootPackEntry(1.2, LKCamelot.script.Packs.BiggunPark, "15d10+225", 40, 1, 1),
+					new LootPackEntry(1.3, LKCamelot.script.Packs.BiggunBookPark, "15d10+225", 40, 1, 1),					
                     new LootPackEntry(20.0, typeof(script.item.Gold), "10d20+3000", 40, 1, 1),
                 });
             }
@@ -81,9 +81,9 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.06, LKCamelot.script.Packs.AccessorySet21, "10d22+250", 40, 1, 1),					
-					new LootPackEntry(0.1, LKCamelot.script.Packs.BiggunPark, "15d10+225", 40, 1, 1),
-					new LootPackEntry(0.2, LKCamelot.script.Packs.BiggunBookPark, "15d10+225", 40, 1, 1),
+                    new LootPackEntry(1.1, LKCamelot.script.Packs.AccessorySet21, "10d22+250", 40, 1, 1),					
+					new LootPackEntry(1.2, LKCamelot.script.Packs.BiggunPark, "15d10+225", 40, 1, 1),
+					new LootPackEntry(1.3, LKCamelot.script.Packs.BiggunBookPark, "15d10+225", 40, 1, 1),
 					new LootPackEntry(20.0, typeof(script.item.Gold), "10d20+3500", 40, 1, 1),
                 });
             }
