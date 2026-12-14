@@ -1230,6 +1230,8 @@ namespace LKCamelot.io
                                     play.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}님이 {1} {2}를 건내주었습니다.", this.player.Name, itemdragdrop.NPrefix(), itemdragdrop.Name)).Compile());
                                     SendPacket(new DeleteItemSlot(data[1]).Compile());
                                 }
+                                else
+                                    SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}님의 인벤토리에 빈 칸이 없습니다.", play.Name)).Compile());
                                 return;
                             }
                         }
@@ -1296,14 +1298,19 @@ namespace LKCamelot.io
                 case 0x4E:
                     if (player.Exchange != null && HandleExchangeGoldAmount(data))
                         return;
-                    if (data.Count() > 10)
+                    // 클라이언트는 12바이트(0x4E, 확인, 칸 2, 대상 4, 수량 4)를 보내지만,
+                    // 복호화(Stream.Decrypt)에서 끝의 0바이트가 잘려 수량에 따라 길이가 달라진다.
+                    // (수량 255 이하 10바이트, 256 이상 11바이트 → 예전에는 10바이트 초과를 버려서 256개 이상은 버리기·주기가 안 됐다)
+                    if (data.Count() > 12)
                         return;
-                    p = new PacketReader(data, data.Count(), true);
+                    byte[] amountData = new byte[12];
+                    Array.Copy(data, amountData, data.Count());
+                    p = new PacketReader(amountData, amountData.Length, true);
                     if (p.ReadByte() == 1)
                     {
                         short invslot = p.ReadInt16();
                         int Target = p.ReadInt32();
-                        int amount = p.ReadInt16();
+                        int amount = p.ReadInt32();
                         if (amount <= 0)
                             return;
 
@@ -1334,6 +1341,7 @@ namespace LKCamelot.io
                                     play.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}님이 {1} {2}를 건내주었습니다.", this.player.Name, invItem.NPrefix(), invItem.Name)).Compile());
                                     return;
                                 }
+                                SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}님의 인벤토리에 빈 칸이 없습니다.", play.Name)).Compile());
                             }
                             else
                             {

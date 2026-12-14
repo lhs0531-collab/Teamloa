@@ -150,6 +150,24 @@ namespace LKCamelot.script.npc
             }
         }
 
+        public override List<string> ViewInfo()
+        {
+            var info = new List<string>() { Name };
+            var ore = it;
+            if (ore == null)
+                info.Add("재료 : 없음");
+            else
+            {
+                // 한 번 제련할 때 등급(PG 1, PN 2, PB 3)만큼 쓴다.
+                string line = string.Format("재료 : {0}({1}) {2}개", ore.Name, (script.item.BaseOre.OreTypeE)ore.Stage, ore.Quantity);
+                if (ore.Stage > 0)
+                    line += string.Format(" (제련 {0}회분)", ore.Quantity / ore.Stage);
+                info.Add(line);
+            }
+            info.Add(RemainTimeText());
+            return info;
+        }
+
         public override void Dispose()
         {
             if (it == null)
