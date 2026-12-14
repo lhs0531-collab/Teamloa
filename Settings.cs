@@ -179,7 +179,7 @@ namespace LKCamelot
         // 기사 보정 (기사만 적용. 다른 직업은 근접 피해 힘/5, 체력 생명×3, 힘으로 방어 없음)
         public static int KnightStrDamDiv = 4;                  // 근접 피해 = 힘 / N
         public static int KnightStrAcDiv = 20;                  // 방어 += 힘 / N (0이면 미적용)
-        public static int KnightVitHpMul = 5;                   // 체력 = 생명 × N
+        public static int KnightVitHpMul = 7;                   // 체력 = 생명 × N (5에서 상향: 사냥형 기사도 데몬데스 한 방을 버티도록)
         // 멘탈소드: 근접 공격 시 바라보는 방향 대상(유저·몬스터) 방어 일부 무시. 1권 1%에서 권당 1%씩 (12권 12%)
         public static double MentalSwordIgnoreAcBase = 1.0;
         public static double MentalSwordIgnoreAcPerLevel = 1.0;

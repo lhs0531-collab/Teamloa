@@ -829,7 +829,7 @@ namespace LKCamelot.io
                 case 0x3D:
                 case 0x19:          // 픽업
                 case 0x18:
-                    // 시전 간격은 마법마다 다를 수 있어(검객·기사 텔레포트) 어떤 마법인지 먼저 본다.
+                    // 시전 간격은 마법마다 다를 수 있어(검객·기사의 프레임스트라이크·데몬데스) 어떤 마법인지 먼저 본다.
                     script.spells.Spell castPeek = null;
                     try
                     {

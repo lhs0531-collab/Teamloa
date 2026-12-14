@@ -489,8 +489,8 @@ namespace LKCamelot.model
 
         /// <summary>
         /// 이 마법을 쓸 때의 시전 간격(ms).
-        /// 검객·기사의 지력/10 감소는 텔레포트에만 적용한다.
-        /// (기사가 힘+지력만 찍어 프레임스트라이크를 0.6초마다 쓰는 빌드를 막는다)
+        /// 검객·기사의 지력/10 감소는 프레임스트라이크와 데몬데스에는 적용하지 않는다.
+        /// (기사가 힘+지력만 찍어 프레임스트라이크를 0.6초마다 쓰거나, 지력으로 데몬데스 간격을 줄이는 빌드를 막는다)
         /// </summary>
         public int GetCastSpeed(script.spells.Spell spell)
         {
@@ -498,7 +498,8 @@ namespace LKCamelot.model
             foreach (var item in Equipped2.Values)
                 temp -= item.ReduceCast;
 
-            if ((Class == Class.Swordsman || Class == Class.Knight) && spell is script.spells.Teleport)
+            if ((Class == Class.Swordsman || Class == Class.Knight)
+                && !(spell is script.spells.FrameStrike) && !(spell is script.spells.DemonDeath))
                 temp -= GetStat("men") / 10;
 
             if (temp <= 600)
