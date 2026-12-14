@@ -104,7 +104,8 @@ namespace LKCamelot.script.monster
 
 
                 #region Level
-                // 스폰 밀도 보정: 맵 전체(걷는 칸 기준 약 140~150칸당 1마리)를 덮도록 범위와 수를 늘렸다.
+                // 스폰 밀도 보정: 맵 전체를 덮도록 범위를 늘리고, 070과 비슷한 밀도(걷는 칸 약 105칸당 1마리)로 수를 맞췄다.
+                // (이미 그보다 빽빽한 구역은 그대로 두었다)
                 // 기존에는 010 아래쪽(y33~99), 020~060 왼쪽 중간 띠(x0~51, y42~69),
                 // 030 오른쪽·아래쪽(120x120 맵인데 99까지만 지정) 구역에 몹이 한 마리도 나오지 않았다.
                 MapName = "010";    // 150x100
@@ -113,55 +114,55 @@ namespace LKCamelot.script.monster
                 model.Spawnere.AddMonster("HeadCutter", i, MapName, new Point2D(54, 6), new Point2D(100, 27), 10, true);
                 model.Spawnere.AddMonster("WarButcher", i, MapName, new Point2D(54, 6), new Point2D(100, 27), 10, true);
                 // 아래쪽 빈 구역
-                model.Spawnere.AddMonster("Butcher", i, MapName, new Point2D(0, 33), new Point2D(49, 99), 10, true);
-                model.Spawnere.AddMonster("HeadCutter", i, MapName, new Point2D(50, 33), new Point2D(99, 99), 6, true);
-                model.Spawnere.AddMonster("WarButcher", i, MapName, new Point2D(50, 33), new Point2D(99, 99), 6, true);
-                model.Spawnere.AddMonster("WarBadGirl", i, MapName, new Point2D(100, 33), new Point2D(149, 99), 10, true);
+                model.Spawnere.AddMonster("Butcher", i, MapName, new Point2D(0, 33), new Point2D(49, 99), 18, true);
+                model.Spawnere.AddMonster("HeadCutter", i, MapName, new Point2D(50, 33), new Point2D(99, 99), 13, true);
+                model.Spawnere.AddMonster("WarButcher", i, MapName, new Point2D(50, 33), new Point2D(99, 99), 12, true);
+                model.Spawnere.AddMonster("WarBadGirl", i, MapName, new Point2D(100, 33), new Point2D(149, 99), 22, true);
 
                 MapName = "020";    // 100x100
-                model.Spawnere.AddMonster("BoneDry", i, MapName, new Point2D(52, 41), new Point2D(99, 99), 18, true);
-                model.Spawnere.AddMonster("BonePatrol", i, MapName, new Point2D(52, 51), new Point2D(99, 0), 16, true);
-                model.Spawnere.AddMonster("Viking", i, MapName, new Point2D(0, 0), new Point2D(52, 41), 15, true);
-                model.Spawnere.AddMonster("SkelEscottor", i, MapName, new Point2D(0, 70), new Point2D(50, 99), 10, true);
-                model.Spawnere.AddMonster("Viking", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 4, true);
-                model.Spawnere.AddMonster("SkelEscottor", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 4, true);
+                model.Spawnere.AddMonster("BoneDry", i, MapName, new Point2D(52, 41), new Point2D(99, 99), 26, true);
+                model.Spawnere.AddMonster("BonePatrol", i, MapName, new Point2D(52, 51), new Point2D(99, 0), 22, true);
+                model.Spawnere.AddMonster("Viking", i, MapName, new Point2D(0, 0), new Point2D(52, 41), 21, true);
+                model.Spawnere.AddMonster("SkelEscottor", i, MapName, new Point2D(0, 70), new Point2D(50, 99), 15, true);
+                model.Spawnere.AddMonster("Viking", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 6, true);
+                model.Spawnere.AddMonster("SkelEscottor", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 6, true);
 
                 MapName = "030";    // 120x120
-                model.Spawnere.AddMonster("Viking", i, MapName, new Point2D(52, 41), new Point2D(99, 99), 18, true);
-                model.Spawnere.AddMonster("SkelFighter", i, MapName, new Point2D(52, 41), new Point2D(99, 0), 13, true);
-                model.Spawnere.AddMonster("WarBone", i, MapName, new Point2D(0, 0), new Point2D(52, 41), 15, true);
-                model.Spawnere.AddMonster("SkelEscottor", i, MapName, new Point2D(0, 70), new Point2D(50, 99), 10, true);
-                model.Spawnere.AddMonster("WarBone", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 4, true);
-                model.Spawnere.AddMonster("SkelEscottor", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 4, true);
+                model.Spawnere.AddMonster("Viking", i, MapName, new Point2D(52, 41), new Point2D(99, 99), 27, true);
+                model.Spawnere.AddMonster("SkelFighter", i, MapName, new Point2D(52, 41), new Point2D(99, 0), 19, true);
+                model.Spawnere.AddMonster("WarBone", i, MapName, new Point2D(0, 0), new Point2D(52, 41), 21, true);
+                model.Spawnere.AddMonster("SkelEscottor", i, MapName, new Point2D(0, 70), new Point2D(50, 99), 15, true);
+                model.Spawnere.AddMonster("WarBone", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 7, true);
+                model.Spawnere.AddMonster("SkelEscottor", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 7, true);
                 // 오른쪽(x100~119)·아래쪽(y100~119) 빈 구역
                 model.Spawnere.AddMonster("SkelFighter", i, MapName, new Point2D(100, 0), new Point2D(119, 59), 7, true);
-                model.Spawnere.AddMonster("Viking", i, MapName, new Point2D(100, 60), new Point2D(119, 119), 7, true);
-                model.Spawnere.AddMonster("SkelEscottor", i, MapName, new Point2D(0, 100), new Point2D(49, 119), 6, true);
-                model.Spawnere.AddMonster("Viking", i, MapName, new Point2D(50, 100), new Point2D(99, 119), 6, true);
+                model.Spawnere.AddMonster("Viking", i, MapName, new Point2D(100, 60), new Point2D(119, 119), 11, true);
+                model.Spawnere.AddMonster("SkelEscottor", i, MapName, new Point2D(0, 100), new Point2D(49, 119), 10, true);
+                model.Spawnere.AddMonster("Viking", i, MapName, new Point2D(50, 100), new Point2D(99, 119), 10, true);
 
                 MapName = "040";    // 100x100
-                model.Spawnere.AddMonster("SkelEscottor", i, MapName, new Point2D(52, 41), new Point2D(99, 99), 18, true);
-                model.Spawnere.AddMonster("LargeSkel", i, MapName, new Point2D(52, 41), new Point2D(99, 0), 13, true);
-                model.Spawnere.AddMonster("GeneralSkel", i, MapName, new Point2D(0, 0), new Point2D(52, 41), 15, true);
-                model.Spawnere.AddMonster("Stone", i, MapName, new Point2D(0, 70), new Point2D(50, 99), 10, true);
-                model.Spawnere.AddMonster("GeneralSkel", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 4, true);
-                model.Spawnere.AddMonster("Stone", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 4, true);
+                model.Spawnere.AddMonster("SkelEscottor", i, MapName, new Point2D(52, 41), new Point2D(99, 99), 27, true);
+                model.Spawnere.AddMonster("LargeSkel", i, MapName, new Point2D(52, 41), new Point2D(99, 0), 19, true);
+                model.Spawnere.AddMonster("GeneralSkel", i, MapName, new Point2D(0, 0), new Point2D(52, 41), 21, true);
+                model.Spawnere.AddMonster("Stone", i, MapName, new Point2D(0, 70), new Point2D(50, 99), 15, true);
+                model.Spawnere.AddMonster("GeneralSkel", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 7, true);
+                model.Spawnere.AddMonster("Stone", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 7, true);
 
                 MapName = "050";    // 100x100
-                model.Spawnere.AddMonster("Stone", i, MapName, new Point2D(52, 41), new Point2D(99, 99), 15, true);
-                model.Spawnere.AddMonster("GreatStone", i, MapName, new Point2D(52, 41), new Point2D(99, 0), 10, true);
-                model.Spawnere.AddMonster("WarDummy", i, MapName, new Point2D(0, 0), new Point2D(52, 41), 15, true);
+                model.Spawnere.AddMonster("Stone", i, MapName, new Point2D(52, 41), new Point2D(99, 99), 22, true);
+                model.Spawnere.AddMonster("GreatStone", i, MapName, new Point2D(52, 41), new Point2D(99, 0), 15, true);
+                model.Spawnere.AddMonster("WarDummy", i, MapName, new Point2D(0, 0), new Point2D(52, 41), 17, true);
                 model.Spawnere.AddMonster("Dummy", i, MapName, new Point2D(0, 70), new Point2D(50, 99), 10, true);
-                model.Spawnere.AddMonster("WarDummy", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 4, true);
-                model.Spawnere.AddMonster("Dummy", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 4, true);
+                model.Spawnere.AddMonster("WarDummy", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 7, true);
+                model.Spawnere.AddMonster("Dummy", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 6, true);
 
                 MapName = "060";    // 120x100
-                model.Spawnere.AddMonster("WarDummy", i, MapName, new Point2D(52, 41), new Point2D(119, 99), 14, true);
-                model.Spawnere.AddMonster("Mummy060", i, MapName, new Point2D(52, 41), new Point2D(119, 0), 10, true);
+                model.Spawnere.AddMonster("WarDummy", i, MapName, new Point2D(52, 41), new Point2D(119, 99), 21, true);
+                model.Spawnere.AddMonster("Mummy060", i, MapName, new Point2D(52, 41), new Point2D(119, 0), 13, true);
                 model.Spawnere.AddMonster("StoneGolem060", i, MapName, new Point2D(0, 0), new Point2D(52, 41), 15, true);
                 model.Spawnere.AddMonster("HardBoild060", i, MapName, new Point2D(0, 70), new Point2D(50, 99), 10, true);
-                model.Spawnere.AddMonster("StoneGolem060", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 3, true);
-                model.Spawnere.AddMonster("HardBoild060", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 3, true);
+                model.Spawnere.AddMonster("StoneGolem060", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 5, true);
+                model.Spawnere.AddMonster("HardBoild060", i, MapName, new Point2D(0, 42), new Point2D(51, 69), 4, true);
 
                 MapName = "070";
                 model.Spawnere.AddMonster("Mummy060", i, MapName, 15, true);
