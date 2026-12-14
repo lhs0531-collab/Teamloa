@@ -1230,6 +1230,8 @@ namespace LKCamelot.io
                                     play.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}님이 {1} {2}를 건내주었습니다.", this.player.Name, itemdragdrop.NPrefix(), itemdragdrop.Name)).Compile());
                                     SendPacket(new DeleteItemSlot(data[1]).Compile());
                                 }
+                                else
+                                    SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}님의 인벤토리에 빈 칸이 없습니다.", play.Name)).Compile());
                                 return;
                             }
                         }
@@ -1334,6 +1336,7 @@ namespace LKCamelot.io
                                     play.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}님이 {1} {2}를 건내주었습니다.", this.player.Name, invItem.NPrefix(), invItem.Name)).Compile());
                                     return;
                                 }
+                                SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}님의 인벤토리에 빈 칸이 없습니다.", play.Name)).Compile());
                             }
                             else
                             {

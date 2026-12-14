@@ -2661,69 +2661,77 @@ namespace LKCamelot.model
         /// <param name="amount">수량</param>
         public bool Event_Give(Player player, script.item.Item giveItem, int amount)
         {
-            int slot = this.GetFreeSlot();
-            if (slot == -1)
+            int moving = Math.Min(amount, giveItem.Quantity);
+            if (moving <= 0)
                 return false;
 
-            //겹치는 아이템 처리
-            var item = this.Inventory.Where(xe => xe.Name == giveItem.Name && xe.InvSlot< 24 && xe.Stage == giveItem.Stage).FirstOrDefault();
+            int slot = this.GetFreeSlot();
 
-            if (item != null && giveItem.Stackable)            //아이템 있음
+            // 겹치는 아이템: 한도(Limit)가 찬 묶음은 건너뛴다.
+            // (꽉 찬 묶음을 고르면 넣을 수 있는 수가 0이라, 성공으로 처리되면서 아무것도 옮겨지지 않았다.
+            //  예: 광물 1000개(한도)를 가진 캐릭터에게 200개를 주면 하나도 안 옮겨짐)
+            script.item.Item stack = null;
+            if (giveItem.Stackable)
+                stack = this.Inventory.Where(xe => xe != giveItem && xe.Name == giveItem.Name && xe.InvSlot < 24 && xe.Stage == giveItem.Stage && xe.Quantity < xe.Limit).FirstOrDefault();
+
+            int fill = stack == null ? 0 : Math.Min(moving, stack.Limit - stack.Quantity);   // 기존 묶음에 채울 수
+            int rest = moving - fill;                                                         // 새 칸에 넣을 수
+
+            // 다 받을 수 없으면 아무것도 옮기지 않는다.
+            if (rest > 0 && slot == -1)
+                return false;
+
+            var giver = giveItem.m_Parent;
+            int giverSlot = giveItem.m_InvSlot;
+
+            if (fill > 0)
             {
-                if (item.Quantity + amount > item.Limit)
+                stack.Quantity += fill;
+                this.client.SendPacket(new AddItemToInventory2(stack).Compile());
+            }
+
+            // 전부 기존 묶음에 들어갔다.
+            if (rest == 0)
+            {
+                if (giveItem.Quantity <= fill)
                 {
-                    int Amount = item.Limit - item.Quantity;
-                    item.Quantity += Amount;
-                    giveItem.Quantity -= Amount;
-
-                    if (giveItem.Parent != null)
-                        giveItem.Parent.client.SendPacket(new AddItemToInventory2(giveItem).Compile());
-                    this.client.SendPacket(new AddItemToInventory2(item).Compile());
-
-                    return true;
+                    giveItem.Delete(player);
+                    if (giver != null && giver.client != null)
+                        giver.client.SendPacket(new DeleteItemSlot((byte)giverSlot).Compile());
                 }
                 else
                 {
-                    if (giveItem.Quantity <= amount)
-                        giveItem.Delete(player);
-                    else 
-                        giveItem.Quantity -= amount;
-                    item.Quantity += amount;
-
-                    if (giveItem.Parent != null)
-                        giveItem.Parent.client.SendPacket(new AddItemToInventory2(giveItem).Compile());
-                    this.client.SendPacket(new AddItemToInventory2(item).Compile());
-
-                    return true;
+                    giveItem.Quantity -= fill;
+                    if (giver != null && giver.client != null)
+                        giver.client.SendPacket(new AddItemToInventory2(giveItem).Compile());
                 }
+                return true;
             }
-            //아이템 없음
-            else
+
+            // 남은 수는 빈 칸에 새로 넣는다.
+            if (giveItem.Quantity - fill <= rest)            // 가진 것을 모두 줌: 아이템째 옮긴다
             {
-                if (giveItem.Quantity <= amount)            //가지고 있는 모든 템을 줌
-                {
-                    giveItem.m_Parent.client.SendPacket(new DeleteItemSlot((byte)giveItem.m_InvSlot).Compile());
+                giveItem.Quantity -= fill;
+                if (giver != null && giver.client != null)
+                    giver.client.SendPacket(new DeleteItemSlot((byte)giverSlot).Compile());
 
-                    giveItem.Parent = this;
-                    giveItem.m_InvSlot = slot;
-                    this.client.SendPacket(new AddItemToInventory2(giveItem).Compile());
-
-                    return true;
-                }
-                else
-                {
-                    giveItem.Quantity -= amount;
-                    giveItem.m_Parent.client.SendPacket(new AddItemToInventory2(giveItem).Compile());
-
-                    script.item.Item Cloneitem = (script.item.Item)giveItem.Clone();
-                    Cloneitem.Quantity = amount;
-                    Cloneitem.Parent = this;
-                    Cloneitem.InvSlot = slot;
-                    Cloneitem.m_Parent.client.SendPacket(new AddItemToInventory2(Cloneitem).Compile());
-
-                    return true;
-                }
+                giveItem.Parent = this;
+                giveItem.m_InvSlot = slot;
+                this.client.SendPacket(new AddItemToInventory2(giveItem).Compile());
             }
+            else                                             // 일부만 줌: 나눠서 새 아이템으로 넣는다
+            {
+                giveItem.Quantity -= moving;
+                if (giver != null && giver.client != null)
+                    giver.client.SendPacket(new AddItemToInventory2(giveItem).Compile());
+
+                script.item.Item Cloneitem = (script.item.Item)giveItem.Clone();
+                Cloneitem.Quantity = rest;
+                Cloneitem.Parent = this;
+                Cloneitem.InvSlot = slot;
+                this.client.SendPacket(new AddItemToInventory2(Cloneitem).Compile());
+            }
+            return true;
         }
         public bool Event_DragDrop(Player player, script.item.Item itemdragdrop)
         {
