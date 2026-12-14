@@ -24,6 +24,20 @@ namespace LKCamelot.script.spells
         Slow = 64,
     }
     
+    /// <summary>
+    /// 숙련도가 오르는 시점과 효과를 정하는 마법 종류. (Spell.ProfKind)
+    /// </summary>
+    public enum ProficiencyKind
+    {
+        Attack,     // 공격 마법: 몬스터에게 맞을 때 오름. 피해 +0.3%/숙련도
+        Buff,       // 버프: 시간제(와콘다 등)는 걸기에 성공했을 때, 지속(멘탈소드 등)은 싸울 때 오름. 효과 +0.1%/숙련도
+        Debuff,     // 디버프: 대상에게 걸기에 성공했을 때 오름. 효과 +0.1%/숙련도
+        Control,    // 제어(프리징·스톤커즈·오블리비언 등): 대상에게 걸기에 성공했을 때 오름. 효과 변화 없음
+        Heal,       // 회복(힐·플러스힐): 숙련도 없음 (오르지 않고 효과도 없음)
+        Summon,     // 소환: 숙련도 없음 (오르지 않고 효과도 없음)
+        Utility,    // 이동·기타(텔레포트 등): 쓸 때 오름. 효과 변화 없음
+    }
+
     public class Buff
     {
         public float fAC = 0f, fDam = 0f, fHit = 0f, fACpl = 0f, fDampl = 0f, fHitpl = 0f;
@@ -161,12 +175,99 @@ namespace LKCamelot.script.spells
         }
 
         /// <summary>
-        /// 숙련도를 올릴 기회. 몬스터에게 마법이 맞았을 때 부른다(Monster.TakeDamage).
-        /// 확률은 1/(50 × 지금 숙련도)이고, 99에서 멈춘다.
+        /// 이 마법의 숙련도 종류. 오르는 시점과 효과가 종류마다 다르다. (ProficiencyKind 참고)
+        /// </summary>
+        public virtual ProficiencyKind ProfKind
+        {
+            get
+            {
+                if (this is Heal || this is PlusHeal)
+                    return ProficiencyKind.Heal;
+                if (this is TwinCobra || this is Medusa || this is WildMonk || this is DeadlyMessenger)
+                    return ProficiencyKind.Summon;
+                if (this is DemonDeath)
+                    return ProficiencyKind.Attack;
+
+                var b = BuffEffect;
+                if (b != null)
+                {
+                    // 피해를 주는 마법(벽, 감속, 지속 피해)은 몬스터에게 맞을 때 오른다.
+                    if ((b.BuffType & (BuffCase.Wall | BuffCase.Slow)) != 0 || b.TickInterval > 0 || this is Wall)
+                        return ProficiencyKind.Attack;
+                    if ((b.BuffType & BuffCase.Freezing) != 0 || this is Oblivion)
+                        return ProficiencyKind.Control;
+                    if (this is Transparency)
+                        return ProficiencyKind.Utility;
+                    bool lower = b.AC < 0 || b.ACpl < 0 || b.Dam < 0 || b.Dampl < 0 || b.Hit < 0 || b.Hitpl < 0
+                        || b.fAC < 0 || b.fACpl < 0 || b.fDam < 0 || b.fDampl < 0 || b.fHit < 0 || b.fHitpl < 0;
+                    return lower ? ProficiencyKind.Debuff : ProficiencyKind.Buff;
+                }
+
+                if (DamBase != 0 || DamPl != 0)
+                    return ProficiencyKind.Attack;
+                return ProficiencyKind.Utility;
+            }
+        }
+
+        /// <summary>
+        /// 지속 시간 없이 계속 유지되는 버프(멘탈소드·매직아머·가디언소드·트리플·트위스터·매직실드 등).
+        /// 다시 걸 일이 없으므로 걸 때가 아니라 싸울 때 숙련도가 오른다. (Player.ProficiencyFromCombat)
+        /// </summary>
+        public bool IsLastingBuff
+        {
+            get
+            {
+                if (ProfKind != ProficiencyKind.Buff)
+                    return false;
+                var b = BuffEffect;
+                return b != null && b.Time == Int32.MaxValue;
+            }
+        }
+
+        /// <summary>공격 쪽 버프(피해 증가, 트리플·트위스터). 아니면 방어 쪽 버프로 본다.</summary>
+        public bool IsAttackBuff
+        {
+            get
+            {
+                var b = BuffEffect;
+                if (b == null)
+                    return false;
+                return b.Dam > 0 || b.Dampl > 0 || b.fDam > 0 || b.fDampl > 0
+                    || (b.BuffType & (BuffCase.Triple | BuffCase.Twister)) != 0;
+            }
+        }
+
+        /// <summary>
+        /// 버프·디버프 효과(방어·피해·적중 가감)에 곱하는 숙련도 배율. 그 밖의 마법은 1.
+        /// </summary>
+        public double ProficiencyEffectScale
+        {
+            get
+            {
+                int steps = Math.Max(0, Math.Min(MaxSLevel2, SLevel2) - MinSLevel2);
+                if (steps == 0)
+                    return 1.0;
+                var kind = ProfKind;
+                if (kind == ProficiencyKind.Buff)
+                    return 1.0 + Settings.ProficiencyBuffPercent / 100.0 * steps;
+                if (kind == ProficiencyKind.Debuff)
+                    return 1.0 + Settings.ProficiencyDebuffPercent / 100.0 * steps;
+                return 1.0;
+            }
+        }
+
+        /// <summary>
+        /// 숙련도를 올릴 기회. 확률은 1/(50 × 지금 숙련도)이고, 99에서 멈춘다.
+        /// 공격 마법은 몬스터에게 맞았을 때(Monster.TakeDamage), 시간제 버프·디버프·제어는 대상에게 걸기에 성공했을 때(BaseObject.AddBuff),
+        /// 지속 버프는 몬스터를 근접으로 때리거나(공격 버프) 몬스터에게 맞을 때(방어 버프)(Player.ProficiencyFromCombat),
+        /// 이동·기타는 쓸 때(IOClient 시전 처리) 부른다. 회복·소환은 숙련도가 없다.
         /// </summary>
         public virtual void CheckLevelUp(Player player)
         {
             if (player == null || player.client == null || SLevel2 >= MaxSLevel2)
+                return;
+            // 배운 마법만 오른다. (도우미 NPC처럼 임시로 만든 마법이 마법창 칸을 덮어쓰지 않게)
+            if (!player.MagicLearned.Contains(this))
                 return;
             if (Util.Random(0, (50 * SLevel2)) == 5)
             {

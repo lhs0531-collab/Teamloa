@@ -187,6 +187,8 @@ namespace LKCamelot
         // 마법 숙련도(1~99) 보정. 숙련도 1을 기준으로 1 오를 때마다 적용한다. (99면 98번 적용)
         public static double ProficiencyDamagePercent = 0.3;    // 공격 마법 피해 +0.3% (99에서 +29.4%)
         public static int ProficiencyDemonDeathBonus = 10;      // 데몬데스 피해 +10 (99에서 +980). 0이면 숙련도가 데몬데스 피해에 영향 없음
+        public static double ProficiencyBuffPercent = 0.1;      // 버프 효과(방어·피해·적중 증가) +0.1% (99에서 +9.8%)
+        public static double ProficiencyDebuffPercent = 0.1;    // 디버프 효과(방어·피해·적중 감소) +0.1% (99에서 +9.8%)
         public static bool DieDropItem = false;         // 죽을 경우 아이템 떨굼 여부
 
         public static float[] XPrate = new float[2] { 1.0f, 0 };              // 경험치 배율

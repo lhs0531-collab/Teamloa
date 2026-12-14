@@ -1639,6 +1639,22 @@ namespace LKCamelot.model
 
         public bool IsKnight { get { return (m_Class & Class.Knight) != 0; } }
 
+        /// <summary>
+        /// 지속 버프(멘탈소드·매직아머 등)의 숙련도를 올릴 기회. 자기가 건 버프만 오른다.
+        /// attacking이 true면 몬스터를 근접으로 맞혔을 때(공격 버프), false면 몬스터에게 맞았을 때(방어 버프)다.
+        /// </summary>
+        public void ProficiencyFromCombat(bool attacking)
+        {
+            if (m_Buffs.IsEmpty)
+                return;
+            foreach (var buff in m_Buffs.Values.ToList())
+            {
+                if (buff.Caster != this || !buff.IsLastingBuff || buff.IsAttackBuff != attacking)
+                    continue;
+                buff.CheckLevelUp(this);
+            }
+        }
+
         /// <summary>이번 근접 공격에서 바라보는 방향의 칸. CombatHandler2.HandleMelee가 휘두를 때마다 정한다.</summary>
         public Point2D MeleeFrontTile;
 
@@ -1691,8 +1707,9 @@ namespace LKCamelot.model
                 {
                     if (buff.BuffEffect != null)
                     {
-                        basac += buff.BuffEffect.AC + (buff.BuffEffect.ACpl * (buff.Level-1));
-                        var tfloat = buff.BuffEffect.fAC + (buff.BuffEffect.fACpl * (buff.Level-1));
+                        double pscale = buff.ProficiencyEffectScale;     // 버프·디버프 숙련도 보정
+                        basac += (int)((buff.BuffEffect.AC + (buff.BuffEffect.ACpl * (buff.Level-1))) * pscale);
+                        var tfloat = (float)((buff.BuffEffect.fAC + (buff.BuffEffect.fACpl * (buff.Level-1))) * pscale);
                         tfloat = tfloat * basac;
                         basac += (int)tfloat;
                     }
@@ -1732,9 +1749,10 @@ namespace LKCamelot.model
                 {
                     if (buff.BuffEffect != null)
                     {
-                        temp += buff.BuffEffect.Hit + (buff.BuffEffect.Hitpl * (buff.Level-1));
+                        double pscale = buff.ProficiencyEffectScale;     // 버프·디버프 숙련도 보정
+                        temp += (int)((buff.BuffEffect.Hit + (buff.BuffEffect.Hitpl * (buff.Level-1))) * pscale);
                         
-                        var tfloat = buff.BuffEffect.fHit + (buff.BuffEffect.fHitpl * (buff.Level-1));
+                        var tfloat = (float)((buff.BuffEffect.fHit + (buff.BuffEffect.fHitpl * (buff.Level-1))) * pscale);
                         tfloat = tfloat * temp;
                         temp += (int)tfloat;
                     }
@@ -1781,8 +1799,9 @@ namespace LKCamelot.model
                 {
                     if (buff.BuffEffect != null)
                     {
-                        basdam += buff.BuffEffect.Dam + (buff.BuffEffect.Dampl * (buff.Level-1));
-                        var tfloat = buff.BuffEffect.fDam + (buff.BuffEffect.fDampl * (buff.Level-1));
+                        double pscale = buff.ProficiencyEffectScale;     // 버프·디버프 숙련도 보정
+                        basdam += (int)((buff.BuffEffect.Dam + (buff.BuffEffect.Dampl * (buff.Level-1))) * pscale);
+                        var tfloat = (float)((buff.BuffEffect.fDam + (buff.BuffEffect.fDampl * (buff.Level-1))) * pscale);
                         tfloat = tfloat * basdam;
                         basdam += (int)tfloat;
                     }

@@ -107,9 +107,10 @@ namespace LKCamelot.script.monster
                 if (eff == null)
                     continue;
                 int lv = buff.Level - 1;
-                if (stat == 0) sum += eff.AC + eff.ACpl * lv;
-                else if (stat == 1) sum += eff.Hit + eff.Hitpl * lv;
-                else sum += eff.Dam + eff.Dampl * lv;
+                double pscale = buff.ProficiencyEffectScale;     // 디버프 숙련도 보정
+                if (stat == 0) sum += (int)((eff.AC + eff.ACpl * lv) * pscale);
+                else if (stat == 1) sum += (int)((eff.Hit + eff.Hitpl * lv) * pscale);
+                else sum += (int)((eff.Dam + eff.Dampl * lv) * pscale);
             }
             return sum;
         }
@@ -585,6 +586,7 @@ namespace LKCamelot.script.monster
                 if (take <= 0)
                     take = 1;
                 player.HPCur -= take;
+                player.ProficiencyFromCombat(false);     // 방어 쪽 지속 버프 숙련도
             }
         }
 
@@ -641,6 +643,7 @@ namespace LKCamelot.script.monster
                 if (take <= 0)
                     take = 1;
                 target.HPCur -= take;
+                target.ProficiencyFromCombat(false);     // 방어 쪽 지속 버프 숙련도
             }
         }
 
@@ -735,6 +738,7 @@ namespace LKCamelot.script.monster
                 var take = (player.Dam - player.MeleeTargetAC(AC, m_Loc));     // 멘탈소드: 바라보는 방향 대상만 방어 일부 무시
                 if (take <= 0)
                     take = 1;
+                player.ProficiencyFromCombat(true);     // 공격 쪽 지속 버프 숙련도
 
                 var swingbuff = player.m_Buffs.Where(xe => xe.Value.BuffEffect.BuffType == script.spells.BuffCase.Triple || xe.Value.BuffEffect.BuffType == script.spells.BuffCase.Twister).FirstOrDefault().Value;
                 if (swingbuff != null)
@@ -805,7 +809,8 @@ namespace LKCamelot.script.monster
 
             if (h >= 100 || new Random().Next(0, 100) < (int)h)
             {
-                spell.CheckLevelUp(player);     // 숙련도는 몬스터에게 맞았을 때만 오를 기회가 생긴다
+                if (spell.ProfKind == script.spells.ProficiencyKind.Attack)
+                    spell.CheckLevelUp(player);     // 공격 마법은 몬스터에게 맞았을 때 숙련도가 오를 기회가 생긴다
                 int take = spell.DamBase + (spell.DamPl * spell.Level-1);// + (spell.DamPl * spell.SLevel2);
                 if (spell.ManaCostPl != 0)
                 {
@@ -871,7 +876,8 @@ namespace LKCamelot.script.monster
 
             if (h >= 100 || new Random().Next(0, 100) < (int)h)
             {
-                spell.CheckLevelUp(player);     // 숙련도는 몬스터에게 맞았을 때만 오를 기회가 생긴다
+                if (spell.ProfKind == script.spells.ProficiencyKind.Attack)
+                    spell.CheckLevelUp(player);     // 공격 마법은 몬스터에게 맞았을 때 숙련도가 오를 기회가 생긴다
                 int take = spell.DamBase + (spell.DamPl * spell.Level - 1);// + (spell.DamPl * spell.SLevel2);
                 if (spell.ManaCostPl != 0)
                 {
