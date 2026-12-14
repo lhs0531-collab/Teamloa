@@ -550,8 +550,9 @@ namespace LKCamelot.script.monster
                 model.Spawnere.AddMonster("BloodShot", i, MapName, 30, true);
 
                 MapName = "바이킹";
-                model.Spawnere.AddMonster("vViking", i, MapName, 30, true);
-                model.Spawnere.AddMonster("vButcher", i, MapName, 30, true);
+                // 60x60 작은 맵에 60마리가 몰려 클라이언트가 튕기는 문제로 40마리로 줄이고, 리스폰을 20초로 당겨 사냥량을 보전한다.
+                model.Spawnere.AddMonster("vViking", i, MapName, 20, true);
+                model.Spawnere.AddMonster("vButcher", i, MapName, 20, true);
                 
 
                 MapName = "동굴1층";
