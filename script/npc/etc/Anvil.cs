@@ -361,6 +361,27 @@ namespace LKCamelot.script.npc
             return string.Empty;
         }
 
+        public override List<string> ViewInfo()
+        {
+            var info = new List<string>() { Name };
+
+            List<script.item.Item> mats;
+            try { mats = it.Values.ToList(); }
+            catch (InvalidOperationException) { mats = new List<script.item.Item>(); }   // 다른 사람이 동시에 넣는 중이면 이번엔 비워서 보여 준다
+
+            if (mats.Count == 0)
+                info.Add("재료 : 없음");
+            foreach (var m in mats)
+                info.Add(string.Format("재료 : {0} {1}개", m.Name, m.Quantity));
+
+            var up = Upgrade;
+            if (up != null)
+                info.Add(string.Format("강화 : {0} {1}", up.NPrefix(up.Stage), up.Name));
+
+            info.Add(RemainTimeText());
+            return info;
+        }
+
         public override void Dispose()
         {
             if (it == null)

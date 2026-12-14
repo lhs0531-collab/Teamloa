@@ -24,9 +24,32 @@ namespace LKCamelot.script.spells
 
         }
 
+        /// <summary>
+        /// 대상이 화덕·모루 같은 설치물(BaseInstance)이면 안에 든 재료와 남은 시간을 보여 주고 true.
+        /// 설치물은 몬스터·플레이어가 아니라 NPC 목록에 있어서 SerialTarget으로는 찾을 수 없다.
+        /// </summary>
+        private static bool ShowInstanceInfo(model.Player player, int castonid)
+        {
+            script.npc.BaseNPC npc;
+            if (!World.NewNpcs[player.m_Channel].TryGetValue(castonid, out npc))
+                return false;
+
+            var inst = npc as script.npc.BaseInstance;
+            if (inst == null || inst.m_Map != player.Map || World.Dist2d(inst.m_Loc, player.Loc) > Settings.ShowRange)
+                return false;
+
+            foreach (var line in inst.ViewInfo())
+                player.client.SendPacket(new UpdateChatBox(0xff, 0xff, 1, line).Compile());
+            return true;
+        }
+
         public override void UseSpell(model.Player player, int castonid, short castx, short casty)
         {
-            if (castonid != 0)
+            if (castonid != 0 && ShowInstanceInfo(player, castonid))
+            {
+                // 화덕·모루: 안에 든 재료를 보여 줬다.
+            }
+            else if (castonid != 0)
             {
                 var Target = SerialTarget(player.m_Channel, castonid, true);
 
