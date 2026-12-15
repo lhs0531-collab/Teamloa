@@ -30,19 +30,7 @@ namespace LKCamelot.model
             var take = play.Dam;
             play.MeleeFrontTile = AdjecentTile(play, swingdir);     // 멘탈소드 방어 무시는 이 칸의 대상에만 적용한다
 
-            // 트리플/트위스터의 추가 방향 모션. 시리얼 없는 QueDele로 보내 시전자 본인에게도 전송한다.
-            // (시리얼을 넣으면 SendToAll이 본인을 건너뛰어 본인 화면에는 한 방향만 보였다)
-            if (play.m_Buffs.Where(Xe => Xe.Value.BuffEffect.BuffType == script.spells.BuffCase.Triple).Any())
-            {
-                SendExtraSwing(play, (int)play.Face - 1);
-                SendExtraSwing(play, (int)play.Face + 1);
-            }
-            else if (play.m_Buffs.Where(Xe => Xe.Value.BuffEffect.BuffType == script.spells.BuffCase.Twister).Any())
-            {
-                SendExtraSwing(play, (int)play.Face - 2);
-                SendExtraSwing(play, (int)play.Face + 2);
-                SendExtraSwing(play, (int)play.Face + 4);
-            }
+            SendBuffExtraSwings(play);
 
             foreach (var tar in target)
             {
@@ -67,6 +55,26 @@ namespace LKCamelot.model
 
                 else
                     (tar as script.npc.BaseNPC).TakeDamage(play);
+            }
+        }
+
+        /// <summary>
+        /// 트리플/트위스터의 추가 방향 모션. 시리얼 없는 QueDele로 보내 시전자 본인에게도 전송한다.
+        /// (시리얼을 넣으면 SendToAll이 본인을 건너뛰어 본인 화면에는 한 방향만 보였다)
+        /// 평타 때와, 타격 중에 프레임스트라이크를 써서 모션이 끊겼을 때 다시 보여 줄 때 쓴다.
+        /// </summary>
+        public static void SendBuffExtraSwings(Player play)
+        {
+            if (play.m_Buffs.Where(Xe => Xe.Value.BuffEffect.BuffType == script.spells.BuffCase.Triple).Any())
+            {
+                SendExtraSwing(play, (int)play.Face - 1);
+                SendExtraSwing(play, (int)play.Face + 1);
+            }
+            else if (play.m_Buffs.Where(Xe => Xe.Value.BuffEffect.BuffType == script.spells.BuffCase.Twister).Any())
+            {
+                SendExtraSwing(play, (int)play.Face - 2);
+                SendExtraSwing(play, (int)play.Face + 2);
+                SendExtraSwing(play, (int)play.Face + 4);
             }
         }
 
