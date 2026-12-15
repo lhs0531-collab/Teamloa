@@ -60,9 +60,9 @@ namespace LKCamelot.model
         }
 
         /// <summary>
-        /// 트리플/트위스터의 추가 방향 모션. 시리얼 없는 QueDele로 보내 시전자 본인에게도 전송한다.
-        /// (S3는 시리얼을 넣어 본인을 건너뛰어, 본인 화면에는 한 방향만 보여 버프가 동작하는지 알기 어려웠다)
-        /// 참고: 본인에게도 보내면 평타 중 프레임스트라이크를 연타할 때 추가 모션이 끊겨 처음부터 다시 시작되는 것처럼 보일 수 있다.
+        /// 트리플/트위스터의 추가 방향 모션. S3처럼 시리얼을 넣어 시전자 본인은 건너뛰고 주변 유저에게만 보낸다.
+        /// (본인에게도 보내 보았으나, 평타 중 마법 키를 누르면 클라이언트가 추가 모션을 끊어 트위스터가 뚝뚝 끊겨 보였다.
+        ///  본인은 버프를 걸 때 "마법을 사용하였습니다" 안내로 확인한다)
         /// </summary>
         public static void SendBuffExtraSwings(Player play)
         {
@@ -83,14 +83,14 @@ namespace LKCamelot.model
             // 클라이언트는 휘두르기 모션의 방향으로 캐릭터를 돌려 놓는다. 추가 방향 모션만 보내면 마지막 방향
             // (트위스터는 바라보던 방향의 반대쪽)을 보게 되어, 스페이스를 누르고 있으면 그쪽으로 공격해 사냥이 끊겼다.
             // 마지막에 원래 방향으로 다시 돌려 놓는다.
-            World.SendToAll(new QueDele(play.m_Channel, play.Map, new ChangeFace(play.m_Serial, (short)play.Face).Compile()));
+            World.SendToAll(new QueDele(play.m_Serial, play.m_Channel, play.Map, new ChangeFace(play.m_Serial, (short)play.Face).Compile()));     // 본인 제외
         }
 
         private static void SendExtraSwing(Player play, int dir)
         {
             Point2D tile = AdjecentTile(play, dir);
             short face = World.AttackRange((short)tile.X, (short)tile.Y, (short)play.Loc.X, (short)play.Loc.Y);
-            World.SendToAll(new QueDele(play.m_Channel, play.Map, new SwingAnimation(play.m_Serial, face).Compile()));     // 시리얼 없이 보내 본인에게도 보인다
+            World.SendToAll(new QueDele(play.m_Serial, play.m_Channel, play.Map, new SwingAnimation(play.m_Serial, face).Compile()));     // 시리얼을 넣으면 본인은 건너뛴다
         }
 
         public static Point2D AdjecentTile(Player player, int swingloc)
