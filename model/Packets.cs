@@ -213,11 +213,14 @@ namespace LKCamelot.model
         {
             m_Stream.Write((byte)spell.Slot);
             m_Stream.Write((byte)spell.mType);
-            m_Stream.Write((byte)spell.Level);
+            // 클라이언트는 마법창에 [이름 글자] + ":" + [이 바이트]를 표시하고, 이 바이트가 0이면 시전 패킷을 보내지 않는다.
+            // 숙련도를 맨 뒤에 보이게 하려고 이 바이트에 숙련도(1~99)를 넣는다.
+            // 쓸 수 있는 권수가 0인 마법은 클라이언트가 막지 않으므로 서버 시전 처리(IOClient, Level > 0)가 막는다.
+            m_Stream.Write((byte)Math.Max(1, Math.Min(script.spells.Spell.MaxSLevel2, spell.SLevel2)));
             m_Stream.Write((short)spell.SpellLearnedIcon);
             m_Stream.Fill(3);
             m_Stream.Write((byte)1);
-            m_Stream.WriteAsciiNull(spell.Name + " :S" + spell.m_Level + ":" + spell.SLevel2);    // 예) ULTRA BIG BANG :S12:5 (권수:숙련도)
+            m_Stream.WriteAsciiNull(spell.Name + " :S" + spell.m_Level + ":" + spell.Level);    // 화면) ULTRA BIG BANG :S12:12:5 (권수:쓸 수 있는 권수:숙련도)
         }
     }
 

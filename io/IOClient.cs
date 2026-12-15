@@ -847,13 +847,16 @@ namespace LKCamelot.io
 
                         script.spells.Spell castspell = player.MagicLearned.Where(xe => xe.Slot == spellslot && xe.Level > 0).FirstOrDefault();
 
-                        LastCast = Server.tickcount.ElapsedMilliseconds;
+                        // 빈 칸이거나 능력치가 모자라 쓸 수 있는 권수가 0인 마법이면 무시한다.
+                        // (마법창 숫자 바이트에 숙련도를 넣어 클라이언트가 0권 마법을 막지 않으므로 여기서 막는다)
+                        // 시전 간격은 시작하지 않는다. 못 쓰는 마법을 눌러도 다른 마법을 바로 쓸 수 있게 한다.
                         if (castspell == null)
                         {
                             return;
                         }
+                        LastCast = Server.tickcount.ElapsedMilliseconds;
                         // 데몬데스 사용 후 이동 패널티 중에는 이동 마법도 쓸 수 없다. (마나를 빼기 전에 막는다)
-                        else if ((castspell is script.spells.Teleport || castspell is script.spells.Comeback || castspell is script.spells.Trace)
+                        if ((castspell is script.spells.Teleport || castspell is script.spells.Comeback || castspell is script.spells.Trace)
                             && player.CheckMoveLock())
                         {
                             return;
