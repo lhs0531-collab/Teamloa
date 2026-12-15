@@ -214,14 +214,14 @@ namespace LKCamelot.model
             m_Stream.Write((byte)spell.Slot);
             m_Stream.Write((byte)spell.mType);
             // 클라이언트는 마법창에 [이름 글자] + ":" + [이 바이트]를 표시하고, 이 바이트가 0이면 시전 패킷을 보내지 않는다.
-            // 숙련도를 맨 뒤에 보이게 하려고 이 바이트에 숙련도(1~99)를 넣는다.
-            // 쓸 수 있는 권수가 0인 마법은 클라이언트가 막지 않으므로 서버 시전 처리(IOClient, Level > 0)가 막는다.
-            m_Stream.Write((byte)Math.Max(1, Math.Min(script.spells.Spell.MaxSLevel2, spell.SLevel2)));
+            // 원작처럼 이 바이트에는 적용 권수(지금 능력치로 쓸 수 있는 권수)를 넣는다. 0이면 클라이언트가 시전을 막는다.
+            m_Stream.Write((byte)spell.Level);
             m_Stream.Write((short)spell.SpellLearnedIcon);
             m_Stream.Fill(3);
             m_Stream.Write((byte)1);
             // 마법창에는 한글 이름을 보여 준다(마법책은 영어 그대로). 한글이라 ASCII 대신 EUC-KR로 쓰고 끝에 0을 붙인다.
-            m_Stream.WriteEUCKRNull(script.spells.SpellKoreanNames.Get(spell.Name) + " :S" + spell.m_Level + ":" + spell.Level);    // 화면) 울트라빅뱅 :S12:12:5 (권수:쓸 수 있는 권수:숙련도)
+            // 원작은 "이름 :S숙련도" + 클라이언트가 붙이는 ":적용권수"였다(예: 불새 :S17:8). 배운 권수를 알 수 있게 가운데에 넣는다.
+            m_Stream.WriteEUCKRNull(script.spells.SpellKoreanNames.Get(spell.Name) + " :S" + spell.SLevel2 + ":" + spell.m_Level);    // 화면) 불새 :S17:12:8 (숙련도:배운 권수:적용 권수)
         }
     }
 

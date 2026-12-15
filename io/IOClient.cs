@@ -848,7 +848,7 @@ namespace LKCamelot.io
                         script.spells.Spell castspell = player.MagicLearned.Where(xe => xe.Slot == spellslot && xe.Level > 0).FirstOrDefault();
 
                         // 빈 칸이거나 능력치가 모자라 쓸 수 있는 권수가 0인 마법이면 무시한다.
-                        // (마법창 숫자 바이트에 숙련도를 넣어 클라이언트가 0권 마법을 막지 않으므로 여기서 막는다)
+                        // (클라이언트도 적용 권수 0인 마법은 보내지 않지만, 마법창이 갱신되기 전에 능력치가 바뀐 경우를 대비해 서버에서도 막는다)
                         // 시전 간격은 시작하지 않는다. 못 쓰는 마법을 눌러도 다른 마법을 바로 쓸 수 있게 한다.
                         if (castspell == null)
                         {
