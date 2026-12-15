@@ -215,7 +215,9 @@ namespace LKCamelot.model
             m_Stream.Write((byte)spell.mType);
             // 클라이언트는 마법창에 [이름 글자] + ":" + [이 바이트]를 표시하고, 이 바이트가 0이면 시전 패킷을 보내지 않는다.
             // 원작처럼 이 바이트에는 적용 권수(지금 능력치로 쓸 수 있는 권수)를 넣는다. 0이면 클라이언트가 시전을 막는다.
-            m_Stream.Write((byte)spell.Level);
+            int level = spell.Level;
+            spell.SentLevel = level;
+            m_Stream.Write((byte)level);
             m_Stream.Write((short)spell.SpellLearnedIcon);
             m_Stream.Fill(3);
             m_Stream.Write((byte)1);

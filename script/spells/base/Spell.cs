@@ -68,6 +68,10 @@ namespace LKCamelot.script.spells
 
         public Player Caster;
         public int m_Level = 1, SLevel2 = 1, Slot;
+
+        /// <summary>마법창에 마지막으로 보낸 적용 권수. CreateSlotMagic2가 정한다. -1이면 아직 보내지 않았다.
+        /// 능력치가 바뀌어 적용 권수가 달라졌을 때 그 칸만 다시 보내는 데 쓴다(Player.RefreshMagicSlots).</summary>
+        public int SentLevel = -1;
         public long Cooldown;
         public library.Class ClassReq = 0;
         public int LevelReq, LevelReqPl, StrReq, StrReqPl, MenReq, MenReqPl, DexReq, DexReqPl;

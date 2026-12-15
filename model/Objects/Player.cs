@@ -1147,6 +1147,35 @@ namespace LKCamelot.model
             get { return m_MagicLearned; }
         }
 
+        // 마법창 적용 권수를 마지막으로 확인했을 때의 능력치. 바뀌었을 때만 마법을 다시 계산한다.
+        private int magicCheckStr = -1, magicCheckMen = -1, magicCheckDex = -1, magicCheckLevel = -1;
+
+        /// <summary>
+        /// 능력치(힘·지력·민첩·레벨)가 바뀌었으면 적용 권수가 달라진 마법 칸만 다시 보낸다. WorldTimer가 1초마다 부른다.
+        /// 장비 착용·해제, 능력치 분배, 레벨 업, 버프 등 원인과 상관없이 마법창의 적용 권수를 실제와 맞춘다.
+        /// (클라이언트는 적용 권수가 0으로 보이는 마법을 시전하지 않으므로, 능력치가 올라도 마법창이 그대로면 쓸 수 없었다)
+        /// </summary>
+        public void RefreshMagicSlots()
+        {
+            if (client == null || !loggedIn)
+                return;
+
+            int str = GetStat("str"), men = GetStat("men"), dex = GetStat("dex"), lvl = Level;
+            if (str == magicCheckStr && men == magicCheckMen && dex == magicCheckDex && lvl == magicCheckLevel)
+                return;
+            magicCheckStr = str;
+            magicCheckMen = men;
+            magicCheckDex = dex;
+            magicCheckLevel = lvl;
+
+            foreach (var spell in m_MagicLearned.ToList())
+            {
+                if (spell.Caster == null || spell.Level == spell.SentLevel)
+                    continue;
+                client.SendPacket(new CreateSlotMagic2(spell).Compile());
+            }
+        }
+
         public virtual void SwapItems(LKCamelot.script.item.Item initem, LKCamelot.script.item.Item outitem, int outslot)
         {
             if (initem != null)

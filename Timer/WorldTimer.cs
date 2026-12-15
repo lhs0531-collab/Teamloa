@@ -231,6 +231,10 @@ namespace LKCamelot.Timer
                     }
                     #endregion
 
+                    #region 마법창 적용 권수 갱신
+                    playe.RefreshMagicSlots();
+                    #endregion
+
                     #region 미분배 턴 안내
                     if (playe.b_Extra > 0 && (Tick % (ulong)Settings.TurnNoticeInterval) == 0)
                         playe.NotifyUnspentTurn();
