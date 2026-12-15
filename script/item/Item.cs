@@ -451,6 +451,7 @@ namespace LKCamelot.script.item
                         Parent.client.SendPacket(new UpdateCharStats(Parent).Compile());
                         World.SendToAll(new QueDele(player.m_Channel, player.Map, new ChangeObjectSpritePlayer(Parent).Compile()));
                         World.SendToAll(new QueDele(player.m_Channel, player.Map, new SetObjectEffects(player).Compile()));
+                        PlayEquipSound(player);
                         try
                         {
                             //   World.DBConnect.WriteQue.Enqueue(() => World.DBConnect.UpdateItem(this));
@@ -460,6 +461,36 @@ namespace LKCamelot.script.item
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// 착용 사운드를 착용한 본인에게만 보낸다. 사운드를 꺼 둔 사람(SoundFlag == false)에게는 보내지 않는다.
+        /// 사운드는 클라이언트에 내장돼 있다(1402 방어구, 1403 무기, 1404 장신구, 1407 방패).
+        /// </summary>
+        protected void PlayEquipSound(Player player)
+        {
+            if (player == null || player.client == null || !player.SoundFlag)
+                return;
+
+            short sound;
+            if (this is BaseWeapon)
+                sound = library.EffectSound.Weapons;
+            else if (this is BaseAccessory)
+                sound = library.EffectSound.Accessory;
+            else if (this is BaseArmor)
+            {
+                var type = (this as BaseArmor).ArmorType;
+                if (type == ArmorType.Shield)
+                    sound = library.EffectSound.Shields;
+                else if (type == ArmorType.Amulet || type == ArmorType.Ring)
+                    sound = library.EffectSound.Accessory;
+                else
+                    sound = library.EffectSound.Armor;
+            }
+            else
+                return;
+
+            player.client.SendPacket(new model.EffectSound(sound).Compile());
         }
 
         public virtual void Unequip(Player player, int slot)

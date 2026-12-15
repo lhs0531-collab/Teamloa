@@ -33,6 +33,7 @@ namespace LKCamelot.script.item
                     Parent.client.SendPacket(new UpdateCharStats(Parent).Compile());
                     World.SendToAll(new QueDele(player.m_Channel, player.Map, new ChangeObjectSpritePlayer(Parent).Compile()));
                     World.SendToAll(new QueDele(player.m_Channel, player.Map, new SetObjectEffects(player).Compile()));
+                    PlayEquipSound(player);
                     try
                     {
                         //   World.DBConnect.WriteQue.Enqueue(() => World.DBConnect.UpdateItem(this));
