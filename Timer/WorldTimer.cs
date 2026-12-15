@@ -237,10 +237,16 @@ namespace LKCamelot.Timer
                     #endregion
 
                     #region 겹침 처리
-                    if ((Tick % 60) == 0)
+                    // 같은 맵, 같은 칸에 서 있는 다른 유저를 마을로 보낸다.
+                    // 예전에는 맵을 비교하지 않아 다른 맵의 같은 좌표(예: 시약상·대장간처럼 작은 방의 낮은 좌표)에 있는 유저까지
+                    // 겹친 것으로 보고 마을로 보냈다. 운영자는 겹쳐도 보내지 않고, 운영자와 겹친 유저도 보내지 않는다(#출두·#소환).
+                    if ((Tick % 60) == 0 && !Settings.GMS.Contains(playe.Name))
                     {
-                        var play = PlayerHandler.getSingleton().add[i].Values.Where(xe => xe.loggedIn && xe.Name != playe.Name && xe.Loc.X == playe.Loc.X && xe.Loc.Y == playe.Loc.Y).ToList();
-                        if (play != null)
+                        var play = PlayerHandler.getSingleton().add[i].Values.Where(xe => xe.loggedIn && xe.Name != playe.Name
+                            && !Settings.GMS.Contains(xe.Name)
+                            && xe.Map == playe.Map
+                            && xe.Loc.X == playe.Loc.X && xe.Loc.Y == playe.Loc.Y).ToList();
+                        if (play.Count > 0)
                         {
                             foreach (var p in play)
                             {
