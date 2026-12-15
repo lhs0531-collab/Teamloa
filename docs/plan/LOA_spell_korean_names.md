@@ -12,88 +12,88 @@
 
 | 영어 이름 | 한글 이름 | 파일 |
 | --- | --- | --- |
-| COME BACK | | `script/spells/common/Comeback.cs` |
-| ELECTRONIC BALL | | `script/spells/common/ElectronicBall.cs` |
-| FIRE BALL | | `script/spells/common/FireBall.cs` |
-| FIRE SHOT | | `script/spells/common/FireShot.cs` |
-| FIRE WALL | | `script/spells/common/FireWall.cs` |
-| FLAME ROUND | | `script/spells/common/FlameRound.cs` |
-| FLAME WAVE | | `script/spells/common/FlameWave.cs` |
-| HEAL | | `script/spells/common/Heal.cs` |
-| ICE BAG | | `script/spells/common/IceBag.cs` |
-| ICE WALL | | `script/spells/common/IceWall.cs` |
-| LIGHTNING WALL | | `script/spells/common/LightningWall.cs` |
-| OBLIVION | | `script/spells/common/Oblivion.cs` |
-| PICK UP | | `script/spells/common/Pickup.cs` |
-| PLUS HEAL | | `script/spells/common/PlusHeal.cs` |
-| TELEPORT | | `script/spells/common/Teleport.cs` |
-| THUNDER CROSS | | `script/spells/common/ThunderCross.cs` |
-| THUNDER STROKE | | `script/spells/common/ThunderStroke.cs` |
-| TRACE | | `script/spells/common/Trace.cs` |
-| VIEW | | `script/spells/common/View.cs` |
-| ZIG ZAG | | `script/spells/common/ZigZag.cs` |
-| MAGIC SHIELD | | `script/spells/MagicShield.cs` |
-| SHARP EYE | | `script/spells/SharpEye.cs` |
-| SIDEWINDER | | `script/spells/Sidewinder.cs` |
-| TEAGUE SHIELD | | `script/spells/TeagueShield.cs` |
-| TRANSPARENCY | | `script/spells/Transparency.cs` |
+| COME BACK | 복귀 | `script/spells/common/Comeback.cs` |
+| ELECTRONIC BALL | 전기장 | `script/spells/common/ElectronicBall.cs` |
+| FIRE BALL | 화염장 | `script/spells/common/FireBall.cs` |
+| FIRE SHOT | 화염산탄 | `script/spells/common/FireShot.cs` |
+| FIRE WALL | 불벽 | `script/spells/common/FireWall.cs` |
+| FLAME ROUND | 원형불파도 | `script/spells/common/FlameRound.cs` |
+| FLAME WAVE | 불파도 | `script/spells/common/FlameWave.cs` |
+| HEAL | 회복 | `script/spells/common/Heal.cs` |
+| ICE BAG | 얼음봉다리 | `script/spells/common/IceBag.cs` |
+| ICE WALL | 얼음벽 | `script/spells/common/IceWall.cs` |
+| LIGHTNING WALL | 전기벽 | `script/spells/common/LightningWall.cs` |
+| OBLIVION | 망각 | `script/spells/common/Oblivion.cs` |
+| PICK UP | 줍기 | `script/spells/common/Pickup.cs` |
+| PLUS HEAL | 공력주입 | `script/spells/common/PlusHeal.cs` |
+| TELEPORT | 공간이동 | `script/spells/common/Teleport.cs` |
+| THUNDER CROSS | 십자형전기 | `script/spells/common/ThunderCross.cs` |
+| THUNDER STROKE | 벼락충격파 | `script/spells/common/ThunderStroke.cs` |
+| TRACE | 흔적 | `script/spells/common/Trace.cs` |
+| VIEW | 탐지 | `script/spells/common/View.cs` |
+| ZIG ZAG | 지그재그 | `script/spells/common/ZigZag.cs` |
+| MAGIC SHIELD | 마법방패 | `script/spells/MagicShield.cs` |
+| SHARP EYE | 탐색 | `script/spells/SharpEye.cs` |
+| SIDEWINDER | 독사출격 | `script/spells/Sidewinder.cs` |
+| TEAGUE SHIELD | 태극방패 | `script/spells/TeagueShield.cs` |
+| TRANSPARENCY | 은신 | `script/spells/Transparency.cs` |
 
 ## 기사
 
 | 영어 이름 | 한글 이름 | 파일 |
 | --- | --- | --- |
-| FRAME STRIKE | | `script/spells/knight/FrameStrike.cs` |
-| MAGIC ARMOR | | `script/spells/knight/MagicArmor.cs` |
-| MENTAL SWORD | | `script/spells/knight/MentalSword.cs` |
-| TWISTER | | `script/spells/knight/Twister.cs` |
+| FRAME STRIKE | 화염락뢰 | `script/spells/knight/FrameStrike.cs` |
+| MAGIC ARMOR | 마법갑옷 | `script/spells/knight/MagicArmor.cs` |
+| MENTAL SWORD | 광선검 | `script/spells/knight/MentalSword.cs` |
+| TWISTER | 회전풍 | `script/spells/knight/Twister.cs` |
 
 ## 검객
 
 | 영어 이름 | 한글 이름 | 파일 |
 | --- | --- | --- |
-| DEMON DEATH | | `script/spells/swordsman/DemonDeath.cs` |
-| EXECUTION | | `script/spells/swordsman/Execution.cs` |
-| FLYING SWORD | | `script/spells/swordsman/FlyingSword.cs` |
-| GUARDIAN SWORD | | `script/spells/swordsman/GuardianSword.cs` |
-| TRIPLE | | `script/spells/swordsman/Triple.cs` |
+| DEMON DEATH | 복마검법 | `script/spells/swordsman/DemonDeath.cs` |
+| EXECUTION | 사형집행 | `script/spells/swordsman/Execution.cs` |
+| FLYING SWORD | 비검술 | `script/spells/swordsman/FlyingSword.cs` |
+| GUARDIAN SWORD | 호신검 | `script/spells/swordsman/GuardianSword.cs` |
+| TRIPLE | 삼중타 | `script/spells/swordsman/Triple.cs` |
 
 ## 샤먼
 
 | 영어 이름 | 한글 이름 | 파일 |
 | --- | --- | --- |
-| ASSASSIN | | `script/spells/shaman/Assassin.cs` |
-| ASSASSIN SPECIAL | | `script/spells/shaman/AssassinSpecial.cs` |
-| BLACK HAND | | `script/spells/shaman/BlackHand.cs` |
-| DEADLY MESSENGER | | `script/spells/shaman/DeadlyMessenger.cs` |
+| ASSASSIN | 뇌전살수 | `script/spells/shaman/Assassin.cs` |
+| ASSASSIN SPECIAL | 벼락진노 | `script/spells/shaman/AssassinSpecial.cs` |
+| BLACK HAND | 흑사장 | `script/spells/shaman/BlackHand.cs` |
+| DEADLY MESSENGER | 저승사자 | `script/spells/shaman/DeadlyMessenger.cs` |
 | FIRE PROTECTOR | 불꽃갑옷 | `script/spells/shaman/FireProtector.cs` |
-| MAGMA HAND | | `script/spells/shaman/MagmaHand.cs` |
-| NOSEBLEED | | `script/spells/shaman/Nosebleed.cs` |
-| RADIATION | | `script/spells/shaman/Radiation.cs` |
-| REVELATION | | `script/spells/shaman/Revelation.cs` |
-| STONE CURSE | | `script/spells/shaman/StoneCurse.cs` |
-| WAKONDA | | `script/spells/shaman/Wakonda.cs` |
-| WINDY SPIRIT | | `script/spells/shaman/WindySpirit.cs` |
+| MAGMA HAND | 열사장 | `script/spells/shaman/MagmaHand.cs` |
+| NOSEBLEED | 코피 | `script/spells/shaman/Nosebleed.cs` |
+| RADIATION | 방사능 | `script/spells/shaman/Radiation.cs` |
+| REVELATION | 계시 | `script/spells/shaman/Revelation.cs` |
+| STONE CURSE | 돌의저주 | `script/spells/shaman/StoneCurse.cs` |
+| WAKONDA | 천상의숨결 | `script/spells/shaman/Wakonda.cs` |
+| WINDY SPIRIT | 바람의정령 | `script/spells/shaman/WindySpirit.cs` |
 
 ## 위저드
 
 | 영어 이름 | 한글 이름 | 파일 |
 | --- | --- | --- |
-| BIG BANG | | `script/spells/wizard/BigBang.cs` |
-| BUTTERFLY | | `script/spells/wizard/Butterfly.cs` |
-| CURVE SHOCK | | `script/spells/wizard/CurveShock.cs` |
-| DEADLY BOOM | | `script/spells/wizard/DeadlyBoom.cs` |
-| DRAGON OF FIRE | | `script/spells/wizard/DragonOfFire.cs` |
-| FIRE HAWK | | `script/spells/wizard/FireHawk.cs` |
-| FIREFLY | | `script/spells/wizard/Firefly.cs` |
-| FREEZING | | `script/spells/wizard/Freezing.cs` |
-| GRAND BIG BANG | | `script/spells/wizard/GrandBigBang.cs` |
-| HAIL STORM | | `script/spells/wizard/HailStorm.cs` |
-| MEDUSA | | `script/spells/wizard/Medusa.cs` |
-| RAINBOW ARMOR | | `script/spells/wizard/RainbowArmor.cs` |
-| RECALL | | `script/spells/wizard/Recall.cs` |
-| SHOKE | | `script/spells/wizard/Shoke.cs` |
-| SILVER SCREEN | | `script/spells/wizard/SilverScreen.cs` |
-| THUNDER STORM | | `script/spells/wizard/ThunderStorm.cs` |
-| TWIN COBRA | | `script/spells/wizard/TwinCobra.cs` |
-| ULTRA BIG BANG | | `script/spells/wizard/UltraBigBang.cs` |
-| WILD MONK | | `script/spells/wizard/WildMonk.cs` |
+| BIG BANG | 빅뱅 | `script/spells/wizard/BigBang.cs` |
+| BUTTERFLY | 나비 | `script/spells/wizard/Butterfly.cs` |
+| CURVE SHOCK | 커브쇼크 | `script/spells/wizard/CurveShock.cs` |
+| DEADLY BOOM | 죽음의폭탄 | `script/spells/wizard/DeadlyBoom.cs` |
+| DRAGON OF FIRE | 화룡 | `script/spells/wizard/DragonOfFire.cs` |
+| FIRE HAWK | 불새 | `script/spells/wizard/FireHawk.cs` |
+| FIREFLY | 불나방 | `script/spells/wizard/Firefly.cs` |
+| FREEZING | 냉동 | `script/spells/wizard/Freezing.cs` |
+| GRAND BIG BANG | 그랜드빅뱅 | `script/spells/wizard/GrandBigBang.cs` |
+| HAIL STORM | 우박 | `script/spells/wizard/HailStorm.cs` |
+| MEDUSA | 메두사 | `script/spells/wizard/Medusa.cs` |
+| RAINBOW ARMOR | 무지개갑옷 | `script/spells/wizard/RainbowArmor.cs` |
+| RECALL | 소환 | `script/spells/wizard/Recall.cs` |
+| SHOKE | 감전 | `script/spells/wizard/Shoke.cs` |
+| SILVER SCREEN | 은막성신 | `script/spells/wizard/SilverScreen.cs` |
+| THUNDER STORM | 뇌전 | `script/spells/wizard/ThunderStorm.cs` |
+| TWIN COBRA | 코브라 | `script/spells/wizard/TwinCobra.cs` |
+| ULTRA BIG BANG | 울트라빅뱅 | `script/spells/wizard/UltraBigBang.cs` |
+| WILD MONK | 파계승 | `script/spells/wizard/WildMonk.cs` |
