@@ -147,6 +147,10 @@ namespace LKCamelot
         public static int DemonDeathCastDelay = 3 * Second;   // 데몬데스를 다시 쓸 수 있을 때까지의 시간(ms)
         public static int DemonDeathFreezeTime = 3 * Second;  // 걸어서 이동할 수 없는 시간(ms). 재사용 대기(DemonDeathCastDelay)와 맞춤
 
+        // 프레임스트라이크: 마지막 평타 후 이 시간(ms) 안에 쓰면 '타격 중'으로 보고 시전 모션을 아무에게도 보내지 않는다.
+        // (본인 화면에 시전 모션이 나오면 클라이언트가 그동안 평타를 멈춰 딜이 빠진다)
+        public static int FrameStrikeNoMotionWindow = 1 * Second;
+
         #region 소환수
         public static int SummonDuration = 30 * Second;       // 소환 지속시간(ms). 마법 1레벨 기준
         public static int SummonDurationPl = 1 * Second;      // 마법 레벨(권)당 늘어나는 지속시간(ms)
