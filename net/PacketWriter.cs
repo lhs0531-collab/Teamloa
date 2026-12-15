@@ -215,6 +215,26 @@ namespace LKCamelot.net
 
             //m_Stream.Position += euckrBytes.Length;
         }
+
+        /// <summary>
+        /// EUC-KR(한글) 문자열을 쓰고 끝에 0을 붙인다. WriteAsciiNull의 한글판.
+        /// WriteEUCKR은 쓰기 위치를 옮기지 않아(패킷 맨 끝에서만 쓰는 전제) 뒤에 무언가를 이어 쓰면 앞 글자를 덮어쓴다.
+        /// </summary>
+        public void WriteEUCKRNull(string value)
+        {
+            if (value == null)
+            {
+                Console.WriteLine("Network: Attempted to WriteEUCKRNull() with null value");
+                value = String.Empty;
+            }
+
+            byte[] euckrBytes = System.Text.Encoding.Default.GetBytes(value);
+
+            m_Stream.SetLength(m_Stream.Length + euckrBytes.Length + 1);
+            Array.Copy(euckrBytes, 0, m_Stream.GetBuffer(), m_Stream.Position, euckrBytes.Length);
+            m_Stream.GetBuffer()[m_Stream.Position + euckrBytes.Length] = 0;
+            m_Stream.Position += euckrBytes.Length + 1;
+        }
         public void WriteEUCKRFixed(string value, int size)                 //한글 직업 설정
         {
             if (value == null)
