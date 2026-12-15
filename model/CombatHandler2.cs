@@ -59,9 +59,9 @@ namespace LKCamelot.model
         }
 
         /// <summary>
-        /// 트리플/트위스터의 추가 방향 모션. 시리얼 없는 QueDele로 보내 시전자 본인에게도 전송한다.
-        /// (시리얼을 넣으면 SendToAll이 본인을 건너뛰어 본인 화면에는 한 방향만 보였다)
-        /// 평타 때와, 타격 중에 프레임스트라이크를 써서 모션이 끊겼을 때 다시 보여 줄 때 쓴다.
+        /// 트리플/트위스터의 추가 방향 모션.
+        /// S3처럼 시리얼을 넣어 본인은 건너뛰고 주변 유저에게만 보낸다.
+        /// (본인에게 추가 모션이 쌓이면 평타 중 프레임스트라이크를 연타할 때 모션이 처음부터 다시 시작되는 것처럼 보였다)
         /// </summary>
         public static void SendBuffExtraSwings(Player play)
         {
@@ -82,7 +82,7 @@ namespace LKCamelot.model
         {
             Point2D tile = AdjecentTile(play, dir);
             short face = World.AttackRange((short)tile.X, (short)tile.Y, (short)play.Loc.X, (short)play.Loc.Y);
-            World.SendToAll(new QueDele(play.m_Channel, play.Map, new SwingAnimation(play.m_Serial, face).Compile()));
+            World.SendToAll(new QueDele(play.m_Serial, play.m_Channel, play.Map, new SwingAnimation(play.m_Serial, face).Compile()));     // 시리얼을 넣으면 본인은 건너뛴다
         }
 
         public static Point2D AdjecentTile(Player player, int swingloc)

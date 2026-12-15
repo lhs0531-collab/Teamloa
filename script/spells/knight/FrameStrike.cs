@@ -59,12 +59,6 @@ namespace LKCamelot.script.spells
             // 대상 위 타격 이펙트는 위의 MagicEffect로 모두에게 보인다.
             if (!IsMeleeing(player))
                 World.SendToAll(new QueDele(player.m_Channel, player.Map, new CurveMagic(player.m_Serial, castx, casty, Seq).Compile()));
-            else
-            {
-                // 트위스터·트리플 중이면 마법 키를 누를 때 클라이언트가 추가 방향 평타 모션을 끊어 버려
-                // 모션이 처음부터 다시 시작되는 것처럼 보인다. 추가 방향 모션을 바로 다시 보내 이어지게 한다.
-                CombatHandler2.SendBuffExtraSwings(player);
-            }
         }
 
         private static bool IsMeleeing(model.Player player)
