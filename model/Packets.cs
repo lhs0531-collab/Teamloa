@@ -220,7 +220,9 @@ namespace LKCamelot.model
             m_Stream.Write((short)spell.SpellLearnedIcon);
             m_Stream.Fill(3);
             m_Stream.Write((byte)1);
-            m_Stream.WriteAsciiNull(spell.Name + " :S" + spell.m_Level + ":" + spell.Level);    // 화면) ULTRA BIG BANG :S12:12:5 (권수:쓸 수 있는 권수:숙련도)
+            // 마법창에는 한글 이름을 보여 준다(마법책은 영어 그대로). 한글이라 ASCII 대신 EUC-KR로 쓰고 끝에 0을 붙인다.
+            m_Stream.WriteEUCKR(script.spells.SpellKoreanNames.Get(spell.Name) + " :S" + spell.m_Level + ":" + spell.Level);    // 화면) 울트라빅뱅 :S12:12:5 (권수:쓸 수 있는 권수:숙련도)
+            m_Stream.Write((byte)0);
         }
     }
 

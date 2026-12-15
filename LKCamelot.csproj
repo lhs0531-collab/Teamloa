@@ -560,6 +560,7 @@
     <Compile Include="script\npc\npcs\Employee.cs" />
     <Compile Include="script\npc\npcs\Loen.cs" />
     <Compile Include="script\spells\base\Spell.cs" />
+    <Compile Include="script\spells\base\SpellKoreanNames.cs" />
     <Compile Include="script\spells\base\SpellSequence.cs" />
     <Compile Include="script\spells\common\Comeback.cs" />
     <Compile Include="script\spells\common\ThunderStroke.cs" />
