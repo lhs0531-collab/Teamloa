@@ -557,8 +557,21 @@ namespace LKCamelot.model
             m_Stream.Write((byte)12);
             m_Stream.Write((byte)12);
 
-            m_Stream.Write((short)Encoding.Default.GetByteCount(item.NPrefix() + " " + item.Name));         // 한글 문자 포함 가변 길이 체크;
-            m_Stream.WriteEUCKR(item.NPrefix() + " " + item.Name);
+            string name = GroundName(item);
+            m_Stream.Write((short)Encoding.Default.GetByteCount(name));         // 한글 문자 포함 가변 길이 체크;
+            m_Stream.WriteEUCKR(name);
+        }
+
+        /// <summary>
+        /// 바닥 아이템에 마우스를 올렸을 때 보이는 이름. 겹치는 아이템이 2개 이상 묶여 있으면 뒤에 ":수량"을 붙인다.
+        /// (예: 철:10, 금:20 / 1개면 철, 금) 겹치지 않는 아이템(무기·방어구 등)은 이름만 보인다.
+        /// </summary>
+        private static string GroundName(LKCamelot.script.item.Item item)
+        {
+            string name = item.NPrefix() + " " + item.Name;
+            if (item.Stackable && item.Quantity > 1)
+                name += ":" + item.Quantity;
+            return name;
         }
     }
 
