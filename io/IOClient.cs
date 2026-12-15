@@ -861,8 +861,9 @@ namespace LKCamelot.io
                         {
                             return;
                         }
-                        // 데몬데스는 연속으로 쓸 수 없다(3초).
-                        else if (castspell is script.spells.DemonDeath && castspell.CastTime != 0
+                        // 데몬데스·프레임스트라이크는 재사용 대기(RecastTime, 데몬데스 2초·프레임스트라이크 3초) 동안 다시 쓸 수 없다.
+                        // (다른 마법의 RecastTime은 적용하지 않는다. 커브쇼크·윈디스피릿에 적힌 5초도 적용되지 않는다)
+                        else if ((castspell is script.spells.DemonDeath || castspell is script.spells.FrameStrike) && castspell.CastTime != 0
                             && Server.tickcount.ElapsedMilliseconds - castspell.CastTime < castspell.RecastTime)
                         {
                             return;
@@ -875,12 +876,16 @@ namespace LKCamelot.io
                         }
 
                         if (!(castspell is script.spells.DemonDeath) && player.MPCur >= castspell.RealManaCost(player))
+                        {
                             player.MPCur -= castspell.RealManaCost(player);
+                            if (castspell is script.spells.FrameStrike)
+                                castspell.CastTime = Server.tickcount.ElapsedMilliseconds;     // 재사용 대기 시작
+                        }
                         else if (castspell is script.spells.DemonDeath && player.HPCur >= player.HP * 0.30)
                         {
                             player.m_HPCur -= castspell.RealManaCost(player);
                             player.client.SendPacket(new SetHP(player).Compile());
-                            // 재사용 딜레이를 시작하고 이동을 막는다(Settings.DemonDeathFreezeTime, 3초).
+                            // 재사용 딜레이를 시작하고 이동을 막는다(Settings.DemonDeathFreezeTime, 2초).
                             castspell.CastTime = Server.tickcount.ElapsedMilliseconds;
                             player.MoveLockUntil = castspell.CastTime + Settings.DemonDeathFreezeTime;
                         }

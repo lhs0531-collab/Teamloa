@@ -12,7 +12,7 @@ namespace LKCamelot.script.spells
         public override int ManaCost { get { return -40; } }
         public override int ManaCostPl { get { return 3; } }
         public override int strCoff { get { return 2; } }
-        public override int RecastTime { get { return 5000; } }
+        public override int RecastTime { get { return Settings.FrameStrikeCastDelay; } }     // 재사용 대기 (IOClient 시전 처리에서 확인)
         public override int Range { get { return 2; } }
         public override SpellSequence Seq
         {
