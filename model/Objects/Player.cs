@@ -1658,6 +1658,10 @@ namespace LKCamelot.model
         /// <summary>이번 근접 공격에서 바라보는 방향의 칸. CombatHandler2.HandleMelee가 휘두를 때마다 정한다.</summary>
         public Point2D MeleeFrontTile;
 
+        /// <summary>근접 공격이 실제로 대상(유저·몬스터·NPC)을 때린 마지막 시각(ms). 허공에 휘두른 것은 넣지 않는다.
+        /// 프레임스트라이크가 '타격 중'인지 볼 때 쓴다.</summary>
+        public long LastMeleeHitTime;
+
         /// <summary>
         /// 근접 공격 때 적용할 대상 방어. 멘탈소드가 걸려 있으면 대상(유저·몬스터) 방어의 일부를 무시한다.
         /// 바라보는 방향의 대상만 무시하고, 트위스터·트리플로 함께 맞는 다른 방향 대상은 방어를 그대로 쓴다.

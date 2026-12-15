@@ -29,6 +29,7 @@ namespace LKCamelot.model
                 return;
             var take = play.Dam;
             play.MeleeFrontTile = AdjecentTile(play, swingdir);     // 멘탈소드 방어 무시는 이 칸의 대상에만 적용한다
+            play.LastMeleeHitTime = LKCamelot.Server.tickcount.ElapsedMilliseconds;     // 대상이 있을 때만 온다(없으면 위에서 return)
 
             SendBuffExtraSwings(play);
 
