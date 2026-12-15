@@ -77,6 +77,13 @@ namespace LKCamelot.model
                 SendExtraSwing(play, (int)play.Face + 2);
                 SendExtraSwing(play, (int)play.Face + 4);
             }
+            else
+                return;
+
+            // 클라이언트는 휘두르기 모션의 방향으로 캐릭터를 돌려 놓는다. 추가 방향 모션만 보내면 마지막 방향
+            // (트위스터는 바라보던 방향의 반대쪽)을 보게 되어, 스페이스를 누르고 있으면 그쪽으로 공격해 사냥이 끊겼다.
+            // 마지막에 원래 방향으로 다시 돌려 놓는다.
+            World.SendToAll(new QueDele(play.m_Channel, play.Map, new ChangeFace(play.m_Serial, (short)play.Face).Compile()));
         }
 
         private static void SendExtraSwing(Player play, int dir)
