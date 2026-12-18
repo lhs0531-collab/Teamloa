@@ -467,6 +467,24 @@ namespace LKCamelot.model
         }
     }
 
+    /// <summary>
+    /// 물체 생성(0x1D) 패킷의 이름 방어.
+    /// 클라이언트(0x437698)는 이름을 첫 ':' 또는 CR(13) 앞까지 자른 뒤 마지막 글자를 읽는데,
+    /// 잘린 부분이 비어 있으면 Access Violation(Read of address FFFFFFFF)으로 튕긴다.
+    /// 그래서 이름이 비었거나 ':'·CR로 시작하면 앞에 글자 하나를 붙여 보낸다. 정상 이름은 그대로다.
+    /// </summary>
+    public static class ObjectName
+    {
+        public static string Safe(string name)
+        {
+            if (string.IsNullOrEmpty(name))
+                return "?";
+            if (name[0] == ':' || name[0] == '\r')
+                return "?" + name;
+            return name;
+        }
+    }
+
     public sealed class CreateMonster : Packet
     {
         public CreateMonster(LKCamelot.script.monster.Monster item, Serial key)
@@ -505,8 +523,9 @@ namespace LKCamelot.model
 
             m_Stream.Write((byte)0);
 
-            m_Stream.Write((short)Encoding.Default.GetByteCount(item.Name));         // 한글 문자 포함 가변 길이 체크;
-            m_Stream.WriteEUCKR(item.Name);
+            string name = ObjectName.Safe(item.Name);
+            m_Stream.Write((short)Encoding.Default.GetByteCount(name));         // 한글 문자 포함 가변 길이 체크;
+            m_Stream.WriteEUCKR(name);
         }
     }
     public sealed class CreateChar : Packet
@@ -529,8 +548,9 @@ namespace LKCamelot.model
             m_Stream.Write((byte)0x00); //uk 
             m_Stream.Write((byte)0x00); //uk
             m_Stream.Write((byte)0x00); //uk
-            m_Stream.Write((short)Encoding.Default.GetByteCount(play.Name + ":" + (play.Guild == null ? "" : play.Guild.Name) ));         // 한글 문자 포함 가변 길이 체크;
-            m_Stream.WriteEUCKR(play.Name + ":" + (play.Guild==null?"":play.Guild.Name) );
+            string name = ObjectName.Safe(play.Name) + ":" + (play.Guild == null ? "" : play.Guild.Name);
+            m_Stream.Write((short)Encoding.Default.GetByteCount(name));         // 한글 문자 포함 가변 길이 체크;
+            m_Stream.WriteEUCKR(name);
         }
     }
 
@@ -560,7 +580,7 @@ namespace LKCamelot.model
             m_Stream.Write((byte)12);
             m_Stream.Write((byte)12);
 
-            string name = GroundName(item);
+            string name = ObjectName.Safe(GroundName(item));
             m_Stream.Write((short)Encoding.Default.GetByteCount(name));         // 한글 문자 포함 가변 길이 체크;
             m_Stream.WriteEUCKR(name);
         }
