@@ -9,7 +9,7 @@ namespace LKCamelot.script.item
     public class Dai : Item
     {
         public override string Name { get { return "DAIYEN FOOELS"; } }
-        public override int SellPrice { get { return 114000; } }
+        public override int SellPrice { get { return 70000; } }   // 판매가 상한 7만 (원래 114000)
         public override ulong BuyPrice { get { return 250000; } }
 
         public Dai()

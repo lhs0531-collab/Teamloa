@@ -32,7 +32,7 @@ namespace LKCamelot.script.item
             }
         }
 
-        public override int SellPrice { get { return 100000; } } 
+        public override int SellPrice { get { return 48660; } }   // 제작 재료값 40550 + 20% (대장장이 Lv60, 원래 100000)
 
 		public override Class ClassReq { get { return 0; } }
 		public override ArmorType ArmorType { get { return ArmorType.Armor; } }

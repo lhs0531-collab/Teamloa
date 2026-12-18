@@ -6,6 +6,7 @@ namespace LKCamelot.script.item
 	public class Saver : BaseWeapon
 	{
 		public override string Name { get { return "Saver"; } }
+		public override int SellPrice { get { return 9350; } }   // 제작 재료값 8500 + 10% (원래 70000)
 
 		public override int DamBase { get { return 30; } }
 		public override int ACBase { get { return 0; } }

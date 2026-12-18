@@ -16,7 +16,7 @@ namespace LKCamelot.script.item
 		public override int InitMinHits { get { return 300; } }
 		public override int InitMaxHits { get { return 300; } }
 		
-		public override int SellPrice { get { return 1500; } }
+		public override int SellPrice { get { return 5995; } }   // 제작 재료값 5450 + 10% (원래 1500)
 
         public override Class ClassReq { get { return Class.Beginner | Class.Knight | Class.Swordsman; } }
 		public override WeaponType WeaponType { get { return WeaponType.Sword; } }

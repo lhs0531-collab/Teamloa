@@ -30,7 +30,7 @@ namespace LKCamelot.script.item
             }
         }
 
-        public override int SellPrice { get { return 70000; } }
+        public override int SellPrice { get { return 30000; } }   // 판매가 3만 (원래 70000)
 
         public override int LevelReq { get { return 160; } }
         public override Class ClassReq { get { return Class.Beginner; } }

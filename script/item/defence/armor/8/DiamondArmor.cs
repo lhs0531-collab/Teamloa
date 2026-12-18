@@ -19,7 +19,7 @@ namespace LKCamelot.script.item
 
         public override int APStage { get { return 3; } }
 
-        public override int SellPrice { get { return 250000; } } 
+        public override int SellPrice { get { return 32630; } }   // 제작 재료값 25100 + 30% (대장장이 Lv80, 원래 250000)
 
         public override int LevelReq { get { return 110; } }
         public override Class ClassReq { get { return Class.Wizard | Class.Shaman; } }

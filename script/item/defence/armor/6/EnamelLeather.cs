@@ -15,7 +15,7 @@ namespace LKCamelot.script.item
 
 		public override int InitMinHits { get { return 720; } }
 		public override int InitMaxHits { get { return 720; } }
-        public override int SellPrice { get { return 27500; } }
+        public override int SellPrice { get { return 8745; } }   // 제작 재료값 7950 + 10% (원래 27500)
 
         public override int APStage 
         { 
