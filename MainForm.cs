@@ -18,7 +18,167 @@ namespace LKCamelot
         {
             InitializeComponent();
             BuildRateTab();
+            BuildEventMobTab();
         }
+
+        #region 이벤트몹 탭 (마을·이벤트몹·@이동 장소를 골라 만들고 "마을 @이동 장소 (X, Y)에 OOO 출현!"을 외치기로 알린다)
+        private ComboBox eventVillageComboBox;
+        private ComboBox eventMobComboBox;
+        private ComboBox eventPlaceComboBox;
+        private RadioButton eventRandomRadio, eventCustomRadio;
+        private Control[] eventCustomControls;
+        private NumericUpDown eventXInput;
+        private NumericUpDown eventYInput;
+        private NumericUpDown eventRangeInput;
+        private CheckBox eventAnnounceCheckBox;
+        private TextBox eventLogTextBox;
+
+        private void BuildEventMobTab()
+        {
+            var page = new TabPage("이벤트몹");
+            page.Padding = new Padding(3);
+            page.UseVisualStyleBackColor = true;
+
+            // 1) 마을·이벤트몹
+            page.Controls.Add(new Label { Text = "마을", Location = new Point(8, 13), AutoSize = true });
+            eventVillageComboBox = new ComboBox { Location = new Point(42, 9), Size = new Size(100, 20), DropDownStyle = ComboBoxStyle.DropDownList };
+            foreach (var v in Settings.VillageName)
+                eventVillageComboBox.Items.Add(v);
+            page.Controls.Add(eventVillageComboBox);
+
+            page.Controls.Add(new Label { Text = "이벤트몹", Location = new Point(156, 13), AutoSize = true });
+            eventMobComboBox = new ComboBox { Location = new Point(212, 9), Size = new Size(120, 20), DropDownStyle = ComboBoxStyle.DropDownList };
+            eventMobComboBox.Items.AddRange(LKCamelot.script.monster.EventSpawn.Types);
+            eventMobComboBox.SelectedIndex = 0;
+            page.Controls.Add(eventMobComboBox);
+
+            var create = new Button { Text = "생성", Location = new Point(468, 8), Size = new Size(76, 23) };
+            create.Click += (s, e) => CreateEventMob();
+            page.Controls.Add(create);
+
+            // 2) @이동 장소와 위치 방식
+            page.Controls.Add(new Label { Text = "@이동", Location = new Point(8, 44), AutoSize = true });
+            eventPlaceComboBox = new ComboBox { Location = new Point(52, 40), Size = new Size(110, 20), DropDownStyle = ComboBoxStyle.DropDownList };
+            page.Controls.Add(eventPlaceComboBox);
+            eventRandomRadio = new RadioButton { Text = "랜덤", Location = new Point(180, 41), AutoSize = true, Checked = true };
+            eventCustomRadio = new RadioButton { Text = "직접설정", Location = new Point(240, 41), AutoSize = true };
+            page.Controls.Add(eventRandomRadio);
+            page.Controls.Add(eventCustomRadio);
+
+            // 3) 직접설정일 때만 보이는 좌표·범위 (처음에는 고른 장소의 @이동 좌표가 들어간다)
+            var xLabel = new Label { Text = "X", Location = new Point(8, 75), AutoSize = true };
+            eventXInput = new NumericUpDown { Location = new Point(24, 71), Size = new Size(56, 21), Minimum = 0, Maximum = 999, TextAlign = HorizontalAlignment.Right };
+            var yLabel = new Label { Text = "Y", Location = new Point(88, 75), AutoSize = true };
+            eventYInput = new NumericUpDown { Location = new Point(104, 71), Size = new Size(56, 21), Minimum = 0, Maximum = 999, TextAlign = HorizontalAlignment.Right };
+            var rangeLabel = new Label { Text = "범위", Location = new Point(170, 75), AutoSize = true };
+            eventRangeInput = new NumericUpDown { Location = new Point(204, 71), Size = new Size(46, 21), Minimum = 0, Maximum = 30, Value = 3, TextAlign = HorizontalAlignment.Right };
+            eventCustomControls = new Control[] { xLabel, eventXInput, yLabel, eventYInput, rangeLabel, eventRangeInput };
+            page.Controls.AddRange(eventCustomControls);
+
+            eventAnnounceCheckBox = new CheckBox { Text = "외치기로 알림", Location = new Point(8, 102), AutoSize = true, Checked = true };
+            page.Controls.Add(eventAnnounceCheckBox);
+
+            eventLogTextBox = new TextBox
+            {
+                Location = new Point(8, 128),
+                Size = new Size(538, 170),
+                Multiline = true,
+                ReadOnly = true,
+                ScrollBars = ScrollBars.Vertical
+            };
+            page.Controls.Add(eventLogTextBox);
+
+            EventHandler modeChanged = (s, e) =>
+            {
+                foreach (var c in eventCustomControls)
+                    c.Visible = eventCustomRadio.Checked;
+            };
+            eventRandomRadio.CheckedChanged += modeChanged;
+            eventCustomRadio.CheckedChanged += modeChanged;
+            eventVillageComboBox.SelectedIndexChanged += (s, e) => FillEventPlaces();
+            eventPlaceComboBox.SelectedIndexChanged += (s, e) =>
+            {
+                var g = eventPlaceComboBox.SelectedItem as EventPlaceItem;
+                if (g == null) return;
+                eventXInput.Value = Math.Min(eventXInput.Maximum, g.Info.Loc.X);
+                eventYInput.Value = Math.Min(eventYInput.Maximum, g.Info.Loc.Y);
+            };
+            eventVillageComboBox.SelectedIndex = 0;
+            modeChanged(null, null);
+
+            tabControl1.Controls.Add(page);
+        }
+
+        private class EventPlaceItem
+        {
+            public LKCamelot.script.map.GotoInfo Info;
+            public override string ToString() { return Info.GoName; }
+        }
+
+        /// <summary>고른 마을의 @이동 장소를 직접설정 목록에 채운다. (서버가 GotoCmd를 읽기 전이면 비어 있다)</summary>
+        private void FillEventPlaces()
+        {
+            eventPlaceComboBox.Items.Clear();
+            int channel = eventVillageComboBox.SelectedIndex;
+            foreach (var g in LKCamelot.script.monster.EventSpawn.GotoPlaces(channel))
+                eventPlaceComboBox.Items.Add(new EventPlaceItem { Info = g });
+            if (eventPlaceComboBox.Items.Count == 0)
+                return;
+            int treasure = -1;
+            for (int i = 0; i < eventPlaceComboBox.Items.Count; i++)
+                if (((EventPlaceItem)eventPlaceComboBox.Items[i]).Info.GoName == "보물섬")
+                    treasure = i;
+            eventPlaceComboBox.SelectedIndex = treasure >= 0 ? treasure : 0;
+        }
+
+        private void CreateEventMob()
+        {
+            int channel = eventVillageComboBox.SelectedIndex;
+            string mob = eventMobComboBox.SelectedItem as string;
+            if (channel < 0 || mob == null)
+                return;
+            if (eventPlaceComboBox.Items.Count == 0)
+                FillEventPlaces();      // 탭을 만들 때 아직 GotoCmd를 읽지 않았던 경우
+
+            var item = eventPlaceComboBox.SelectedItem as EventPlaceItem;
+            if (item == null)
+            {
+                LogEventMob(string.Format("생성 실패 ({0}): @이동 장소를 찾지 못했습니다. (DB GotoCmd 확인)", mob));
+                return;
+            }
+            var place = item.Info;
+
+            // 랜덤: 그 장소의 맵 안 아무 빈 곳 / 직접설정: 넣은 좌표(0이면 @이동 좌표) 주변 범위 안
+            int x = 0, y = 0, range = 0;
+            if (eventCustomRadio.Checked)
+            {
+                x = (int)eventXInput.Value;
+                y = (int)eventYInput.Value;
+                range = (int)eventRangeInput.Value;
+                if (x <= 0 || y <= 0)
+                {
+                    x = place.Loc.X;
+                    y = place.Loc.Y;
+                }
+            }
+
+            LKCamelot.model.Point2D loc;
+            string shout;
+            string error = LKCamelot.script.monster.EventSpawn.Spawn(mob, channel, place.Map, x, y, range,
+                eventAnnounceCheckBox.Checked, place.GoName, out loc, out shout);
+
+            // 성공하면 실제 외치기 문장을 그대로 남긴다. (알림을 끈 경우에는 [알림 안 함]을 붙인다)
+            LogEventMob(error != null
+                ? string.Format("생성 실패 (@이동 {0}, {1}): {2}", place.GoName, mob, error)
+                : (eventAnnounceCheckBox.Checked ? shout : "[알림 안 함] " + shout));
+        }
+
+        private void LogEventMob(string message)
+        {
+            eventLogTextBox.AppendText(string.Format("[{0}] {1}" + Environment.NewLine, DateTime.Now.ToString("HH:mm:ss"), message));
+            this.EnqueueCmdChat("[서버창] " + message);     // CmdChat 탭과 로그 파일에도 남긴다
+        }
+        #endregion
 
         #region 배율 탭 (운영자가 게임에 접속하지 않고 배율 이벤트를 걸고 끝내는 화면)
         private class RateRow
