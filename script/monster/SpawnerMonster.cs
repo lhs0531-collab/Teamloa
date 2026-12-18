@@ -305,7 +305,8 @@ namespace LKCamelot.script.monster
                 model.Spawnere.AddMonster("iHardBoilBlue", i, MapName, 10, true);
 
                 MapName = "ItemHardboil5";
-                model.Spawnere.AddMonster("iHardBoilBlue", i, MapName, 50, true);
+                // 템하보 독주 완화: 같은 크기의 1~4층(10~15마리)보다 3~5배 많던 몹을 줄인다. (50 → 40, 리스폰은 그대로)
+                model.Spawnere.AddMonster("iHardBoilBlue", i, MapName, 40, true);
                 model.Spawnere.AddMonster("ItemHardBoil", i, MapName, 1, true);
 
 
