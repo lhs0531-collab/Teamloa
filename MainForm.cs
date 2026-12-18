@@ -96,6 +96,9 @@ namespace LKCamelot
             eventRandomRadio.CheckedChanged += modeChanged;
             eventCustomRadio.CheckedChanged += modeChanged;
             eventVillageComboBox.SelectedIndexChanged += (s, e) => FillEventPlaces();
+            // 콘솔 화면은 서버가 DB(GotoCmd)를 읽기 전에 만들어지므로, 탭을 열거나 목록을 펼칠 때 비어 있으면 다시 채운다.
+            page.Enter += (s, e) => { if (eventPlaceComboBox.Items.Count == 0) FillEventPlaces(); };
+            eventPlaceComboBox.DropDown += (s, e) => { if (eventPlaceComboBox.Items.Count == 0) FillEventPlaces(); };
             eventPlaceComboBox.SelectedIndexChanged += (s, e) =>
             {
                 var g = eventPlaceComboBox.SelectedItem as EventPlaceItem;
