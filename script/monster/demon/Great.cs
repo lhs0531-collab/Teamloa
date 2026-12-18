@@ -275,7 +275,7 @@ namespace LKCamelot.script.monster
 					new LootPackEntry(1.0, typeof(script.item.WizardBook), "10d22+250", 40, 1, 1),
 					new LootPackEntry(1.0, typeof(script.item.SwordmanBook), "10d22+250", 40, 1, 1),
 					new LootPackEntry(1.0, typeof(script.item.KnightBook), "10d22+250", 40, 1, 1),
-					new LootPackEntry(100, typeof(script.item.Gold), "d+1000000", 40, 1, 1),
+					new LootPackEntry(15.0, typeof(script.item.Gold), "d+1000000", 40, 1, 1),
                 });
             }
         }
