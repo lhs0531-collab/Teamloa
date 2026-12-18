@@ -135,7 +135,7 @@ namespace LKCamelot.script.monster
                 return string.Format("맵을 찾을 수 없습니다: {0}", map);
 
             // 좌표를 맵 크기 안으로 맞춘다. (맵보다 큰 좌표를 넣으면 맵 밖 칸을 골라 예외가 난다)
-            TiledMap tiled;
+            LKCamelot.model.Map.TiledMap tiled;
             if (!LKCamelot.model.Map.loadedmaps.TryGetValue(LKCamelot.model.Map.FullMaps[channel][map].Filename, out tiled) || tiled == null)
                 return string.Format("맵 파일을 찾을 수 없습니다: {0}", map);
             if (x > 0 && y > 0)
