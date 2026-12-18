@@ -416,11 +416,11 @@ namespace LKCamelot.io
         {
             if (str2.Count() == 1)
             {
-                string message = "$아이템 [아이템이름] [업글수치]";
+                string message = "#아이템 [아이템이름] [업글수치]";
                 SendPacket(new UpdateChatBox(0x00, 0xff, 1, message).Compile());
-                message = "$아이템 [ItemName] [EnLevel] [Count]";
+                message = "#아이템 [ItemName] [EnLevel] [Count]";
                 SendPacket(new UpdateChatBox(0x00, 0xff, 1, message).Compile());
-                message = "$아이템 [유저ID] [ItemName] [EnLevel] [Count]";
+                message = "#아이템 [유저ID] [ItemName] [EnLevel] [Count]";
                 SendPacket(new UpdateChatBox(0x00, 0xff, 1, message).Compile());
             }
             script.item.Item temp;
