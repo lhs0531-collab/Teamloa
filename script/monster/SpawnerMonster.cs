@@ -407,15 +407,15 @@ namespace LKCamelot.script.monster
 
 
                 MapName = "Great";
-                // 200x200 맵에 49마리뿐이라 찾는 시간이 길어 약 1.5배(71마리)로 늘린다. 경험치 200만급(Phantom·Mino·Solo)은 그대로 두고, 증가분은 Centeur(70만)·Temptation·Princess Shea(100만)로 돌린다.
+                // 200x200 맵에 49마리뿐이라 찾는 시간이 길어 약 1.5배(71마리)로 늘린다. 경험치 200만급(Phantom·Mino·Solo)은 그대로 두고, 증가분은 Temptation·Princess Shea(100만)를 5마리까지, 나머지는 Centeur(70만)로 돌린다.
                 model.Spawnere.AddMonster("Phantom", i, MapName, 8, true);
                 model.Spawnere.AddMonster("Temptress", i, MapName, 8, true);
                 model.Spawnere.AddMonster("Solo", i, MapName, 8, true);
                 model.Spawnere.AddMonster("FireDragon", i, MapName, 1, true);
                 model.Spawnere.AddMonster("Violator", i, MapName, 6, true);
-                model.Spawnere.AddMonster("PrincessShea", i, MapName, 9, true);
-                model.Spawnere.AddMonster("QueenSpriss", i, MapName, 9, true);
-                model.Spawnere.AddMonster("Centeur", i, MapName, 22, true);
+                model.Spawnere.AddMonster("PrincessShea", i, MapName, 5, true);
+                model.Spawnere.AddMonster("QueenSpriss", i, MapName, 5, true);
+                model.Spawnere.AddMonster("Centeur", i, MapName, 30, true);
 
 
 
