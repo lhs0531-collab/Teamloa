@@ -50,6 +50,9 @@ namespace LKCamelot.script.monster
             }
         }
 
+        /// <summary>같은 장소로 가는 별칭이라 목록에서 뺄 @이동 이름 (휴게실=쉼터=죽음, 퀘스트=오지마세요, 대전장=이기자, 마을 근처의 알리아스)</summary>
+        public static readonly HashSet<string> HiddenPlaces = new HashSet<string>() { "쉼터", "죽음", "오지마세요", "이기자", "알리아스" };
+
         /// <summary>
         /// 이 마을(채널)에서 쓸 수 있는 @이동 장소. 한글 이름만, 이름이 겹치면 처음 것만 쓴다.
         /// (DB GotoCmd 테이블. 영문 별칭(village, aron 등)은 같은 장소라 뺀다)
@@ -63,9 +66,18 @@ namespace LKCamelot.script.monster
             {
                 if (g.GoName.All(ch => ch < 128))
                     continue;
+                if (HiddenPlaces.Contains(g.GoName))
+                    continue;
                 if (list.Any(xe => xe.GoName == g.GoName))
                     continue;
                 list.Add(g);
+            }
+            // "마을"을 목록 맨 앞에 둔다 (서버창 이벤트몹 탭의 첫 항목·기본 선택)
+            var village = list.FirstOrDefault(xe => xe.GoName == "마을");
+            if (village != null)
+            {
+                list.Remove(village);
+                list.Insert(0, village);
             }
             return list;
         }

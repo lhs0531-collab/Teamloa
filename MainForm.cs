@@ -127,11 +127,12 @@ namespace LKCamelot
                 eventPlaceComboBox.Items.Add(new EventPlaceItem { Info = g });
             if (eventPlaceComboBox.Items.Count == 0)
                 return;
-            int treasure = -1;
+            // 처음 선택은 "마을" (@이동 마을)
+            int village = -1;
             for (int i = 0; i < eventPlaceComboBox.Items.Count; i++)
-                if (((EventPlaceItem)eventPlaceComboBox.Items[i]).Info.GoName == "보물섬")
-                    treasure = i;
-            eventPlaceComboBox.SelectedIndex = treasure >= 0 ? treasure : 0;
+                if (((EventPlaceItem)eventPlaceComboBox.Items[i]).Info.GoName == "마을")
+                    village = i;
+            eventPlaceComboBox.SelectedIndex = village >= 0 ? village : 0;
         }
 
         private void CreateEventMob()
