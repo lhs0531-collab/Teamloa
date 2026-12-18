@@ -189,7 +189,7 @@ namespace LKCamelot.script.monster
         //public override int Color { get { return 0; } }
         public override byte FrameType { get { return 0; } }
         //public override int SpawnTime { get { return 20 * Settings.Minute; } }
-        public override int SpawnTime { get { return 1200000; } } // 15.01.31 20분 조정 (GM티리엘) 
+        public override int SpawnTime { get { return 300000; } }   // 20분 → 5분: 효율은 평범한데 리스폰만 보스급이라 가디언에서 거의 보이지 않던 문제 (15.01.31 20분 조정, GM티리엘)
         public override Race Race { get { return Race.Demon; } }
 
         public override LootPack Loot
