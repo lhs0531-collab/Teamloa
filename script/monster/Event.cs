@@ -21,7 +21,7 @@ namespace LKCamelot.script.monster
         /// <summary>공지 이름을 따로 정할 몹. 없으면 Event로 끝나는 몹은 DefaultEventName, 나머지는 몬스터 DB의 KOR_NAME → ENG_NAME</summary>
         public static readonly Dictionary<string, string> DisplayNames = new Dictionary<string, string>()
         {
-            { "FireDragon", "FireDragon" },
+            { "FireDragon", "용가리" },
         };
 
         private static string[] types;
@@ -112,7 +112,7 @@ namespace LKCamelot.script.monster
 
         /// <summary>
         /// 이벤트몹 하나를 만든다. x·y가 0 이하이면 맵에서 아무 빈 곳을, 아니면 (x, y) 주변 range 칸 안의 빈 곳을 고른다.
-        /// announce가 true이면 "OOO마을 X:Y에 OOO 출현!"을 전체 외치기로 보낸다.
+        /// announce가 true이면 "OOO마을 (X, Y)에 OOO 출현!"을 시스템 외치기로 보낸다.
         /// 성공하면 null, 실패하면 이유를 돌려준다.
         /// </summary>
         public static string Spawn(string typeName, int channel, string map, int x, int y, int range, bool announce, out Point2D loc)
@@ -156,13 +156,13 @@ namespace LKCamelot.script.monster
             mob.Alive = true;
             World.NewMonsters[channel].TryAdd(Spawnere.temps++, mob);
 
-            // 예) 영혼의마을 @이동 보물섬 (152, 58)에 산타클로스 출현!
+            // 예) 영혼의마을 @이동 보물섬 (152, 58)에 산타클로스 출현!  (채팅창 길이 때문에 [시스템] 머리말은 붙이지 않는다)
             message = string.IsNullOrEmpty(gotoName)
                     ? string.Format("{0} ({1}, {2})에 {3} 출현!", PlaceName(map), loc.X, loc.Y, DisplayName(mob, typeName))
                     : string.Format("{0} @이동 {1} ({2}, {3})에 {4} 출현!", Settings.VillageName.ElementAt(channel), gotoName, loc.X, loc.Y, DisplayName(mob, typeName));
             if (announce)
             {
-                World.SendToChatAll(new QueDele("all", new UpdateChatBox(0x86, 0x61, 9, message).Compile()));     // 분홍색 외치기
+                World.SendToAll(new QueDele("all", new UpdateChatBox(0x80, 0x03, 384, message).Compile()));     // 시스템 외치기 (운영자 `할말과 같은 형식)
             }
             return null;
         }
