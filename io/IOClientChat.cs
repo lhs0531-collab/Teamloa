@@ -267,6 +267,7 @@ namespace LKCamelot.io
             LKCamelot.GameData.getInstance().ResetMonster(); 
             player.client.SendPacket(new UpdateChatBox(0xff, 0xff, 1, "몹 디비가 갱신되었습니다").Compile());
         }
+        /// <summary>명령어 이름만 보여 준다. 사용법은 각 명령어를 그냥 치면(파라미터 없이) 나온다.</summary>
         private void GMHelp()
         {
             UpdateChat("~할말, `할말, #공지, #정보, #돈, #소환, #출두");
@@ -274,9 +275,8 @@ namespace LKCamelot.io
             UpdateChat("#저장, #접속알림, #피케이알림, #맵정보, #강퇴");
             UpdateChat("#이웃레벨, #이웃, #이웃벤, #뻐꾸기, #몹소환, #은신");
             UpdateChat("#몹디비갱신, #벤아이피, #길드해체, #마법");
-            UpdateChat("#광부 [레벨], #대장 [레벨], #광부배율, #대장배율");
-            UpdateChat("#만렙, #턴 [수량], #턴경험치 [횟수]");
-            UpdateChat("#레벨 [1~231] [아이디], #이벤트몹 [몹이름] [범위]");
+            UpdateChat("#광부, #대장, #광부배율, #대장배율");
+            UpdateChat("#만렙, #턴, #턴경험치, #레벨, #이벤트몹");
         }
 
         #region GM Commands
