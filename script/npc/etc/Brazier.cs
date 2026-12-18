@@ -11,6 +11,7 @@ namespace LKCamelot.script.npc
     {
         public script.item.Item it;
         public script.item.Item it2;        // 합금 제련용 두 번째 재료 (구리 + 철 = 청동)
+        private bool soloNoticeSent;        // 청동 짝이 안 맞아 단독 재련으로 넘어간 것을 알렸는지 (같은 안내를 때릴 때마다 반복하지 않는다)
 
         public override string Name { get { return "화덕"; } }
         public override byte Sprite { get { return 9; } }
@@ -153,6 +154,20 @@ namespace LKCamelot.script.npc
             }
             // 구리·철 둘 다 한 번 쓸 만큼 있을 때만 청동, 아니면 첫 칸만 정련한다.
             bool bronze = it2 != null && IsBronzePair(it, it2) && HasEnough(it) && HasEnough(it2);
+
+            // 구리·철이 함께 들어 있는데 한쪽이 모자라 청동을 못 만들면, 단독 재련으로 넘어간다고 한 번 알린다.
+            // 계속 때려 남은 광석만 재련할지, 멈추고 모자란 광석을 더 넣을지는 유저가 정한다.
+            if (!bronze && it2 != null && IsBronzePair(it, it2) && HasEnough(it))
+            {
+                if (!soloNoticeSent)
+                {
+                    player.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1,
+                        string.Format("재료가 부족합니다. {0}만 재련합니다.", it.Name)).Compile());
+                    soloNoticeSent = true;
+                }
+            }
+            else
+                soloNoticeSent = false;
 
             if (HasEnough(it))
                 Hits++;
