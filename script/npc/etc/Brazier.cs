@@ -143,9 +143,18 @@ namespace LKCamelot.script.npc
                 return;
 
             
-            bool bronze = it2 != null && IsBronzePair(it, it2);
+            // 첫 칸이 한 번 정련할 만큼 남지 않았고 둘째 칸은 남았으면 자리를 바꿔 둘째 칸을 정련한다.
+            // (구리·철 등급이 달라 한쪽만 조금 남으면 청동도, 남은 광석의 단독 정련도 막히던 문제)
+            if (it2 != null && !HasEnough(it) && HasEnough(it2))
+            {
+                var tmp = it;
+                it = it2;
+                it2 = tmp;
+            }
+            // 구리·철 둘 다 한 번 쓸 만큼 있을 때만 청동, 아니면 첫 칸만 정련한다.
+            bool bronze = it2 != null && IsBronzePair(it, it2) && HasEnough(it) && HasEnough(it2);
 
-            if (HasEnough(it) && (!bronze || HasEnough(it2)))
+            if (HasEnough(it))
                 Hits++;
             else
             {

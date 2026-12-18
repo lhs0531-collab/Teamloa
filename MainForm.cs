@@ -136,6 +136,19 @@ namespace LKCamelot
 
         private void CreateEventMob()
         {
+            try
+            {
+                CreateEventMobCore();
+            }
+            catch (Exception e)
+            {
+                // 버튼 처리에서 예외가 빠져나가면 WinForms 예외 창이 뜨고 콘솔 조작이 멈추므로 기록만 남긴다.
+                LogEventMob("생성 실패 (예외): " + e.Message);
+            }
+        }
+
+        private void CreateEventMobCore()
+        {
             int channel = eventVillageComboBox.SelectedIndex;
             string mob = eventMobComboBox.SelectedItem as string;
             if (channel < 0 || mob == null)

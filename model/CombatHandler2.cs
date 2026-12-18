@@ -29,7 +29,10 @@ namespace LKCamelot.model
                 return;
             var take = play.Dam;
             play.MeleeFrontTile = AdjecentTile(play, swingdir);     // 멘탈소드 방어 무시는 이 칸의 대상에만 적용한다
-            play.LastMeleeHitTime = LKCamelot.Server.tickcount.ElapsedMilliseconds;     // 대상이 있을 때만 온다(없으면 위에서 return)
+            // 실제로 대상을 쳤을 때만 "타격 중"으로 본다. (GetTileTarget은 대상이 없으면 null이 아니라 빈 목록을 돌려준다)
+            // 허공에 휘두를 때까지 갱신하면 프레임스트라이크 시전 동작이 생략되어 동작 없는 기습이 된다.
+            if (target.Count > 0)
+                play.LastMeleeHitTime = LKCamelot.Server.tickcount.ElapsedMilliseconds;
 
             SendBuffExtraSwings(play);
 

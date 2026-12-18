@@ -129,8 +129,20 @@ namespace LKCamelot.script.monster
             message = null;
             if (channel < 0 || channel >= Settings.VillageName.Count)
                 return "마을 번호가 올바르지 않습니다.";
+            if (LKCamelot.model.Map.FullMaps == null || LKCamelot.model.Map.FullMaps[channel] == null)
+                return "서버가 아직 맵을 읽지 않았습니다. 서버가 다 켜진 뒤 다시 시도하세요.";
             if (!LKCamelot.model.Map.FullMaps[channel].ContainsKey(map))
                 return string.Format("맵을 찾을 수 없습니다: {0}", map);
+
+            // 좌표를 맵 크기 안으로 맞춘다. (맵보다 큰 좌표를 넣으면 맵 밖 칸을 골라 예외가 난다)
+            TiledMap tiled;
+            if (!LKCamelot.model.Map.loadedmaps.TryGetValue(LKCamelot.model.Map.FullMaps[channel][map].Filename, out tiled) || tiled == null)
+                return string.Format("맵 파일을 찾을 수 없습니다: {0}", map);
+            if (x > 0 && y > 0)
+            {
+                x = Math.Min(x, tiled.sizeX - 1);
+                y = Math.Min(y, tiled.sizeY - 1);
+            }
             var type = Type.GetType("LKCamelot.script.monster." + typeName);
             if (type == null || !typeof(Monster).IsAssignableFrom(type))
                 return string.Format("몬스터를 찾을 수 없습니다: {0}", typeName);
