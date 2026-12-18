@@ -146,17 +146,19 @@ namespace LKCamelot.Timer
             if ((Tick % 600) == 0)
                 World.SendToAll(new QueDele("all", new UpdateChatBox(0x21, 0x67, 1, Settings.Notice).Compile()));
 
+            // 7분마다 마을(채널)별로 그 마을 유저에게 지금 마을을 알려 준다.
+            // (받는 대상이 맵 이름 "영혼의마을"·채널 -1로 들어가 아무에게도 전달되지 않던 것을 채널 전체로 고쳤다)
             if ((Tick % 420) == 0)
             {
-                for(int i=0; i<Settings.VillageName.Count();i++)
-                    World.SendToChatAll(new QueDele(Settings.VillageName.ElementAt(i), new UpdateChatBox(0xB6, 0x5A, 9, string.Format("[아론] : 여기는 {0} 입니다.", Settings.VillageName.ElementAt(i))).Compile()));  // 흰색 외치기
+                for (int i = 0; i < Settings.VillageName.Count(); i++)
+                    World.SendToAll(new QueDele(i, "ch", new UpdateChatBox(0xB6, 0x5A, 9, string.Format("[아론] : 여기는 {0} 입니다.", Settings.VillageName.ElementAt(i))).Compile()));  // 흰색 외치기 색
             }
 
             if ((Tick % (ulong)(Settings.SaveTime / Settings.Second)) == 0)
             {
                 World.SaveAll();
                 string chat = "[아론] : 마지막 왕국에 오신걸 환영합니다.";
-                World.SendToAll(new QueDele("all", new UpdateChatBox(0x20, 0x02, 1, chat).Compile()));
+                World.SendToAll(new QueDele("all", new UpdateChatBox(0xB6, 0x5A, 9, chat).Compile()));  // 흰색 외치기 색
             }
 
             if (Settings.XPrate[1] != 0 && Settings.XPrate[1] < Server.tickcount.ElapsedMilliseconds)

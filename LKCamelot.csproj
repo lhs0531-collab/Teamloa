@@ -91,6 +91,7 @@
     <Compile Include="EnumerableExtensions.cs" />
     <Compile Include="Extractor.cs" />
     <Compile Include="GameData.cs" />
+    <Compile Include="io\ForbiddenNames.cs" />
     <Compile Include="io\IOClient.cs" />
     <Compile Include="io\IOClientChat.cs" />
     <Compile Include="io\IOThread.cs" />
