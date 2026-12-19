@@ -1191,7 +1191,7 @@ namespace LKCamelot.io
                 UpdateChat("@이동 [장소], @대인공격, !할말, $할말, @귓속말, @속성");
                 UpdateChat("@입금 [금액], @출금 [금액], @송금 [아이디] [금액]");
                 UpdateChat("@잔액조회, @핑, @시간, @서열, @접속자, @자동, @초기화");
-                UpdateChat("@피케이, @신고, @채팅, @턴속성, @시스템채팅");
+                UpdateChat("@피케이, @신고, @채팅, @턴속성, @시스템채팅, @아이템제작");
 
                 UpdateChat(", @bug");
             }
@@ -1622,6 +1622,38 @@ namespace LKCamelot.io
             }
             #endregion
             */
+            #region @아이템제작
+            // 재료 종류가 같은 제작식이 여럿일 때(예: 대거·플뢰레·마스크) 만들 아이템을 고정한다. 이름 없이 쓰면 해제.
+            else if (str2[0] == "@아이템제작")
+            {
+                string name = string.Join(" ", str2.Skip(1)).Trim();
+                if (name.Length == 0)
+                {
+                    if (player.BSCraftTarget == null)
+                        UpdateChat("@아이템제작 [아이템이름] (이름 없이 쓰면 해제)");
+                    else
+                    {
+                        player.BSCraftTarget = null;
+                        UpdateChat("제작 아이템 고정을 해제했습니다. 재료에 맞춰 자동으로 만듭니다.");
+                    }
+                    return;
+                }
+
+                string kor, mats;
+                int req;
+                string cls = script.npc.Anvil.FindCraftItem(name, out kor, out req, out mats);
+                if (cls == null)
+                {
+                    UpdateChat(string.Format("{0}은(는) 대장장이 제작 아이템이 아닙니다.", name));
+                    return;
+                }
+                player.BSCraftTarget = cls;
+                UpdateChat(string.Format("{0} 제작으로 고정했습니다. (대장장이 {1}레벨, {2})", kor, req, mats));
+                if (player.BSLevel < req)
+                    UpdateChat("대장장이 레벨이 부족해 아직 만들 수 없습니다.");
+            }
+            #endregion
+
             #region @속성
             else if (str2[0] == "@속성")
             {
