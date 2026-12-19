@@ -2680,7 +2680,7 @@ namespace LKCamelot.model
             return string.Format("{0}.{1}%", tenths / 10, tenths % 10);
         }
         public int BSLevel { get; set; }
-        /// <summary>@아이템제작으로 고정한 대장장이 제작 아이템(클래스 이름). null이면 예전처럼 재료로 자동 선택. 저장하지 않는다.</summary>
+        /// <summary>@아이템제작으로 고정한 대장장이 제작 아이템(클래스 이름). null이면 예전처럼 재료로 자동 선택. 저장하지 않고 로그인할 때 비운다(IOClient 로그인 처리).</summary>
         public string BSCraftTarget;
         public int _BSXP;
         public int BSXP
