@@ -1529,6 +1529,7 @@ namespace LKCamelot.io
                             player.client = this;
                             player.loggedIn = true;
                             player.CitizenPass = false;     // 이웃마을 백성 해제는 접속마다 새로 받아야 한다
+                            player.BSCraftTarget = null;    // @아이템제작 고정은 접속마다 풀린다 (플레이어 객체는 로그아웃 후에도 메모리에 남아 재사용됨)
                             LoadPlayer();
                             SendPacket(new CloseLogin().Compile());
                             break;
