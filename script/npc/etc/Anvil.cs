@@ -216,6 +216,8 @@ namespace LKCamelot.script.npc
                     reqLevel = 0;
                 }
             }
+            else if (Upgrade == null && player.BSCraftTarget != null)
+                Event_Chat(string.Format("{0} 재료가 맞지 않습니다.", ItemKoreanName(player.BSCraftTarget)));
             else
                 Event_Chat("재료가 부족합니다.");
         }
@@ -292,6 +294,9 @@ namespace LKCamelot.script.npc
                 foreach (var table in Settings.BSItemsTable.Reverse())
                 {
                     bool check = false;
+                    // @아이템제작으로 정해 둔 아이템이 있으면 그 제작식만 본다 (재료가 맞지 않으면 다른 아이템으로 넘어가지 않는다)
+                    if (!IsCraftTarget(table.Key, player.BSCraftTarget))
+                        continue;
                     // 리스트가 같은지 비교
                     if ( World.ArrayEqual(table.Value.Keys.ToList(), it.Keys.ToList()) )
                     {
@@ -376,7 +381,7 @@ namespace LKCamelot.script.npc
                 info.AddRange(UpgradeText(up, mats, viewer));
             }
             else if (viewer != null && mats.Count != 0)
-                info.Add(CraftableText(mats, viewer.BSLevel));
+                info.Add(CraftableText(mats, viewer.BSLevel, viewer.BSCraftTarget));
 
             info.Add(RemainTimeText());
             return info;
@@ -424,7 +429,7 @@ namespace LKCamelot.script.npc
         /// 제작표를 뒤에서부터 보며 재료 종류가 똑같고, 레벨이 되고, 수량이 충분한 첫 아이템을 만든다.
         /// 재료 종류가 같은 아이템이 여럿이면(예: 대거·플뢰레·마스크) 높은 것부터 만들어지므로 섞여서 나올 수 있다.
         /// </summary>
-        private static string CraftableText(List<script.item.Item> mats, int bsLevel)
+        private static string CraftableText(List<script.item.Item> mats, int bsLevel, string target)
         {
             var left = mats.ToDictionary(m => m.Name, m => m.Quantity);
             var made = new List<KeyValuePair<string, int>>();
@@ -434,6 +439,8 @@ namespace LKCamelot.script.npc
                 KeyValuePair<string, Dictionary<string, int>> pick = default(KeyValuePair<string, Dictionary<string, int>>);
                 foreach (var table in Settings.BSItemsTable.Reverse())
                 {
+                    if (!IsCraftTarget(table.Key, target))
+                        continue;
                     if (!World.ArrayEqual(table.Value.Keys.ToList(), left.Keys.ToList()))
                         continue;
                     if (Convert.ToInt32(table.Key.Split(',')[0]) > bsLevel)
@@ -456,8 +463,45 @@ namespace LKCamelot.script.npc
             }
 
             if (made.Count == 0)
-                return "제작 : 만들 수 있는 아이템 없음";
-            return "제작 : " + string.Join(", ", made.Select(x => string.Format("{0} {1}개", x.Key, x.Value)));
+                return target != null
+                    ? string.Format("제작 : {0} 재료가 맞지 않음 (@아이템제작 으로 해제)", ItemKoreanName(target))
+                    : "제작 : 만들 수 있는 아이템 없음";
+            return (target != null ? "제작(고정) : " : "제작 : ")
+                + string.Join(", ", made.Select(x => string.Format("{0} {1}개", x.Key, x.Value)));
+        }
+
+        /// <summary>
+        /// @아이템제작으로 정한 아이템(target, 클래스 이름)이 없으면 모든 제작식이 대상, 있으면 그 아이템의 제작식만 대상이다.
+        /// </summary>
+        private static bool IsCraftTarget(string tableKey, string target)
+        {
+            return target == null || tableKey.Split(',')[3] == target;
+        }
+
+        /// <summary>
+        /// @아이템제작 [이름] 에 쓴 이름으로 제작표의 아이템을 찾는다. 한글 이름이나 영어 클래스 이름 모두 되고,
+        /// 띄어쓰기와 대소문자는 가리지 않는다. 찾으면 클래스 이름, 필요 레벨, 재료를 돌려주고 못 찾으면 null.
+        /// </summary>
+        public static string FindCraftItem(string name, out string koreanName, out int reqLevel, out string materials)
+        {
+            koreanName = materials = null;
+            reqLevel = 0;
+            string want = (name ?? "").Replace(" ", "").ToUpperInvariant();
+            if (want.Length == 0)
+                return null;
+
+            foreach (var table in Settings.BSItemsTable)
+            {
+                var key = table.Key.Split(',');
+                string kor = ItemKoreanName(key[3]);
+                if (kor.Replace(" ", "").ToUpperInvariant() != want && key[3].ToUpperInvariant() != want)
+                    continue;
+                koreanName = kor;
+                reqLevel = Convert.ToInt32(key[0]);
+                materials = string.Join(", ", table.Value.Select(r => string.Format("{0} {1}개", r.Key, r.Value)));
+                return key[3];
+            }
+            return null;
         }
 
         // 제작표의 영어 클래스 이름 → 아이템 한글 이름. 처음 한 번만 만들어 보고 기억해 둔다.
