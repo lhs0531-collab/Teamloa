@@ -17,7 +17,7 @@ namespace LKCamelot.script.item
         public override int DexReq { get { return 0; } }
         public override int MenReq { get { return 0; } }
         
-        public override int SellPrice { get { return 400000; } } 
+        public override int SellPrice { get { return 70000; } }   // 판매가 상한 7만 (원래 400000)
 
         public override int APStage
         {

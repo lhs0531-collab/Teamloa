@@ -93,6 +93,12 @@ namespace LKCamelot.script.npc
             return new List<string>() { Name, RemainTimeText() };
         }
 
+        /// <summary>보는 사람에 따라 내용이 달라지는 설치물(모루: 대장장이 레벨)은 이것을 재정의한다.</summary>
+        public virtual List<string> ViewInfo(Player viewer)
+        {
+            return ViewInfo();
+        }
+
         /// <summary>꺼질 때까지 남은 시간. 장작을 넣으면 늘어난다.</summary>
         protected string RemainTimeText()
         {

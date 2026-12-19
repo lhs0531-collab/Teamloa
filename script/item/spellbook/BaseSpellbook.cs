@@ -541,7 +541,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Knight; } }
 
         public override ulong BuyPrice { get { return 1000; } }
-        public override int SellPrice { get { return 250000; } }
+        public override int SellPrice { get { return 70000; } }   // 판매가 상한 7만 (원래 250000)
 
         public override spells.Spell SpellTaught { get { return new spells.FrameStrike(); } }
 
@@ -868,6 +868,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Wizard; } }
 
         public override ulong BuyPrice { get { return 50000; } }
+        public override int SellPrice { get { return 28000; } }   // 판매가 조정 (원래 35000: 구매가 × 70%)
 
         public override spells.Spell SpellTaught { get { return new spells.Butterfly(); } }
 
@@ -893,6 +894,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Wizard; } }
 
         public override ulong BuyPrice { get { return 50000; } }
+        public override int SellPrice { get { return 28000; } }   // 판매가 조정 (원래 35000: 구매가 × 70%)
 
         public override spells.Spell SpellTaught { get { return new spells.Firefly(); } }
 
@@ -917,6 +919,7 @@ namespace LKCamelot.script.item
         public override int LevelReqPl { get { return 12; } }
         public override Class ClassReq { get { return Class.Wizard; } }
         public override ulong BuyPrice { get { return 50000; } }
+        public override int SellPrice { get { return 28000; } }   // 판매가 조정 (원래 35000: 구매가 × 70%)
 
         public override spells.Spell SpellTaught { get { return new spells.SilverScreen(); } }
 
@@ -942,6 +945,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Wizard; } }
 
         public override ulong BuyPrice { get { return 50000; } }
+        public override int SellPrice { get { return 28000; } }   // 판매가 조정 (원래 35000: 구매가 × 70%)
 
         public override spells.Spell SpellTaught { get { return new spells.Freezing(); } }
 
@@ -967,6 +971,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Wizard; } }
 
         public override ulong BuyPrice { get { return 50000; } }
+        public override int SellPrice { get { return 28000; } }   // 판매가 조정 (원래 35000: 구매가 × 70%)
 
         public override spells.Spell SpellTaught { get { return new spells.Tornado(); } }
 
@@ -992,6 +997,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Wizard; } }
 
         public override ulong BuyPrice { get { return 50000; } }
+        public override int SellPrice { get { return 28000; } }   // 판매가 조정 (원래 35000: 구매가 × 70%)
 
         public override spells.Spell SpellTaught { get { return new script.spells.Chaos(); } }
 
@@ -1017,6 +1023,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Wizard; } }
 
         public override ulong BuyPrice { get { return 50000; } }
+        public override int SellPrice { get { return 28000; } }   // 판매가 조정 (원래 35000: 구매가 × 70%)
 
         public override spells.Spell SpellTaught { get { return new script.spells.Shoke(); } }
 
@@ -1042,6 +1049,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Wizard; } }
 
         public override ulong BuyPrice { get { return 50000; } }
+        public override int SellPrice { get { return 28000; } }   // 판매가 조정 (원래 35000: 구매가 × 70%)
 
         public override spells.Spell SpellTaught { get { return new script.spells.HailStorm(); } }
 
@@ -1063,6 +1071,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Wizard; } }
 
         public override ulong BuyPrice { get { return 100000; } }
+        public override int SellPrice { get { return 30000; } }   // 판매가 3만 (원래 70000: 구매가 × 70%)
 
         public override spells.Spell SpellTaught { get { return new spells.ThunderStorm(); } }
 
@@ -1108,7 +1117,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Wizard; } }
 
         public override ulong BuyPrice { get { return 10000; } }
-        public override int SellPrice { get { return 50000; } }
+        public override int SellPrice { get { return 30000; } }   // 판매가 3만 (원래 50000)
 
         public override spells.Spell SpellTaught { get { return new script.spells.WildMonk(); } }
 
@@ -1133,7 +1142,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Wizard; } }
 
         public override ulong BuyPrice { get { return 10000; } }
-        public override int SellPrice { get { return 50000; } }
+        public override int SellPrice { get { return 30000; } }   // 판매가 3만 (원래 50000)
 
         public override spells.Spell SpellTaught { get { return new script.spells.Medusa(); } }
 
@@ -1278,7 +1287,7 @@ namespace LKCamelot.script.item
         public override int LevelReq { get { return 0; } }
         public override int LevelReqPl { get { return 0; } }
 
-        public override int SellPrice { get { return 75000; } }
+        public override int SellPrice { get { return 30000; } }   // 판매가 3만 (원래 75000)
 
         public override spells.Spell SpellTaught { get { return new spells.UltraBigBang(); } }
         public override Class ClassReq { get { return Class.Wizard; } }
@@ -1301,7 +1310,7 @@ namespace LKCamelot.script.item
         public override int DexReqPl { get { return 30; } }
         public override int LevelReq { get { return 111; } }
 
-        public override int SellPrice { get { return 100000;}}
+        public override int SellPrice { get { return 70000;}}   // 판매가 상한 7만 (원래 100000)
 
         public override spells.Spell SpellTaught { get { return new spells.GrandBigBang(); } }
         public override Class ClassReq { get { return Class.Wizard; } }
@@ -1327,7 +1336,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Wizard; } }
 
         public override ulong BuyPrice { get { return 1000; } }
-        public override int SellPrice { get { return 250000; } }
+        public override int SellPrice { get { return 70000; } }   // 판매가 상한 7만 (원래 250000)
 
         public override spells.Spell SpellTaught { get { return new spells.CurveShock(); } }
 
@@ -1533,6 +1542,7 @@ namespace LKCamelot.script.item
         public override int LevelReqPl { get { return 12; } }
         public override Class ClassReq { get { return Class.Shaman; } }
         public override ulong BuyPrice { get { return 50000; } }
+        public override int SellPrice { get { return 28000; } }   // 판매가 조정 (원래 35000: 구매가 × 70%)
 
         public override spells.Spell SpellTaught { get { return new spells.Wakonda(); } }
 
@@ -1557,7 +1567,7 @@ namespace LKCamelot.script.item
         public override int LevelReq { get { return 90; } }
         public override int LevelReqPl { get { return 2; } }
         public override ulong BuyPrice { get { return 4000; } }
-        public override int SellPrice { get { return 50000; } }
+        public override int SellPrice { get { return 30000; } }   // 판매가 3만 (원래 50000)
 
         public override spells.Spell SpellTaught { get { return new spells.BlackHand(); } }
         public override Class ClassReq { get { return Class.Shaman; } }
@@ -1581,7 +1591,7 @@ namespace LKCamelot.script.item
         public override int DexReqPl { get { return 7; } }
         public override int LevelReq { get { return 0; } }
 
-        public override int SellPrice { get { return 50000; } }
+        public override int SellPrice { get { return 30000; } }   // 판매가 3만 (원래 50000)
 
         public override spells.Spell SpellTaught { get { return new spells.Assassin(); } }
         public override Class ClassReq { get { return Class.Shaman; } }
@@ -1607,7 +1617,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Shaman; } }
 
         public override ulong BuyPrice { get { return 1000; } }
-        public override int SellPrice { get { return 100000; } }
+        public override int SellPrice { get { return 70000; } }   // 판매가 상한 7만 (원래 100000)
 
         public override spells.Spell SpellTaught { get { return new spells.AssassinSpecial(); } }
 
@@ -1632,7 +1642,7 @@ namespace LKCamelot.script.item
         public override int LevelReqPl { get { return 1; } }
 
         public override Class ClassReq { get { return Class.Shaman; } }
-        public override int SellPrice { get { return 50000; } }
+        public override int SellPrice { get { return 30000; } }   // 판매가 3만 (원래 50000)
 
         public override spells.Spell SpellTaught { get { return new spells.MagmaHand(); } }
 
@@ -1659,7 +1669,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Shaman; } }
 
         public override ulong BuyPrice { get { return 1000; } }
-        public override int SellPrice { get { return 250000; } }
+        public override int SellPrice { get { return 70000; } }   // 판매가 상한 7만 (원래 250000)
 
         public override spells.Spell SpellTaught { get { return new spells.WindySpirit(); } }
 
@@ -1686,7 +1696,7 @@ namespace LKCamelot.script.item
         public override Class ClassReq { get { return Class.Shaman; } }
 
         public override ulong BuyPrice { get { return 1000; } }
-        public override int SellPrice { get { return 50000; } }
+        public override int SellPrice { get { return 30000; } }   // 판매가 3만 (원래 50000)
 
         public override spells.Spell SpellTaught { get { return new spells.DeadlyMessenger(); } }
 

@@ -483,22 +483,29 @@ namespace LKCamelot.model
         }
         public int CastSpeed
         {
-            get
-            {
-                var temp = m_CastSpeed;
-                foreach (var item in Equipped2.Values)
-                    temp -= item.ReduceCast;
-
-                if (Class == Class.Swordsman || Class == Class.Knight)
-                    temp -= GetStat("men") / 10;
-
-
-                if (temp <= 600)
-                    temp = 600;
-
-                return temp;
-            }
+            get { return GetCastSpeed(null); }
             set { m_CastSpeed = value; }
+        }
+
+        /// <summary>
+        /// 이 마법을 쓸 때의 시전 간격(ms).
+        /// 검객·기사의 지력/10 감소는 프레임스트라이크와 데몬데스에는 적용하지 않는다.
+        /// (기사가 힘+지력만 찍어 프레임스트라이크를 0.6초마다 쓰거나, 지력으로 데몬데스 간격을 줄이는 빌드를 막는다)
+        /// </summary>
+        public int GetCastSpeed(script.spells.Spell spell)
+        {
+            var temp = m_CastSpeed;
+            foreach (var item in Equipped2.Values)
+                temp -= item.ReduceCast;
+
+            if ((Class == Class.Swordsman || Class == Class.Knight)
+                && !(spell is script.spells.FrameStrike) && !(spell is script.spells.DemonDeath))
+                temp -= GetStat("men") / 10;
+
+            if (temp <= 600)
+                temp = 600;
+
+            return temp;
         }
 
         public List<script.item.Item> Inventory
@@ -986,7 +993,7 @@ namespace LKCamelot.model
                     catch { continue; }
                     (tempspell as script.spells.Spell).Caster = this;
                     (tempspell as script.spells.Spell).Slot = Convert.ToInt32(temp2[1]);
-                    (tempspell as script.spells.Spell).SLevel2 = Convert.ToInt32(temp2[2]);
+                    (tempspell as script.spells.Spell).SLevel2 = Math.Max(script.spells.Spell.MinSLevel2, Math.Min(script.spells.Spell.MaxSLevel2, Convert.ToInt32(temp2[2])));    // 숙련도 1~99
                     (tempspell as script.spells.Spell).m_Level = Convert.ToInt32(temp2[3]);
 
                     if (!Settings.GMS.Contains(this.Name) && (tempspell as script.spells.Spell).Limit < Convert.ToInt32(temp2[3]))
@@ -1138,6 +1145,35 @@ namespace LKCamelot.model
         public List<script.spells.Spell> MagicLearned
         {
             get { return m_MagicLearned; }
+        }
+
+        // 마법창 적용 권수를 마지막으로 확인했을 때의 능력치. 바뀌었을 때만 마법을 다시 계산한다.
+        private int magicCheckStr = -1, magicCheckMen = -1, magicCheckDex = -1, magicCheckLevel = -1;
+
+        /// <summary>
+        /// 능력치(힘·지력·민첩·레벨)가 바뀌었으면 적용 권수가 달라진 마법 칸만 다시 보낸다. WorldTimer가 1초마다 부른다.
+        /// 장비 착용·해제, 능력치 분배, 레벨 업, 버프 등 원인과 상관없이 마법창의 적용 권수를 실제와 맞춘다.
+        /// (클라이언트는 적용 권수가 0으로 보이는 마법을 시전하지 않으므로, 능력치가 올라도 마법창이 그대로면 쓸 수 없었다)
+        /// </summary>
+        public void RefreshMagicSlots()
+        {
+            if (client == null || !loggedIn)
+                return;
+
+            int str = GetStat("str"), men = GetStat("men"), dex = GetStat("dex"), lvl = Level;
+            if (str == magicCheckStr && men == magicCheckMen && dex == magicCheckDex && lvl == magicCheckLevel)
+                return;
+            magicCheckStr = str;
+            magicCheckMen = men;
+            magicCheckDex = dex;
+            magicCheckLevel = lvl;
+
+            foreach (var spell in m_MagicLearned.ToList())
+            {
+                if (spell.Caster == null || spell.Level == spell.SentLevel)
+                    continue;
+                client.SendPacket(new CreateSlotMagic2(spell).Compile());
+            }
         }
 
         public virtual void SwapItems(LKCamelot.script.item.Item initem, LKCamelot.script.item.Item outitem, int outslot)
@@ -1630,11 +1666,54 @@ namespace LKCamelot.model
             }
         }
 
+        public bool IsKnight { get { return (m_Class & Class.Knight) != 0; } }
+
+        /// <summary>
+        /// 지속 버프(멘탈소드·매직아머 등)의 숙련도를 올릴 기회. 자기가 건 버프만 오른다.
+        /// attacking이 true면 몬스터를 근접으로 맞혔을 때(공격 버프), false면 몬스터에게 맞았을 때(방어 버프)다.
+        /// </summary>
+        public void ProficiencyFromCombat(bool attacking)
+        {
+            if (m_Buffs.IsEmpty)
+                return;
+            foreach (var buff in m_Buffs.Values.ToList())
+            {
+                if (buff.Caster != this || !buff.IsLastingBuff || buff.IsAttackBuff != attacking)
+                    continue;
+                buff.CheckLevelUp(this);
+            }
+        }
+
+        /// <summary>이번 근접 공격에서 바라보는 방향의 칸. CombatHandler2.HandleMelee가 휘두를 때마다 정한다.</summary>
+        public Point2D MeleeFrontTile;
+
+        /// <summary>근접 공격이 실제로 대상(유저·몬스터·NPC)을 때린 마지막 시각(ms). 허공에 휘두른 것은 넣지 않는다.
+        /// 프레임스트라이크가 '타격 중'인지 볼 때 쓴다.</summary>
+        public long LastMeleeHitTime;
+
+        /// <summary>
+        /// 근접 공격 때 적용할 대상 방어. 멘탈소드가 걸려 있으면 대상(유저·몬스터) 방어의 일부를 무시한다.
+        /// 바라보는 방향의 대상만 무시하고, 트위스터·트리플로 함께 맞는 다른 방향 대상은 방어를 그대로 쓴다.
+        /// </summary>
+        public int MeleeTargetAC(int targetAC, Point2D targetLoc)
+        {
+            if (targetAC <= 0)
+                return targetAC;
+            if (MeleeFrontTile != null && (targetLoc == null || targetLoc.X != MeleeFrontTile.X || targetLoc.Y != MeleeFrontTile.Y))
+                return targetAC;
+            var mental = m_Buffs.Values.FirstOrDefault(xe => xe is script.spells.MentalSword);
+            if (mental == null)
+                return targetAC;
+            double pct = Settings.MentalSwordIgnoreAcBase + Settings.MentalSwordIgnoreAcPerLevel * (mental.Level - 1);
+            pct = Math.Max(0, Math.Min(100, pct));
+            return (int)(targetAC * (1.0 - pct / 100.0));
+        }
+
         public int AC
         {
             get
             {
-                int basac = 0;//GetStat("dex") / 10;
+                int basac = (IsKnight && Settings.KnightStrAcDiv > 0) ? GetStat("str") / Settings.KnightStrAcDiv : 0;   // 기사는 힘으로 방어도 오른다
 
 
                 #region V2
@@ -1661,8 +1740,9 @@ namespace LKCamelot.model
                 {
                     if (buff.BuffEffect != null)
                     {
-                        basac += buff.BuffEffect.AC + (buff.BuffEffect.ACpl * (buff.Level-1));
-                        var tfloat = buff.BuffEffect.fAC + (buff.BuffEffect.fACpl * (buff.Level-1));
+                        double pscale = buff.ProficiencyEffectScale;     // 버프·디버프 숙련도 보정
+                        basac += (int)((buff.BuffEffect.AC + (buff.BuffEffect.ACpl * (buff.Level-1))) * pscale);
+                        var tfloat = (float)((buff.BuffEffect.fAC + (buff.BuffEffect.fACpl * (buff.Level-1))) * pscale);
                         tfloat = tfloat * basac;
                         basac += (int)tfloat;
                     }
@@ -1702,9 +1782,10 @@ namespace LKCamelot.model
                 {
                     if (buff.BuffEffect != null)
                     {
-                        temp += buff.BuffEffect.Hit + (buff.BuffEffect.Hitpl * (buff.Level-1));
+                        double pscale = buff.ProficiencyEffectScale;     // 버프·디버프 숙련도 보정
+                        temp += (int)((buff.BuffEffect.Hit + (buff.BuffEffect.Hitpl * (buff.Level-1))) * pscale);
                         
-                        var tfloat = buff.BuffEffect.fHit + (buff.BuffEffect.fHitpl * (buff.Level-1));
+                        var tfloat = (float)((buff.BuffEffect.fHit + (buff.BuffEffect.fHitpl * (buff.Level-1))) * pscale);
                         tfloat = tfloat * temp;
                         temp += (int)tfloat;
                     }
@@ -1723,7 +1804,7 @@ namespace LKCamelot.model
         {
             get
             {
-                int basdam = GetStat("str") / 5;
+                int basdam = GetStat("str") / (IsKnight ? Settings.KnightStrDamDiv : 5);     // 기사는 힘 계수 보정
 
                 #region V2
                 //int basdam = 0;
@@ -1751,8 +1832,9 @@ namespace LKCamelot.model
                 {
                     if (buff.BuffEffect != null)
                     {
-                        basdam += buff.BuffEffect.Dam + (buff.BuffEffect.Dampl * (buff.Level-1));
-                        var tfloat = buff.BuffEffect.fDam + (buff.BuffEffect.fDampl * (buff.Level-1));
+                        double pscale = buff.ProficiencyEffectScale;     // 버프·디버프 숙련도 보정
+                        basdam += (int)((buff.BuffEffect.Dam + (buff.BuffEffect.Dampl * (buff.Level-1))) * pscale);
+                        var tfloat = (float)((buff.BuffEffect.fDam + (buff.BuffEffect.fDampl * (buff.Level-1))) * pscale);
                         tfloat = tfloat * basdam;
                         basdam += (int)tfloat;
                     }
@@ -1768,7 +1850,7 @@ namespace LKCamelot.model
         {
             get
             {
-                var temp = 30 + (GetStat("vit") * 3) + (Level * 4);
+                var temp = 30 + (GetStat("vit") * (IsKnight ? Settings.KnightVitHpMul : 3)) + (Level * 4);    // 기사는 생명 계수 보정
 
                 #region V2
                 //int temp = 0;
@@ -2279,6 +2361,7 @@ namespace LKCamelot.model
                 }
                 if (spell is script.spells.DemonDeath)
                     take += spell.DamBase + (spell.DamPl * spell.Level) + Convert.ToInt32((player.m_HPCur + (player.HP * 0.30)) * 0.5) + player.GetStat("dex");
+                take = spell.ApplyProficiency(take);     // 숙련도 보정 (방어력 빼기 전)
 
                 // 방어력이 피해보다 높으면 0으로 처리한다. (보정이 없으면 피해가 음수가 되어 맞은 쪽이 회복된다)
                 take -= this.AC;
@@ -2335,6 +2418,7 @@ namespace LKCamelot.model
                 }
                 if (spell is script.spells.DemonDeath)
                     take += spell.DamBase + (spell.DamPl * spell.Level) + Convert.ToInt32((player.m_HPCur + (player.HP * 0.30)) * 0.5) + player.GetStat("dex");
+                take = spell.ApplyProficiency(take);     // 숙련도 보정 (방어력 빼기 전)
 
                 this.HPCur -= (take - this.AC);
                 if (Settings.RestMap.Contains(this.Map) && currMap.PKable != model.Map.PKType.PossiblePK_NoIncrease && GuildHostileKill(player))

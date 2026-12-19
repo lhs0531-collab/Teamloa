@@ -6,6 +6,7 @@ namespace LKCamelot.script.item
     public class FSofdk : BaseWeapon, IProc
     {
         public override string Name { get { return "Fire Sword of Death Knight"; } }
+        public override int SellPrice { get { return 30000; } }   // 판매가 3만 (원래 70000: 구매가 × 70%)
 
         public override int DamBase { get { return 113; } }
         public override int ACBase { get { return 0; } }

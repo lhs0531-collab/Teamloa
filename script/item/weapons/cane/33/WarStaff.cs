@@ -20,7 +20,7 @@ namespace LKCamelot.script.item
         public override int InitMinHits { get { return 80; } }
         public override int InitMaxHits { get { return 80; } }
         public override ulong BuyPrice { get { return 5000; } }
-        public override int SellPrice { get { return 50000; } }
+        public override int SellPrice { get { return 30000; } }   // 판매가 3만 (원래 50000)
 
         public override Class ClassReq { get { return Class.Wizard; } }
         public override WeaponType WeaponType { get { return WeaponType.Cane2; } }

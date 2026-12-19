@@ -6,6 +6,7 @@ namespace LKCamelot.script.item
     public class GMArmor : BaseArmor
     {
         public override string Name { get { return "GM's Armor"; } }
+        public override int SellPrice { get { return 30000; } }   // 판매가 3만 (원래 70000: 구매가 × 70%)
         public override string FlavorText { get { return "\"Solid Gooold.\""; } }
         public override int DamBase { get { return 0; } }
         public override int ACBase { get { return 0; } }

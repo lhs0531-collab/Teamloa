@@ -27,7 +27,7 @@ namespace LKCamelot.script.monster
                 return new LootPack(new LootPackEntry[]
                 {
 					new LootPackEntry(0.25, LKCamelot.script.Packs.NewVVArmorPack, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.25, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.1, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
                     new LootPackEntry(10.0, typeof(script.item.Gold), "1d20001+49999", 40, 1, 1),
 
                     //삭제리스트(15.02.01)
@@ -87,7 +87,7 @@ namespace LKCamelot.script.monster
                 return new LootPack(new LootPackEntry[]
                 {
 					new LootPackEntry(0.25, LKCamelot.script.Packs.NewVVArmorPack, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.25, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.1, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
                     new LootPackEntry(10.0, typeof(script.item.Gold), "1d20001+49999", 40, 1, 1),
                 });
             }
@@ -142,7 +142,7 @@ namespace LKCamelot.script.monster
                 return new LootPack(new LootPackEntry[]
                 {
 					new LootPackEntry(0.25, LKCamelot.script.Packs.VVArmorPack, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.25, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.1, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
 					new LootPackEntry(0.25, LKCamelot.script.Packs.AccessorySet31, "10d22+250", 40, 1, 1),
                     new LootPackEntry(10.0, typeof(script.item.Gold), "1d20001+49999", 40, 1, 1),
                 });
@@ -189,7 +189,7 @@ namespace LKCamelot.script.monster
         //public override int Color { get { return 0; } }
         public override byte FrameType { get { return 0; } }
         //public override int SpawnTime { get { return 20 * Settings.Minute; } }
-        public override int SpawnTime { get { return 1200000; } } // 15.01.31 20분 조정 (GM티리엘) 
+        public override int SpawnTime { get { return 300000; } }   // 20분 → 5분: 효율은 평범한데 리스폰만 보스급이라 가디언에서 거의 보이지 않던 문제 (15.01.31 20분 조정, GM티리엘)
         public override Race Race { get { return Race.Demon; } }
 
         public override LootPack Loot
@@ -199,7 +199,7 @@ namespace LKCamelot.script.monster
                 return new LootPack(new LootPackEntry[]
                 {
 					new LootPackEntry(0.25, LKCamelot.script.Packs.VVArmorPack, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.25, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.1, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
 					new LootPackEntry(0.25, LKCamelot.script.Packs.GreatWeaponPack, "10d22+250", 40, 1, 1),  
 					new LootPackEntry(10.0, typeof(script.item.Gold), "1d20001+49999", 40, 1, 1),
                 });
@@ -257,7 +257,7 @@ namespace LKCamelot.script.monster
 					new LootPackEntry(0.5, LKCamelot.script.Packs.VVArmorPack, "10d22+250", 40, 1, 1),
                     new LootPackEntry(0.6, LKCamelot.script.Packs.AccessorySet31, "10d22+250", 40, 1, 1),
                     new LootPackEntry(0.25, LKCamelot.script.Packs.GreatWeaponPack, "10d22+250", 40, 1, 1),
-                    new LootPackEntry(0.25, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.1, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
 					new LootPackEntry(10.0, typeof(script.item.Gold), "1d20001+49999", 40, 1, 1),
                 });
             }
@@ -310,7 +310,7 @@ namespace LKCamelot.script.monster
             {
                 return new LootPack(new LootPackEntry[]
                 {
-                    new LootPackEntry(0.25, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
+                    new LootPackEntry(0.1, LKCamelot.script.Packs.CSWSFS, "10d22+250", 40, 1, 1),
                     new LootPackEntry(0.25, LKCamelot.script.Packs.AccessorySet36, "10d22+250", 40, 1, 1),
 					new LootPackEntry(0.25, LKCamelot.script.Packs.VVArmorPack, "10d22+250", 40, 1, 1),
                     new LootPackEntry(10.0, typeof(script.item.Gold), "1d20001+49999", 40, 1, 1),

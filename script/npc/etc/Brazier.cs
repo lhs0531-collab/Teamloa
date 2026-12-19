@@ -10,6 +10,8 @@ namespace LKCamelot.script.npc
     public class Brazier : BaseInstance, IDisposable
     {
         public script.item.Item it;
+        public script.item.Item it2;        // 합금 제련용 두 번째 재료 (구리 + 철 = 청동)
+        private bool bronzeMode;            // 직전까지 청동을 만들고 있었는지 (청동 → 단독 재련으로 바뀌는 순간을 알리기 위해)
 
         public override string Name { get { return "화덕"; } }
         public override byte Sprite { get { return 9; } }
@@ -71,43 +73,69 @@ namespace LKCamelot.script.npc
             else if (giveitem is script.item.BaseOre && !(giveitem as script.item.BaseOre).IsJewelry)
             {
                 if (it == null)
+                    it = PutOre(player, giveitem, amount);
+                else if (it.Name == giveitem.Name && it.Stage == giveitem.Stage)
+                    AddOre(player, it, giveitem, amount);
+                // 구리와 철은 함께 넣을 수 있다. 같이 들어 있으면 청동으로 제련된다.
+                else if (it2 == null && IsBronzePair(it, giveitem))
                 {
-                    it = giveitem.Clone();
-                    it.Parent = null;
-                    it.ParSer = 0;
-
-                    if (giveitem.Quantity <= amount)
-                    {
-                        giveitem.Delete(player);
-                    }
-                    else
-                    {
-                        it.Quantity = amount;
-                        giveitem.Quantity -= amount;
-                        player.client.SendPacket(new AddItemToInventory2(giveitem).Compile());
-                    }
+                    it2 = PutOre(player, giveitem, amount);
+                    Hits = 0;       // 청동 제련은 구리·철을 둘 다 넣은 뒤부터 센다
                 }
-                else
-                {
-                    if (it.Name == giveitem.Name && it.Stage == giveitem.Stage)
-                    {
-                        if (it.Quantity + amount > it.Limit)
-                            return;
-
-                        else if (giveitem.Quantity <= amount)
-                        {
-                            it.Quantity += amount;
-                            giveitem.Delete(player);
-                        }
-                        else
-                        {
-                            it.Quantity += amount;
-                            giveitem.Quantity -= amount;
-                            player.client.SendPacket(new AddItemToInventory2(giveitem).Compile());
-                        }
-                    }
-                }
+                else if (it2 != null && it2.Name == giveitem.Name && it2.Stage == giveitem.Stage)
+                    AddOre(player, it2, giveitem, amount);
             }
+        }
+
+        // 화덕 칸에 처음 넣는 광석
+        private script.item.Item PutOre(Player player, item.Item giveitem, int amount)
+        {
+            var slot = giveitem.Clone();
+            slot.Parent = null;
+            slot.ParSer = 0;
+
+            if (giveitem.Quantity <= amount)
+            {
+                giveitem.Delete(player);
+            }
+            else
+            {
+                slot.Quantity = amount;
+                giveitem.Quantity -= amount;
+                player.client.SendPacket(new AddItemToInventory2(giveitem).Compile());
+            }
+            return slot;
+        }
+
+        // 같은 광석(이름·등급)을 화덕 칸에 더 넣는다
+        private void AddOre(Player player, item.Item slot, item.Item giveitem, int amount)
+        {
+            if (slot.Quantity + amount > slot.Limit)
+                return;
+
+            else if (giveitem.Quantity <= amount)
+            {
+                slot.Quantity += amount;
+                giveitem.Delete(player);
+            }
+            else
+            {
+                slot.Quantity += amount;
+                giveitem.Quantity -= amount;
+                player.client.SendPacket(new AddItemToInventory2(giveitem).Compile());
+            }
+        }
+
+        private static bool IsBronzePair(item.Item a, item.Item b)
+        {
+            return (a is script.item.Copper && b is script.item.Iron) ||
+                   (a is script.item.Iron && b is script.item.Copper);
+        }
+
+        // 한 번 제련할 때 등급만큼 쓴다 (PG 1, PN 2, PB 3)
+        private static bool HasEnough(item.Item ore)
+        {
+            return ore != null && ore.Stage > 0 && ore.Quantity >= ore.Stage;
         }
 
         public override void TakeDamage(Player player)
@@ -116,11 +144,30 @@ namespace LKCamelot.script.npc
                 return;
 
             
-            if (it != null &&
-                ((it.Stage == (int)LKCamelot.script.item.BaseOre.OreTypeE.PB && it.Quantity >= 3) ||
-                 (it.Stage == (int)LKCamelot.script.item.BaseOre.OreTypeE.PN && it.Quantity >= 2) ||
-                 (it.Stage == (int)LKCamelot.script.item.BaseOre.OreTypeE.PG && it.Quantity >= 1)
-                ))
+            // 첫 칸이 한 번 정련할 만큼 남지 않았고 둘째 칸은 남았으면 자리를 바꿔 둘째 칸을 정련한다.
+            // (구리·철 등급이 달라 한쪽만 조금 남으면 청동도, 남은 광석의 단독 정련도 막히던 문제)
+            if (it2 != null && !HasEnough(it) && HasEnough(it2))
+            {
+                var tmp = it;
+                it = it2;
+                it2 = tmp;
+            }
+            // 구리·철 둘 다 한 번 쓸 만큼 있을 때만 청동, 아니면 첫 칸만 정련한다.
+            bool bronze = it2 != null && IsBronzePair(it, it2) && HasEnough(it) && HasEnough(it2);
+
+            // 청동을 만들다가 구리·철 중 한쪽이 떨어지거나(0개) 한 번 쓸 만큼 안 남으면, 단독 재련으로 바뀐다고 한 번 알린다.
+            // 계속 때려 남은 광석만 재련할지, 멈추고 모자란 광석을 더 넣을지는 유저가 정한다.
+            if (bronze)
+                bronzeMode = true;
+            else if (bronzeMode)
+            {
+                bronzeMode = false;
+                if (HasEnough(it))
+                    player.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1,
+                        string.Format("재료가 부족합니다. {0}만 재련합니다.", it.Name)).Compile());
+            }
+
+            if (HasEnough(it))
                 Hits++;
             else
             {
@@ -129,7 +176,8 @@ namespace LKCamelot.script.npc
             
             if (Hits != 0 && Hits % 10 == 0)
             {                
-                var drop = (it as script.item.BaseOre).OreTaught;
+                // 구리 + 철이 같이 들어 있으면 청동, 아니면 넣은 광석을 정련한다
+                var drop = bronze ? new script.item.Bronze() : (it as script.item.BaseOre).OreTaught;
                 World.NewItems.TryAdd(drop.m_Serial, drop);
                 try
                 {
@@ -145,8 +193,16 @@ namespace LKCamelot.script.npc
                 }
                 
                 it.Quantity -= it.Stage;
+                if (bronze)
+                    it2.Quantity -= it2.Stage;
+
+                if (it2 != null && it2.Quantity < 1)
+                    it2 = null;
                 if (it.Quantity < 1)
-                    it = null;
+                {
+                    it = it2;       // 남은 재료를 첫 칸으로 당긴다
+                    it2 = null;
+                }
             }
         }
 
@@ -164,16 +220,22 @@ namespace LKCamelot.script.npc
                     line += string.Format(" (제련 {0}회분)", ore.Quantity / ore.Stage);
                 info.Add(line);
             }
+            if (it2 != null)
+            {
+                info.Add(string.Format("재료 : {0}({1}) {2}개 (제련 {3}회분)", it2.Name, (script.item.BaseOre.OreTypeE)it2.Stage, it2.Quantity, it2.Stage > 0 ? it2.Quantity / it2.Stage : 0));
+                if (IsBronzePair(it, it2))
+                    info.Add("구리 + 철 → 청동");
+            }
             info.Add(RemainTimeText());
             return info;
         }
 
         public override void Dispose()
         {
-            if (it == null)
-                return;
-
-            it.Drop(this.m_Channel, this.m_Loc, this.m_Map);
+            if (it != null)
+                it.Drop(this.m_Channel, this.m_Loc, this.m_Map);
+            if (it2 != null)
+                it2.Drop(this.m_Channel, this.m_Loc, this.m_Map);
         }
 
 

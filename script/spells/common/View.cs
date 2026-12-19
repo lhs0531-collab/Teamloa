@@ -38,7 +38,7 @@ namespace LKCamelot.script.spells
             if (inst == null || inst.m_Map != player.Map || World.Dist2d(inst.m_Loc, player.Loc) > Settings.ShowRange)
                 return false;
 
-            foreach (var line in inst.ViewInfo())
+            foreach (var line in inst.ViewInfo(player))
                 player.client.SendPacket(new UpdateChatBox(0xff, 0xff, 1, line).Compile());
             return true;
         }

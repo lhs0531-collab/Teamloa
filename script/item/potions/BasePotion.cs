@@ -86,6 +86,13 @@ namespace LKCamelot.script.item
                         if (this.Parent != null)
                             this.Parent.client.SendPacket(new AddItemToInventory2(this).Compile());
                         item.Parent.client.SendPacket(new AddItemToInventory2(item).Compile());
+
+                        // 바닥에 남은 수량이 바뀌었으니 바닥 아이템을 다시 그려 마우스 표시(이름:수량)를 맞춘다.
+                        if (this.Parent == null && this.Loc != null && this.m_Map != null)
+                        {
+                            World.SendToAll(new QueDele(this.m_Channel, this.m_Map, new DeleteObject(this.m_Serial).Compile()));
+                            World.SendToAll(new QueDele(this.m_Channel, this.m_Map, new CreateItemGround2(this, this.m_Serial).Compile()));
+                        }
                     }
                     else
                     {

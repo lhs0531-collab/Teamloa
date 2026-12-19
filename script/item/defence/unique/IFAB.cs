@@ -6,6 +6,7 @@ namespace LKCamelot.script.item
     public class IFAB : BaseArmor, IAura
     {
         public override string Name { get { return "*BLESSED I Found a Bug and All I Got Was This Lousy T-Shirt"; } }
+        public override int SellPrice { get { return 30000; } }   // 판매가 3만 (원래 70000: 구매가 × 70%)
         public override string FlavorText { get { return "\"Dont put it in the dryer!\""; } }
         public override int DamBase { get { return 0; } }
         public override int ACBase { get { return 3; } }

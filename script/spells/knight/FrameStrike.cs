@@ -12,7 +12,7 @@ namespace LKCamelot.script.spells
         public override int ManaCost { get { return -40; } }
         public override int ManaCostPl { get { return 3; } }
         public override int strCoff { get { return 2; } }
-        public override int RecastTime { get { return 5000; } }
+        public override int RecastTime { get { return Settings.FrameStrikeCastDelay; } }     // 재사용 대기 (IOClient 시전 처리에서 확인)
         public override int Range { get { return 2; } }
         public override SpellSequence Seq
         {
@@ -53,7 +53,22 @@ namespace LKCamelot.script.spells
                     World.SendToAll(new QueDele(player.m_Channel, player.Map, new MagicEffect((Target as Player).m_Serial, Seq.OnImpactSprite).Compile()));
                 }
             }
-            World.SendToAll(new QueDele(player.m_Channel, player.Map, new CurveMagic(player.m_Serial, castx, casty, Seq).Compile()));
+            // 타격 중(방금 평타로 실제 대상을 맞혔을 때)에는 시전 모션을 아무에게도 보내지 않는다.
+            // 본인 화면에 모션이 나오면 클라이언트가 그동안 평타를 멈춰 딜이 빠지고,
+            // 다른 사람 화면에서도 평타 모션이 시전 모션으로 끊겨 보이기 때문이다.
+            // 대상 위 타격 이펙트는 위의 MagicEffect로 모두에게 보인다.
+            if (!IsMeleeing(player))
+                World.SendToAll(new QueDele(player.m_Channel, player.Map, new CurveMagic(player.m_Serial, castx, casty, Seq).Compile()));
+        }
+
+        /// <summary>
+        /// 실제로 대상(유저·몬스터·NPC)을 때리고 있는지. 마지막으로 대상을 맞힌 뒤 FrameStrikeNoMotionWindow 안이면 타격 중으로 본다.
+        /// 허공에 휘두르거나 @자동만 켜 두고 대상이 없을 때는 타격 중이 아니다.
+        /// </summary>
+        private static bool IsMeleeing(model.Player player)
+        {
+            return player.LastMeleeHitTime != 0
+                && LKCamelot.Server.tickcount.ElapsedMilliseconds - player.LastMeleeHitTime <= Settings.FrameStrikeNoMotionWindow;
         }
     }
 }

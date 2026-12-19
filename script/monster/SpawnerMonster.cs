@@ -305,7 +305,8 @@ namespace LKCamelot.script.monster
                 model.Spawnere.AddMonster("iHardBoilBlue", i, MapName, 10, true);
 
                 MapName = "ItemHardboil5";
-                model.Spawnere.AddMonster("iHardBoilBlue", i, MapName, 50, true);
+                // 템하보 독주 완화: 같은 크기의 1~4층(10~15마리)보다 3~5배 많던 몹을 줄인다. (50 → 40, 리스폰은 그대로)
+                model.Spawnere.AddMonster("iHardBoilBlue", i, MapName, 40, true);
                 model.Spawnere.AddMonster("ItemHardBoil", i, MapName, 1, true);
 
 
@@ -407,14 +408,15 @@ namespace LKCamelot.script.monster
 
 
                 MapName = "Great";
+                // 200x200 맵에 49마리뿐이라 찾는 시간이 길어 약 1.5배(71마리)로 늘린다. 경험치 200만급(Phantom·Mino·Solo)은 그대로 두고, 증가분은 Temptation·Princess Shea(100만)를 5마리까지, 나머지는 Centeur(70만)로 돌린다.
                 model.Spawnere.AddMonster("Phantom", i, MapName, 8, true);
                 model.Spawnere.AddMonster("Temptress", i, MapName, 8, true);
                 model.Spawnere.AddMonster("Solo", i, MapName, 8, true);
                 model.Spawnere.AddMonster("FireDragon", i, MapName, 1, true);
                 model.Spawnere.AddMonster("Violator", i, MapName, 6, true);
-                model.Spawnere.AddMonster("PrincessShea", i, MapName, 3, true);
-                model.Spawnere.AddMonster("QueenSpriss", i, MapName, 3, true);
-                model.Spawnere.AddMonster("Centeur", i, MapName, 12, true);
+                model.Spawnere.AddMonster("PrincessShea", i, MapName, 5, true);
+                model.Spawnere.AddMonster("QueenSpriss", i, MapName, 5, true);
+                model.Spawnere.AddMonster("Centeur", i, MapName, 30, true);
 
 
 
@@ -459,8 +461,9 @@ namespace LKCamelot.script.monster
                 model.Spawnere.AddMonster("Guardian_SmokeGiant", i, MapName, new Point2D(23, 50), 1, 1, true);
                 model.Spawnere.AddMonster("Guardian_SmokeGiant", i, MapName, new Point2D(78, 49), 1, 1, true);
                 model.Spawnere.AddMonster("Guardian_SmokeGiant", i, MapName, new Point2D(57, 68), 1, 1, true);                
-                model.Spawnere.AddMonster("Mercenary", i, MapName, 20, true);
-                model.Spawnere.AddMonster("Saxon", i, MapName, 20, true);
+                // Mercenary(경험치 효율 최고)를 20 → 10으로 줄이고 Saxon을 20 → 25로 늘린다. 몬스터 수 44 → 39.
+                model.Spawnere.AddMonster("Mercenary", i, MapName, 10, true);
+                model.Spawnere.AddMonster("Saxon", i, MapName, 25, true);
 
 
 

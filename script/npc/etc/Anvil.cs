@@ -233,17 +233,12 @@ namespace LKCamelot.script.npc
                 {
                     var item = it.Where(xe=> xe.Value is script.item.BaseOre && (xe.Value as script.item.BaseOre).IsJewelry && xe.Value.Name == Settings.BSArmor[Upgrade.Stage] ).FirstOrDefault();
 
-                    if (item.Value == null || Settings.BSUpgradeLevelTable[Upgrade.Stage] > player.BSLevel)
+                    // 보석이 필요한 개수만큼 있어야 시작한다 (모자라면 시작하지 않고 보석도 그대로 둔다)
+                    int need = UpgradeGemCount(Upgrade.Stage);
+                    if (item.Value == null || item.Value.Quantity < need || Settings.BSUpgradeLevelTable[Upgrade.Stage] > player.BSLevel)
                         return string.Empty;
 
-                    if (Upgrade.Stage >= 9)
-                        item.Value.Quantity -= 4;
-                    else if (Upgrade.Stage >= 8)
-                        item.Value.Quantity -= 3;
-                    else if (Upgrade.Stage >= 7)
-                        item.Value.Quantity -= 2;
-                    else
-                        item.Value.Quantity -= 1;
+                    item.Value.Quantity -= need;
 
 
                     if (item.Value.Quantity < 1)
@@ -260,17 +255,12 @@ namespace LKCamelot.script.npc
                 {
                     var item = it.Where(xe => xe.Value is script.item.BaseOre && (xe.Value as script.item.BaseOre).IsJewelry && xe.Value.Name == Settings.BSWeapons[Upgrade.Stage]).FirstOrDefault();
 
-                    if (item.Value == null || Settings.BSUpgradeLevelTable[Upgrade.Stage] > player.BSLevel)
+                    // 보석이 필요한 개수만큼 있어야 시작한다 (모자라면 시작하지 않고 보석도 그대로 둔다)
+                    int need = UpgradeGemCount(Upgrade.Stage);
+                    if (item.Value == null || item.Value.Quantity < need || Settings.BSUpgradeLevelTable[Upgrade.Stage] > player.BSLevel)
                         return string.Empty;
 
-                    if (Upgrade.Stage >= 9)
-                        item.Value.Quantity -= 4;
-                    else if (Upgrade.Stage >= 8)
-                        item.Value.Quantity -= 3;
-                    else if (Upgrade.Stage >= 7)
-                        item.Value.Quantity -= 2;
-                    else
-                        item.Value.Quantity -= 1;
+                    item.Value.Quantity -= need;
 
 
                     if (item.Value.Quantity < 1)
@@ -363,6 +353,11 @@ namespace LKCamelot.script.npc
 
         public override List<string> ViewInfo()
         {
+            return ViewInfo(null);
+        }
+
+        public override List<string> ViewInfo(Player viewer)
+        {
             var info = new List<string>() { Name };
 
             List<script.item.Item> mats;
@@ -376,10 +371,116 @@ namespace LKCamelot.script.npc
 
             var up = Upgrade;
             if (up != null)
+            {
                 info.Add(string.Format("강화 : {0} {1}", up.NPrefix(up.Stage), up.Name));
+                info.AddRange(UpgradeText(up, mats, viewer));
+            }
+            else if (viewer != null && mats.Count != 0)
+                info.Add(CraftableText(mats, viewer.BSLevel));
 
             info.Add(RemainTimeText());
             return info;
+        }
+
+        /// <summary>강화에 드는 보석 개수: 7단계 2개, 8단계 3개, 9단계 4개, 그 아래 1개</summary>
+        private static int UpgradeGemCount(int stage)
+        {
+            return stage >= 9 ? 4 : stage >= 8 ? 3 : stage >= 7 ? 2 : 1;
+        }
+
+        /// <summary>
+        /// 강화할 때 필요한 보석·개수·레벨·성공 확률. 실제 강화(Process, RollUpgrade)와 같은 기준이다.
+        /// </summary>
+        private static List<string> UpgradeText(script.item.Item up, List<script.item.Item> mats, Player viewer)
+        {
+            var lines = new List<string>();
+            int stage = up.Stage;
+            if (stage >= 10)
+            {
+                lines.Add("더 이상 강화할 수 없습니다.");
+                return lines;
+            }
+
+            List<string> gems;
+            if (up is script.item.BaseArmor) gems = Settings.BSArmor;
+            else if (up is script.item.BaseWeapon) gems = Settings.BSWeapons;
+            else return lines;
+
+            string gem = gems[stage];
+            int need = UpgradeGemCount(stage);
+            int have = mats.Where(m => m is script.item.BaseOre && (m as script.item.BaseOre).IsJewelry && m.Name == gem).Sum(m => m.Quantity);
+            int reqLevel = Settings.BSUpgradeLevelTable[stage];
+
+            lines.Add(string.Format("다음 단계 : {0} {1}", up.NPrefix(stage + 1), up.Name));
+            lines.Add(string.Format("필요 재료 : {0} {1}개 (넣은 수량 {2}개)", gem, need, have));
+            lines.Add(string.Format("필요 레벨 : 대장장이 {0}{1}", reqLevel,
+                viewer != null && viewer.BSLevel < reqLevel ? " (레벨 부족)" : ""));
+            lines.Add(string.Format("성공 확률 : {0}%", 100 - 10 * stage));          // RollUpgrade: Random(0~99) >= 10 × 단계
+            return lines;
+        }
+
+        /// <summary>
+        /// 지금 재료로 몇 개를 만들 수 있는지. 실제 제작(TakeDamage)과 같은 순서로 고른다:
+        /// 제작표를 뒤에서부터 보며 재료 종류가 똑같고, 레벨이 되고, 수량이 충분한 첫 아이템을 만든다.
+        /// 재료 종류가 같은 아이템이 여럿이면(예: 대거·플뢰레·마스크) 높은 것부터 만들어지므로 섞여서 나올 수 있다.
+        /// </summary>
+        private static string CraftableText(List<script.item.Item> mats, int bsLevel)
+        {
+            var left = mats.ToDictionary(m => m.Name, m => m.Quantity);
+            var made = new List<KeyValuePair<string, int>>();
+
+            for (int guard = 0; guard < 10000; guard++)
+            {
+                KeyValuePair<string, Dictionary<string, int>> pick = default(KeyValuePair<string, Dictionary<string, int>>);
+                foreach (var table in Settings.BSItemsTable.Reverse())
+                {
+                    if (!World.ArrayEqual(table.Value.Keys.ToList(), left.Keys.ToList()))
+                        continue;
+                    if (Convert.ToInt32(table.Key.Split(',')[0]) > bsLevel)
+                        continue;
+                    if (table.Value.Any(r => left[r.Key] < r.Value))
+                        continue;
+                    pick = table;
+                    break;
+                }
+                if (pick.Value == null)
+                    break;
+
+                foreach (var r in pick.Value)
+                    left[r.Key] -= r.Value;
+
+                string name = ItemKoreanName(pick.Key.Split(',')[3]);
+                int idx = made.FindIndex(x => x.Key == name);
+                if (idx < 0) made.Add(new KeyValuePair<string, int>(name, 1));
+                else made[idx] = new KeyValuePair<string, int>(name, made[idx].Value + 1);
+            }
+
+            if (made.Count == 0)
+                return "제작 : 만들 수 있는 아이템 없음";
+            return "제작 : " + string.Join(", ", made.Select(x => string.Format("{0} {1}개", x.Key, x.Value)));
+        }
+
+        // 제작표의 영어 클래스 이름 → 아이템 한글 이름. 처음 한 번만 만들어 보고 기억해 둔다.
+        private static readonly Dictionary<string, string> s_ItemNames = new Dictionary<string, string>();
+        private static string ItemKoreanName(string className)
+        {
+            lock (s_ItemNames)
+            {
+                string name;
+                if (s_ItemNames.TryGetValue(className, out name))
+                    return name;
+                try
+                {
+                    var type = System.Type.GetType("LKCamelot.script.item." + className);
+                    name = ((script.item.Item)Activator.CreateInstance(type)).Name;
+                }
+                catch
+                {
+                    name = className;
+                }
+                s_ItemNames[className] = name;
+                return name;
+            }
         }
 
         public override void Dispose()

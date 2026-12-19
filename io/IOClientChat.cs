@@ -111,6 +111,8 @@ namespace LKCamelot.io
             "#만렙",
             "#턴",
             "#턴경험치",
+            "#레벨",
+            "#이벤트몹",
         };
 
 
@@ -201,6 +203,10 @@ namespace LKCamelot.io
                         GMPass(str2);           break;
                     case "#몹소환":
                         GMMob(str2);            break;
+                    case "#이벤트몹":
+                        GMEventMob(str2);       break;
+                    case "#레벨":
+                        GMSetLevel(str2);       break;
                     case "#은신":
                         GMTransparancy();       break;
                     case "#강퇴":
@@ -261,6 +267,7 @@ namespace LKCamelot.io
             LKCamelot.GameData.getInstance().ResetMonster(); 
             player.client.SendPacket(new UpdateChatBox(0xff, 0xff, 1, "몹 디비가 갱신되었습니다").Compile());
         }
+        /// <summary>명령어 이름만 보여 준다. 사용법은 각 명령어를 그냥 치면(파라미터 없이) 나온다.</summary>
         private void GMHelp()
         {
             UpdateChat("~할말, `할말, #공지, #정보, #돈, #소환, #출두");
@@ -268,8 +275,8 @@ namespace LKCamelot.io
             UpdateChat("#저장, #접속알림, #피케이알림, #맵정보, #강퇴");
             UpdateChat("#이웃레벨, #이웃, #이웃벤, #뻐꾸기, #몹소환, #은신");
             UpdateChat("#몹디비갱신, #벤아이피, #길드해체, #마법");
-            UpdateChat("#광부 [레벨], #대장 [레벨], #광부배율, #대장배율");
-            UpdateChat("#만렙, #턴 [수량], #턴경험치 [횟수]");
+            UpdateChat("#광부, #대장, #광부배율, #대장배율");
+            UpdateChat("#만렙, #턴, #턴경험치, #레벨, #이벤트몹");
         }
 
         #region GM Commands
@@ -409,11 +416,11 @@ namespace LKCamelot.io
         {
             if (str2.Count() == 1)
             {
-                string message = "$아이템 [아이템이름] [업글수치]";
+                string message = "#아이템 [아이템이름] [업글수치]";
                 SendPacket(new UpdateChatBox(0x00, 0xff, 1, message).Compile());
-                message = "$아이템 [ItemName] [EnLevel] [Count]";
+                message = "#아이템 [ItemName] [EnLevel] [Count]";
                 SendPacket(new UpdateChatBox(0x00, 0xff, 1, message).Compile());
-                message = "$아이템 [유저ID] [ItemName] [EnLevel] [Count]";
+                message = "#아이템 [유저ID] [ItemName] [EnLevel] [Count]";
                 SendPacket(new UpdateChatBox(0x00, 0xff, 1, message).Compile());
             }
             script.item.Item temp;
@@ -962,6 +969,70 @@ namespace LKCamelot.io
             whisp.Pass = Cryption.CreateSaltedSHA256(str2[2], whisp.Name);
             SendPacket(new UpdateChatBox(0x00, 0xff, 1, "변경되었습니다.").Compile());
         }
+        /// <summary>
+        /// #레벨 [1~만렙] [아이디]. 아이디를 생략하면 명령을 친 GM 본인의 레벨을 바꾼다.
+        /// 레벨만 바꾸고 경험치는 0으로 맞춘다. 능력치(미분배 포함)는 건드리지 않는다.
+        /// </summary>
+        private void GMSetLevel(string[] str2)
+        {
+            int level;
+            if (str2.Count() < 2 || str2.Count() > 3
+                || !int.TryParse(str2[1], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out level)
+                || level < 1 || level > Settings.MaxLevel)
+            {
+                SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("#레벨 [1~{0}] [아이디(생략하면 본인)]", Settings.MaxLevel)).Compile());
+                return;
+            }
+
+            var target = str2.Count() == 3 ? handler.GetPlayer(str2[2]) : player;
+            if (target == null || target.client == null || !target.loggedIn)
+            {
+                SendPacket(new UpdateChatBox(0x00, 0xff, 1, "접속 중인 캐릭터가 아닙니다.").Compile());
+                return;
+            }
+
+            int before = target.Level;
+            target.Level = (short)level;
+            target.m_XP = 0;
+
+            target.client.SendPacket(new SetLevelGold(target).Compile());
+            target.client.SendPacket(new XPChange(target.m_XP).Compile());
+            target.client.SendPacket(new UpdateCharStats(target).Compile());
+
+            io.IOClient.WriteBug(string.Format("{0} [SetLevel] GM={1} target={2} level={3}->{4}",
+                DateTime.Now.ToString("[yyyy-MM-dd HH:mm:ss]"), player.Name, target.Name, before, target.Level));
+            SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}의 레벨을 {1} → {2}({3}승)로 바꿨습니다.", target.Name, before, target.Level, target.Promo)).Compile());
+            if (target != player)
+                target.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("운영자가 레벨을 {0}로 바꿨습니다.", target.Level)).Compile());
+        }
+
+        /// <summary>
+        /// #이벤트몹 [몹이름] [범위]. GM이 서 있는 자리 주변(범위 생략 시 3칸)에 이벤트몹 1마리를 만들고
+        /// "OOO마을 X:Y에 OOO 출현!"을 전체 외치기로 알린다. 서버 콘솔 "이벤트몹" 탭과 같은 처리다.
+        /// </summary>
+        private void GMEventMob(string[] str2)
+        {
+            int range = 3;
+            if (str2.Count() < 2 || str2.Count() > 3
+                || (str2.Count() == 3 && (!int.TryParse(str2[2], out range) || range < 0 || range > 30)))
+            {
+                SendPacket(new UpdateChatBox(0x00, 0xff, 1, "#이벤트몹 [몹이름] [범위 0~30] 예) #이벤트몹 AccEvent").Compile());
+                SendPacket(new UpdateChatBox(0x00, 0xff, 1, "이벤트몹: " + string.Join(", ", script.monster.EventSpawn.Types)).Compile());
+                return;
+            }
+
+            Point2D loc;
+            string error = script.monster.EventSpawn.Spawn(str2[1], player.m_Channel, player.Map, player.Loc.X, player.Loc.Y, range, true, out loc);
+            if (error != null)
+            {
+                SendPacket(new UpdateChatBox(0x00, 0xff, 1, error).Compile());
+                return;
+            }
+            io.IOClient.WriteBug(string.Format("{0} [EventMob] GM={1} mob={2} map={3} {4}:{5}",
+                DateTime.Now.ToString("[yyyy-MM-dd HH:mm:ss]"), player.Name, str2[1], player.Map, loc.X, loc.Y));
+            SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}을(를) {1}:{2}에 만들었습니다.", str2[1], loc.X, loc.Y)).Compile());
+        }
+
         private void GMMob(string[] str2)
         {
             if (str2.Count() != 4)

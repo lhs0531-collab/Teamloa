@@ -213,11 +213,17 @@ namespace LKCamelot.model
         {
             m_Stream.Write((byte)spell.Slot);
             m_Stream.Write((byte)spell.mType);
-            m_Stream.Write((byte)spell.Level);
+            // 클라이언트는 마법창에 [이름 글자] + ":" + [이 바이트]를 표시하고, 이 바이트가 0이면 시전 패킷을 보내지 않는다.
+            // 원작처럼 이 바이트에는 적용 권수(지금 능력치로 쓸 수 있는 권수)를 넣는다. 0이면 클라이언트가 시전을 막는다.
+            int level = spell.Level;
+            spell.SentLevel = level;
+            m_Stream.Write((byte)level);
             m_Stream.Write((short)spell.SpellLearnedIcon);
             m_Stream.Fill(3);
             m_Stream.Write((byte)1);
-            m_Stream.WriteAsciiNull(spell.Name + " :S" + spell.m_Level);
+            // 마법창에는 한글 이름을 보여 준다(마법책은 영어 그대로). 한글이라 ASCII 대신 EUC-KR로 쓰고 끝에 0을 붙인다.
+            // 원작은 "이름 :S숙련도" + 클라이언트가 붙이는 ":적용권수"였다(예: 불새 :S17:8). 배운 권수를 알 수 있게 가운데에 넣는다.
+            m_Stream.WriteEUCKRNull(script.spells.SpellKoreanNames.Get(spell.Name) + " :S" + spell.SLevel2 + ":" + spell.m_Level);    // 화면) 불새 :S17:12:8 (숙련도:배운 권수:적용 권수)
         }
     }
 
@@ -461,6 +467,24 @@ namespace LKCamelot.model
         }
     }
 
+    /// <summary>
+    /// 물체 생성(0x1D) 패킷의 이름 방어.
+    /// 클라이언트(0x437698)는 이름을 첫 ':' 또는 CR(13) 앞까지 자른 뒤 마지막 글자를 읽는데,
+    /// 잘린 부분이 비어 있으면 Access Violation(Read of address FFFFFFFF)으로 튕긴다.
+    /// 그래서 이름이 비었거나 ':'·CR로 시작하면 앞에 글자 하나를 붙여 보낸다. 정상 이름은 그대로다.
+    /// </summary>
+    public static class ObjectName
+    {
+        public static string Safe(string name)
+        {
+            if (string.IsNullOrEmpty(name))
+                return "?";
+            if (name[0] == ':' || name[0] == '\r')
+                return "?" + name;
+            return name;
+        }
+    }
+
     public sealed class CreateMonster : Packet
     {
         public CreateMonster(LKCamelot.script.monster.Monster item, Serial key)
@@ -499,8 +523,9 @@ namespace LKCamelot.model
 
             m_Stream.Write((byte)0);
 
-            m_Stream.Write((short)Encoding.Default.GetByteCount(item.Name));         // 한글 문자 포함 가변 길이 체크;
-            m_Stream.WriteEUCKR(item.Name);
+            string name = ObjectName.Safe(item.Name);
+            m_Stream.Write((short)Encoding.Default.GetByteCount(name));         // 한글 문자 포함 가변 길이 체크;
+            m_Stream.WriteEUCKR(name);
         }
     }
     public sealed class CreateChar : Packet
@@ -523,8 +548,9 @@ namespace LKCamelot.model
             m_Stream.Write((byte)0x00); //uk 
             m_Stream.Write((byte)0x00); //uk
             m_Stream.Write((byte)0x00); //uk
-            m_Stream.Write((short)Encoding.Default.GetByteCount(play.Name + ":" + (play.Guild == null ? "" : play.Guild.Name) ));         // 한글 문자 포함 가변 길이 체크;
-            m_Stream.WriteEUCKR(play.Name + ":" + (play.Guild==null?"":play.Guild.Name) );
+            string name = ObjectName.Safe(play.Name) + ":" + (play.Guild == null ? "" : play.Guild.Name);
+            m_Stream.Write((short)Encoding.Default.GetByteCount(name));         // 한글 문자 포함 가변 길이 체크;
+            m_Stream.WriteEUCKR(name);
         }
     }
 
@@ -554,8 +580,21 @@ namespace LKCamelot.model
             m_Stream.Write((byte)12);
             m_Stream.Write((byte)12);
 
-            m_Stream.Write((short)Encoding.Default.GetByteCount(item.NPrefix() + " " + item.Name));         // 한글 문자 포함 가변 길이 체크;
-            m_Stream.WriteEUCKR(item.NPrefix() + " " + item.Name);
+            string name = ObjectName.Safe(GroundName(item));
+            m_Stream.Write((short)Encoding.Default.GetByteCount(name));         // 한글 문자 포함 가변 길이 체크;
+            m_Stream.WriteEUCKR(name);
+        }
+
+        /// <summary>
+        /// 바닥 아이템에 마우스를 올렸을 때 보이는 이름. 겹치는 아이템이 2개 이상 묶여 있으면 뒤에 ":수량"을 붙인다.
+        /// (예: 철:10, 금:20 / 1개면 철, 금) 겹치지 않는 아이템(무기·방어구 등)은 이름만 보인다.
+        /// </summary>
+        private static string GroundName(LKCamelot.script.item.Item item)
+        {
+            string name = item.NPrefix() + " " + item.Name;
+            if (item.Stackable && item.Quantity > 1)
+                name += ":" + item.Quantity;
+            return name;
         }
     }
 

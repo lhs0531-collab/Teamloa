@@ -25,7 +25,7 @@ namespace LKCamelot
         public static string DB_Conn = string.Format("Server=127.0.0.1;Database={0};Uid={1};Pwd={2};", DB_TableName, DB_UserName, DB_Password);
 
         public static string ServerName = "The Last Kingdom";
-        public static string Version = "v2026.12.5";
+        public static string Version = "v2026.12.6";
         public static string WelComeMessage = "마지막왕국에 오신걸 환영합니다.";
         public static string ServerIPAddress = "0.0.0.0";
         public static int CycleTime = 500;
@@ -144,8 +144,15 @@ namespace LKCamelot
         public static float MacroKillXP = 0.0f;             // 매크로 사냥시 보상 피케이
 
         // 데몬데스 사용 후 패널티
-        public static int DemonDeathCastDelay = 3 * Second;   // 데몬데스를 다시 쓸 수 있을 때까지의 시간(ms)
-        public static int DemonDeathFreezeTime = 8 * Second;  // 걸어서 이동할 수 없는 시간(ms)
+        public static int DemonDeathCastDelay = 2 * Second;   // 데몬데스를 다시 쓸 수 있을 때까지의 시간(ms). 3초에서 완화(검객 사냥 속도)
+        public static int DemonDeathFreezeTime = 2 * Second;  // 걸어서 이동할 수 없는 시간(ms). 재사용 대기(DemonDeathCastDelay)와 맞춤
+
+        // 프레임스트라이크 재사용 대기(ms). 기사가 평타와 함께 1초마다 쓰면 다른 클래스의 2배 가까이 사냥해서 넣었다.
+        public static int FrameStrikeCastDelay = 3 * Second;
+
+        // 프레임스트라이크: 평타로 대상(유저·몬스터·NPC)을 마지막으로 맞힌 뒤 이 시간(ms) 안에 쓰면 '타격 중'으로 보고 시전 모션을 아무에게도 보내지 않는다.
+        // (본인 화면에 시전 모션이 나오면 클라이언트가 그동안 평타를 멈춰 딜이 빠진다)
+        public static int FrameStrikeNoMotionWindow = 1 * Second;
 
         #region 소환수
         public static int SummonDuration = 30 * Second;       // 소환 지속시간(ms). 마법 1레벨 기준
@@ -175,6 +182,21 @@ namespace LKCamelot
         public static bool DieDropGold = true;          // 죽을 경우 골드 떨굼 여부
         public static int DieDropGoldPercent = 5;       // 죽을 때 떨구는 골드 비율(%). 기존 10
         public static ulong DieDropGoldMax = 0;         // 한 번에 떨구는 골드 상한. 0이면 상한 없음
+
+        // 기사 보정 (기사만 적용. 다른 직업은 근접 피해 힘/5, 체력 생명×3, 힘으로 방어 없음)
+        public static int KnightStrDamDiv = 4;                  // 근접 피해 = 힘 / N
+        public static int KnightStrAcDiv = 20;                  // 방어 += 힘 / N (0이면 미적용)
+        public static int KnightVitHpMul = 7;                   // 체력 = 생명 × N (5에서 상향: 사냥형 기사도 데몬데스 한 방을 버티도록)
+        // 멘탈소드: 근접 공격 시 바라보는 방향 대상(유저·몬스터) 방어 일부 무시. 1권 2%에서 권당 2%씩 (12권 24%)
+        // (12%로는 7승 사냥터의 방어 6900 이상 몬스터에게 평타가 들어가지 않아 올렸다)
+        public static double MentalSwordIgnoreAcBase = 2.0;
+        public static double MentalSwordIgnoreAcPerLevel = 2.0;
+
+        // 마법 숙련도(1~99) 보정. 숙련도 1을 기준으로 1 오를 때마다 적용한다. (99면 98번 적용)
+        public static double ProficiencyDamagePercent = 0.3;    // 공격 마법 피해 +0.3% (99에서 +29.4%)
+        public static int ProficiencyDemonDeathBonus = 10;      // 데몬데스 피해 +10 (99에서 +980). 0이면 숙련도가 데몬데스 피해에 영향 없음
+        public static double ProficiencyBuffPercent = 0.1;      // 버프 효과(방어·피해·적중 증가) +0.1% (99에서 +9.8%)
+        public static double ProficiencyDebuffPercent = 0.1;    // 디버프 효과(방어·피해·적중 감소) +0.1% (99에서 +9.8%)
         public static bool DieDropItem = false;         // 죽을 경우 아이템 떨굼 여부
 
         public static float[] XPrate = new float[2] { 1.0f, 0 };              // 경험치 배율

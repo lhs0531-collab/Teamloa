@@ -6,6 +6,7 @@ namespace LKCamelot.script.item
     public class Excalibur : BaseWeapon
     {
         public override string Name { get { return "Excalibur"; } }
+        public override int SellPrice { get { return 30000; } }   // 판매가 3만 (원래 70000: 구매가 × 70%)
 
         public override int DamBase { get { return 350; } }
         public override int ACBase { get { return 0; } }

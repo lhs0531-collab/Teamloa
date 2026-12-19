@@ -146,17 +146,19 @@ namespace LKCamelot.Timer
             if ((Tick % 600) == 0)
                 World.SendToAll(new QueDele("all", new UpdateChatBox(0x21, 0x67, 1, Settings.Notice).Compile()));
 
+            // 7분마다 마을(채널)별로 그 마을 유저에게 지금 마을을 알려 준다.
+            // (받는 대상이 맵 이름 "영혼의마을"·채널 -1로 들어가 아무에게도 전달되지 않던 것을 채널 전체로 고쳤다)
             if ((Tick % 420) == 0)
             {
-                for(int i=0; i<Settings.VillageName.Count();i++)
-                    World.SendToChatAll(new QueDele(Settings.VillageName.ElementAt(i), new UpdateChatBox(0xB6, 0x5A, 9, string.Format("[아론] : 여기는 {0} 입니다.", Settings.VillageName.ElementAt(i))).Compile()));  // 흰색 외치기
+                for (int i = 0; i < Settings.VillageName.Count(); i++)
+                    World.SendToAll(new QueDele(i, "ch", new UpdateChatBox(0xB6, 0x5A, 9, string.Format("[아론] : 여기는 {0} 입니다.", Settings.VillageName.ElementAt(i))).Compile()));  // 흰색 외치기 색
             }
 
             if ((Tick % (ulong)(Settings.SaveTime / Settings.Second)) == 0)
             {
                 World.SaveAll();
                 string chat = "[아론] : 마지막 왕국에 오신걸 환영합니다.";
-                World.SendToAll(new QueDele("all", new UpdateChatBox(0x20, 0x02, 1, chat).Compile()));
+                World.SendToAll(new QueDele("all", new UpdateChatBox(0xB6, 0x5A, 9, chat).Compile()));  // 흰색 외치기 색
             }
 
             if (Settings.XPrate[1] != 0 && Settings.XPrate[1] < Server.tickcount.ElapsedMilliseconds)
@@ -231,16 +233,26 @@ namespace LKCamelot.Timer
                     }
                     #endregion
 
+                    #region 마법창 적용 권수 갱신
+                    playe.RefreshMagicSlots();
+                    #endregion
+
                     #region 미분배 턴 안내
                     if (playe.b_Extra > 0 && (Tick % (ulong)Settings.TurnNoticeInterval) == 0)
                         playe.NotifyUnspentTurn();
                     #endregion
 
                     #region 겹침 처리
-                    if ((Tick % 60) == 0)
+                    // 같은 맵, 같은 칸에 서 있는 다른 유저를 마을로 보낸다.
+                    // 예전에는 맵을 비교하지 않아 다른 맵의 같은 좌표(예: 시약상·대장간처럼 작은 방의 낮은 좌표)에 있는 유저까지
+                    // 겹친 것으로 보고 마을로 보냈다. 운영자는 겹쳐도 보내지 않고, 운영자와 겹친 유저도 보내지 않는다(#출두·#소환).
+                    if ((Tick % 60) == 0 && !Settings.GMS.Contains(playe.Name))
                     {
-                        var play = PlayerHandler.getSingleton().add[i].Values.Where(xe => xe.loggedIn && xe.Name != playe.Name && xe.Loc.X == playe.Loc.X && xe.Loc.Y == playe.Loc.Y).ToList();
-                        if (play != null)
+                        var play = PlayerHandler.getSingleton().add[i].Values.Where(xe => xe.loggedIn && xe.Name != playe.Name
+                            && !Settings.GMS.Contains(xe.Name)
+                            && xe.Map == playe.Map
+                            && xe.Loc.X == playe.Loc.X && xe.Loc.Y == playe.Loc.Y).ToList();
+                        if (play.Count > 0)
                         {
                             foreach (var p in play)
                             {

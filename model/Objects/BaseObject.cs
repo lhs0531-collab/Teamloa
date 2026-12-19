@@ -57,6 +57,20 @@ namespace LKCamelot.model
         }
         public bool AddBuff(script.spells.Spell buff)
         {
+            bool added = AddBuffInner(buff);
+            // 시간제 버프(와콘다·버터플라이·실버스크린 등)·디버프·제어 마법은 대상(유저·몬스터)에게 걸기에 성공했을 때 숙련도가 오를 기회가 생긴다.
+            // 지속 버프(멘탈소드·매직아머 등)는 걸 때가 아니라 싸울 때 오른다. (Player.ProficiencyFromCombat)
+            if (added && buff.Caster != null)
+            {
+                var kind = buff.ProfKind;
+                if ((kind == script.spells.ProficiencyKind.Buff && !buff.IsLastingBuff) || kind == script.spells.ProficiencyKind.Debuff || kind == script.spells.ProficiencyKind.Control)
+                    buff.CheckLevelUp(buff.Caster);
+            }
+            return added;
+        }
+
+        bool AddBuffInner(script.spells.Spell buff)
+        {
             lock (m_Buffs)
             {
                 if (!m_Buffs.Values.Where(xe => xe.Name == buff.Name).Any())

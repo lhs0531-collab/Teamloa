@@ -6,6 +6,7 @@ namespace LKCamelot.script.item
     public class MiyamotosStick : BaseWeapon
     {
         public override string Name { get { return "*Miyamoto's Wooden Stick"; } }
+        public override int SellPrice { get { return 30000; } }   // 판매가 3만 (원래 70000: 구매가 × 70%)
         public override string DescText { get { return "Reduces cooldown of Demon Death based on refine"; } }
         public override string FlavorText { get { return "\"Miyamoto was asked to arm himself. He picked up a stick.\""; } }
         public override int DamBase { get { return 1; } }

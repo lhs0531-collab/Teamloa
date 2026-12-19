@@ -829,7 +829,16 @@ namespace LKCamelot.io
                 case 0x3D:
                 case 0x19:          // 픽업
                 case 0x18:
-                    if (LKCamelot.Server.tickcount.ElapsedMilliseconds - player.CastSpeed > LastCast && !player.m_Buffs.Where(xe=>xe.Value.BuffEffect.BuffType == script.spells.BuffCase.Freezing).Any()) 
+                    // 시전 간격은 마법마다 다를 수 있어(검객·기사의 프레임스트라이크·데몬데스) 어떤 마법인지 먼저 본다.
+                    script.spells.Spell castPeek = null;
+                    try
+                    {
+                        var peekReader = new PacketReader(data, data.Count(), true);
+                        int peekSlot = peekReader.ReadInt16();
+                        castPeek = player.MagicLearned.Where(xe => xe.Slot == peekSlot && xe.Level > 0).FirstOrDefault();
+                    }
+                    catch { }
+                    if (LKCamelot.Server.tickcount.ElapsedMilliseconds - player.GetCastSpeed(castPeek) > LastCast && !player.m_Buffs.Where(xe=>xe.Value.BuffEffect.BuffType == script.spells.BuffCase.Freezing).Any())
                     {
                         p = new PacketReader(data, data.Count(), true);
                         int spellslot = p.ReadInt16();
@@ -838,19 +847,23 @@ namespace LKCamelot.io
 
                         script.spells.Spell castspell = player.MagicLearned.Where(xe => xe.Slot == spellslot && xe.Level > 0).FirstOrDefault();
 
-                        LastCast = Server.tickcount.ElapsedMilliseconds;
+                        // 빈 칸이거나 능력치가 모자라 쓸 수 있는 권수가 0인 마법이면 무시한다.
+                        // (클라이언트도 적용 권수 0인 마법은 보내지 않지만, 마법창이 갱신되기 전에 능력치가 바뀐 경우를 대비해 서버에서도 막는다)
+                        // 시전 간격은 시작하지 않는다. 못 쓰는 마법을 눌러도 다른 마법을 바로 쓸 수 있게 한다.
                         if (castspell == null)
                         {
                             return;
                         }
+                        LastCast = Server.tickcount.ElapsedMilliseconds;
                         // 데몬데스 사용 후 이동 패널티 중에는 이동 마법도 쓸 수 없다. (마나를 빼기 전에 막는다)
-                        else if ((castspell is script.spells.Teleport || castspell is script.spells.Comeback || castspell is script.spells.Trace)
+                        if ((castspell is script.spells.Teleport || castspell is script.spells.Comeback || castspell is script.spells.Trace)
                             && player.CheckMoveLock())
                         {
                             return;
                         }
-                        // 데몬데스는 연속으로 쓸 수 없다(3초).
-                        else if (castspell is script.spells.DemonDeath && castspell.CastTime != 0
+                        // 데몬데스·프레임스트라이크는 재사용 대기(RecastTime, 데몬데스 2초·프레임스트라이크 3초) 동안 다시 쓸 수 없다.
+                        // (다른 마법의 RecastTime은 적용하지 않는다. 커브쇼크·윈디스피릿에 적힌 5초도 적용되지 않는다)
+                        else if ((castspell is script.spells.DemonDeath || castspell is script.spells.FrameStrike) && castspell.CastTime != 0
                             && Server.tickcount.ElapsedMilliseconds - castspell.CastTime < castspell.RecastTime)
                         {
                             return;
@@ -863,17 +876,26 @@ namespace LKCamelot.io
                         }
 
                         if (!(castspell is script.spells.DemonDeath) && player.MPCur >= castspell.RealManaCost(player))
+                        {
                             player.MPCur -= castspell.RealManaCost(player);
+                            if (castspell is script.spells.FrameStrike)
+                                castspell.CastTime = Server.tickcount.ElapsedMilliseconds;     // 재사용 대기 시작
+                        }
                         else if (castspell is script.spells.DemonDeath && player.HPCur >= player.HP * 0.30)
                         {
                             player.m_HPCur -= castspell.RealManaCost(player);
                             player.client.SendPacket(new SetHP(player).Compile());
-                            // 재사용 딜레이를 시작하고 8초간 이동을 막는다.
+                            // 재사용 딜레이를 시작하고 이동을 막는다(Settings.DemonDeathFreezeTime, 2초).
                             castspell.CastTime = Server.tickcount.ElapsedMilliseconds;
                             player.MoveLockUntil = castspell.CastTime + Settings.DemonDeathFreezeTime;
                         }
                         else
                             return;
+
+                        // 이동·기타 마법은 쓸 때 숙련도가 오를 기회가 생긴다. (회복·소환 마법은 숙련도가 없다)
+                        // (공격 마법은 몬스터에게 맞을 때, 버프·디버프·제어는 대상에게 걸기에 성공했을 때 오른다)
+                        if (castspell.ProfKind == script.spells.ProficiencyKind.Utility)
+                            castspell.CheckLevelUp(player);
 
                         //player.spelltrace.TryAdd(Server.tickcount.ElapsedMilliseconds, castspell.Name);
                         short castx, casty;
@@ -1525,7 +1547,7 @@ namespace LKCamelot.io
                         case '6':
                             string PName = result.Remove(0, 1);
                             string requestedName = PName.Split(',')[0];
-                            if (requestedName.Contains("GM") || requestedName.Contains("도우미") || Settings.GMS.Contains(requestedName))// 운영자 케릭터 생성 금지
+                            if (ForbiddenNames.IsForbidden(requestedName) || Settings.GMS.Contains(requestedName))// 운영자 케릭터·금지어 이름 생성 금지 (금지어: io/ForbiddenNames.cs)
                             // if (requestedName.Contains("GM"))
                             {
                                 SendPacket(new WrongID().Compile());
