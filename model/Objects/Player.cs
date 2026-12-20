@@ -2214,6 +2214,9 @@ namespace LKCamelot.model
         /// <param name="take">대미지</param>
         public bool TakeDamage(Player player, int take)
         {
+            // 운영자 #은신 중에는 다른 유저의 공격을 받지 않는다.
+            if (GMHidden && player != this)
+                return false;
             //if (Settings.NOPK.Contains(player.Map.Split(',')[0]))
             //    return false;
             //if ((Settings.PKProtectLevel >= Level && !Settings.NotIncreasePKCountMap.Contains(player.Map)) || player.PK == false)
@@ -2344,6 +2347,9 @@ namespace LKCamelot.model
         /// <param name="spell">마법</param>
         public void TakeDamage(Player player, script.spells.Spell spell)
         {
+            // 운영자 #은신 중에는 다른 유저의 공격을 받지 않는다.
+            if (GMHidden && player != this)
+                return;
             //if (Settings.NOPK.Contains(player.Map.Split(',')[0]))
             //    return;
             //if ( (Settings.PKProtectLevel >= Level && !Settings.NotIncreasePKCountMap.Contains(player.Map)) || player.PK == false)
@@ -2401,6 +2407,9 @@ namespace LKCamelot.model
         }
         public void TakeDamage(Player player, script.spells.Spell spell, int castx, int casty)
         {
+            // 운영자 #은신 중에는 다른 유저의 공격을 받지 않는다.
+            if (GMHidden && player != this)
+                return;
             //if (Settings.NOPK.Contains(player.Map.Split(',')[0]))
             //    return;
             //if ((Settings.PKProtectLevel >= Level && !Settings.NotIncreasePKCountMap.Contains(player.Map)) || player.PK == false)

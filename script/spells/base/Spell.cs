@@ -352,7 +352,7 @@ namespace LKCamelot.script.spells
             target = World.NewMonsters[Channel].Where(xe => xe.Value.Alive && xe.Value.m_Serial == Serial).FirstOrDefault().Value;
             
             if (PK == true && target == null)
-                target = PlayerHandler.getSingleton().add[Channel].Where(xe => xe.Value.m_Serial == Serial).FirstOrDefault().Value;
+                target = PlayerHandler.getSingleton().add[Channel].Where(xe => xe.Value.m_Serial == Serial && !xe.Value.GMHidden).FirstOrDefault().Value;    // 운영자 #은신은 대상에서 뺀다
 
             if (target == null)
                 return null;
@@ -371,6 +371,7 @@ namespace LKCamelot.script.spells
             if (PK == true && target == null)
                 target = PlayerHandler.getSingleton().add[Channel].Where(xe => 
                                                                 xe.Value.loggedIn &&
+                                                                !xe.Value.GMHidden &&
                                                                 xe.Value.m_Map == Map &&
                                                                 xe.Value.Loc.X == Loc.X && xe.Value.Loc.Y == Loc.Y &&
                                                                 World.Dist2d(xe.Value.Loc, Loc) <= Dir).FirstOrDefault().Value;
@@ -393,6 +394,7 @@ namespace LKCamelot.script.spells
                                                                         && xe.Value.Map != null
                                                                         && xe.Value.Map == player.Map
                                                                         && xe.Value.m_Serial != player.m_Serial
+                                                                        && !xe.Value.GMHidden
                                                                         && World.Dist2d(xe.Value.Loc.X, xe.Value.Loc.Y, x, y) <= this.Range).Select(xe => xe.Value));
             }
 
@@ -407,18 +409,19 @@ namespace LKCamelot.script.spells
         }
         protected Player SerialPlayerTarget(int Channel, int castonid)
         {
-            return PlayerHandler.getSingleton().add[Channel].Where(xe => xe.Value.loggedIn && xe.Value.m_Serial == castonid).FirstOrDefault().Value;
+            return PlayerHandler.getSingleton().add[Channel].Where(xe => xe.Value.loggedIn && !xe.Value.GMHidden && xe.Value.m_Serial == castonid).FirstOrDefault().Value;    // 운영자 #은신은 대상에서 뺀다
         }
         /// <summary>
         /// 버프 대상 찾기. 시전자와 같은 맵의 접속자만 대상으로 한다.
         /// 1) 시리얼이 맞는 유저가 있으면 그 유저.
         /// 2) 없으면 누른 좌표가 다른 유저의 몸통 범위(Settings.BuffTarget*) 안일 때 가장 가까운 유저.
         /// 3) 그 외(빈 땅 등)에는 시전자 자신.
+        /// 운영자 #은신 중인 다른 유저는 대상에서 뺀다 (시전자 본인은 은신 중이어도 자신에게 걸 수 있다).
         /// </summary>
         protected Player FindBuffTarget(Player caster, int castonid, int x, int y)
         {
             var candidates = PlayerHandler.getSingleton().add[caster.m_Channel].Values
-                .Where(xe => xe.loggedIn && xe.Map == caster.Map && xe.Loc != null)
+                .Where(xe => xe.loggedIn && xe.Map == caster.Map && xe.Loc != null && (xe == caster || !xe.GMHidden))
                 .ToList();
 
             if (castonid != 0)
@@ -492,7 +495,7 @@ namespace LKCamelot.script.spells
 
         protected Player SerialPlayerTarget(int Channel, int castonid, int x, int y)
         {
-            return PlayerHandler.getSingleton().add[Channel].Where(xe => xe.Value.loggedIn && 
+            return PlayerHandler.getSingleton().add[Channel].Where(xe => xe.Value.loggedIn && !xe.Value.GMHidden &&
                                                                         (xe.Value.m_Serial == castonid || (xe.Value.Loc.X == x && xe.Value.Loc.Y == y))).FirstOrDefault().Value;
         }
 
