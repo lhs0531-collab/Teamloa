@@ -97,8 +97,12 @@ namespace LKCamelot.net
 
         /// <summary>
         /// Internal format buffer.
+        /// 원래 RunUO 코드는 static(모든 패킷이 공유)이었다. 이 서버는 패킷을 여러 스레드에서 동시에 만들기 때문에
+        /// (예: 텔레포트·이동 시 Player.LoadInstance의 Parallel.ForEach, 몬스터 AI의 Parallel.ForEach)
+        /// 한 패킷의 short/int 값(좌표·이름 길이 등)이 다른 스레드의 값으로 바뀌어 나갈 수 있었다.
+        /// 이름 길이가 0으로 바뀌면 클라이언트가 004376DB Read of address FFFFFFFF 로 튕긴다. 그래서 인스턴스별로 둔다.
         /// </summary>
-        private static byte[] m_Buffer = new byte[4];
+        private readonly byte[] m_Buffer = new byte[4];
 
         /// <summary>
         /// Instantiates a new PacketWriter instance with the default capacity of 4 bytes.
