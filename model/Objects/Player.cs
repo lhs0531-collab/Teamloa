@@ -1359,7 +1359,7 @@ namespace LKCamelot.model
                         return;
                 }
                 
-                client.SendPacket(new PlayMusic(filename.SoundTrack).Compile());
+                // 배경음악(PlayMusic)은 맨 마지막에 보낸다. 아래 주석 참고.
                 client.SendPacket(new LoadTile(model.Map.Mapsizes1[filename.Filename]).Compile());
                 // 은신 중인 운영자에게는 맵을 밝게(안개 0) 보여 준다. 순찰용. 다른 유저의 화면에는 영향이 없다.
                 client.SendPacket(new LoadWorld(this, GMHidden ? (byte)0 : filename.Dark).Compile());
@@ -1493,6 +1493,12 @@ namespace LKCamelot.model
                 this.client.SendPacket(new Attrib(this).Compile());
                 this.client.SendPacket(new UpdateCharStats(this).Compile());
                 this.client.SendPacket(new SetLevelGold(this).Compile());
+
+                // 배경음악은 맵·물체를 다 보낸 뒤 마지막에 보낸다.
+                // 클라이언트가 배경음악 wav(최대 6MB)를 DirectSound 버퍼로 만들지 못하면 "Sound Buffer cannot be made" 오류를 내고,
+                // 그 순간 함께 받아 둔 뒤쪽 패킷을 버린다. 예전처럼 맨 앞에 보내면 LoadTile·LoadWorld가 버려져
+                // 클라이언트에는 이전 맵 지형이 남고 새 맵의 몬스터가 그 위(물 위 등)에 그려졌다.
+                client.SendPacket(new PlayMusic(filename.SoundTrack).Compile());
             }
         }
 
