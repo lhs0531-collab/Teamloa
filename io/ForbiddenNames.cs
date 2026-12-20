@@ -35,6 +35,11 @@ namespace LKCamelot.io
             "QUESTER",
             "초성퀴즈",
             "달인",
+            "평민",
+            "기사",
+            "검객",
+            "샤먼",
+            "위저드",
         };
 
         /// <summary>이 이름으로 캐릭터를 만들 수 없으면 true</summary>
