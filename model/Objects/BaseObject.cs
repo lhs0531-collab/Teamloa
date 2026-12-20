@@ -152,6 +152,127 @@ namespace LKCamelot.model
                 }
         }
 
+        /// <summary>
+        /// 길드를 해체한다. 접속 중인 길드원에게 message를 보내고, 적대 목록과 길드맵 표지판도 지운다.
+        /// 해체 전에 이 길드 소속이던 캐릭터 수를 돌려준다.
+        /// </summary>
+        public static int Disband(BaseGuild guild, string message)
+        {
+            if (guild == null)
+                return 0;
+
+            int memberCount = 0;
+            foreach (var p in PlayerHandler.getSingleton().Total.Values.Where(xe => xe != null && xe.Guild == guild).ToList())
+            {
+                p.Guild = null;
+                memberCount++;
+                if (message != null && p.loggedIn && p.client != null)
+                    p.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, message).Compile());
+            }
+
+            // 길드 키는 생성 직후에는 입력한 그대로, 재시작 후에는 대문자라서 객체로 찾는다.
+            foreach (var key in World.NewGuilds.Where(xe => xe.Value == guild).Select(xe => xe.Key).ToList())
+            {
+                BaseGuild removed;
+                World.NewGuilds.TryRemove(key, out removed);
+            }
+            RemoveHostileReferences(guild.Name);
+
+            // 길드맵 표지판이 있으면 함께 제거한다.
+            guild.RemoveBoard();
+
+            guild.Member.Clear();
+            return memberCount;
+        }
+
+        /// <summary>
+        /// 길드 푯말(길드땅)을 없앤다. 서버 NPC 목록과 접속자 화면에서 지우고, 길드는 다시 길드땅을 설정할 수 있는 상태가 된다.
+        /// 푯말이 없었으면 false.
+        /// </summary>
+        public bool RemoveBoard()
+        {
+            var sign = Board;
+            if (sign == null)
+                return false;
+
+            script.npc.BaseNPC removed;
+            World.NewNpcs[sign.m_Channel].TryRemove(sign.m_Serial, out removed);
+            World.SendToAll(new QueDele(sign.m_Channel, sign.m_Map, new DeleteObject(sign.m_Serial).Compile()));
+            Board = null;
+            GuildMapEnabled = true;
+            return true;
+        }
+
+        /// <summary>
+        /// 삭제된 캐릭터를 길드에서 뺀다. 삭제된 캐릭터가 수장이면 길드를 해체한다. (handOver면 부수장에게 먼저 넘긴다)
+        /// 자동삭제(SavePlayers)와 서버 기동 시 정리(파일에서 없어진 캐릭터)에서 부른다.
+        /// </summary>
+        /// <param name="handOver">true면 수장이 삭제됐을 때 부수장에게 수장을 넘긴다. 부수장이 없을 때만 해산한다. (미접속 자동삭제)</param>
+        public static void RemoveDeletedMembers(ICollection<Serial> deleted, string reason, bool handOver = false)
+        {
+            if (deleted == null || deleted.Count == 0)
+                return;
+
+            var players = PlayerHandler.getSingleton().Total.Values.Where(xe => xe != null).ToList();
+            foreach (var guild in World.NewGuilds.Values.ToList())
+            {
+                var gone = guild.Member.Where(xe => deleted.Contains(xe.Key)).ToList();
+                if (gone.Count == 0)
+                    continue;
+
+                Player successor = null;
+                if (handOver && gone.Any(xe => xe.Value == 0))
+                {
+                    // 같은 저장에서 함께 삭제되는 부수장은 빼고, 남은 부수장 중 가장 최근에 접속한 캐릭터에게 넘긴다.
+                    successor = guild.Member
+                        .Where(xe => xe.Value == 1 && !deleted.Contains(xe.Key))
+                        .Select(xe => players.FirstOrDefault(p => p.m_Serial == xe.Key))
+                        .Where(p => p != null)
+                        .OrderByDescending(p => p.LastAccessTime)
+                        .FirstOrDefault();
+                }
+
+                if (gone.Any(xe => xe.Value == 0) && successor == null)
+                {
+                    string guildName = guild.Name;
+                    int count = Disband(guild, "수장 캐릭터가 삭제되어 길드가 해산되었습니다.");
+                    string log = string.Format("{0} [GuildDisband] reason={1} guild={2} leader={3} members={4}",
+                        DateTime.Now.ToString("[yyyy-MM-dd HH:mm:ss]"), reason, guildName,
+                        (int)gone.First(xe => xe.Value == 0).Key, count);
+                    Console.WriteLine(log);
+                    io.IOClient.WriteBug(log);
+                    continue;
+                }
+
+                foreach (var m in gone)
+                {
+                    guild.Member.Remove(m.Key);
+                    // 자동삭제된 캐릭터는 재시작 전까지 메모리에 남아 있으므로 길드 참조도 끊는다.
+                    var p = players.FirstOrDefault(xe => xe.m_Serial == m.Key);
+                    if (p != null && p.Guild == guild)
+                        p.Guild = null;
+                }
+
+                if (successor != null)
+                {
+                    var oldLeader = players.FirstOrDefault(xe => xe.m_Serial == gone.First(g => g.Value == 0).Key);
+                    string oldName = oldLeader != null ? oldLeader.Name : ((int)gone.First(g => g.Value == 0).Key).ToString();
+                    guild.Member[successor.m_Serial] = 0;
+                    guild.Notify(string.Format("수장 {0}님의 캐릭터가 장기 미접속으로 삭제되어 부수장 {1}님이 새 수장이 되었습니다.", oldName, successor.Name));
+                    string handLog = string.Format("{0} [GuildLeaderHandover] reason={1} guild={2} old={3} new={4}",
+                        DateTime.Now.ToString("[yyyy-MM-dd HH:mm:ss]"), reason, guild.Name, oldName, successor.Name);
+                    Console.WriteLine(handLog);
+                    io.IOClient.WriteBug(handLog);
+                }
+
+                string removedLog = string.Format("{0} [GuildMemberRemove] reason={1} guild={2} serials={3}",
+                    DateTime.Now.ToString("[yyyy-MM-dd HH:mm:ss]"), reason, guild.Name,
+                    string.Join("/", gone.Select(xe => ((int)xe.Key).ToString())));
+                Console.WriteLine(removedLog);
+                io.IOClient.WriteBug(removedLog);
+            }
+        }
+
 
         public BaseGuild()
         {
@@ -210,7 +331,9 @@ namespace LKCamelot.model
                     result += "," + (int)m.Key + "-" + m.Value;
             }
 
-            result = result.Remove(0, 1);
+            // 남은 길드원이 없으면 빈 문자열을 돌려준다. (예전에는 여기서 예외가 나 길드 저장이 실패했다)
+            if (result.Length > 0)
+                result = result.Remove(0, 1);
 
             return result;
         }

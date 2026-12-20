@@ -138,7 +138,19 @@ namespace LKCamelot
                     World.NewGuilds.TryAdd(guild.Name, guild);
                 foreach (var play in BinaryIO.LoadPlayers())
                     PlayerHandler.getSingleton().add[play.m_Channel].TryAdd(play.Name, play);
-                
+
+                // 서버가 꺼진 동안 캐릭터 파일에서 없어진 캐릭터(편집기 삭제 등)를 길드에서 정리한다.
+                // 수장이 없어졌으면 길드를 해산한다. 읽기 오류로 빠진 캐릭터를 삭제로 오인하지 않도록
+                // 캐릭터 파일에 읽기 오류가 있거나 캐릭터가 한 명도 없으면 건너뛴다.
+                var loadedSerials = new HashSet<Serial>(PlayerHandler.getSingleton().Total.Values.Where(xe => xe != null).Select(xe => xe.m_Serial));
+                if (BinaryIO.PlayerLoadErrors > 0 || loadedSerials.Count == 0)
+                    Console.WriteLine("Guild Cleanup skipped: player load errors=" + BinaryIO.PlayerLoadErrors + ", players=" + loadedSerials.Count);
+                else
+                {
+                    var missing = World.NewGuilds.Values.SelectMany(xe => xe.Member.Keys).Where(xe => !loadedSerials.Contains(xe)).Distinct().ToList();
+                    model.BaseGuild.RemoveDeletedMembers(missing, "기동정리");
+                }
+
                 Console.WriteLine("Loaded " + World.NewAuctions.Count + " Auctions.");
                 Console.WriteLine("Loaded " + World.NewItems.Count + " Items.");
                 Console.WriteLine("Loaded " + World.NewGuilds.Count + " Guilds.");
