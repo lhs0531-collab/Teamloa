@@ -73,6 +73,7 @@ namespace LKCamelot.io
         {
             "#도움말",
             "#길드해체",
+            "#길드표지판삭제",
             "#공지",
             "#정보",
             "#얼음",
@@ -181,6 +182,8 @@ namespace LKCamelot.io
                         GMGuildSave();      break;
                     case "#길드해체":
                         GMGuildDelete(str2); break;
+                    case "#길드표지판삭제":
+                        GMGuildBoardDelete(str2); break;
                     case "#광부":
                         GMSubJobLevel(str2, true);  break;
                     case "#대장장이":
@@ -279,7 +282,7 @@ namespace LKCamelot.io
             UpdateChat("#경험치배율, #골드배율, #배율, #초기화, #얼음");
             UpdateChat("#저장, #접속알림, #피케이알림, #맵정보, #강퇴");
             UpdateChat("#이웃레벨, #이웃, #이웃벤, #뻐꾸기, #몹소환, #은신");
-            UpdateChat("#몹디비갱신, #벤아이피, #길드해체, #마법");
+            UpdateChat("#몹디비갱신, #벤아이피, #길드해체, #길드표지판삭제, #마법");
             UpdateChat("#광부, #대장, #광부배율, #대장배율");
             UpdateChat("#만렙, #턴, #턴경험치, #레벨, #이벤트몹");
         }
@@ -707,6 +710,41 @@ namespace LKCamelot.io
         }
 
         /// <summary>
+        /// GM이 길드는 두고 길드 푯말(길드땅)만 없앤다. 길드는 @길드맵설정으로 다시 세울 수 있다.
+        /// #길드표지판삭제 [길드명]. 길드명을 주지 않으면 도움말만 보여 준다. (주변 표지판을 임의로 지우지 않는다)
+        /// </summary>
+        private void GMGuildBoardDelete(string[] str2)
+        {
+            if (str2.Count() != 2)
+            {
+                SendPacket(new UpdateChatBox(0x00, 0xff, 1, "#길드표지판삭제 [길드명]").Compile());
+                SendPacket(new UpdateChatBox(0x00, 0xff, 1, "길드는 그대로 두고 해당 길드의 표지판(길드땅)만 제거합니다.").Compile());
+                return;
+            }
+
+            BaseGuild guild = World.NewGuilds.Values.FirstOrDefault(xe => string.Equals(xe.Name, str2[1], StringComparison.OrdinalIgnoreCase));
+            if (guild == null)
+            {
+                SendPacket(new UpdateChatBox(0x00, 0xff, 1, "해당 길드를 찾을 수 없습니다.").Compile());
+                return;
+            }
+            if (guild.Board == null)
+            {
+                SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}길드는 표지판이 없습니다.", guild.Name)).Compile());
+                return;
+            }
+
+            var sign = guild.Board;
+            string where = string.Format("{0} {1},{2}", sign.m_Map, sign.m_Loc.X, sign.m_Loc.Y);
+            guild.RemoveBoard();
+            guild.Notify("운영자에 의해 길드 표지판이 제거되었습니다.", 0x00, 0xff);
+
+            io.IOClient.WriteBug(string.Format("{0} [GuildBoardDelete] GM={1} guild={2} at={3}",
+                DateTime.Now.ToString("[yyyy-MM-dd HH:mm:ss]"), player.Name, guild.Name, where));
+            SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}길드 표지판을 제거했습니다. ({1})", guild.Name, where)).Compile());
+        }
+
+        /// <summary>
         /// GM이 길드를 강제로 해체한다. 실수 방지를 위해 @길드삭제처럼 길드명을 두 번 입력받는다.
         /// </summary>
         private void GMGuildDelete(string[] str2)
@@ -730,27 +768,8 @@ namespace LKCamelot.io
                 return;
             }
 
-            BaseGuild guild = entry.Value;
-            int memberCount = 0;
-            foreach (var p in PlayerHandler.getSingleton().Total.Values.Where(xe => xe != null && xe.Guild == guild).ToList())
-            {
-                p.Guild = null;
-                memberCount++;
-                if (p.loggedIn && p.client != null)
-                    p.client.SendPacket(new UpdateChatBox(0x00, 0xff, 1, "운영자에 의해 길드가 해체되었습니다.").Compile());
-            }
-
-            BaseGuild removed;
-            World.NewGuilds.TryRemove(entry.Key, out removed);
-            BaseGuild.RemoveHostileReferences(entry.Key);
-
-            // 길드맵 표지판이 있으면 함께 제거한다.
-            if (guild.Board != null)
-            {
-                script.npc.BaseNPC board;
-                World.NewNpcs[guild.Board.m_Channel].TryRemove(guild.Board.m_Serial, out board);
-                World.SendToAll(new QueDele(guild.Board.m_Channel, guild.Board.m_Map, new DeleteObject(guild.Board.m_Serial).Compile()));
-            }
+            // 길드원 안내, 적대 목록·길드맵 표지판 제거까지 BaseGuild.Disband가 한다.
+            int memberCount = BaseGuild.Disband(entry.Value, "운영자에 의해 길드가 해체되었습니다.");
 
             io.IOClient.WriteBug(string.Format("{0} [GuildDelete] GM={1} guild={2} members={3}",
                 DateTime.Now.ToString("[yyyy-MM-dd HH:mm:ss]"), player.Name, entry.Key, memberCount));
@@ -2258,7 +2277,7 @@ namespace LKCamelot.io
                 {
                     var pl = PlayerHandler.getSingleton().Total.Where(xe => xe.Value.m_Serial == player.Guild.Member.Where(ee => ee.Value == 0).FirstOrDefault().Key).FirstOrDefault();
                     SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("길드명 : {0}", player.Guild.Name)).Compile());
-                    SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("수장명 : {0}", pl.Value.Name)).Compile());
+                    SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("수장명 : {0}", pl.Value == null ? "없음" : pl.Value.Name)).Compile());
                     SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("직책명 : {0}", player.Guild.GetPositionString(player.Name))).Compile());
                     SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("길드땅 : {0}", !player.Guild.GuildMapEnabled)).Compile());
                     if (!player.Guild.GuildMapEnabled)

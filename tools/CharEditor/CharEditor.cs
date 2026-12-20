@@ -1,4 +1,4 @@
-// 캐릭터 저장 파일(worldsavePl.txt) 편집기. 서버 프로젝트와 무관한 단독 실행 파일이다.
+// 캐릭터 저장 파일(worldsavePl.txt) 편집기. 캐릭터를 삭제하면 길드 파일(worldsaveGuild.txt)도 함께 고친다. 서버 프로젝트와 무관한 단독 실행 파일이다.
 // 빌드: 같은 폴더의 build.bat
 //
 // 파일 형식은 서버의 BinarySave.cs(SavePlayers/SaveItems)와 Player.Load를 따른다.
@@ -59,6 +59,10 @@ namespace LKCharEditor
     {
         const string PlayerFile = "worldsavePl.txt";
         const string ItemFile = "worldsaveIt.txt";
+        // 서버 BaseGuild(string[]) 형식: 0 이름, 1 길드맵 사용, 2~6 표지판, 7~12 직책명, 13~ "시리얼-직책번호"(0이 수장)
+        const string GuildFile = "worldsaveGuild.txt";
+        const string HostileFile = "worldsaveGuildHostile.txt";   // 길드명,상대 길드명,적대여부,시각
+        const int GuildMemberStart = 13;
         const int MagicIndex = 34;
         const int ColumnCount = 40;
 
@@ -111,6 +115,10 @@ namespace LKCharEditor
         bool itemsLoaded;
         bool playersDirty, itemsDirty;
         DateTime playerFileTime, itemFileTime;
+        // 길드 파일은 캐릭터를 삭제할 때만 고친다. (길드원 제외, 수장이면 길드 해산)
+        List<string> guildLines = new List<string>(), hostileLines = new List<string>();
+        bool guildsLoaded, hostileLoaded, guildsDirty;
+        DateTime guildFileTime, hostileFileTime;
         PlayerRow current;
         bool loadingDetail;
 
@@ -296,7 +304,16 @@ namespace LKCharEditor
 
         void UpdateTitle()
         {
-            Text = "캐릭터 DB 편집기" + ((playersDirty || itemsDirty) ? " *" : "");
+            Text = "캐릭터 DB 편집기" + (AnyDirty ? " *" : "");
+        }
+
+        bool AnyDirty { get { return playersDirty || itemsDirty || guildsDirty; } }
+
+        static List<string> ReadLinesIfExists(string path, out bool exists)
+        {
+            exists = File.Exists(path);
+            if (!exists) return new List<string>();
+            return File.ReadAllLines(path, Encoding.UTF8).Where(x => !string.IsNullOrWhiteSpace(x)).ToList();
         }
         #endregion
 
@@ -334,20 +351,33 @@ namespace LKCharEditor
                     }
                 }
 
+                string guildPath = Path.Combine(folder, GuildFile);
+                string hostilePath = Path.Combine(folder, HostileFile);
+                bool hasGuilds, hasHostile;
+                var newGuildLines = ReadLinesIfExists(guildPath, out hasGuilds);
+                var newHostileLines = ReadLinesIfExists(hostilePath, out hasHostile);
+
                 players = newPlayers;
                 items = newItems;
                 itemsLoaded = hasItems;
+                guildLines = newGuildLines;
+                hostileLines = newHostileLines;
+                guildsLoaded = hasGuilds;
+                hostileLoaded = hasHostile;
                 playerFileTime = File.GetLastWriteTimeUtc(playerPath);
                 itemFileTime = hasItems ? File.GetLastWriteTimeUtc(itemPath) : DateTime.MinValue;
-                playersDirty = itemsDirty = false;
+                guildFileTime = hasGuilds ? File.GetLastWriteTimeUtc(guildPath) : DateTime.MinValue;
+                hostileFileTime = hasHostile ? File.GetLastWriteTimeUtc(hostilePath) : DateTime.MinValue;
+                playersDirty = itemsDirty = guildsDirty = false;
                 current = null;
                 UpdateTitle();
                 FillList();
 
                 int locked = players.Count(p => !p.Editable);
-                SetStatus(string.Format("캐릭터 {0}명, 아이템 {1}개를 읽었습니다.{2}{3}",
-                    players.Count, items.Count,
+                SetStatus(string.Format("캐릭터 {0}명, 아이템 {1}개, 길드 {2}개를 읽었습니다.{3}{4}{5}",
+                    players.Count, items.Count, guildLines.Count,
                     hasItems ? "" : " (" + ItemFile + " 없음)",
+                    hasGuilds ? "" : " (" + GuildFile + " 없음)",
                     locked > 0 ? " 형식이 달라 수정할 수 없는 캐릭터 " + locked + "명." : ""));
             }
             catch (Exception ex)
@@ -709,8 +739,24 @@ namespace LKCharEditor
             string serial = current.Get(0);
             int owned = items.Count(x => x.Get(3) == serial);
 
-            string message = string.Format("{0} (시리얼 {1}) 캐릭터를 삭제합니다.\n가진 아이템 {2}개도 함께 삭제됩니다.\n\n길드 파일의 길드원 정보는 지워지지 않습니다. 계속할까요?",
-                current.Get(1), serial, owned);
+            // 이 캐릭터가 속한 길드를 찾는다. 수장이면 길드를 해산하고, 아니면 길드원에서만 뺀다.
+            var guildNotes = new List<string>();
+            foreach (string line in guildLines)
+            {
+                string[] cols = line.Split(',');
+                int position;
+                if (!TryGetGuildPosition(cols, serial, out position)) continue;
+                int memberCount = cols.Length - GuildMemberStart;
+                guildNotes.Add(position == 0
+                    ? string.Format("[{0}] 길드의 수장이라 길드가 해산됩니다. (길드원 {1}명)", cols[0], memberCount)
+                    : string.Format("[{0}] 길드에서 빠집니다.", cols[0]));
+            }
+            string guildText = !guildsLoaded ? GuildFile + " 파일이 없어 길드는 건드리지 않습니다."
+                : guildNotes.Count == 0 ? "가입한 길드가 없습니다."
+                : string.Join("\n", guildNotes);
+
+            string message = string.Format("{0} (시리얼 {1}) 캐릭터를 삭제합니다.\n가진 아이템 {2}개도 함께 삭제됩니다.\n\n{3}\n\n계속할까요?",
+                current.Get(1), serial, owned, guildText);
             if (MessageBox.Show(this, message, "캐릭터 삭제", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                 return;
 
@@ -721,23 +767,77 @@ namespace LKCharEditor
                 items.RemoveAll(x => x.Get(3) == serial);
                 MarkItemsDirty();
             }
+            if (guildNotes.Count > 0)
+                RemoveFromGuilds(serial);
             current = null;
             FillList();
             SetStatus("삭제했습니다. [저장]을 눌러야 파일에 반영됩니다.");
+        }
+
+        // 길드 줄에서 serial의 직책 번호를 찾는다. (0이 수장)
+        static bool TryGetGuildPosition(string[] cols, string serial, out int position)
+        {
+            position = -1;
+            for (int i = GuildMemberStart; i < cols.Length; i++)
+            {
+                string[] m = cols[i].Split('-');
+                if (m.Length == 2 && m[0].Trim() == serial && int.TryParse(m[1].Trim(), out position))
+                    return true;
+            }
+            return false;
+        }
+
+        // 서버 BaseGuild.RemoveDeletedMembers와 같은 규칙: 수장이면 길드 줄과 그 길드의 적대 기록을 지우고, 아니면 길드원에서만 뺀다.
+        void RemoveFromGuilds(string serial)
+        {
+            var disbanded = new List<string>();
+            var result = new List<string>();
+            foreach (string line in guildLines)
+            {
+                string[] cols = line.Split(',');
+                int position;
+                if (!TryGetGuildPosition(cols, serial, out position))
+                {
+                    result.Add(line);
+                    continue;
+                }
+                if (position == 0)
+                {
+                    disbanded.Add(cols[0]);
+                    continue;
+                }
+                var kept = cols.Take(GuildMemberStart)
+                    .Concat(cols.Skip(GuildMemberStart).Where(c => c.Split('-')[0].Trim() != serial));
+                result.Add(string.Join(",", kept));
+            }
+            guildLines = result;
+
+            if (disbanded.Count > 0 && hostileLoaded)
+            {
+                hostileLines = hostileLines.Where(line =>
+                {
+                    string[] c = line.Split(',');
+                    return !disbanded.Any(g => string.Equals(c[0], g, StringComparison.OrdinalIgnoreCase)
+                        || (c.Length > 1 && string.Equals(c[1], g, StringComparison.OrdinalIgnoreCase)));
+                }).ToList();
+            }
+
+            guildsDirty = true;
+            UpdateTitle();
         }
         #endregion
 
         #region 저장
         bool ConfirmDiscard()
         {
-            if (!playersDirty && !itemsDirty) return true;
+            if (!AnyDirty) return true;
             return MessageBox.Show(this, "저장하지 않은 변경이 있습니다. 버릴까요?", "확인",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
         }
 
         void OnClosing(object sender, FormClosingEventArgs e)
         {
-            if (!playersDirty && !itemsDirty) return;
+            if (!AnyDirty) return;
             var answer = MessageBox.Show(this, "저장하지 않은 변경이 있습니다. 저장할까요?", "종료",
                 MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
             if (answer == DialogResult.Cancel) e.Cancel = true;
@@ -752,7 +852,7 @@ namespace LKCharEditor
                 SetStatus("입력 중인 값에 오류가 있어 저장하지 않았습니다.");
                 return false;
             }
-            if (!playersDirty && !itemsDirty)
+            if (!AnyDirty)
             {
                 SetStatus("변경된 내용이 없습니다.");
                 return true;
@@ -761,6 +861,8 @@ namespace LKCharEditor
             string folder = txtFolder.Text.Trim();
             string playerPath = Path.Combine(folder, PlayerFile);
             string itemPath = Path.Combine(folder, ItemFile);
+            string guildPath = Path.Combine(folder, GuildFile);
+            string hostilePath = Path.Combine(folder, HostileFile);
 
             if (Process.GetProcessesByName("LKCamelot").Length > 0)
             {
@@ -772,7 +874,9 @@ namespace LKCharEditor
 
             bool changedOutside =
                 (playersDirty && File.Exists(playerPath) && File.GetLastWriteTimeUtc(playerPath) != playerFileTime) ||
-                (itemsDirty && File.Exists(itemPath) && File.GetLastWriteTimeUtc(itemPath) != itemFileTime);
+                (itemsDirty && File.Exists(itemPath) && File.GetLastWriteTimeUtc(itemPath) != itemFileTime) ||
+                (guildsDirty && File.Exists(guildPath) && File.GetLastWriteTimeUtc(guildPath) != guildFileTime) ||
+                (guildsDirty && File.Exists(hostilePath) && File.GetLastWriteTimeUtc(hostilePath) != hostileFileTime);
             if (changedOutside)
             {
                 var answer = MessageBox.Show(this,
@@ -800,6 +904,17 @@ namespace LKCharEditor
                         items.Select(i => string.Join(",", i.Cols)));
                     itemFileTime = File.GetLastWriteTimeUtc(itemPath);
                     itemsDirty = false;
+                }
+                if (guildsDirty && guildsLoaded)
+                {
+                    WriteWithBackup(guildPath, Path.Combine(backupDir, "worldsaveGuild-" + stamp + ".txt"), guildLines);
+                    guildFileTime = File.GetLastWriteTimeUtc(guildPath);
+                    if (hostileLoaded)
+                    {
+                        WriteWithBackup(hostilePath, Path.Combine(backupDir, "worldsaveGuildHostile-" + stamp + ".txt"), hostileLines);
+                        hostileFileTime = File.GetLastWriteTimeUtc(hostilePath);
+                    }
+                    guildsDirty = false;
                 }
 
                 UpdateTitle();

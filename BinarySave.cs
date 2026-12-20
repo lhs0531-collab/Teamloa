@@ -61,9 +61,17 @@ namespace LKCamelot
                                 loc = guild.Board.m_Loc;
                             }
 
+                            string members = guild.ToStringNember(World.DeletePlayer);
+                            if (members.Length == 0)
+                            {
+                                // 남은 길드원이 없는 길드는 저장하지 않는다. (빈 칸으로 쓰면 다음 기동 때 읽기 오류)
+                                Console.WriteLine("Guild Save Skip (no members) : " + guild.Name);
+                                continue;
+                            }
+
                             sw.WriteLine(
                                 string.Format("{0},{1},{2},{3},{4},{5},{6},{7},{8}",
-                                guild.Name, guild.GuildMapEnabled, channel, map, loc.X, loc.Y, message, guild.ToStringPostionName(), guild.ToStringNember(World.DeletePlayer)
+                                guild.Name, guild.GuildMapEnabled, channel, map, loc.X, loc.Y, message, guild.ToStringPostionName(), members
                                 ));
                         }
                         catch
@@ -183,6 +191,7 @@ namespace LKCamelot
 
         public static void SavePlayers(List<LKCamelot.model.Player> players)
         {
+            var autoDeleted = new List<Serial>();
             lock (readPlayerlock)
             {
                 using (StreamWriter sw = new StreamWriter(Settings.rootPath + "worldsavePl.txt"))
@@ -197,6 +206,7 @@ namespace LKCamelot
                             && play.LastAccessTime.AddDays(autoDeleteDays) < DateTime.Now)
                         {
                             World.DeletePlayer.Add(play.m_Serial);
+                            autoDeleted.Add(play.m_Serial);
                             continue;
                         }
 
@@ -212,13 +222,22 @@ namespace LKCamelot
                 }
             }
             Console.WriteLine("Player Save Complete");
+
+            // 자동삭제된 캐릭터를 길드에서 뺀다. 수장이면 부수장에게 넘기고, 부수장이 없으면 길드를 해산한다.
+            // 월드 저장은 SavePlayers 다음에 SaveGuild를 부르므로 같은 저장에서 길드 파일에도 반영된다.
+            try { LKCamelot.model.BaseGuild.RemoveDeletedMembers(autoDeleted, "자동삭제", true); }
+            catch (Exception e) { Console.WriteLine("Guild Cleanup Err : " + e.Message); }
         }
+
+        /// <summary>마지막 LoadPlayers에서 읽지 못한 줄 수. 0이 아니면 기동 시 길드 정리를 건너뛴다.</summary>
+        public static int PlayerLoadErrors = 0;
 
         public static List<LKCamelot.model.Player> LoadPlayers()
         {
             lock (readPlayerlock)
             {
                 List<LKCamelot.model.Player> temp = new List<LKCamelot.model.Player>();
+                PlayerLoadErrors = 0;
                 if (File.Exists(Settings.rootPath + "worldsavePl.txt"))
                 {
                     using (StreamReader sr = new StreamReader(Settings.rootPath + "worldsavePl.txt"))
@@ -237,7 +256,7 @@ namespace LKCamelot
                                 var ret = new LKCamelot.model.Player(Convert.ToInt32(line[0]), line);
                                 temp.Add(ret);
                             }
-                            catch (Exception e) { LogLoadError("worldsavePl.txt", lineNo, raw, e); }
+                            catch (Exception e) { PlayerLoadErrors++; LogLoadError("worldsavePl.txt", lineNo, raw, e); }
                         }
                     }
                 }
