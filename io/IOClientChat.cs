@@ -42,6 +42,11 @@ namespace LKCamelot.io
         {
             if (Settings.GMS.Contains(player.Name) && GMCommands.Contains(str2[0]) | str[0] == '~' | str[0] =='`')
                 HandleGMChat(str2, str);
+            else if (Settings.GMS.Contains(player.Name) && str[0] == '#')
+            {
+                // 운영자가 #으로 시작하는 없는 명령어(오타 등)를 쓰면 말풍선으로 내보내지 않고 본인에게만 알린다.
+                SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0} 은(는) 없는 명령어입니다. (#도움말)", str2[0])).Compile());
+            }
             else if (str[0] == '@' || str[0] == '!' || str[0] == '/' || str[0] == '$')
                 HandleCommands(str2, str);
             else
