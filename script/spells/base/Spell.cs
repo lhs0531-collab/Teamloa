@@ -282,7 +282,7 @@ namespace LKCamelot.script.spells
         }
 
         /// <summary>
-        /// 숙련도를 올릴 기회. 확률은 1/(50 × 지금 숙련도)이고, 99에서 멈춘다.
+        /// 숙련도를 올릴 기회. 확률은 1/(Settings.ProficiencyCoefficient × 지금 숙련도)이고, 99에서 멈춘다.
         /// 공격 마법은 몬스터에게 맞았을 때(Monster.TakeDamage), 시간제 버프·디버프·제어는 대상에게 걸기에 성공했을 때(BaseObject.AddBuff),
         /// 지속 버프는 몬스터를 근접으로 때리거나(공격 버프) 몬스터에게 맞을 때(방어 버프)(Player.ProficiencyFromCombat),
         /// 이동·기타는 쓸 때(IOClient 시전 처리) 부른다. 회복·소환은 숙련도가 없다.
@@ -295,7 +295,7 @@ namespace LKCamelot.script.spells
             // 배운 마법만 오른다. (도우미 NPC처럼 임시로 만든 마법이 마법창 칸을 덮어쓰지 않게)
             if (!player.MagicLearned.Contains(this))
                 return;
-            if (Util.Random(0, (50 * SLevel2)) == 5)
+            if (Util.Random(0, Settings.ProficiencyCoefficient * SLevel2) == 0)
             {
                 SLevel2++;
                 player.client.SendPacket(new CreateSlotMagic2(this).Compile());

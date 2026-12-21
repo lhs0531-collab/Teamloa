@@ -197,6 +197,7 @@ namespace LKCamelot
         public static int ProficiencyDemonDeathBonus = 10;      // 데몬데스 피해 +10 (99에서 +980). 0이면 숙련도가 데몬데스 피해에 영향 없음
         public static double ProficiencyBuffPercent = 0.1;      // 버프 효과(방어·피해·적중 증가) +0.1% (99에서 +9.8%)
         public static double ProficiencyDebuffPercent = 0.1;    // 디버프 효과(방어·피해·적중 감소) +0.1% (99에서 +9.8%)
+        public static int ProficiencyCoefficient = 75;          // 숙련도 S에서 S+1로 오를 확률 1/(계수×S). 1→N 평균 시전 수 = 계수/2×N×(N-1) (75: 50까지 약 9.2만, 99까지 약 36.4만)
         public static bool DieDropItem = false;         // 죽을 경우 아이템 떨굼 여부
 
         public static float[] XPrate = new float[2] { 1.0f, 0 };              // 경험치 배율
