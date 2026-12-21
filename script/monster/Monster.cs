@@ -810,7 +810,7 @@ namespace LKCamelot.script.monster
             if (h >= 100 || new Random().Next(0, 100) < (int)h)
             {
                 if (spell.ProfKind == script.spells.ProficiencyKind.Attack)
-                    spell.CheckLevelUp(player);     // 공격 마법은 몬스터에게 맞았을 때 숙련도가 오를 기회가 생긴다
+                    spell.CheckLevelUpForCast(player);     // 공격 마법은 몬스터에게 맞았을 때 숙련도 기회. 여러 마리를 맞혀도 시전 1번에 1번
                 int take = spell.DamBase + (spell.DamPl * spell.Level-1);// + (spell.DamPl * spell.SLevel2);
                 if (spell.ManaCostPl != 0)
                 {
@@ -877,7 +877,7 @@ namespace LKCamelot.script.monster
             if (h >= 100 || new Random().Next(0, 100) < (int)h)
             {
                 if (spell.ProfKind == script.spells.ProficiencyKind.Attack)
-                    spell.CheckLevelUp(player);     // 공격 마법은 몬스터에게 맞았을 때 숙련도가 오를 기회가 생긴다
+                    spell.CheckLevelUpForCast(player);     // 공격 마법은 몬스터에게 맞았을 때 숙련도 기회. 여러 마리를 맞혀도 시전 1번에 1번
                 int take = spell.DamBase + (spell.DamPl * spell.Level - 1);// + (spell.DamPl * spell.SLevel2);
                 if (spell.ManaCostPl != 0)
                 {

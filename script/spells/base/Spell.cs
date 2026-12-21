@@ -260,11 +260,33 @@ namespace LKCamelot.script.spells
             }
         }
 
+        // 이번 시전에서 숙련도 기회를 아직 쓰지 않았는지. 시전할 때(BeginCast) 켜지고, 첫 기회에서 꺼진다.
+        bool m_CastProficiencyReady;
+
+        /// <summary>마법을 쓸 때(IOClient 시전 처리, 마나를 쓴 뒤) 부른다. 이번 시전의 숙련도 기회를 1번 준다.</summary>
+        public void BeginCast()
+        {
+            m_CastProficiencyReady = true;
+        }
+
+        /// <summary>
+        /// 시전 1번에 숙련도 기회 1번. 다중 타겟·범위·지속 피해 마법이 여러 마리를 맞혀도 첫 기회만 굴린다.
+        /// (예전에는 맞은 몬스터·걸린 대상마다 굴려서 몹이 많을수록 숙련도가 빨리 올랐다)
+        /// </summary>
+        public void CheckLevelUpForCast(Player player)
+        {
+            if (!m_CastProficiencyReady)
+                return;
+            m_CastProficiencyReady = false;
+            CheckLevelUp(player);
+        }
+
         /// <summary>
         /// 숙련도를 올릴 기회. 확률은 1/(50 × 지금 숙련도)이고, 99에서 멈춘다.
         /// 공격 마법은 몬스터에게 맞았을 때(Monster.TakeDamage), 시간제 버프·디버프·제어는 대상에게 걸기에 성공했을 때(BaseObject.AddBuff),
         /// 지속 버프는 몬스터를 근접으로 때리거나(공격 버프) 몬스터에게 맞을 때(방어 버프)(Player.ProficiencyFromCombat),
         /// 이동·기타는 쓸 때(IOClient 시전 처리) 부른다. 회복·소환은 숙련도가 없다.
+        /// 지속 버프 외에는 CheckLevelUpForCast를 거쳐 시전 1번에 1번만 굴린다.
         /// </summary>
         public virtual void CheckLevelUp(Player player)
         {
