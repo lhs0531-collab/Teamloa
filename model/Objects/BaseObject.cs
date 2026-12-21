@@ -64,7 +64,7 @@ namespace LKCamelot.model
             {
                 var kind = buff.ProfKind;
                 if ((kind == script.spells.ProficiencyKind.Buff && !buff.IsLastingBuff) || kind == script.spells.ProficiencyKind.Debuff || kind == script.spells.ProficiencyKind.Control)
-                    buff.CheckLevelUp(buff.Caster);
+                    buff.CheckLevelUpForCast(buff.Caster);     // 여러 대상에게 걸려도 시전 1번에 1번
             }
             return added;
         }

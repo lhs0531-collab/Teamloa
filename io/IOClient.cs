@@ -892,10 +892,13 @@ namespace LKCamelot.io
                         else
                             return;
 
+                        // 이번 시전의 숙련도 기회는 1번이다. 여러 마리를 맞혀도 첫 기회만 굴린다.
+                        castspell.BeginCast();
+
                         // 이동·기타 마법은 쓸 때 숙련도가 오를 기회가 생긴다. (회복·소환 마법은 숙련도가 없다)
-                        // (공격 마법은 몬스터에게 맞을 때, 버프·디버프·제어는 대상에게 걸기에 성공했을 때 오른다)
+                        // (공격 마법은 몬스터에게 처음 맞을 때, 버프·디버프·제어는 대상에게 처음 걸기에 성공했을 때 오른다)
                         if (castspell.ProfKind == script.spells.ProficiencyKind.Utility)
-                            castspell.CheckLevelUp(player);
+                            castspell.CheckLevelUpForCast(player);
 
                         //player.spelltrace.TryAdd(Server.tickcount.ElapsedMilliseconds, castspell.Name);
                         short castx, casty;
