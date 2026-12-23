@@ -2435,7 +2435,11 @@ namespace LKCamelot.model
                     take += spell.DamBase + (spell.DamPl * spell.Level) + Convert.ToInt32((player.m_HPCur + (player.HP * 0.30)) * 0.5) + player.GetStat("dex");
                 take = spell.ApplyProficiency(take);     // 숙련도 보정 (방어력 빼기 전)
 
-                this.HPCur -= (take - this.AC);
+                // 방어력이 피해보다 높으면 0으로 처리한다. (보정이 없으면 피해가 음수가 되어 맞은 쪽이 회복된다. 울트라빅뱅이 이 경로를 쓴다)
+                take -= this.AC;
+                if (take < 0)
+                    take = 0;
+                this.HPCur -= take;
                 if (Settings.RestMap.Contains(this.Map) && currMap.PKable != model.Map.PKType.PossiblePK_NoIncrease && GuildHostileKill(player))
                 {
                     // 쌍방적대: 피케이 알림과 신고 등록을 하지 않는다.
