@@ -580,7 +580,7 @@ namespace LKCamelot.script.monster
         {
             float h = ((float)Hit / ((float)player.Hit + (float)Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 var take = Dam - player.AC;
                 if (take <= 0)
@@ -598,7 +598,7 @@ namespace LKCamelot.script.monster
 
             float h = ((float)Hit / ((float)target.Hit + (float)Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 var take = Dam - target.AC;
                 if (take <= 0)
@@ -637,7 +637,7 @@ namespace LKCamelot.script.monster
 
             float h = ((float)Hit / ((float)target.Hit + (float)Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 var take = RangedDam - target.AC;
                 if (take <= 0)
@@ -737,7 +737,7 @@ namespace LKCamelot.script.monster
 
             float h = ((float)player.Hit / ((float)player.Hit + (float)Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 var take = (player.Dam - player.MeleeTargetAC(AC, m_Loc));     // 멘탈소드: 바라보는 방향 대상만 방어 일부 무시
                 if (take <= 0)
@@ -815,7 +815,7 @@ namespace LKCamelot.script.monster
 
             float h = ((float)player.Hit / ((float)player.Hit + (float)Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 if (spell.ProfKind == script.spells.ProficiencyKind.Attack)
                     spell.CheckLevelUpForCast(player);     // 공격 마법은 몬스터에게 맞았을 때 숙련도 기회. 여러 마리를 맞혀도 시전 1번에 1번
@@ -886,7 +886,7 @@ namespace LKCamelot.script.monster
 
             float h = ((float)player.Hit / ((float)player.Hit + (float)Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 if (spell.ProfKind == script.spells.ProficiencyKind.Attack)
                     spell.CheckLevelUpForCast(player);     // 공격 마법은 몬스터에게 맞았을 때 숙련도 기회. 여러 마리를 맞혀도 시전 1번에 1번
@@ -953,7 +953,7 @@ namespace LKCamelot.script.monster
                 return;
 
             float h = ((float)summon.Hit / ((float)summon.Hit + (float)Hit)) * 200;
-            if (h < 100 && new Random().Next(0, 100) >= (int)h)
+            if (h < 100 && Util.Random(100) >= (int)h)
                 return;
 
             int take = summon.AttackDam - AC;

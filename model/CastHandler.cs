@@ -45,7 +45,7 @@ namespace LKCamelot.model
 
             float h = ((float)caster.Hit / ((float)caster.Hit + (float)target.Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 int take = spell.DamBase + (spell.DamPl * spell.Level);// +(spell.DamPl * spell.SLevel2);
                 if (spell.ManaCostPl != 0)

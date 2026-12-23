@@ -2230,7 +2230,7 @@ namespace LKCamelot.model
 
             float h = ((float)player.Hit / ((float)player.Hit + (float)Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 var swingbuff = player.m_Buffs.Where(xe => xe.Value.BuffEffect.BuffType == script.spells.BuffCase.Triple || xe.Value.BuffEffect.BuffType == script.spells.BuffCase.Twister).FirstOrDefault().Value;
                 if (swingbuff != null)
@@ -2362,7 +2362,7 @@ namespace LKCamelot.model
 
             float h = ((float)player.Hit / ((float)player.Hit + (float)this.Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 int take = spell.DamBase + (spell.DamPl * spell.Level-1);
                 if (spell.ManaCostPl != 0)
@@ -2422,7 +2422,7 @@ namespace LKCamelot.model
 
             float h = ((float)player.Hit / ((float)player.Hit + (float)this.Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 int take = spell.DamBase + (spell.DamPl * spell.Level - 1);
                 if (spell.ManaCostPl != 0)
