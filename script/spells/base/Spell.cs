@@ -327,7 +327,8 @@ namespace LKCamelot.script.spells
                             World.Dist2d(point.X, point.Y, xe.m_Loc.X, xe.m_Loc.Y) <= Dist).ToList()
                     );
             }
-            return Result;
+            // 출발점이 여러 개라 한 몬스터가 여러 출발점에서 함께 잡힐 수 있다(특히 대각선). 시전 1번에 1번만 맞도록 중복을 뺀다.
+            return Result.Distinct().ToList();
         }
         /// <summary>
         /// 누른 좌표를 시전자에서 그 방향으로 Settings.WaveReach칸까지 늘린 좌표를 돌려준다.

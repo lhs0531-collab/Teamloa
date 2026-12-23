@@ -22,8 +22,7 @@ namespace LKCamelot.script.spells
                 tbuff.MoveSlowPercent = Settings.HailStormSlowPercent;
                 tbuff.Time = 180 * Settings.Second;
                 tbuff.TimePI = 10;
-                tbuff.Hit = 20;
-                tbuff.Hitpl = 2;
+                // 감속만 건다. (버터플라이를 복사하며 남았던 적중 +20/권당 +2를 뺐다. 몬스터 적중이 오르던 문제)
                 return tbuff;
             }
         }

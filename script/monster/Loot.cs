@@ -28,8 +28,8 @@ namespace LKCamelot.script.monster
                 if (PackItems == null)
                     return m_item;
 
-                var rand = new Random();
-                var ret = PackItems[rand.Next(PackItems.Length)];
+                // 서버 공용 난수를 쓴다. 매번 new Random()을 만들면 같은 순간(약 15ms 안)에 고른 아이템이 모두 같아진다.
+                var ret = PackItems[Util.Random(PackItems.Length)];
                 return ret;
             }
         }

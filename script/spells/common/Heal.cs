@@ -41,7 +41,8 @@ namespace LKCamelot.script.spells
 
         public override void UseSpell(model.Player player)
         {
-            double temp = 0.60 + (Level-1 * 0.02);
+            // 1권 60%에서 권당 2%씩 (12권 82%). 예전 식 0.60 + (Level-1 * 0.02)는 Level + 0.58로 계산돼 늘 체력을 끝까지 채웠다. 플러스힐과 같은 비율.
+            double temp = 0.60 + (Level - 1) * 0.02;
             player.HPCur += (int)(player.HP * temp);
 
             World.SendToSoundRange(new QueDele(player.m_Channel, player.Map, new EffectSound(library.EffectSound.Heal).Compile()), player);

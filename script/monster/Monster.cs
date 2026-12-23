@@ -580,7 +580,7 @@ namespace LKCamelot.script.monster
         {
             float h = ((float)Hit / ((float)player.Hit + (float)Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 var take = Dam - player.AC;
                 if (take <= 0)
@@ -598,7 +598,7 @@ namespace LKCamelot.script.monster
 
             float h = ((float)Hit / ((float)target.Hit + (float)Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 var take = Dam - target.AC;
                 if (take <= 0)
@@ -637,7 +637,7 @@ namespace LKCamelot.script.monster
 
             float h = ((float)Hit / ((float)target.Hit + (float)Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 var take = RangedDam - target.AC;
                 if (take <= 0)
@@ -724,6 +724,10 @@ namespace LKCamelot.script.monster
 
         public virtual void TakeDamage(Player player)
         {
+            // 이미 죽은 몬스터는 무시한다. 한 번의 공격에서 같은 몬스터를 여러 번 때려도(대상 목록 중복 등) 죽음 처리·드랍이 다시 돌지 않게 한다.
+            if (player == null || !Alive)
+                return;
+
             if (Target == 0)
             {
                 Target = player.m_Serial;
@@ -733,7 +737,7 @@ namespace LKCamelot.script.monster
 
             float h = ((float)player.Hit / ((float)player.Hit + (float)Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 var take = (player.Dam - player.MeleeTargetAC(AC, m_Loc));     // 멘탈소드: 바라보는 방향 대상만 방어 일부 무시
                 if (take <= 0)
@@ -799,6 +803,10 @@ namespace LKCamelot.script.monster
         }
         public virtual void TakeDamage(Player player, script.spells.Spell spell)
         {
+            // 이미 죽은 몬스터는 무시한다. 한 번의 공격에서 같은 몬스터를 여러 번 때려도(대상 목록 중복 등) 죽음 처리·드랍이 다시 돌지 않게 한다.
+            if (player == null || !Alive)
+                return;
+
             if (Target == 0)
             {
                 Target = player.m_Serial;
@@ -807,7 +815,7 @@ namespace LKCamelot.script.monster
 
             float h = ((float)player.Hit / ((float)player.Hit + (float)Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 if (spell.ProfKind == script.spells.ProficiencyKind.Attack)
                     spell.CheckLevelUpForCast(player);     // 공격 마법은 몬스터에게 맞았을 때 숙련도 기회. 여러 마리를 맞혀도 시전 1번에 1번
@@ -866,6 +874,10 @@ namespace LKCamelot.script.monster
         }
         public virtual void TakeDamage(Player player, script.spells.Spell spell, short castx, short casty)
         {
+            // 이미 죽은 몬스터는 무시한다. 한 번의 공격에서 같은 몬스터를 여러 번 때려도(대상 목록 중복 등) 죽음 처리·드랍이 다시 돌지 않게 한다.
+            if (player == null || !Alive)
+                return;
+
             if (Target == 0)
             {
                 Target = player.m_Serial;
@@ -874,7 +886,7 @@ namespace LKCamelot.script.monster
 
             float h = ((float)player.Hit / ((float)player.Hit + (float)Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 if (spell.ProfKind == script.spells.ProficiencyKind.Attack)
                     spell.CheckLevelUpForCast(player);     // 공격 마법은 몬스터에게 맞았을 때 숙련도 기회. 여러 마리를 맞혀도 시전 1번에 1번
@@ -941,7 +953,7 @@ namespace LKCamelot.script.monster
                 return;
 
             float h = ((float)summon.Hit / ((float)summon.Hit + (float)Hit)) * 200;
-            if (h < 100 && new Random().Next(0, 100) >= (int)h)
+            if (h < 100 && Util.Random(100) >= (int)h)
                 return;
 
             int take = summon.AttackDam - AC;

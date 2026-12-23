@@ -114,7 +114,7 @@ namespace LKCamelot.model
         {
             float h = ((float)player.Hit / ((float)player.Hit + (float)mob.Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 if (player.Weapon is script.item.IProc)
                     take += (player.Weapon as script.item.IProc).Proc(player, mob);
@@ -148,7 +148,7 @@ namespace LKCamelot.model
         {
             float h = ((float)player.Hit / ((float)player.Hit + (float)player2.Hit)) * 200;
 
-            if (h >= 100 || new Random().Next(0, 100) < (int)h)
+            if (h >= 100 || Util.Random(100) < (int)h)
             {
                 if (player.Weapon is script.item.IProc)
                     take += (player.Weapon as script.item.IProc).Proc(player, null, player);
