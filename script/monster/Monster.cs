@@ -724,6 +724,10 @@ namespace LKCamelot.script.monster
 
         public virtual void TakeDamage(Player player)
         {
+            // 이미 죽은 몬스터는 무시한다. 한 번의 공격에서 같은 몬스터를 여러 번 때려도(대상 목록 중복 등) 죽음 처리·드랍이 다시 돌지 않게 한다.
+            if (player == null || !Alive)
+                return;
+
             if (Target == 0)
             {
                 Target = player.m_Serial;
@@ -799,6 +803,10 @@ namespace LKCamelot.script.monster
         }
         public virtual void TakeDamage(Player player, script.spells.Spell spell)
         {
+            // 이미 죽은 몬스터는 무시한다. 한 번의 공격에서 같은 몬스터를 여러 번 때려도(대상 목록 중복 등) 죽음 처리·드랍이 다시 돌지 않게 한다.
+            if (player == null || !Alive)
+                return;
+
             if (Target == 0)
             {
                 Target = player.m_Serial;
@@ -866,6 +874,10 @@ namespace LKCamelot.script.monster
         }
         public virtual void TakeDamage(Player player, script.spells.Spell spell, short castx, short casty)
         {
+            // 이미 죽은 몬스터는 무시한다. 한 번의 공격에서 같은 몬스터를 여러 번 때려도(대상 목록 중복 등) 죽음 처리·드랍이 다시 돌지 않게 한다.
+            if (player == null || !Alive)
+                return;
+
             if (Target == 0)
             {
                 Target = player.m_Serial;
