@@ -197,7 +197,7 @@ namespace LKCamelot
         }
         #endregion
 
-        #region 배율 탭 (운영자가 게임에 접속하지 않고 배율 이벤트를 걸고 끝내는 화면)
+        #region 배율 탭 (운영자가 게임에 접속하지 않고 배율·이웃해제 이벤트를 걸고 끝내는 화면)
         private class RateRow
         {
             public string Label;         // 화면에 보이는 이름
@@ -322,11 +322,11 @@ namespace LKCamelot
                 box.Controls.Add(row.Stop);
             }
 
-            // 이웃해제는 맨 아래 한 줄에 놓는다.
+            // 이웃해제는 왼쪽 열 대장장이 아래에 같은 간격으로 놓는다.
             box.Controls.Add(new Label { Text = neighborRow.Label, Location = new Point(14, 121), Size = new Size(62, 16) });
-            neighborRow.Status = new Label { Text = "-", Location = new Point(80, 121), Size = new Size(260, 16), Font = statusFont };
+            neighborRow.Status = new Label { Text = "-", Location = new Point(80, 121), Size = new Size(118, 16), Font = statusFont };
             box.Controls.Add(neighborRow.Status);
-            neighborRow.Stop = new Button { Text = "종료", Location = new Point(468, 117), Size = new Size(56, 23), Enabled = false };
+            neighborRow.Stop = new Button { Text = "종료", Location = new Point(202, 117), Size = new Size(56, 23), Enabled = false };
             neighborRow.Stop.Click += (s, e) => StopNeighborEvent();
             box.Controls.Add(neighborRow.Stop);
             page.Controls.Add(box);
@@ -415,7 +415,7 @@ namespace LKCamelot
 
             bool released = model.NeighborEvent.Running;
             ShowRateStatus(neighborRow, released, released
-                ? string.Format("진행 중 (남은 {0})", FormatHourMinute(model.NeighborEvent.RemainingMinutes))
+                ? string.Format("(남은 {0})", FormatHourMinute(model.NeighborEvent.RemainingMinutes))
                 : "꺼짐");
 
             // 보안확인으로 접속이 끊긴 유저와 시간 종료를 기록에 남긴다.
