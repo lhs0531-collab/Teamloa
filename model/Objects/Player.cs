@@ -30,9 +30,6 @@ namespace LKCamelot.model
 
         public const int MaxCell = 4;
 
-        // 교환 확정은 한 번에 하나씩만 처리한다. (두 사람의 아이템·골드를 함께 바꾸므로)
-        private static readonly object ConfirmLock = new object();
-
         public ExchangeBox(Player player, Player target)
         {
             Owner = player;
@@ -197,7 +194,8 @@ namespace LKCamelot.model
 
         private void Confirm()
         {
-            lock (ConfirmLock)
+            // 교환 확정은 한 번에 하나씩만 처리한다. 두 사람의 아이템·골드를 함께 바꾸므로 위탁판매, 월드 저장과 같은 잠금을 쓴다.
+            lock (Market.Sync)
             {
                 var theirs = Other;
                 string reason;
@@ -507,6 +505,11 @@ namespace LKCamelot.model
 
             return temp;
         }
+
+        /// <summary>위탁판매사에게 끌어놓고 아직 가격을 정하지 않은 아이템. 아이템은 인벤토리에 그대로 있다.</summary>
+        public script.item.Item MarketPending;
+        /// <summary>위탁판매사 창에 마지막으로 띄운 칸들.</summary>
+        public List<MenuCell> MarketMenu;
 
         public List<script.item.Item> Inventory
         {

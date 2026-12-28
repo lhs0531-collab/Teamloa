@@ -283,6 +283,12 @@ namespace LKCamelot
         public static int MaxClientPerIP = 2;              // 같은 아이피에서 동시에 접속할 수 있는 클라이언트 수 (0 : 제한 없음, 운영자는 예외)
 
 
+        // 위탁판매(거래소) 설정
+        public static uint MarketRegisterPercent = 2;       // 등록비(판매 금액의 %). 등록·재등록할 때 내고 환불하지 않는다
+        public static uint MarketFeePercent = 7;            // 판매 수수료(%). 팔릴 때 대금에서 뺀다
+        public static int MarketDays = 7;                   // 등록 기간(일)
+        public static int MarketMaxPerPlayer = 5;           // 한 사람이 올릴 수 있는 개수(만료된 물건 포함)
+
         //이웃관련 설정
         public static int NeighborLevel = 30;           // 이웃마을 레벨 설정
         public static bool Neighbor = true;             // 이웃마을 설정 (켜져 있으면 NeighborLevel 이상은 자동으로 이웃마을 백성. #이웃 으로 전환)

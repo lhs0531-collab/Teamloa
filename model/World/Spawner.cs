@@ -34,10 +34,10 @@ namespace LKCamelot.model
                     World.NewNpcs[i].TryAdd(NPCSerial, new script.npc.RockPaperScissors(NPCSerial++, i, "대전장", new Point2D(9, 2)));
                     World.NewNpcs[i].TryAdd(NPCSerial, new script.npc.RestEmployee(NPCSerial++, i, "휴게실", new Point2D(14, 19)));
                     World.NewNpcs[i].TryAdd(NPCSerial, new script.npc.Quiz(NPCSerial++, i, "대전장", new Point2D(10, 2)));
-                    World.NewNpcs[i].TryAdd(NPCSerial, new script.npc.Exchange(NPCSerial++, i, "교환", new Point2D(46, 17)));
+                    World.NewNpcs[i].TryAdd(NPCSerial, new script.npc.Consignor(NPCSerial++, i, "교환", new Point2D(46, 17)));
                     World.NewNpcs[i].TryAdd(NPCSerial, new script.npc.Exchange(NPCSerial++, i, "교환", new Point2D(17, 36)));
                     World.NewNpcs[i].TryAdd(NPCSerial, new script.npc.Exchange(NPCSerial++, i, "교환", new Point2D(66, 36)));
-                    World.NewNpcs[i].TryAdd(NPCSerial, new script.npc.Exchange(NPCSerial++, i, "교환", new Point2D(40, 63)));
+                    World.NewNpcs[i].TryAdd(NPCSerial, new script.npc.Consignor(NPCSerial++, i, "교환", new Point2D(40, 63)));
                     World.NewNpcs[i].TryAdd(NPCSerial, new script.npc.Helper(NPCSerial++, i, Settings.VillageName.ElementAt(i) + ",32", new Point2D(93, 174)));
 
                     World.NewNpcs[i].TryAdd(SignSerial, new script.npc.Sign(SignSerial++, i, "ItemVillage", new Point2D(97, 106), new Point2D(186, 5), 1, "아이템스켈(185:5)"));

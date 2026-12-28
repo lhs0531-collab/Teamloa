@@ -688,26 +688,12 @@ namespace LKCamelot.io
         }
         private void GMSave()
         {
-            World.SaveAll();
-            SendPacket(new UpdateChatBox(0x00, 0xff, 1, "저장되었습니다.").Compile());
+            SendPacket(new UpdateChatBox(0x00, 0xff, 1, World.SaveAll() ? "저장되었습니다." : "저장하지 못했습니다. 서버 콘솔을 확인하세요.").Compile());
         }
-        private void GMPlayerSave()
-        {
-            var Playss = Server.playerHandler.Total.Where(xe => xe.Key != null && xe.Value != null).Select(xe => xe.Value).ToList();
-            BinaryIO.SavePlayers(Playss);
-            SendPacket(new UpdateChatBox(0x00, 0xff, 1, "플레이어가 저장되었습니다.").Compile());
-        }
-        private void GMItemSave()
-        {
-            var Itemss = World.NewItems.Values.Where(xe => xe.InvSlot >= 0).Select(xe => xe).ToList();
-            BinaryIO.SaveItems(Itemss);
-            SendPacket(new UpdateChatBox(0x00, 0xff, 1, "아이템이 저장되었습니다.").Compile());
-        }
-        private void GMGuildSave()
-        {
-            BinaryIO.SaveGuild(World.NewGuilds.Values.ToList());
-            SendPacket(new UpdateChatBox(0x00, 0xff, 1, "길드가 저장되었습니다.").Compile());
-        }
+        // 한 파일만 저장하면 캐릭터·아이템·거래소 파일의 시점이 달라져 아이템이 복사될 수 있으므로, 항상 전체를 저장한다.
+        private void GMPlayerSave() { GMSave(); }
+        private void GMItemSave() { GMSave(); }
+        private void GMGuildSave() { GMSave(); }
 
         /// <summary>
         /// GM이 길드는 두고 길드 푯말(길드땅)만 없앤다. 길드는 @길드맵설정으로 다시 세울 수 있다.
@@ -1702,8 +1688,9 @@ namespace LKCamelot.io
             }
             #endregion
 
-            #region @가격, @산다 @취소
-            else if (str2[0] == "@가격" || str2[0] == "@산다" || str2[0] == "@취소")
+            #region @가격, @산다 @취소 (중매사), @판매 @내물건 @해제 @재등록 @수령 (위탁판매사)
+            else if (str2[0] == "@가격" || str2[0] == "@산다" || str2[0] == "@취소"
+                || str2[0] == "@판매" || str2[0] == "@내물건" || str2[0] == "@해제" || str2[0] == "@재등록" || str2[0] == "@수령")
                 EventCommands(str2, str);
             #endregion
 

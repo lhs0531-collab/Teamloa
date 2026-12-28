@@ -1,4 +1,4 @@
-// 캐릭터 저장 파일(worldsavePl.txt) 편집기. 캐릭터를 삭제하면 길드 파일(worldsaveGuild.txt)도 함께 고친다. 서버 프로젝트와 무관한 단독 실행 파일이다.
+// 캐릭터 저장 파일(worldsavePl.txt) 편집기. 캐릭터를 삭제하면 길드 파일(worldsaveGuild.txt)과 거래소 파일(worldsaveAi.txt)도 함께 고친다. 서버 프로젝트와 무관한 단독 실행 파일이다.
 // 빌드: 같은 폴더의 build.bat
 //
 // 파일 형식은 서버의 BinarySave.cs(SavePlayers/SaveItems)와 Player.Load를 따른다.
@@ -11,6 +11,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
+using LKTools;
 
 namespace LKCharEditor
 {
@@ -119,6 +120,11 @@ namespace LKCharEditor
         List<string> guildLines = new List<string>(), hostileLines = new List<string>();
         bool guildsLoaded, hostileLoaded, guildsDirty;
         DateTime guildFileTime, hostileFileTime;
+        // 거래소 파일은 캐릭터를 삭제하거나 이름을 바꿀 때만 고친다. 서버 Market.ToLines 형식:
+        // L,시리얼,종류,내구도,단수,수량,가격,판매자 시리얼,판매자 이름,번호,만료 / P,판매자 시리얼,판매자 이름,금액
+        List<string> marketLines = new List<string>();
+        bool marketLoaded, marketDirty;
+        DateTime marketFileTime;
         PlayerRow current;
         bool loadingDetail;
 
@@ -307,7 +313,7 @@ namespace LKCharEditor
             Text = "캐릭터 DB 편집기" + (AnyDirty ? " *" : "");
         }
 
-        bool AnyDirty { get { return playersDirty || itemsDirty || guildsDirty; } }
+        bool AnyDirty { get { return playersDirty || itemsDirty || guildsDirty || marketDirty; } }
 
         static List<string> ReadLinesIfExists(string path, out bool exists)
         {
@@ -327,6 +333,13 @@ namespace LKCharEditor
             if (!File.Exists(playerPath))
             {
                 MessageBox.Show(this, playerPath + "\n\n파일이 없습니다.", "읽기 실패", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (SaveSet.Unfinished(folder))
+            {
+                MessageBox.Show(this, "서버의 마지막 저장이 중간에 끊긴 상태입니다.\n지금 고치면 서버를 켤 때 덮어써집니다.\n\n서버를 한 번 켰다가 끈 뒤 다시 읽으세요.",
+                    "읽기 실패", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -353,7 +366,9 @@ namespace LKCharEditor
 
                 string guildPath = Path.Combine(folder, GuildFile);
                 string hostilePath = Path.Combine(folder, HostileFile);
-                bool hasGuilds, hasHostile;
+                string marketPath = Path.Combine(folder, SaveSet.MarketFile);
+                bool hasGuilds, hasHostile, hasMarket;
+                var newMarketLines = ReadLinesIfExists(marketPath, out hasMarket);
                 var newGuildLines = ReadLinesIfExists(guildPath, out hasGuilds);
                 var newHostileLines = ReadLinesIfExists(hostilePath, out hasHostile);
 
@@ -362,13 +377,16 @@ namespace LKCharEditor
                 itemsLoaded = hasItems;
                 guildLines = newGuildLines;
                 hostileLines = newHostileLines;
+                marketLines = newMarketLines;
+                marketLoaded = hasMarket;
+                marketFileTime = hasMarket ? File.GetLastWriteTimeUtc(marketPath) : DateTime.MinValue;
                 guildsLoaded = hasGuilds;
                 hostileLoaded = hasHostile;
                 playerFileTime = File.GetLastWriteTimeUtc(playerPath);
                 itemFileTime = hasItems ? File.GetLastWriteTimeUtc(itemPath) : DateTime.MinValue;
                 guildFileTime = hasGuilds ? File.GetLastWriteTimeUtc(guildPath) : DateTime.MinValue;
                 hostileFileTime = hasHostile ? File.GetLastWriteTimeUtc(hostilePath) : DateTime.MinValue;
-                playersDirty = itemsDirty = guildsDirty = false;
+                playersDirty = itemsDirty = guildsDirty = marketDirty = false;
                 current = null;
                 UpdateTitle();
                 FillList();
@@ -628,6 +646,7 @@ namespace LKCharEditor
             if (f.Type == FieldType.Number && CheckNumber(value, f.Min, f.Max) != null) return;
 
             SetColumn(current, f.Index, value);
+            if (f.Type == FieldType.Name) RenameSeller(current.Get(0), value);
             row.ErrorText = "";
 
             foreach (DataGridViewRow r in gridList.Rows)
@@ -755,8 +774,16 @@ namespace LKCharEditor
                 : guildNotes.Count == 0 ? "가입한 길드가 없습니다."
                 : string.Join("\n", guildNotes);
 
-            string message = string.Format("{0} (시리얼 {1}) 캐릭터를 삭제합니다.\n가진 아이템 {2}개도 함께 삭제됩니다.\n\n{3}\n\n계속할까요?",
-                current.Get(1), serial, owned, guildText);
+            // 거래소에 올린 물건(만료 포함)과 안 받은 판매 대금도 함께 삭제한다.
+            var market = marketLines.Select(x => x.Split(',')).Where(x => IsSeller(x, serial)).ToList();
+            int listed = market.Count(x => x[0] == "L");
+            decimal gold, proceeds = market.Where(x => x[0] == "P" && x.Length > 3).Sum(x => decimal.TryParse(x[3], out gold) ? gold : 0);
+            string marketText = !marketLoaded ? SaveSet.MarketFile + " 파일이 없어 거래소는 건드리지 않습니다."
+                : market.Count == 0 ? "거래소에 올린 물건과 받을 대금이 없습니다."
+                : string.Format("거래소에 올린 물건 {0}개와 안 받은 판매 대금 {1:N0}원도 삭제됩니다.", listed, proceeds);
+
+            string message = string.Format("{0} (시리얼 {1}) 캐릭터를 삭제합니다.\n가진 아이템 {2}개도 함께 삭제됩니다.\n{3}\n\n{4}\n\n계속할까요?",
+                current.Get(1), serial, owned, marketText, guildText);
             if (MessageBox.Show(this, message, "캐릭터 삭제", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                 return;
 
@@ -769,9 +796,36 @@ namespace LKCharEditor
             }
             if (guildNotes.Count > 0)
                 RemoveFromGuilds(serial);
+            if (market.Count > 0)
+            {
+                marketLines.RemoveAll(x => IsSeller(x.Split(','), serial));
+                marketDirty = true;
+                UpdateTitle();
+            }
             current = null;
             FillList();
             SetStatus("삭제했습니다. [저장]을 눌러야 파일에 반영됩니다.");
+        }
+
+        // 거래소 줄(split한 것)이 이 캐릭터의 물건이나 판매 대금인가
+        static bool IsSeller(string[] c, string serial)
+        {
+            return (c[0] == "L" && c.Length > 8 && c[7] == serial) || (c[0] == "P" && c.Length > 2 && c[1] == serial);
+        }
+
+        // 서버는 판매자의 시리얼과 이름을 함께 대조하므로, 이름을 바꾸면 거래소의 이름도 맞춘다.
+        void RenameSeller(string serial, string name)
+        {
+            for (int i = 0; i < marketLines.Count; i++)
+            {
+                string[] c = marketLines[i].Split(',');
+                int at = c[0] == "L" ? 8 : 2;
+                if (!IsSeller(c, serial) || c[at] == name) continue;
+                c[at] = name;
+                marketLines[i] = string.Join(",", c);
+                marketDirty = true;
+            }
+            UpdateTitle();
         }
 
         // 길드 줄에서 serial의 직책 번호를 찾는다. (0이 수장)
@@ -863,6 +917,14 @@ namespace LKCharEditor
             string itemPath = Path.Combine(folder, ItemFile);
             string guildPath = Path.Combine(folder, GuildFile);
             string hostilePath = Path.Combine(folder, HostileFile);
+            string marketPath = Path.Combine(folder, SaveSet.MarketFile);
+
+            if (SaveSet.Unfinished(folder))
+            {
+                MessageBox.Show(this, "서버의 마지막 저장이 중간에 끊긴 상태라 저장할 수 없습니다.\n서버를 한 번 켰다가 끈 뒤 [다시 읽기]를 누르세요.",
+                    "저장 실패", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
 
             if (Process.GetProcessesByName("LKCamelot").Length > 0)
             {
@@ -876,7 +938,8 @@ namespace LKCharEditor
                 (playersDirty && File.Exists(playerPath) && File.GetLastWriteTimeUtc(playerPath) != playerFileTime) ||
                 (itemsDirty && File.Exists(itemPath) && File.GetLastWriteTimeUtc(itemPath) != itemFileTime) ||
                 (guildsDirty && File.Exists(guildPath) && File.GetLastWriteTimeUtc(guildPath) != guildFileTime) ||
-                (guildsDirty && File.Exists(hostilePath) && File.GetLastWriteTimeUtc(hostilePath) != hostileFileTime);
+                (guildsDirty && File.Exists(hostilePath) && File.GetLastWriteTimeUtc(hostilePath) != hostileFileTime) ||
+                (marketDirty && File.Exists(marketPath) && File.GetLastWriteTimeUtc(marketPath) != marketFileTime);
             if (changedOutside)
             {
                 var answer = MessageBox.Show(this,
@@ -887,38 +950,31 @@ namespace LKCharEditor
 
             try
             {
-                string backupDir = Path.Combine(folder, "editor_backup");
-                string stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
-                Directory.CreateDirectory(backupDir);
+                var files = new Dictionary<string, byte[]>();
+                if (playersDirty) files[PlayerFile] = SaveSet.ToBytes(players.Select(p => string.Join(",", p.Cols)));
+                if (itemsDirty && itemsLoaded) files[ItemFile] = SaveSet.ToBytes(items.Select(x => string.Join(",", x.Cols)));
+                if (guildsDirty && guildsLoaded) files[GuildFile] = SaveSet.ToBytes(guildLines);
+                if (guildsDirty && hostileLoaded) files[HostileFile] = SaveSet.ToBytes(hostileLines);
+                if (marketDirty && marketLoaded) files[SaveSet.MarketFile] = SaveSet.ToBytes(marketLines);
 
-                if (playersDirty)
-                {
-                    WriteWithBackup(playerPath, Path.Combine(backupDir, "worldsavePl-" + stamp + ".txt"),
-                        players.Select(p => string.Join(",", p.Cols)));
-                    playerFileTime = File.GetLastWriteTimeUtc(playerPath);
-                    playersDirty = false;
-                }
-                if (itemsDirty && itemsLoaded)
-                {
-                    WriteWithBackup(itemPath, Path.Combine(backupDir, "worldsaveIt-" + stamp + ".txt"),
-                        items.Select(i => string.Join(",", i.Cols)));
-                    itemFileTime = File.GetLastWriteTimeUtc(itemPath);
-                    itemsDirty = false;
-                }
-                if (guildsDirty && guildsLoaded)
-                {
-                    WriteWithBackup(guildPath, Path.Combine(backupDir, "worldsaveGuild-" + stamp + ".txt"), guildLines);
-                    guildFileTime = File.GetLastWriteTimeUtc(guildPath);
-                    if (hostileLoaded)
-                    {
-                        WriteWithBackup(hostilePath, Path.Combine(backupDir, "worldsaveGuildHostile-" + stamp + ".txt"), hostileLines);
-                        hostileFileTime = File.GetLastWriteTimeUtc(hostilePath);
-                    }
-                    guildsDirty = false;
-                }
+                // 삭제한 캐릭터의 번호도 다시 쓰이지 않게, 고치기 전 파일의 가장 큰 번호를 남긴다.
+                int serial, lastChar = 0;
+                if (File.Exists(playerPath))
+                    foreach (string line in File.ReadAllLines(playerPath, Encoding.UTF8))
+                        if (int.TryParse(line.Split(',')[0], out serial)) lastChar = Math.Max(lastChar, serial);
+
+                // 고친 파일만이 아니라 전체를 한 묶음으로 백업한다. 복구 툴(LKRestore)에서 이 시점으로 되돌릴 수 있다.
+                SaveSet.Commit(folder, files, lastChar, SaveSet.Backup(folder, "편집기 저장 전"));
+
+                playerFileTime = File.GetLastWriteTimeUtc(playerPath);
+                if (itemsLoaded) itemFileTime = File.GetLastWriteTimeUtc(itemPath);
+                if (guildsLoaded) guildFileTime = File.GetLastWriteTimeUtc(guildPath);
+                if (hostileLoaded) hostileFileTime = File.GetLastWriteTimeUtc(hostilePath);
+                if (marketLoaded) marketFileTime = File.GetLastWriteTimeUtc(marketPath);
+                playersDirty = itemsDirty = guildsDirty = marketDirty = false;
 
                 UpdateTitle();
-                SetStatus("저장했습니다. 이전 파일은 " + backupDir + " 에 백업했습니다.");
+                SetStatus("저장했습니다. 이전 상태는 백업했으며, 복구 툴(LKRestore)에서 \"편집기 저장 전\"으로 되돌릴 수 있습니다.");
                 return true;
             }
             catch (Exception ex)
@@ -926,18 +982,6 @@ namespace LKCharEditor
                 MessageBox.Show(this, ex.Message, "저장 실패", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
-        }
-
-        // 원본을 백업한 뒤, 임시 파일에 다 쓰고 나서 교체한다. (쓰다가 실패해도 원본이 반쯤 잘리지 않게)
-        static void WriteWithBackup(string path, string backupPath, IEnumerable<string> lines)
-        {
-            if (File.Exists(path))
-                File.Copy(path, backupPath, true);
-
-            string temp = path + ".tmp";
-            File.WriteAllLines(temp, lines, new UTF8Encoding(false));
-            File.Copy(temp, path, true);
-            File.Delete(temp);
         }
         #endregion
     }

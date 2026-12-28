@@ -60,6 +60,13 @@ namespace LKCamelot.script.npc
 
         public override void Event_Message(Player player, string[] str2, string str)
         {
+            // 아이템과 골드가 옮겨지는 동안 위탁판매와 월드 저장이 끼어들지 못하게 같은 잠금을 쓴다.
+            lock (Market.Sync)
+                HandleMessage(player, str2, str);
+        }
+
+        private void HandleMessage(Player player, string[] str2, string str)
+        {
             if (str2[0] == "@취소")
             {
                 if ( Sellplayer == null || Sellplayer.Name == player.Name ||

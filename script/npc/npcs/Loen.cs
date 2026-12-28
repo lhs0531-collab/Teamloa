@@ -55,6 +55,9 @@ namespace LKCamelot.script.npc
             SellList.AddRange(ItemList2.OrderBy(arg => Guid.NewGuid()).Take(2).ToList());
         }
 
+        /// <summary>오늘 진열되지 않은 것까지 파는 물품 전체. 위탁판매 금지 품목을 정하는 데 쓴다.</summary>
+        public IEnumerable<script.item.Item> AllSaleItems { get { return TotalList.Concat(ItemList1).Concat(ItemList2); } }
+
         List<script.item.Item> SellList = new List<script.item.Item>()
             ;
         List<script.item.Item> TotalList = new List<script.item.Item>()

@@ -42,7 +42,7 @@ namespace LKCamelot
         {
             lock (readPlayerlock)
             {
-                using (StreamWriter sw = new StreamWriter(Settings.rootPath + "worldsaveGuild.txt"))
+                using (StreamWriter sw = OpenTemp(GuildFile))
                 {
                     foreach (var guild in Guilds)
                     {
@@ -96,7 +96,7 @@ namespace LKCamelot
             {
                 lock (readPlayerlock)
                 {
-                    using (StreamWriter sw = new StreamWriter(Settings.rootPath + GuildHostileFile))
+                    using (StreamWriter sw = OpenTemp(GuildHostileFile))
                     {
                         foreach (var guild in Guilds)
                         {
@@ -120,6 +120,7 @@ namespace LKCamelot
             catch (Exception e)
             {
                 Console.WriteLine("Guild Hostile Save Err : " + e.Message);
+                DeleteTemp(GuildHostileFile);       // 쓰다 만 파일로 교체하지 않는다
             }
         }
 
@@ -194,7 +195,7 @@ namespace LKCamelot
             var autoDeleted = new List<Serial>();
             lock (readPlayerlock)
             {
-                using (StreamWriter sw = new StreamWriter(Settings.rootPath + "worldsavePl.txt"))
+                using (StreamWriter sw = OpenTemp(PlayerFile))
                 {
                     foreach (var play in players)
                     {
@@ -430,7 +431,7 @@ namespace LKCamelot
 
         public static void SaveItems(List<script.item.Item> items)
         {
-            using (StreamWriter sw = new StreamWriter(Settings.rootPath + "worldsaveIt.txt"))
+            using (StreamWriter sw = OpenTemp(ItemFile))
             {
                 foreach (var item in items.OrderBy(xe => xe.Name))
                 {
@@ -455,24 +456,6 @@ namespace LKCamelot
 
             Console.WriteLine("Items Save Complete");
         }
-        public static void SaveAuctionItems(List<script.item.AuctionItem> items)
-        {
-            using (StreamWriter sw = new StreamWriter(Settings.rootPath + "worldsaveAi.txt"))
-            {
-                foreach (var item in items.OrderBy(xe => xe.item.Name))
-                {
-                    if (item.item.InvSlot >= 0)
-                    {
-                        string parsedType = item.item.GetType().Name.ToString();
-                        sw.WriteLine(string.Format("{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12}", Convert.ToInt32(item.item.m_Serial),
-                            parsedType, item.item.Durability, item.item.ParSer, item.item.InvSlot,
-                            item.item.Stage, item.item.Quantity, item.goldprice, item.agoldprice, item.flags,
-                            item.sellerSerial, item.buyerSerial, (int)item.state));
-                    }
-                }
-            }
-        }
-
         public static List<script.item.Item> LoadItems()
         {
             var ret = new List<script.item.Item>();
@@ -525,99 +508,226 @@ namespace LKCamelot
             return ret;
         }
 
-        public static void BackUpData()
+        #region 한 묶음 저장
+        // 캐릭터·아이템·거래소·길드 파일은 항상 같은 시점으로 저장한다. 시점이 다르면 아이템이 복사되거나 골드가 되돌아간다.
+        //  1) 모든 파일을 "이름.saving"에 쓴다.
+        //  2) 마지막으로 worldsaveSet.txt.saving을 쓴다. 이 파일이 끝까지 써져 있으면 1)이 모두 끝난 것이다.
+        //  3) 실제 파일을 하나씩 교체하고 임시 파일을 지운다.
+        // 2) 전에 꺼지면 이전 저장이 그대로 남고, 3) 도중에 꺼지면 다음에 켤 때(FinishSave) 교체를 마저 끝낸다.
+        public const string PlayerFile = "worldsavePl.txt";
+        public const string ItemFile = "worldsaveIt.txt";
+        public const string MarketFile = "worldsaveAi.txt";
+        public const string GuildFile = "worldsaveGuild.txt";
+        const string SetFile = "worldsaveSet.txt";
+        const string SaveTemp = ".saving";
+
+        // 파일 → 백업 폴더(backup\날짜\폴더)
+        static readonly KeyValuePair<string, string>[] SetFiles =
         {
-            //string path = Settings.rootPath + "backup" + Path.DirectorySeparatorChar + DateTime.Now.Year;
+            new KeyValuePair<string, string>(PlayerFile, "Player"),
+            new KeyValuePair<string, string>(ItemFile, "Items"),
+            new KeyValuePair<string, string>(MarketFile, "Ai"),
+            new KeyValuePair<string, string>(GuildFile, "Guild"),
+            new KeyValuePair<string, string>(GuildHostileFile, "Guild"),
+        };
 
+        static long saveNo;             // 저장 번호. 저장할 때마다 1씩 늘어난다
+        static int lastCharSerial;      // 지금까지 만든 캐릭터 번호 중 가장 큰 것. 캐릭터가 삭제돼도 다시 쓰지 않게 저장해 둔다
 
-            string path = Settings.rootPath + "backup" + Path.DirectorySeparatorChar + DateTime.Now.ToString("yyyyMMdd");
-           
-            if (!Directory.Exists(path))
-                Directory.CreateDirectory(path);
-
-            if (!Directory.Exists(path + "\\Player"))
-                Directory.CreateDirectory(path + "\\Player");
-            if (!Directory.Exists(path + "\\Items"))
-                Directory.CreateDirectory(path + "\\Items");
-            if (!Directory.Exists(path + "\\Ai"))
-                Directory.CreateDirectory(path + "\\Ai");
-            if (!Directory.Exists(path + "\\Guild"))
-                Directory.CreateDirectory(path + "\\Guild");
-
-
-            try
-            {
-                File.Copy(Settings.rootPath + "worldsavePl.txt", path + "\\Player" + Path.DirectorySeparatorChar + "worldsavePl-" + DateTime.Now.ToString("HHmmss") + ".txt");
-            }
-            catch (Exception e) { Console.WriteLine(e.Message); }
-            try
-            {
-                File.Copy(Settings.rootPath + "worldsaveIt.txt", path + "\\Items" + Path.DirectorySeparatorChar + "worldsaveIt-" + DateTime.Now.ToString("HHmmss") + ".txt");
-            }
-            catch { }
-            try
-            {
-                File.Copy(Settings.rootPath + "worldsaveAi.txt", path + "\\Ai" + Path.DirectorySeparatorChar + "worldsaveAi-" + DateTime.Now.ToString("HHmmss") + ".txt");
-            }
-            catch { }
-            try
-            {
-                File.Copy(Settings.rootPath + "worldsaveGuild.txt", path + "\\Guild" + Path.DirectorySeparatorChar + "worldsaveGuild-" + DateTime.Now.ToString("HHmmss") + ".txt");
-            }
-            catch { }
-            try
-            {
-                if (File.Exists(Settings.rootPath + GuildHostileFile))
-                    File.Copy(Settings.rootPath + GuildHostileFile, path + "\\Guild" + Path.DirectorySeparatorChar + "worldsaveGuildHostile-" + DateTime.Now.ToString("HHmmss") + ".txt");
-            }
-            catch { }
+        static StreamWriter OpenTemp(string name)
+        {
+            return new StreamWriter(Settings.rootPath + name + SaveTemp);
         }
 
-        public static List<script.item.AuctionItem> LoadAuctions()
+        static void DeleteTemp(string name)
         {
-            var ret = new List<script.item.AuctionItem>();
-            // 다른 로드 함수와 달리 파일 존재 검사가 없어, 파일이 없으면 기동 중 예외가 났다.
-            if (!File.Exists(Settings.rootPath + "worldsaveAi.txt"))
-                return ret;
+            try { File.Delete(Settings.rootPath + name + SaveTemp); }
+            catch (Exception e) { Console.WriteLine(e.Message); }
+        }
 
-            using (StreamReader sr = new StreamReader(Settings.rootPath + "worldsaveAi.txt"))
+        /// <summary>모든 파일을 한 묶음으로 저장한다. 실패하면 이전 저장이 그대로 남고 false. (Market.Sync를 잡고 부른다)</summary>
+        public static bool SaveWorld(List<LKCamelot.model.Player> players, List<LKCamelot.model.BaseGuild> guilds, List<script.item.Item> items)
+        {
+            string step = "준비";
+            try
             {
-                int lineNo = 0;
-                while (!sr.EndOfStream)
+                FinishSave();
+
+                step = PlayerFile;
+                SavePlayers(players);
+
+                // 길드 파일은 아이템 복사와 관계없으므로, 저장에 실패해도 이전 파일을 두고 나머지를 저장한다.
+                try { SaveGuild(guilds); }
+                catch (Exception e)
                 {
-                    string raw = sr.ReadLine();
-                    lineNo++;
-                    if (string.IsNullOrWhiteSpace(raw))
-                        continue;
+                    Console.WriteLine("Guild Save Err : " + e.Message);
+                    DeleteTemp(GuildFile);
+                }
 
-                    try
-                    {
-                        string[] line = raw.Split(',');
-                        script.item.Item temp = null;
-                        script.item.AuctionItem temp2 = null;
-                        try
-                        {
-                            temp = (script.item.Item)Activator.CreateInstance(Type.GetType("LKCamelot.script.item." + line[1]), (LKCamelot.model.Serial)Convert.ToInt32(line[0]));
-                        }
-                        catch { Console.WriteLine(line[1]); continue; }
+                step = ItemFile;
+                SaveItems(items);
 
-                        temp.m_ItemID = Convert.ToInt32(line[2]);
-                        temp.ParSer = Convert.ToInt32(line[3]);
-                        temp.InvSlot = Convert.ToInt32(line[4]);
-                        temp.Stage = Convert.ToInt32(line[5]);
-                        temp.Quantity = Convert.ToInt32(line[6]);
-                        temp2 = new script.item.AuctionItem(temp, Convert.ToUInt64(line[7]), Convert.ToInt32(line[9]));
-                        temp2.item = temp;
-                        temp2.sellerSerial = Convert.ToInt32(line[10]);
-                        temp2.buyerSerial = Convert.ToInt32(line[11]);
-                        temp2.state = (script.item.aucState)Convert.ToInt32(line[12]);
-                        ret.Add(temp2);
-                    }
-                    catch (Exception e) { LogLoadError("worldsaveAi.txt", lineNo, raw, e); }
+                step = MarketFile;
+                if (Market.ClosedReason == null)
+                    File.WriteAllLines(Settings.rootPath + MarketFile + SaveTemp, Market.ToLines(World.DeletePlayer));
+
+                step = SetFile;
+                foreach (var play in players)
+                    lastCharSerial = Math.Max(lastCharSerial, play.m_Serial);
+                WriteSet(Settings.rootPath + SetFile + SaveTemp, saveNo + 1, null, true, DateTime.Now,
+                    SetFiles.Select(xe => new KeyValuePair<string, string>(xe.Key,
+                        Settings.rootPath + xe.Key + (File.Exists(Settings.rootPath + xe.Key + SaveTemp) ? SaveTemp : ""))));
+                saveNo++;
+
+                step = "파일 교체";
+                FinishSave();
+                return true;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("World Save Err ({0}) : {1}", step, e);
+                return false;
+            }
+        }
+
+        /// <summary>묶음 정보 파일을 쓴다. files는 (저장 파일 이름, 실제로 읽을 경로).</summary>
+        static void WriteSet(string path, long number, string kind, bool market, DateTime time, IEnumerable<KeyValuePair<string, string>> files)
+        {
+            var lines = new List<string>
+            {
+                "save=" + number,
+                "time=" + time.ToString("yyyy-MM-dd HH:mm:ss"),
+                "lastChar=" + lastCharSerial,
+            };
+            if (market)
+                lines.Add("market=1");      // 거래소 파일이 있어야 하는 묶음. 표시가 있는데 파일이 없으면 유실이다
+            if (kind != null)
+                lines.Add("kind=" + kind);
+            foreach (var file in files.Where(xe => File.Exists(xe.Value)))
+            {
+                using (var fs = new FileStream(file.Value, FileMode.Open, FileAccess.ReadWrite, FileShare.Read))
+                using (var sha = System.Security.Cryptography.SHA1.Create())
+                {
+                    lines.Add(string.Format("file={0},{1},{2}", file.Key, fs.Length, BitConverter.ToString(sha.ComputeHash(fs)).Replace("-", "")));
+                    fs.Flush(true);         // 갑자기 꺼져도 남도록 디스크까지 쓴다
                 }
             }
-            return ret;
+            lines.Add("end");
+            File.WriteAllLines(path, lines);
+            FlushFile(path);
         }
 
+        static void FlushFile(string path)
+        {
+            using (var fs = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.Read))
+                fs.Flush(true);
+        }
+
+        /// <summary>끝까지 준비된 저장이 있으면 실제 파일로 교체하고, 준비하다 만 것이면 지운다.</summary>
+        static void FinishSave()
+        {
+            string set = Settings.rootPath + SetFile;
+            if (File.Exists(set + SaveTemp) && File.ReadAllLines(set + SaveTemp).LastOrDefault() == "end")
+            {
+                lock (readPlayerlock)
+                {
+                    foreach (var file in SetFiles.Select(xe => xe.Key).Concat(new[] { SetFile }))
+                    {
+                        string path = Settings.rootPath + file;
+                        if (!File.Exists(path + SaveTemp))
+                            continue;
+                        for (int retry = 0; ; retry++)
+                        {
+                            try { File.Copy(path + SaveTemp, path, true); break; }
+                            catch (IOException) { if (retry >= 5) throw; }      // 백신·메모장 등이 잠깐 잡고 있는 경우
+                            System.Threading.Thread.Sleep(200);
+                        }
+                        FlushFile(path);
+                    }
+                }
+            }
+            // 교체가 끝났으므로 묶음 정보를 먼저 지운다. (나머지를 지우다 꺼져도 다시 교체하지 않는다)
+            foreach (var file in new[] { SetFile }.Concat(SetFiles.Select(xe => xe.Key)))
+                if (File.Exists(Settings.rootPath + file + SaveTemp))
+                    File.Delete(Settings.rootPath + file + SaveTemp);
+        }
+
+        /// <summary>서버를 켤 때 파일을 읽기 전에 부른다. 중간에 끊긴 저장을 마무리하고 저장 번호와 마지막 캐릭터 번호를 읽는다.</summary>
+        public static void PrepareLoad()
+        {
+            FinishSave();
+            foreach (string line in ReadSet())
+            {
+                if (line.StartsWith("save="))
+                    long.TryParse(line.Substring(5), out saveNo);
+                else if (line.StartsWith("lastChar="))
+                    int.TryParse(line.Substring(9), out lastCharSerial);
+            }
+            if (lastCharSerial > 0)
+                Serial.Reserve(lastCharSerial);
+        }
+
+        static string[] ReadSet()
+        {
+            return File.Exists(Settings.rootPath + SetFile) ? File.ReadAllLines(Settings.rootPath + SetFile) : new string[0];
+        }
+
+        /// <summary>지금 파일들을 한 묶음으로 백업한다. 다섯 파일과 묶음 정보(Set 폴더)의 시각을 같게 쓴다.</summary>
+        public static void BackUpData()
+        {
+            FinishSave();
+            if (!File.Exists(Settings.rootPath + PlayerFile) && !File.Exists(Settings.rootPath + ItemFile))
+                return;     // 새 서버의 첫 저장. 백업할 것이 없다
+
+            DateTime now = DateTime.Now;
+            string path, stamp;
+            do
+            {
+                path = Settings.rootPath + "backup" + Path.DirectorySeparatorChar + now.ToString("yyyyMMdd") + Path.DirectorySeparatorChar;
+                stamp = "-" + now.ToString("HHmmss") + ".txt";
+                now = now.AddSeconds(1);
+            } while (File.Exists(path + "Set\\" + Path.GetFileNameWithoutExtension(SetFile) + stamp)
+                || File.Exists(path + "Player\\" + Path.GetFileNameWithoutExtension(PlayerFile) + stamp));
+
+            Directory.CreateDirectory(path + "Set");
+            var copied = new List<KeyValuePair<string, string>>();
+            foreach (var file in SetFiles)
+            {
+                if (!File.Exists(Settings.rootPath + file.Key))
+                    continue;
+                string target = path + file.Value + Path.DirectorySeparatorChar + Path.GetFileNameWithoutExtension(file.Key) + stamp;
+                Directory.CreateDirectory(path + file.Value);
+                File.Copy(Settings.rootPath + file.Key, target);
+                copied.Add(new KeyValuePair<string, string>(file.Key, target));
+            }
+            // 묶음 정보는 모두 복사한 뒤에 쓴다. 이 파일이 없는 백업은 복구 툴이 "확인 필요"로 표시한다.
+            WriteSet(path + "Set\\" + Path.GetFileNameWithoutExtension(SetFile) + stamp, saveNo, "자동",
+                File.Exists(Settings.rootPath + MarketFile) || ReadSet().Contains("market=1"),
+                File.Exists(Settings.rootPath + PlayerFile) ? File.GetLastWriteTime(Settings.rootPath + PlayerFile) : DateTime.Now, copied);     // 백업 시각이 아니라 내용이 저장된 시각
+        }
+        #endregion
+
+        #region 거래소
+        /// <summary>
+        /// 거래소 파일을 읽는다. 처음 적용한 서버면 파일이 없는 것이 정상이고,
+        /// 이미 쓰던 서버에서 파일만 사라졌으면 물건을 잃은 것이므로 거래소를 닫아 둔다.
+        /// </summary>
+        public static void LoadMarket()
+        {
+            string path = Settings.rootPath + MarketFile;
+            if (File.Exists(path))
+            {
+                Market.Load(File.ReadAllLines(path), (lineNo, raw, e) => LogLoadError(MarketFile, lineNo, raw, e));
+                return;
+            }
+
+            Market.Load(new string[0], null);
+            if (ReadSet().Contains("market=1"))
+            {
+                Market.ClosedReason = MarketFile + " 파일이 없습니다.";
+                Console.WriteLine("Market CLOSED: {0} is missing. Restore a full backup set, or create an empty file to start over, then restart.", MarketFile);
+            }
+        }
+        #endregion
     }
 }

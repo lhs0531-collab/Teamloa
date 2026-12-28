@@ -687,6 +687,92 @@ namespace LKCamelot.model
         }
     }
 
+    /// <summary>NPC 창(상점창)의 한 칸. 고르면 Action을 실행한다(null이면 아무 일도 없음).</summary>
+    public class MenuCell
+    {
+        public readonly int Icon;
+        public readonly string Line1, Line2;
+        public readonly Action Action;
+
+        public MenuCell(int icon, string line1, string line2, Action action)
+        {
+            Icon = icon; Line1 = line1; Line2 = line2; Action = action;
+        }
+
+        /// <summary>
+        /// 클라이언트는 앞 20바이트를 첫 줄, 21번째 바이트부터 둘째 줄로 그리고 맨 끝 1바이트는 버린다.
+        /// 칸은 쉼표로 나누므로 글자에 쉼표를 쓸 수 없다.
+        /// </summary>
+        public string Text
+        {
+            get
+            {
+                string first = Cut(Line1.Replace(",", ""), 20);
+                if (Line2.Length > 0)
+                    first += new string(' ', 20 - Encoding.Default.GetByteCount(first)) + Cut(Line2.Replace(",", ""), 30);
+                return first + " ";
+            }
+        }
+
+        /// <summary>한글이 반으로 잘리지 않게 size바이트까지만 남긴다.</summary>
+        public static string Cut(string text, int size)
+        {
+            while (Encoding.Default.GetByteCount(text) > size)
+                text = text.Substring(0, text.Length - 1);
+            return text;
+        }
+    }
+
+    /// <summary>상점창(0x3E)을 메뉴로 쓰는 패킷. 한 줄에 4칸, 최대 16칸. 고른 칸은 0x2B(NPC 번호, 칸)로 돌아온다.</summary>
+    public sealed class MenuWindow : Packet
+    {
+        public MenuWindow(Serial npc, string title, List<MenuCell> cells)
+            : base(0x3E)
+        {
+            m_Stream.Write((int)npc);
+            m_Stream.Write((byte)cells.Count);
+            m_Stream.Write((ushort)0xff85);         // 제목 색
+            m_Stream.Write((ushort)0x03ff);         // 글자 색
+            m_Stream.Write((ushort)0xff00);         // 떠 있는 시간(ms). 약 65초로 가장 길게
+
+            byte[] icons = new byte[32];
+            for (int i = 0; i < cells.Count && i < 16; i++)
+            {
+                icons[i * 2] = (byte)cells[i].Icon;
+                icons[i * 2 + 1] = (byte)(cells[i].Icon >> 8);
+            }
+            m_Stream.Write(icons, 0, 32);
+            m_Stream.WriteEUCKRFixed(MenuCell.Cut(title, 31), 32);
+
+            string text = string.Join(",", cells.Select(xe => xe.Text));
+            m_Stream.Write((short)Encoding.Default.GetByteCount(text));
+            m_Stream.WriteEUCKR(text);
+        }
+    }
+
+    /// <summary>게시판 목록 한 줄. 클라이언트는 받은 번호가 첫 줄보다 크면 맨 위에, 아니면 맨 아래에 붙인다.</summary>
+    public sealed class BoardLine : Packet
+    {
+        public BoardLine(int number, string text)
+            : base(0x29)
+        {
+            m_Stream.Write((ushort)number);
+            m_Stream.WriteEUCKRNull(text);
+        }
+    }
+
+    /// <summary>게시판 본문. 암호화 버퍼(1024바이트)를 넘지 않게 700바이트에서 자른다.</summary>
+    public sealed class BoardText : Packet
+    {
+        public BoardText(string text)
+            : base(0x2A)
+        {
+            text = MenuCell.Cut(text, 700);
+            m_Stream.Write((short)Encoding.Default.GetByteCount(text));
+            m_Stream.WriteEUCKR(text);
+        }
+    }
+
     //public const byte ChangeObjectSprite = 0x26; //0x26 1 4id 10 sprite 1uk 1color
     public sealed class ChangeObjectSprite : Packet
     {

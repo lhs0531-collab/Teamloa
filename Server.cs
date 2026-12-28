@@ -126,14 +126,13 @@ namespace LKCamelot
             if (World.NewItems == null)
             {
                 World.NewItems = new ConcurrentDictionary<Serial, LKCamelot.script.item.Item>();
-                World.NewAuctions = new ConcurrentDictionary<Serial, script.item.AuctionItem>();
                 World.NewGuilds = new ConcurrentDictionary<string, model.BaseGuild>();
                 World.NewAutoShop = new ConcurrentDictionary<int, script.npc.AutoShopNPC>();
 
+                BinaryIO.PrepareLoad();
                 foreach (var items in BinaryIO.LoadItems())
                     World.NewItems.TryAdd(items.m_Serial, items);
-                foreach (var play in BinaryIO.LoadAuctions())
-                    World.NewAuctions.TryAdd(play.item.m_Serial, play);
+                BinaryIO.LoadMarket();
                 foreach (var guild in BinaryIO.LoadGuilds())
                     World.NewGuilds.TryAdd(guild.Name, guild);
                 foreach (var play in BinaryIO.LoadPlayers())
@@ -151,7 +150,12 @@ namespace LKCamelot
                     model.BaseGuild.RemoveDeletedMembers(missing, "기동정리");
                 }
 
-                Console.WriteLine("Loaded " + World.NewAuctions.Count + " Auctions.");
+                // 거래소도 같은 조건으로 정리한다: 인벤토리와 겹치는 물건, 없어진 캐릭터의 물건과 판매 대금을 지운다.
+                Market.CleanUpOnStart(BinaryIO.PlayerLoadErrors > 0 || loadedSerials.Count == 0 ? null
+                    : PlayerHandler.getSingleton().Total.Values.Where(xe => xe != null)
+                        .GroupBy(xe => (int)xe.m_Serial).ToDictionary(xe => xe.Key, xe => xe.First().Name));
+
+                Console.WriteLine("Loaded " + Market.Count + " Market items.");
                 Console.WriteLine("Loaded " + World.NewItems.Count + " Items.");
                 Console.WriteLine("Loaded " + World.NewGuilds.Count + " Guilds.");
                 Console.WriteLine("Loaded " + PlayerHandler.getSingleton().Count + " Players.");
@@ -164,8 +168,6 @@ namespace LKCamelot
                     foreach (var mobile in PlayerHandler.getSingleton().add[i].Values)
                         World.m_MObjects.TryAdd(mobile.m_Serial, mobile.m_Serial);
                 foreach (var item in World.NewItems)
-                    World.m_MObjects.TryAdd(item.Key, item.Key);
-                foreach (var item in World.NewAuctions)
                     World.m_MObjects.TryAdd(item.Key, item.Key);
             }
 

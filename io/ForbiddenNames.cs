@@ -31,6 +31,7 @@ namespace LKCamelot.io
             "노점상",
             "점원",
             "중매사",
+            "위탁판매사",
             "대전장",
             "QUESTER",
             "초성퀴즈",

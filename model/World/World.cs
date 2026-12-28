@@ -119,7 +119,6 @@ namespace LKCamelot.model
         public static ConcurrentDictionary<int, LKCamelot.script.npc.BaseNPC>[] NewNpcs;
         public static ConcurrentDictionary<int, LKCamelot.script.npc.AutoShopNPC> NewAutoShop;
         public static ConcurrentDictionary<Serial, LKCamelot.script.monster.Monster>[] NewMonsters;
-        public static ConcurrentDictionary<Serial, LKCamelot.script.item.AuctionItem> NewAuctions;
         public static ConcurrentDictionary<string, model.BaseGuild> NewGuilds = new ConcurrentDictionary<string, model.BaseGuild>();
         public static List<Serial> DeletePlayer;
 
@@ -1075,64 +1074,55 @@ namespace LKCamelot.model
             return ret.Count > 0 ? ret : null;
         }
 
-        public static void SaveAll()
-        {
-                // 저장 파일 로드가 끝나기 전에는 저장하지 않는다. 로드 중 예외로 종료될 때
-                // 플레이어 0명인 상태로 저장 파일을 덮어쓰는 것을 막는다.
-                if (!Server.WorldLoaded)
-                {
-                    Console.WriteLine("World Save skipped: world data is not loaded yet.");
-                    return;
-                }
+        private static readonly object SaveLock = new object();
 
+        /// <summary>
+        /// 캐릭터·아이템·거래소·길드를 한 묶음으로 저장한다. 저장하지 못했으면 false. (이전 저장 파일은 그대로 남는다)
+        /// 저장하는 동안에는 거래(위탁판매, @교환, 중매사)가 잠시 기다린다.
+        /// </summary>
+        public static bool SaveAll()
+        {
+            // 저장 파일 로드가 끝나기 전에는 저장하지 않는다. 로드 중 예외로 종료될 때
+            // 플레이어 0명인 상태로 저장 파일을 덮어쓰는 것을 막는다.
+            if (!Server.WorldLoaded)
+            {
+                Console.WriteLine("World Save skipped: world data is not loaded yet.");
+                return false;
+            }
+
+            if (!Monitor.TryEnter(SaveLock, 60 * Settings.Second))
+            {
+                Console.WriteLine("World Save skipped: another save is still running.");
+                return false;
+            }
+            try
+            {
                 // 덮어쓰기 전의 파일을 먼저 백업한다. (기존에는 저장 후에 복사해 직전 상태가 남지 않았다)
                 try { BinaryIO.BackUpData(); }
                 catch (Exception e) { Console.WriteLine("BackUp Err : " + e.Message); }
 
-                Console.WriteLine("Guild Size: ", NewGuilds.Count());
-
-                Console.WriteLine("Player Size: " + Server.playerHandler.Count);
-                var Playss = Server.playerHandler.Total.Where(xe => xe.Key != null && xe.Value != null).Select(xe => xe.Value).ToList();
-
-
-                var Itemss = NewItems.Values.Where(xe => xe.InvSlot >= 0).Select(xe => xe).ToList();
-                Console.WriteLine("Item Size: " + Itemss.Count());
-                
-                var AuctionItemss = NewAuctions.Values.Where(xe => xe != null).Select(xe => xe).ToList();
-                Console.WriteLine("Auction Size: " + AuctionItemss.Count());
-
-                Console.WriteLine("World Save Complete");
-
-
-
-                try { BinaryIO.SavePlayers(Playss); }
-                catch
-                { Console.WriteLine("Player Save Err"); }
-            
-
-                try { BinaryIO.SaveGuild(NewGuilds.Values.ToList()); }
-                catch
-                { Console.WriteLine("Guild Save Err"); }
-
-
-                try { BinaryIO.SaveItems(Itemss); }
-                catch
-                { Console.WriteLine("Items Save Err"); }
-
-
-                try { BinaryIO.SaveAuctionItems(AuctionItemss); }
-                catch
-                { Console.WriteLine("AuctionItems Save Err"); }
-
-
-
-                Console.WriteLine("World Save IO Complete");
-
-                World.DeletePlayer.Clear();
-                /*foreach (var item in Itemss)
+                // 거래 중에 멈춘 스레드가 있어도 저장은 해야 하므로 오래 기다리지는 않는다.
+                bool locked = Monitor.TryEnter(Market.Sync, 10 * Settings.Second);
+                if (!locked)
+                    Console.WriteLine("World Save: trade lock is busy, saving without it.");
+                try
                 {
-                    World.DBConnect.WriteQue.Enqueue(() => World.DBConnect.InsertItem(item));
-                }*/
+                    var players = Server.playerHandler.Total.Where(xe => xe.Key != null && xe.Value != null).Select(xe => xe.Value).ToList();
+                    var items = NewItems.Values.Where(xe => xe.InvSlot >= 0).ToList();
+                    Console.WriteLine("Player Size: {0}, Item Size: {1}, Market Size: {2}, Guild Size: {3}", players.Count, items.Count, Market.Count, NewGuilds.Count);
+
+                    bool saved = BinaryIO.SaveWorld(players, NewGuilds.Values.ToList(), items);
+                    Console.WriteLine(saved ? "World Save IO Complete" : "World Save FAILED");
+                    return saved;
+                }
+                finally
+                {
+                    World.DeletePlayer.Clear();
+                    if (locked)
+                        Monitor.Exit(Market.Sync);
+                }
+            }
+            finally { Monitor.Exit(SaveLock); }
         }
     }
 }

@@ -92,6 +92,7 @@
     <Compile Include="Extractor.cs" />
     <Compile Include="GameData.cs" />
     <Compile Include="io\ForbiddenNames.cs" />
+    <Compile Include="io\IOClientMarket.cs" />
     <Compile Include="io\IOClient.cs" />
     <Compile Include="io\IOClientChat.cs" />
     <Compile Include="io\IOThread.cs" />
@@ -104,6 +105,7 @@
     <Compile Include="MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="model\Market.cs" />
     <Compile Include="model\AStar\PriorityQueue.cs" />
     <Compile Include="model\AStar\SpatialAStar.cs" />
     <Compile Include="model\CastHandler.cs" />
@@ -195,7 +197,6 @@
     <Compile Include="net\PacketReader.cs" />
     <Compile Include="net\PacketWriter.cs" />
     <Compile Include="net\Stream.cs" />
-    <Compile Include="script\item\AuctionItem.cs" />
     <Compile Include="script\item\Ring\BraveAmulet.cs" />
     <Compile Include="script\item\Ring\BSAmmy.cs" />
     <Compile Include="script\item\Ring\SAmulet.cs" />
@@ -553,6 +554,7 @@
     <Compile Include="script\npc\npcs\Quester.cs" />
     <Compile Include="script\npc\npcs\Quiz.cs" />
     <Compile Include="script\npc\npcs\RestEmployee.cs" />
+    <Compile Include="script\npc\npcs\Consignor.cs" />
     <Compile Include="script\npc\npcs\Helper.cs" />
     <Compile Include="script\npc\npcs\RockPaperScissors.cs" />
     <Compile Include="script\npc\npcs\Exchange.cs" />

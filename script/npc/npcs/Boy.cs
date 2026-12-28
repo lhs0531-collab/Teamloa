@@ -40,6 +40,9 @@ namespace LKCamelot.script.npc
             SellList.AddRange(ticketList.Where(xe => xe.Name.Split(' ')[0].Contains(Settings.VillageName.ElementAt(m_Channel)) == false).ToList().OrderBy(arg => Guid.NewGuid()).Take(3).ToList());
         }
 
+        /// <summary>오늘 진열되지 않은 것까지 파는 물품 전체. 위탁판매 금지 품목을 정하는 데 쓴다.</summary>
+        public IEnumerable<script.item.Item> AllSaleItems { get { return TotalList.Concat(ticketList); } }
+
         List<script.item.Item> SellList = new List<script.item.Item>();
         List<script.item.Item> ticketList = new List<item.Item>()
         {

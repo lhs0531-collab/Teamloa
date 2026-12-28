@@ -1075,6 +1075,17 @@ namespace LKCamelot.io
                     break;
                 #endregion
 
+                #region 게시판
+                case 0x30:
+                case 0x31:
+                case 0x32:
+                case 0x3E:
+                case 0x3F:
+                case 0x40:
+                    HandleBoard(data);
+                    break;
+                #endregion
+
                 #region 사운드ON OFF
                 case 0x44:
                     player.SoundFlag = !player.SoundFlag;
