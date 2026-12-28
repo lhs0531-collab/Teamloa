@@ -119,6 +119,7 @@
     <Compile Include="model\Serialization.cs" />
     <Compile Include="model\Messages.cs" />
     <Compile Include="model\Packets.cs" />
+    <Compile Include="model\NeighborEvent.cs" />
     <Compile Include="model\PlayerHandler.cs" />
     <Compile Include="model\Util.cs" />
     <Compile Include="model\World\Map.cs" />

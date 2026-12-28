@@ -40,6 +40,13 @@ namespace LKCamelot.io
 
         public void HandleChat(string[] str2, string str)
         {
+            // 이웃해제 이벤트의 보안확인 답
+            if (str2[0] == "@제출")
+            {
+                NeighborEvent.Submit(player, str2);
+                return;
+            }
+
             if (Settings.GMS.Contains(player.Name) && GMCommands.Contains(str2[0]) | str[0] == '~' | str[0] =='`')
                 HandleGMChat(str2, str);
             else if (Settings.GMS.Contains(player.Name) && str[0] == '#')
@@ -102,6 +109,7 @@ namespace LKCamelot.io
             "#이웃",
             "#이웃벤",
             "#이웃레벨",
+            "#이웃해제",
             "#몹소환",
             "#은신",
             "#강퇴",
@@ -207,6 +215,8 @@ namespace LKCamelot.io
                         GMBenNeighbor(str2);   break;
                     case"#이웃레벨":
                         GMNeighborLevel(str2);  break;
+                    case "#이웃해제":
+                        GMNeighborEvent(str2);  break;
                     case "#패스워드":
                         GMPass(str2);           break;
                     case "#몹소환":
@@ -281,7 +291,7 @@ namespace LKCamelot.io
             UpdateChat("~할말, `할말, #공지, #정보, #돈, #소환, #출두");
             UpdateChat("#경험치배율, #골드배율, #배율, #초기화, #얼음");
             UpdateChat("#저장, #접속알림, #피케이알림, #맵정보, #강퇴");
-            UpdateChat("#이웃레벨, #이웃, #이웃벤, #뻐꾸기, #몹소환, #은신");
+            UpdateChat("#이웃레벨, #이웃, #이웃벤, #이웃해제, #뻐꾸기, #몹소환, #은신");
             UpdateChat("#몹디비갱신, #벤아이피, #길드해체, #길드표지판삭제, #마법");
             UpdateChat("#광부, #대장, #광부배율, #대장배율");
             UpdateChat("#만렙, #턴, #턴경험치, #레벨, #이벤트몹");
@@ -493,8 +503,19 @@ namespace LKCamelot.io
                 return false;
             }
 
+            if (!TryParseEventDuration(args[2], out duration))
+                return false;
+
+            rate = (float)parsedRate;
+            return true;
+        }
+
+        /// <summary>이벤트 시간(분 또는 시:분)을 ms로 바꾼다. 잘못된 값이면 안내하고 false.</summary>
+        private bool TryParseEventDuration(string text, out long duration)
+        {
+            duration = 0;
             long totalMinutes;
-            string[] timeParts = args[2].Split(':');
+            string[] timeParts = text.Split(':');
             long firstPart;
             if (timeParts.Length == 1)
             {
@@ -534,7 +555,6 @@ namespace LKCamelot.io
                 return false;
             }
 
-            rate = (float)parsedRate;
             duration = totalMinutes * Settings.Minute;
             return true;
         }
@@ -671,6 +691,9 @@ namespace LKCamelot.io
                 "광부 x{0:0.##}({1}분), 대장장이 x{2:0.##}({3}분)",
                 Settings.MinerRate[0], RemainingEventMinutes(Settings.MinerRate[1], now),
                 Settings.BSRate[0], RemainingEventMinutes(Settings.BSRate[1], now))).Compile());
+            SendPacket(new UpdateChatBox(0x00, 0xff, 1, NeighborEvent.Running
+                ? string.Format("이웃해제 진행 중({0}분)", NeighborEvent.RemainingMinutes)
+                : "이웃해제 꺼짐").Compile());
         }
 
         private static long RemainingEventMinutes(float expiresAt, long now)
@@ -963,6 +986,26 @@ namespace LKCamelot.io
                 play.BenNeighbor = !play.BenNeighbor;
                 SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}님의 이웃마을 벤 설정:{1}", str2[1], play.BenNeighbor)).Compile());
             }
+        }
+        /// <summary>#이웃해제 [시간] 으로 시작(진행 중이면 시간만 새로 맞춤), #이웃해제 종료 로 바로 끝낸다.</summary>
+        private void GMNeighborEvent(string[] str2)
+        {
+            if (str2.Length != 2)
+            {
+                SendPacket(new UpdateChatBox(0x00, 0xff, 1, "#이웃해제 [시간(분 또는 시:분)] 또는 #이웃해제 종료").Compile());
+                return;
+            }
+
+            if (str2[1] == "종료")
+            {
+                if (!NeighborEvent.Stop())
+                    SendPacket(new UpdateChatBox(0x00, 0xff, 1, "진행 중인 이웃해제 이벤트가 없습니다.").Compile());
+                return;
+            }
+
+            long duration;
+            if (TryParseEventDuration(str2[1], out duration))
+                NeighborEvent.Start(duration);
         }
         private void GMNeighborLevel(string[] str2)
         {

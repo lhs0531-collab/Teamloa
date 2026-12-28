@@ -211,6 +211,8 @@ namespace LKCamelot
         }
 
         private readonly List<RateRow> rateRows = new List<RateRow>();
+        // 이웃해제 이벤트. 배율이 없어 Setting이 null이고, rateRows와 따로 처리한다.
+        private readonly RateRow neighborRow = new RateRow { Label = "이웃해제", Name = "이웃해제" };
         private ComboBox rateKindComboBox;
         private NumericUpDown rateValueInput;
         private NumericUpDown rateHoursInput;
@@ -241,6 +243,7 @@ namespace LKCamelot
             rateKindComboBox = new ComboBox { Location = new Point(42, 9), Size = new Size(110, 20), DropDownStyle = ComboBoxStyle.DropDownList };
             foreach (var row in rateRows)
                 rateKindComboBox.Items.Add(row);
+            rateKindComboBox.Items.Add(neighborRow);
             page.Controls.Add(rateKindComboBox);
 
             page.Controls.Add(new Label { Text = "배율", Location = new Point(170, 13), AutoSize = true });
@@ -291,6 +294,8 @@ namespace LKCamelot
             {
                 var row = rateKindComboBox.SelectedItem as RateRow;
                 if (row == null) return;
+                rateValueInput.Enabled = row != neighborRow;    // 이웃해제는 배율이 없다
+                if (row == neighborRow) return;
                 if (rateValueInput.Value > row.MaxRate) rateValueInput.Value = row.MaxRate;
                 rateValueInput.Maximum = row.MaxRate;
             };
@@ -298,7 +303,7 @@ namespace LKCamelot
 
             // 2) 현재 상태: 종류별 배율과 남은 시간, 진행 중인 것은 종료 버튼으로 바로 끝낸다.
             //    두 줄(열)로 놓는다: 왼쪽은 경험치 계열(경험치·광부·대장장이), 오른쪽은 골드·드랍·아발론.
-            var box = new GroupBox { Text = "현재 배율", Location = new Point(8, 40), Size = new Size(538, 124) };
+            var box = new GroupBox { Text = "현재 배율", Location = new Point(8, 40), Size = new Size(538, 155) };
             var statusFont = new Font(this.Font, FontStyle.Bold);
             int[] cellOrder = { 0, 4, 5, 1, 2, 3 };     // rateRows 순번을 화면 칸 순서(왼쪽 열 위→아래, 오른쪽 열 위→아래)로
             for (int i = 0; i < cellOrder.Length; i++)
@@ -316,13 +321,21 @@ namespace LKCamelot
                 row.Stop.Click += (s, e) => StopRate(row);
                 box.Controls.Add(row.Stop);
             }
+
+            // 이웃해제는 맨 아래 한 줄에 놓는다.
+            box.Controls.Add(new Label { Text = neighborRow.Label, Location = new Point(14, 121), Size = new Size(62, 16) });
+            neighborRow.Status = new Label { Text = "-", Location = new Point(80, 121), Size = new Size(260, 16), Font = statusFont };
+            box.Controls.Add(neighborRow.Status);
+            neighborRow.Stop = new Button { Text = "종료", Location = new Point(468, 117), Size = new Size(56, 23), Enabled = false };
+            neighborRow.Stop.Click += (s, e) => StopNeighborEvent();
+            box.Controls.Add(neighborRow.Stop);
             page.Controls.Add(box);
 
             // 3) 기록
             rateLogTextBox = new TextBox
             {
-                Location = new Point(8, 172),
-                Size = new Size(538, 126),
+                Location = new Point(8, 203),
+                Size = new Size(538, 95),
                 Multiline = true,
                 ReadOnly = true,
                 ScrollBars = ScrollBars.Vertical
@@ -347,6 +360,14 @@ namespace LKCamelot
             }
 
             long duration = minutes * Settings.Minute;
+            if (row == neighborRow)
+            {
+                model.NeighborEvent.Start(duration);
+                LogRate(string.Format("이웃해제 이벤트, {0} 적용", FormatHourMinute(minutes)));
+                UpdateRateTab();
+                return;
+            }
+
             if (row.Setting == Settings.XPrate)
                 Settings.StartXPRateEvent(rate, duration);
             else
@@ -366,6 +387,13 @@ namespace LKCamelot
             UpdateRateTab();
         }
 
+        private void StopNeighborEvent()
+        {
+            if (model.NeighborEvent.Stop())
+                LogRate("이웃해제 이벤트 종료");
+            UpdateRateTab();
+        }
+
         private void LogRate(string message)
         {
             rateLogTextBox.AppendText(string.Format("[{0}] {1}" + Environment.NewLine, DateTime.Now.ToString("HH:mm:ss"), message));
@@ -382,15 +410,30 @@ namespace LKCamelot
                 string text = running
                     ? string.Format("x{0:0.##}  (남은 {1})", row.Setting[0], FormatHourMinute((long)Math.Ceiling((expiresAt - now) / Settings.Minute)))
                     : string.Format("x{0:0.##}", row.Setting[0]);
-                Color color = running ? Color.RoyalBlue : SystemColors.GrayText;
-
-                if (row.Status.Text != text)
-                    row.Status.Text = text;
-                if (row.Status.ForeColor != color)
-                    row.Status.ForeColor = color;
-                if (row.Stop.Enabled != running)
-                    row.Stop.Enabled = running;
+                ShowRateStatus(row, running, text);
             }
+
+            bool released = model.NeighborEvent.Running;
+            ShowRateStatus(neighborRow, released, released
+                ? string.Format("진행 중 (남은 {0})", FormatHourMinute(model.NeighborEvent.RemainingMinutes))
+                : "꺼짐");
+
+            // 보안확인으로 접속이 끊긴 유저와 시간 종료를 기록에 남긴다.
+            string message;
+            while (model.NeighborEvent.Log.TryDequeue(out message))
+                LogRate(message);
+        }
+
+        private static void ShowRateStatus(RateRow row, bool running, string text)
+        {
+            Color color = running ? Color.RoyalBlue : SystemColors.GrayText;
+
+            if (row.Status.Text != text)
+                row.Status.Text = text;
+            if (row.Status.ForeColor != color)
+                row.Status.ForeColor = color;
+            if (row.Stop.Enabled != running)
+                row.Stop.Enabled = running;
         }
         #endregion
 
