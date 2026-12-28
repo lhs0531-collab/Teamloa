@@ -53,6 +53,13 @@ namespace LKCamelot.script.npc
                 return true;
             }
 
+            // 이웃해제 이벤트 중에는 골드를 받지 않는다. (레벨로 걸린 이웃은 이미 풀려 있다)
+            if (NeighborEvent.Running)
+            {
+                Say(player, "이웃해제 이벤트 중이라 골드를 받지 않습니다.");
+                return true;
+            }
+
             if (player.CitizenPass)
             {
                 Say(player, "이미 마지막왕국 백성입니다.");

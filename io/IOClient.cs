@@ -287,6 +287,8 @@ namespace LKCamelot.io
                 foreach(var str in Settings.BegginerNotice)
                     SendPacket(new UpdateChatBox(0xB6, 0x56, 9, str).Compile());
             }
+            if (NeighborEvent.Running)
+                SendPacket(new UpdateChatBox(0xf0, 0x7b, 27296, string.Format("이웃해제 이벤트가 적용중입니다. (남은 시간 {0}분)", NeighborEvent.RemainingMinutes)).Compile());
             if (player.IsNeighbor)
                 SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("이웃 나라 백성으로 접속 되었습니다.")).Compile());
 
@@ -1532,6 +1534,7 @@ namespace LKCamelot.io
                             player.client = this;
                             player.loggedIn = true;
                             player.CitizenPass = false;     // 이웃마을 백성 해제는 접속마다 새로 받아야 한다
+                            NeighborEvent.OnLogin(player);  // 보안확인에 답하지 않고 나간 유저는 바로 다시 묻는다
                             player.BSCraftTarget = null;    // @아이템제작 고정은 접속마다 풀린다 (플레이어 객체는 로그아웃 후에도 메모리에 남아 재사용됨)
                             LoadPlayer();
                             SendPacket(new CloseLogin().Compile());

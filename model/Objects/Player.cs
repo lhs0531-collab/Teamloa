@@ -344,11 +344,15 @@ namespace LKCamelot.model
         // 이번 접속 동안만 유효한 이웃마을 백성 해제. 도우미에게 골드를 내면 켜지고, 접속을 끊으면 꺼진다. (저장하지 않는다)
         public bool CitizenPass = false;
 
+        /// <summary>이웃해제 이벤트의 보안확인 상태 (저장하지 않는다)</summary>
+        public readonly CaptchaState Captcha = new CaptchaState();
+
         /// <summary>
         /// 이웃마을 백성 여부. 이웃마을 백성은 기본 능력치가 절반으로 적용된다.
         /// 서버 이웃마을 설정이 켜져 있으면 Settings.NeighborLevel 이상인 캐릭터는 자동으로 이웃마을 백성이 되고,
         /// 도우미에게 해제를 받으면(CitizenPass) 접속을 끊을 때까지 마지막왕국 백성이 된다.
         /// 중복 아이피·벤으로 걸린 이웃은 해제 대상이 아니다.
+        /// 이웃해제 이벤트 중에는 레벨로 걸린 이웃만 풀린다. 중복 아이피·벤은 제재이므로 그대로 둔다.
         /// </summary>
         public bool IsNeighbor
         {
@@ -359,7 +363,26 @@ namespace LKCamelot.model
                     return false;
                 if (IPNeighbor || BenNeighbor)
                     return true;
+                if (NeighborEvent.Running)
+                    return false;
                 return Settings.Neighbor && Level >= Settings.NeighborLevel && neighbor && !CitizenPass;
+            }
+        }
+
+        /// <summary>이웃 상태가 바뀐 뒤 줄어든 최대치에 현재 체력·마나를 맞추고 능력치 창을 다시 보낸다.</summary>
+        public void RefreshNeighborStats()
+        {
+            // HPCur setter를 쓰면 매직실드가 감소분을 마나로 흡수하므로 필드에 직접 넣는다.
+            if (m_HPCur > HP)
+                m_HPCur = HP;
+            if (m_MPCur > MP)
+                m_MPCur = MP;
+
+            if (client != null)
+            {
+                client.SendPacket(new UpdateCharStats(this).Compile());
+                client.SendPacket(new SetHP(this).Compile());
+                client.SendPacket(new SetMP(this).Compile());
             }
         }
 

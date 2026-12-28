@@ -43,6 +43,7 @@ namespace LKCamelot.Timer
                 SafeRun("TimeAlarm", TimeAlarm);
                 SafeRun("ToNotice", ToNotice);
                 SafeRun("Del_GroundItem", Del_GroundItem);
+                SafeRun("NeighborEvent", NeighborEvent.Tick);
                 SafeRun("PlayerTick", PlayerTick);
                 SafeRun("Messages", Messages);
                 SafeRun("Quest", Quest);

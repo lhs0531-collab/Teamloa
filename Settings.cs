@@ -284,6 +284,13 @@ namespace LKCamelot
 
 
         //이웃관련 설정
+        // 이웃해제 이벤트 중 보안확인(캡챠). model/NeighborEvent.cs
+        public static int CaptchaIntervalMin = 40 * Minute;     // 유저마다 이 사이의 무작위 시각에 문제를 보낸다
+        public static int CaptchaIntervalMax = 80 * Minute;
+        public static int CaptchaTimeLimit = 3 * Minute;        // 이 시간 안에 답하지 않으면 접속을 끊는다
+        public static int CaptchaNoticeInterval = 30 * Second;  // 답할 때까지 다시 알리는 간격
+        public static int CaptchaMaxWrong = 5;                  // 이만큼 틀리면 접속을 끊는다
+
         public static int NeighborLevel = 30;           // 이웃마을 레벨 설정
         public static bool Neighbor = true;             // 이웃마을 설정 (켜져 있으면 NeighborLevel 이상은 자동으로 이웃마을 백성. #이웃 으로 전환)
         public static bool IPNeighbor = false;          // 중복 아이피 이웃 설정
