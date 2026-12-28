@@ -509,6 +509,7 @@ namespace LKCamelot
             PlayerCountLabel.Text = Server.playerHandler.Total.Where(xe=>xe.Value.loggedIn).Count().ToString() + " / " + Server.playerHandler.Total.Count().ToString();
             VilageCountLabel.Text = Settings.VillageName.Count().ToString();
             GMLabel.Text = Server.playerHandler.Total.Where(xe => xe.Value.loggedIn && Settings.GMS.Contains(xe.Key)).Count() +" / " + Settings.GMS.Count();
+            MarketCountLabel.Text = model.Market.CountText() ?? MarketCountLabel.Text;
 
             int Day = (int)(Server.tickcount.ElapsedMilliseconds / Settings.Day);
             int Hour = (int)((Server.tickcount.ElapsedMilliseconds%Settings.Day) / Settings.Hour);

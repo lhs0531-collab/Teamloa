@@ -38,6 +38,8 @@
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.MarketCountLabel = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
             this.Time = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.GuildCountLabel = new System.Windows.Forms.Label();
@@ -166,6 +168,8 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.MarketCountLabel);
+            this.groupBox1.Controls.Add(this.label10);
             this.groupBox1.Controls.Add(this.Time);
             this.groupBox1.Controls.Add(this.label9);
             this.groupBox1.Controls.Add(this.GuildCountLabel);
@@ -180,14 +184,32 @@
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Location = new System.Drawing.Point(3, 46);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(195, 134);
+            this.groupBox1.Size = new System.Drawing.Size(195, 153);
             this.groupBox1.TabIndex = 4;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Count";
             // 
+            // MarketCountLabel
+            // 
+            this.MarketCountLabel.Location = new System.Drawing.Point(96, 112);
+            this.MarketCountLabel.Name = "MarketCountLabel";
+            this.MarketCountLabel.Size = new System.Drawing.Size(93, 12);
+            this.MarketCountLabel.TabIndex = 15;
+            this.MarketCountLabel.Text = "None";
+            this.MarketCountLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Location = new System.Drawing.Point(6, 112);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(51, 12);
+            this.label10.TabIndex = 14;
+            this.label10.Text = "Market :";
+            // 
             // Time
             // 
-            this.Time.Location = new System.Drawing.Point(54, 113);
+            this.Time.Location = new System.Drawing.Point(54, 131);
             this.Time.Name = "Time";
             this.Time.Size = new System.Drawing.Size(135, 12);
             this.Time.TabIndex = 13;
@@ -197,7 +219,7 @@
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(6, 113);
+            this.label9.Location = new System.Drawing.Point(6, 131);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(42, 12);
             this.label9.TabIndex = 12;
@@ -506,6 +528,8 @@
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.TabPage tabPage6;
         private System.Windows.Forms.TextBox GuildChatLogTextBox;
+        private System.Windows.Forms.Label MarketCountLabel;
+        private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label Time;
         private System.Windows.Forms.Label label9;
     }

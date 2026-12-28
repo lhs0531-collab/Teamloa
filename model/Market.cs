@@ -622,6 +622,19 @@ namespace LKCamelot.model
         }
 
         public static int Count { get { lock (Sync) return Listings.Count; } }
+
+        /// <summary>콘솔 표시용 "판매중 / 전체(만료 포함)". 저장이나 거래로 잠겨 있으면 콘솔이 멈추지 않게 기다리지 않고 null.</summary>
+        public static string CountText()
+        {
+            if (!System.Threading.Monitor.TryEnter(Sync))
+                return null;
+            try
+            {
+                return ClosedReason != null ? "닫힘"
+                    : Listings.Values.Count(xe => !xe.Expired) + " / " + Listings.Count;
+            }
+            finally { System.Threading.Monitor.Exit(Sync); }
+        }
         #endregion
     }
 }

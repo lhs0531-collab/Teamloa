@@ -47,6 +47,10 @@ namespace LKCamelot.io
                         SendBoardNotice(number);
                     else
                         SendBoardList(number);
+                    // 클라이언트는 창을 닫을 때 목록만 지우고 본문은 남겨 둔다. 처음부터 열 때 이전 본문("샀습니다" 등)을 덮어쓴다.
+                    if (number == 0)
+                        SendPacket(new BoardText(boardNotice ? "제목을 더블클릭하면 내용이 나옵니다."
+                            : "물건을 더블클릭하면 설명이 나옵니다.").Compile());
                     break;
 
                 case 0x31:
@@ -123,7 +127,6 @@ namespace LKCamelot.io
             {
                 Market.ItemName(x.Item),
                 string.Format("가격: {0:N0}원", x.Price),
-                string.Format("내 골드: {0:N0}원", player.Gold),
                 "사려면 1초 뒤 다시 더블클릭 (15초 안)",
                 "",
             };
