@@ -32,6 +32,7 @@ namespace LKRestore
     class Snapshot
     {
         public DateTime Time;               // 이 내용이 저장된 시각
+        public DateTime Stamp;              // 백업한 시각(파일 이름)
         public string Kind;
         public Dictionary<string, string> Paths = new Dictionary<string, string>();     // 저장 파일 이름 → 실제 경로
         public string[] Set;                // 묶음 정보 줄. 예전 백업은 null
@@ -135,7 +136,7 @@ namespace LKRestore
             }
             else if (Kind != "현재" && !Notes.Any(x => x.StartsWith(SaveSet.MarketFile)))
             {
-                if ((Set != null && SaveSet.Get(Set, "market") == "1") || Time >= marketStart)
+                if ((Set != null && SaveSet.Get(Set, "market") == "1") || Stamp >= marketStart)
                     Add(State.Bad, "거래소 파일이 없습니다. 거래소를 쓰던 때의 백업이므로 유실된 것입니다.");
                 else
                     Add(State.Warn, "거래소가 생기기 전의 백업입니다. 거래소는 빈 상태로 복구됩니다.");
@@ -162,13 +163,19 @@ namespace LKRestore
                 .OrderByDescending(x => x).ToList();
         }
 
-        /// <summary>거래소가 들어간 첫 백업 시각. 없으면 MaxValue.</summary>
+        /// <summary>
+        /// 거래소가 있는 서버가 만든 첫 백업 시각. 없으면 MaxValue.
+        /// 복구 툴과 CharEditor는 이전 서버에서도 쓸 수 있으므로, 두 프로그램이 만든 백업은 보지 않고 서버의 자동 백업만 본다.
+        /// </summary>
         public static DateTime MarketStart(string folder)
         {
             foreach (string day in Days(folder).AsEnumerable().Reverse())
                 foreach (var file in Stamps(folder, day, "Set", SaveSet.SetFile).OrderBy(x => x.Key))
-                    if (SaveSet.Get(File.ReadAllLines(file.Value), "market") == "1")
+                {
+                    string[] set = File.ReadAllLines(file.Value);
+                    if (SaveSet.Get(set, "market") == "1" && SaveSet.Get(set, "kind") == "자동")
                         return file.Key;
+                }
             return DateTime.MaxValue;
         }
 
@@ -195,7 +202,7 @@ namespace LKRestore
             var files = SaveSet.Files.ToDictionary(x => x.Key, x => Stamps(folder, day, x.Value, x.Key));
             foreach (var set in Stamps(folder, day, "Set", SaveSet.SetFile))
             {
-                var snap = new Snapshot { Time = set.Key, Set = File.ReadAllLines(set.Value) };
+                var snap = new Snapshot { Time = set.Key, Stamp = set.Key, Set = File.ReadAllLines(set.Value) };
                 DateTime saved;
                 if (DateTime.TryParse(SaveSet.Get(snap.Set, "time"), CultureInfo.InvariantCulture, DateTimeStyles.None, out saved)) snap.Time = saved;
                 string kind = SaveSet.Get(snap.Set, "kind");
@@ -212,7 +219,9 @@ namespace LKRestore
             // 거래소가 들어간 뒤의 백업은 모든 파일의 시각이 같으므로, 정확히 같은 것만 짝짓는다. (다른 시점의 거래소 파일이 섞이면 복사된다)
             foreach (var player in files[SaveSet.PlayerFile])
             {
-                var snap = new Snapshot { Time = player.Key, Kind = "예전 백업" };
+                // 이전 서버는 저장하기 직전의 파일을 복사했으므로, 내용이 저장된 때는 이름의 시각이 아니라 파일의 수정 시각이다.
+                DateTime written = File.GetLastWriteTime(player.Value);
+                var snap = new Snapshot { Time = written < player.Key ? written : player.Key, Stamp = player.Key, Kind = "예전 백업" };
                 int within = player.Key >= marketStart ? 0 : 10;
                 foreach (var f in files)
                 {
