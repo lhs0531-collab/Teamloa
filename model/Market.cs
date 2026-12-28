@@ -44,7 +44,7 @@ namespace LKCamelot.model
 
         private static readonly Dictionary<int, MarketListing> Listings = new Dictionary<int, MarketListing>();     // 글 번호 → 물건
         private static readonly Dictionary<int, MarketProceeds> Proceeds = new Dictionary<int, MarketProceeds>();   // 판매자 시리얼 → 대금
-        private static int lastNumber = 1;      // 1번 글이 마지막 줄이면 클라이언트가 [다음읽기]를 보내지 않으므로 2번부터 쓴다
+        private static int lastNumber = 1;      // 내부 번호. 계속 늘어나며 로그에 남는다. 게시판 화면 번호와는 다르다
 
         /// <summary>읽지 못한 저장 줄. 버리지 않고 다음 저장 때 그대로 다시 쓴다.</summary>
         private static readonly List<string> UnreadLines = new List<string>();
@@ -105,12 +105,11 @@ namespace LKCamelot.model
                 return Listings.Values.Where(xe => xe.OwnedBy(player)).OrderBy(xe => xe.Number).ToList();
         }
 
-        /// <summary>판매중인 물건을 새 글부터 count개. below가 0이 아니면 그 번호보다 작은 글만.</summary>
-        public static List<MarketListing> OnSale(int below, int count)
+        /// <summary>판매중인 물건 전체. 먼저 올린 것부터.</summary>
+        public static List<MarketListing> OnSale()
         {
             lock (Sync)
-                return Listings.Values.Where(xe => !xe.Expired && (below == 0 || xe.Number < below))
-                    .OrderByDescending(xe => xe.Number).Take(count).ToList();
+                return Listings.Values.Where(xe => !xe.Expired).OrderBy(xe => xe.Number).ToList();
         }
 
         /// <summary>판매중인 물건. 팔렸거나 내려갔거나 만료됐으면 null.</summary>

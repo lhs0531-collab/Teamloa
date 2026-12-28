@@ -24,6 +24,7 @@ namespace LKCamelot.io
 
         private bool boardNotice;
         private long boardListAt = -BoardListGap;
+        private int[] boardNumbers = new int[0];        // 화면 번호 → 물건 번호. 화면의 n번 줄은 boardNumbers[n - 1]
         private int buyNumber;                          // 상세를 보여 준 물건 번호(0이면 없음)
         private long buyShownAt;
 
@@ -68,9 +69,23 @@ namespace LKCamelot.io
             }
         }
 
+        /// <summary>
+        /// 줄 앞의 번호는 클라이언트가 항상 붙이고, 큰 번호를 위에 놓는다. 물건 번호는 계속 늘어나기만 하므로 그대로 쓰지 않고,
+        /// 게시판을 열 때마다 그때 있는 물건을 1번부터 매긴다. (먼저 올린 것이 1번, 새 물건이 맨 위)
+        /// 매긴 순서는 다시 열 때까지 바꾸지 않는다. 그 사이 물건이 팔려도 같은 화면 번호가 다른 물건을 가리키지 않는다.
+        /// </summary>
         private void SendBoardList(int below)
         {
-            var list = Market.OnSale(below, BoardPage);
+            if (below == 0)
+                boardNumbers = Market.OnSale().Select(xe => xe.Number).ToArray();
+
+            var list = new List<KeyValuePair<int, MarketListing>>();
+            for (int i = below == 0 ? boardNumbers.Length : Math.Min(below - 1, boardNumbers.Length); i > 0 && list.Count < BoardPage; i--)
+            {
+                var x = Market.Find(boardNumbers[i - 1]);
+                if (x != null)
+                    list.Add(new KeyValuePair<int, MarketListing>(i, x));
+            }
             if (list.Count == 0)
             {
                 // 줄을 하나도 보내지 않으면 창이 열리지 않는다.
@@ -80,21 +95,22 @@ namespace LKCamelot.io
                     Market.Say(player, "마지막 목록입니다.");
                 return;
             }
-            foreach (var x in list)
-                SendPacket(new BoardLine(x.Number, string.Format("{0} {1}  {2:N0}원",
-                    x.OwnedBy(player) ? "[내 물건]" : "[판매]", Market.ItemName(x.Item), x.Price)).Compile());
+            foreach (var line in list)
+                SendPacket(new BoardLine(line.Key, string.Format("{0} {1}  {2:N0}원",
+                    line.Value.OwnedBy(player) ? "[내 물건]" : "[판매]", Market.ItemName(line.Value.Item), line.Value.Price)).Compile());
         }
 
-        private void ReadBoard(int number)
+        private void ReadBoard(int line)
         {
-            if (number == 0)
+            if (line == 0)
                 return;
 
+            int number = line <= boardNumbers.Length ? boardNumbers[line - 1] : 0;      // 0이면 없는 물건으로 처리된다
             long now = Server.tickcount.ElapsedMilliseconds;
             long passed = now - buyShownAt;
-            if (number == buyNumber && passed < BuyConfirmMin)
+            if (number != 0 && number == buyNumber && passed < BuyConfirmMin)
                 return;                                 // 더블클릭이 겹쳐 들어온 것
-            bool confirmed = number == buyNumber && passed <= BuyConfirmMax;
+            bool confirmed = number != 0 && number == buyNumber && passed <= BuyConfirmMax;
             buyNumber = 0;
 
             string message;
