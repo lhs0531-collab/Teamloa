@@ -27,10 +27,11 @@ namespace LKCamelot.model
         public List<ExchangeEntry> CellItem = new List<ExchangeEntry>();
         private ulong m_Gold = 0;
         private bool Check = false;
+        private bool Ended = false;             // 확정이나 취소를 시작했다. 다시 확정하거나 취소할 수 없다
 
         public const int MaxCell = 4;
 
-        // 교환 확정은 한 번에 하나씩만 처리한다. (두 사람의 아이템·골드를 함께 바꾸므로)
+        // 취소와 확정 중 먼저 온 쪽만 되게 한다. 짧게만 잡고, 잡은 채로 패킷을 보내지 않는다.
         private static readonly object ConfirmLock = new object();
 
         public ExchangeBox(Player player, Player target)
@@ -197,58 +198,115 @@ namespace LKCamelot.model
 
         private void Confirm()
         {
-            lock (ConfirmLock)
+            // 확인한 뒤에 칸이나 골드가 바뀌지 않게 두 사람의 InvLock을 잡고 한 번에 처리한다.
+            ExchangeBox theirs;
+            ulong mineGold, theirsGold;
+            bool done = true;
+            lock (Player.First(Owner, Target).InvLock)
+            lock (Player.Last(Owner, Target).InvLock)
             {
-                var theirs = Other;
+                if (Ended)
+                    return;         // 양쪽이 동시에 체크해 상대 쪽에서 이미 정산했다
+                theirs = Other;
                 string reason;
 
                 if (!Preconditions(out reason))
                 {
-                    SendIfOnline(Owner, new UpdateChatBox(0x00, 0xff, 1, reason).Compile());
-                    SendIfOnline(Target, new UpdateChatBox(0x00, 0xff, 1, reason).Compile());
+                    Notify(reason);
                     Cancle();
                     return;
                 }
 
-                // 골드: 대입 전에 결과값을 모두 계산한다. 넘치면 아무것도 바꾸지 않고 취소한다.
-                ulong ownerGold, targetGold;
+                mineGold = m_Gold;
+                theirsGold = theirs.m_Gold;
+                // 받을 골드가 넘치면 아무것도 바꾸지 않고 취소한다.
+                if (ulong.MaxValue - Owner.Gold < theirsGold || ulong.MaxValue - Target.Gold < mineGold)
+                {
+                    Cancle();
+                    return;
+                }
+
+                // 올린 아이템은 끝날 때까지 교환창에 남겨 둔다. 그래야 옮기는 동안에도 사용·버리기·판매가 막힌다.
+                lock (ConfirmLock)
+                {
+                    if (Ended || Owner.Exchange != this || Target.Exchange != theirs)
+                        return;     // 그 사이에 취소됐다
+                    Ended = theirs.Ended = true;
+                }
+
+                // 하나라도 옮기지 못하면 아이템을 모두 되돌린다. 골드는 아이템이 다 옮겨진 뒤에 바꾼다.
+                Action undo = null;
                 try
                 {
-                    checked
-                    {
-                        ownerGold = Owner.Gold - m_Gold + theirs.m_Gold;
-                        targetGold = Target.Gold - theirs.m_Gold + m_Gold;
-                    }
+                    undo = RememberItems();
+                    done = CellItem.All(xe => Target.Event_Give(Owner, xe.Item, xe.Amount))
+                        && theirs.CellItem.All(xe => Owner.Event_Give(Target, xe.Item, xe.Amount));
                 }
-                catch (OverflowException)
+                catch (Exception e)
                 {
-                    Cancle();
-                    return;
+                    done = false;
+                    Console.WriteLine("Exchange failed: " + e);
                 }
-
-                var mineSnapshot = CellItem.ToList();
-                var theirsSnapshot = theirs.CellItem.ToList();
-
-                // 교환창을 먼저 비워야 올린 아이템의 잠금이 풀려 이동할 수 있다.
-                CellItem.Clear();
-                theirs.CellItem.Clear();
-
-                foreach (var e in mineSnapshot)
-                    Target.Event_Give(Owner, e.Item, e.Amount);
-                foreach (var e in theirsSnapshot)
-                    Owner.Event_Give(Target, e.Item, e.Amount);
-
-                if (ownerGold != Owner.Gold)
-                    Owner.Gold = ownerGold;
-                if (targetGold != Target.Gold)
-                    Target.Gold = targetGold;
-
-                WriteLog(mineSnapshot, theirsSnapshot, m_Gold, theirs.m_Gold);
-
-                SendIfOnline(Owner, new UpdateChatBox(0x00, 0xff, 1, "교환 성공하였습니다.").Compile());
-                SendIfOnline(Target, new UpdateChatBox(0x00, 0xff, 1, "교환 성공하였습니다.").Compile());
-                Close();
+                if (done)
+                {
+                    Owner.m_Gold = Owner.m_Gold - mineGold + theirsGold;
+                    Target.m_Gold = Target.m_Gold - theirsGold + mineGold;
+                }
+                else if (undo != null)
+                    undo();
             }
+
+            // 여기부터는 화면과 기록뿐이다. 실패해도 이미 끝난 교환에 영향이 없고, 다른 거래도 기다리지 않는다.
+            if (done)
+                WriteLog(CellItem, theirs.CellItem, mineGold, theirsGold);
+            else
+                Console.WriteLine("Exchange rolled back: {0}<->{1}", Owner.Name, Target.Name);
+            foreach (var p in new[] { Owner, Target })
+            {
+                try
+                {
+                    if (!done)
+                        Redraw(p);
+                    SendIfOnline(p, new GoldChange(p.Gold).Compile());
+                    SendIfOnline(p, new UpdateChatBox(0x00, 0xff, 1, done ? "교환 성공하였습니다." : "교환에 실패하여 아이템과 골드를 모두 되돌렸습니다.").Compile());
+                    SendIfOnline(p, new CanselExchangeBox().Compile());
+                }
+                catch (Exception e) { Console.WriteLine("Exchange send failed: " + e.Message); }
+            }
+            // 창을 닫는 패킷을 보낸 뒤에 비운다. 먼저 비우면 그 사이에 시작한 새 교환창이 이 패킷에 닫힌다.
+            Owner.Exchange = Target.Exchange = null;
+        }
+
+        private static void Redraw(Player p)
+        {
+            for (int slot = 0; slot < 24; slot++)
+                SendIfOnline(p, new DeleteItemSlot((byte)slot).Compile());
+            foreach (var item in p.Inventory)
+                SendIfOnline(p, new AddItemToInventory2(item).Compile());
+        }
+
+        /// <summary>두 사람의 인벤토리를 기억해 두고, 그대로 되돌리는 함수를 돌려준다. (화면은 Redraw로 따로 갱신한다) 두 사람의 InvLock을 잡은 동안에만 쓴다.</summary>
+        private Action RememberItems()
+        {
+            var both = new[] { Owner, Target };
+            var before = both.SelectMany(xe => xe.Inventory)
+                .Select(xe => new { Item = xe, xe.m_Parent, xe.ParSer, xe.m_InvSlot, xe.Quantity, xe.m_Map }).ToList();
+            return () =>
+            {
+                // 옮기다가 나눠져 새로 생긴 묶음을 지운다.
+                script.item.Item removed;
+                foreach (var item in both.SelectMany(xe => xe.Inventory).Where(xe => !before.Any(b => b.Item == xe)).ToList())
+                    World.NewItems.TryRemove(item.m_Serial, out removed);
+                foreach (var b in before)
+                {
+                    b.Item.m_Parent = b.m_Parent;
+                    b.Item.ParSer = b.ParSer;
+                    b.Item.m_InvSlot = b.m_InvSlot;
+                    b.Item.Quantity = b.Quantity;
+                    b.Item.m_Map = b.m_Map;
+                    World.NewItems[b.Item.m_Serial] = b.Item;
+                }
+            };
         }
 
         private void WriteLog(List<ExchangeEntry> mine, List<ExchangeEntry> theirs, ulong myGold, ulong theirGold)
@@ -273,20 +331,37 @@ namespace LKCamelot.model
 
         public void Cancle()
         {
-            SendIfOnline(Owner, new UpdateChatBox(0x00, 0xff, 1, "취소되었습니다.").Compile());
-            SendIfOnline(Target, new UpdateChatBox(0x00, 0xff, 1, "취소되었습니다.").Compile());
-            Close();
+            if (Close())
+                Notify("취소되었습니다.");
         }
 
-        private void Close()
+        /// <summary>교환창을 닫는다. 이미 확정이나 취소를 시작했으면 아무것도 하지 않고 false.</summary>
+        private bool Close()
         {
-            SendIfOnline(Owner, new CanselExchangeBox().Compile());
-            SendIfOnline(Target, new CanselExchangeBox().Compile());
-
-            if (Owner.Exchange == this)
-                Owner.Exchange = null;
-            if (Target.Exchange != null && Target.Exchange.Target == Owner)
-                Target.Exchange = null;
+            ExchangeBox theirs;
+            lock (ConfirmLock)
+            {
+                if (Ended)
+                    return false;
+                theirs = Other != null && Other.Target == Owner ? Other : null;
+                Ended = true;
+                if (theirs != null)
+                    theirs.Ended = true;
+            }
+            try
+            {
+                SendIfOnline(Owner, new CanselExchangeBox().Compile());
+                SendIfOnline(Target, new CanselExchangeBox().Compile());
+            }
+            finally
+            {
+                // 닫는 패킷을 보낸 뒤에 비워야 새로 시작한 교환창이 닫히지 않는다.
+                if (Owner.Exchange == this)
+                    Owner.Exchange = null;
+                if (theirs != null && Target.Exchange == theirs)
+                    Target.Exchange = null;
+            }
+            return true;
         }
 
         // 양쪽 교환창 화면을 다시 그린다.
@@ -309,6 +384,18 @@ namespace LKCamelot.model
     public class Player : BaseObject
     {
         public ExchangeBox Exchange = null;
+
+        /// <summary>
+        /// 이 캐릭터의 빈 칸을 찾아 아이템을 넣거나 골드를 더하는 동안의 잠금. (줍기·사냥 보상은 유저의 연결과 다른 스레드에서 처리된다)
+        ///
+        /// 잠금 순서: NPC 잠금(화덕·모루·중매사) → InvLock(두 명이면 시리얼이 작은 쪽부터, First/Last) → 아이템 잠금(lock (this))
+        /// 한 명의 InvLock만 잡은 채 다른 유저의 InvLock이나 NPC 잠금을 잡으면 서로 기다리다 서버가 멈출 수 있다.
+        /// </summary>
+        public readonly object InvLock = new object();
+
+        // 두 명을 잠그는 순서. lock (First(a, b).InvLock) lock (Last(a, b).InvLock)
+        public static Player First(Player a, Player b) { return (int)a.m_Serial <= (int)b.m_Serial ? a : b; }
+        public static Player Last(Player a, Player b) { return (int)a.m_Serial <= (int)b.m_Serial ? b : a; }
 
         public ulong StaticTime;
         public model.BaseGuild Guild = null;
@@ -1970,7 +2057,7 @@ namespace LKCamelot.model
                 {
 
                     #region 레드 상태일 경우
-                    if (PKCount >= Settings.PKRedCount)
+                    lock (InvLock) if (PKCount >= Settings.PKRedCount)       // 교환 확정 도중에 떨어뜨리지 않게 한다
                     {
                         script.item.Item[] eqds = new script.item.Item[Equipped2.Count];
                         Equipped2.Values.CopyTo(eqds, 0);
@@ -2017,7 +2104,7 @@ namespace LKCamelot.model
                     var currMap = model.Map.FullMaps[this.m_Channel].Where(Xe => Xe.Key == this.Map).FirstOrDefault().Value;
 
                     //if (  !Settings.NotIncreasePKCountMap.Contains(this.Map)))
-                    if (currMap.PKable != model.Map.PKType.PossiblePK_NoIncrease)
+                    lock (InvLock) if (currMap.PKable != model.Map.PKType.PossiblePK_NoIncrease)
                     {
                         if (Settings.DieDropGold)
                         {
@@ -2789,6 +2876,19 @@ namespace LKCamelot.model
         /// <param name="amount">수량</param>
         public bool Event_Give(Player player, script.item.Item giveItem, int amount)
         {
+            lock (First(this, player).InvLock)
+            lock (Last(this, player).InvLock)
+            {
+                // 기다리는 동안 이미 다른 곳으로 넘어간 아이템은 옮기지 않는다.
+                if ((giveItem.Parent != player && giveItem.ParSer != player.m_Serial) || !World.NewItems.ContainsKey(giveItem.m_Serial))
+                    return false;
+                return GiveCore(player, giveItem, amount);
+            }
+        }
+
+        // Event_Give()의 잠금 안에서만 부른다.
+        private bool GiveCore(Player player, script.item.Item giveItem, int amount)
+        {
             int moving = Math.Min(amount, giveItem.Quantity);
             if (moving <= 0)
                 return false;
@@ -2800,7 +2900,7 @@ namespace LKCamelot.model
             //  예: 광물 1000개(한도)를 가진 캐릭터에게 200개를 주면 하나도 안 옮겨짐)
             script.item.Item stack = null;
             if (giveItem.Stackable)
-                stack = this.Inventory.Where(xe => xe != giveItem && xe.Name == giveItem.Name && xe.InvSlot < 24 && xe.Stage == giveItem.Stage && xe.Quantity < xe.Limit).FirstOrDefault();
+                stack = this.Inventory.Where(xe => xe != giveItem && xe.GetType() == giveItem.GetType() && xe.Name == giveItem.Name && xe.InvSlot < 24 && xe.Stage == giveItem.Stage && xe.Quantity < xe.Limit).FirstOrDefault();
 
             int fill = stack == null ? 0 : Math.Min(moving, stack.Limit - stack.Quantity);   // 기존 묶음에 채울 수
             int rest = moving - fill;                                                         // 새 칸에 넣을 수

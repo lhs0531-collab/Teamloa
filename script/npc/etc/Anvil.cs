@@ -62,6 +62,10 @@ namespace LKCamelot.script.npc
 
         public override void Event_Give(Player player, item.Item giveitem, int amount)
         {
+            // 악세는 제작·강화에 쓰지 않는다. 받으면 이름만 같은 것끼리 합쳐져 등급이 복사된다.
+            if (giveitem is script.item.BaseAccessory)
+                return;
+
             Hits = 0;
 
             if ((giveitem is script.item.BaseArmor) || (giveitem is script.item.BaseWeapon))

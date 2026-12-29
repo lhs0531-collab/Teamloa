@@ -25,7 +25,7 @@ namespace LKCamelot
         public static string DB_Conn = string.Format("Server=127.0.0.1;Database={0};Uid={1};Pwd={2};", DB_TableName, DB_UserName, DB_Password);
 
         public static string ServerName = "The Last Kingdom";
-        public static string Version = "v2026.12.6";
+        public static string Version = "v2026.12.7";
         public static string WelComeMessage = "마지막왕국에 오신걸 환영합니다.";
         public static string ServerIPAddress = "0.0.0.0";
         public static int CycleTime = 500;
@@ -404,7 +404,7 @@ namespace LKCamelot
 
 
         public static List<string> BSArmor = new List<string>() { "토파즈", "석영", "크리스탈", "금", "레오파드제스퍼", "에메랄드", "캣츠아이", "흑진주", "터키석", "그레이트사파이어" };
-        public static List<string> BSWeapons = new List<string>() { "은", "루비", "문스톤", "썬스톤", "블러드스톤", "타이거스아이", "산호", "오팔", "다이아몬드", "골드 다이아몬드" };
+        public static List<string> BSWeapons = new List<string>() { "은", "루비", "문스톤", "썬스톤", "블러드스톤", "타이거스아이", "산호", "오팔", "다이아몬드", "골든 다이아몬드" };
         public static List<int> BSUpgradeLevelTable = new List<int>() { 1, 10, 20, 30, 40, 50, 70, 80, 90, 99 };
 
         //public static Dictionary<string, Dictionary<string, int>> BSItemsTable = new Dictionary<string, Dictionary<string, int>>()

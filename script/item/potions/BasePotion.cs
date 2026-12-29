@@ -65,7 +65,7 @@ namespace LKCamelot.script.item
 
 
         #region V2
-        public override void PickUp(Player player)
+        protected override void PickUpCore(Player player)
         {
             var slot = player.GetFreeSlot();
 
@@ -126,7 +126,7 @@ namespace LKCamelot.script.item
         /// </summary>
         /// <param name="play">아이템 지급할 케릭터</param>
         /// <returns></returns>
-        public override Item Inventory(Player play)
+        protected override Item InventoryCore(Player play)
         {
             int slot = play.GetFreeSlot();
             if (slot == -1) return null;
