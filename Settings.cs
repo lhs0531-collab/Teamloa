@@ -404,7 +404,7 @@ namespace LKCamelot
 
 
         public static List<string> BSArmor = new List<string>() { "토파즈", "석영", "크리스탈", "금", "레오파드제스퍼", "에메랄드", "캣츠아이", "흑진주", "터키석", "그레이트사파이어" };
-        public static List<string> BSWeapons = new List<string>() { "은", "루비", "문스톤", "썬스톤", "블러드스톤", "타이거스아이", "산호", "오팔", "다이아몬드", "골드 다이아몬드" };
+        public static List<string> BSWeapons = new List<string>() { "은", "루비", "문스톤", "썬스톤", "블러드스톤", "타이거스아이", "산호", "오팔", "다이아몬드", "골든 다이아몬드" };
         public static List<int> BSUpgradeLevelTable = new List<int>() { 1, 10, 20, 30, 40, 50, 70, 80, 90, 99 };
 
         //public static Dictionary<string, Dictionary<string, int>> BSItemsTable = new Dictionary<string, Dictionary<string, int>>()
