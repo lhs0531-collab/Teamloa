@@ -26,6 +26,7 @@ namespace LKCamelot.script.monster
         public virtual int aStartFrames { get { return 0; } }
 
         public override void TakeDamage(Player player, spells.Spell spell) { }
+        public override void TakeDamage(Player player, spells.Spell spell, short castx, short casty) { }    // 울트라 빅뱅. 광맥은 마법으로 부서지지 않는다
         public override void TakeDamage(Player player)
         {
             if (!player.Equipped2.Where(xe=>xe.Value.GetType() == typeof(script.item.MinerSuit)).Any())
