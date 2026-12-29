@@ -2900,7 +2900,7 @@ namespace LKCamelot.model
             //  예: 광물 1000개(한도)를 가진 캐릭터에게 200개를 주면 하나도 안 옮겨짐)
             script.item.Item stack = null;
             if (giveItem.Stackable)
-                stack = this.Inventory.Where(xe => xe != giveItem && xe.Name == giveItem.Name && xe.InvSlot < 24 && xe.Stage == giveItem.Stage && xe.Quantity < xe.Limit).FirstOrDefault();
+                stack = this.Inventory.Where(xe => xe != giveItem && xe.GetType() == giveItem.GetType() && xe.Name == giveItem.Name && xe.InvSlot < 24 && xe.Stage == giveItem.Stage && xe.Quantity < xe.Limit).FirstOrDefault();
 
             int fill = stack == null ? 0 : Math.Min(moving, stack.Limit - stack.Quantity);   // 기존 묶음에 채울 수
             int rest = moving - fill;                                                         // 새 칸에 넣을 수

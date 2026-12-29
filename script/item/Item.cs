@@ -649,7 +649,7 @@ namespace LKCamelot.script.item
             }
             else if (slot != -1)
             {
-                var item = player.Inventory.Where(xe => xe.Name == this.Name && xe.InvSlot < 24 && xe.Quantity < this.Limit && xe.Stage == this.Stage).FirstOrDefault();
+                var item = player.Inventory.Where(xe => xe.GetType() == this.GetType() && xe.Name == this.Name && xe.InvSlot < 24 && xe.Quantity < this.Limit && xe.Stage == this.Stage).FirstOrDefault();
 
                 if (item != null && this.Stackable)
                 {
@@ -720,7 +720,7 @@ namespace LKCamelot.script.item
 
 
             //가지고 있는 아이템
-            var item = play.Inventory.Where(xe => xe.Name == this.Name && xe.InvSlot < 24 && xe.Quantity < this.Limit && xe.Stage == this.Stage).FirstOrDefault();             //기존에 있던 템
+            var item = play.Inventory.Where(xe => xe.GetType() == this.GetType() && xe.Name == this.Name && xe.InvSlot < 24 && xe.Quantity < this.Limit && xe.Stage == this.Stage).FirstOrDefault();             //기존에 있던 템
             if (item != null && this.Stackable)
             {
                 if (item.Quantity + this.Quantity > item.Limit)
