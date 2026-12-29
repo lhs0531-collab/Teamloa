@@ -48,6 +48,7 @@ namespace LKCamelot.script.npc
         }
         public override void Event_Give(Player player, item.Item giveitem, int amount)
         {
+            lock (this)
             if (it == null)
             {
                 Sellplayer= player;
@@ -59,6 +60,15 @@ namespace LKCamelot.script.npc
         }
 
         public override void Event_Message(Player player, string[] str2, string str)
+        {
+            // 여러 명이 한 중매사를 함께 쓰므로 중매사를 먼저 잠그고, 아이템과 골드가 바뀌는 두 사람을 잠근다.
+            lock (this)
+            lock (Player.First(player, Sellplayer ?? player).InvLock)
+            lock (Player.Last(player, Sellplayer ?? player).InvLock)
+                HandleMessage(player, str2, str);
+        }
+
+        private void HandleMessage(Player player, string[] str2, string str)
         {
             if (str2[0] == "@취소")
             {

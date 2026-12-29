@@ -57,8 +57,12 @@ namespace LKCamelot.model
                     (tar as script.monster.Monster).TakeDamage(play);
                 }
 
-                else
-                    (tar as script.npc.BaseNPC).TakeDamage(play);
+                else lock (tar)      // 화덕·모루: 재료를 쓰는 동안 재료를 넣거나 꺼지지 않게 한다
+                {
+                    var npc = tar as script.npc.BaseNPC;
+                    if (npc != null && npc.Alive)
+                        npc.TakeDamage(play);
+                }
             }
         }
 

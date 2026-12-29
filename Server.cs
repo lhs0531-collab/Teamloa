@@ -400,6 +400,7 @@ namespace LKCamelot
                 GetBadIP();
 
                 var socket = Listener.EndAccept(result); // Finish accepting the incoming connection.
+                socket.SendTimeout = 5 * Settings.Second;   // 받지 않는 클라이언트 하나 때문에 보내는 스레드(몬스터·거래)가 계속 멈추지 않게 끊는다
                 Connection connection;
                 if (CheckBedIP(socket.RemoteEndPoint))
                 {

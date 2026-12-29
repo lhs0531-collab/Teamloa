@@ -89,7 +89,7 @@ namespace LKCamelot.script.monster
                     {
                         var inst = Activator.CreateInstance(Type.GetType(loot.t_item.ToString()));
 
-                        if (play.AutoLoot)
+                        if (play.AutoLoot) lock (play.InvLock)
                         {
                             if (play.GetFreeSlots() > 0)
                             {

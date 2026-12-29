@@ -116,29 +116,35 @@ namespace LKCamelot.Timer
 
             foreach (var item in ItemList)
             {
-                if (LKCamelot.Server.tickcount.ElapsedMilliseconds - item.Value.DropTime > item.Value.ValidTime)
+                string deleteLog = null;
+                lock (item.Value)
                 {
-                    if (item.Value.m_Map == "오목")
+                    // 목록을 만든 뒤 주웠거나 다시 버렸을 수 있으므로, 현재 상태와 만료 시간을 함께 확인한다.
+                    if (item.Value.Parent != null || item.Value.DropTime == 0
+                        || item.Value.m_Map == "inventory" || item.Value.m_Map == "오목"
+                        || !World.NewItems.ContainsKey(item.Key)
+                        || LKCamelot.Server.tickcount.ElapsedMilliseconds - item.Value.DropTime <= item.Value.ValidTime)
                         continue;
 
                     try
                     {
-                        io.IOClient.WriteDeleteGroundItem(string.Format("{0} {1},{2},{3},{4},{5},{6},{7}", DateTime.Now.ToString("[yyyy-MM-dd HH:mm:ss]"),
-                                                                                                           item.Value.DropTime,
-                                                                                                           item.Key,
-                                                                                                           item.Value.Name,
-                                                                                                           item.Value.Stage,
-                                                                                                           item.Value.Quantity,
-                                                                                                           item.Value.m_Map,
-                                                                                                           item.Value.Loc.X + "-" + item.Value.Loc.Y
-                                                                                                           ));
+                        deleteLog = string.Format("{0} {1},{2},{3},{4},{5},{6},{7}", DateTime.Now.ToString("[yyyy-MM-dd HH:mm:ss]"),
+                            item.Value.DropTime, item.Key, item.Value.Name, item.Value.Stage,
+                            item.Value.Quantity, item.Value.m_Map, item.Value.Loc.X + "-" + item.Value.Loc.Y);
                     }
                     catch
                     {
                         Console.WriteLine("DeleteGroundItem Err");
                     }
-                    
+
                     item.Value.DeleteGround();
+                }
+
+                // 파일 쓰기는 아이템 잠금 밖에서 한다. 삭제한 아이템만 기록한다.
+                if (deleteLog != null)
+                {
+                    try { io.IOClient.WriteDeleteGroundItem(deleteLog); }
+                    catch { Console.WriteLine("DeleteGroundItem Err"); }
                 }
             }
         }
@@ -433,7 +439,7 @@ namespace LKCamelot.Timer
                     if (n.Value.AliveTime != 0)
                     {
                         // 살만큼 살았으닌 죽어.
-                        if (n.Value.Alive == true && n.Value.LastSpawn < Server.tickcount.ElapsedMilliseconds - n.Value.AliveTime)
+                        lock (n.Value) if (n.Value.Alive == true && n.Value.LastSpawn < Server.tickcount.ElapsedMilliseconds - n.Value.AliveTime)
                         {
                             n.Value.Alive = false;
                             World.SendToAll(new QueDele(n.Value.m_Channel, n.Value.m_Map, new DeleteObject(n.Value.m_Serial).Compile()));

@@ -500,8 +500,8 @@ namespace LKCamelot.script.item
                 if (World.NewItems.Where(xe => xe.Value.m_Parent != null && xe.Value.m_Parent == player
                     && xe.Value.InvSlot == slot).FirstOrDefault().Value != null)
                 {
-                    var freeslot = Parent.GetFreeSlot();
-                    if (freeslot != -1)
+                    int freeslot;
+                    lock (player.InvLock) if ((freeslot = Parent.GetFreeSlot()) != -1)
                     {
                         script.item.Item outt;
                         Parent.Equipped2.TryRemove(m_Serial, out outt);
@@ -616,7 +616,20 @@ namespace LKCamelot.script.item
         }
 
         #region V2
-        public virtual void PickUp(Player player)
+        public void PickUp(Player player)
+        {
+            lock (player.InvLock)
+            lock (this)
+            {
+                // 기다리는 동안 다른 쪽(자동 줍기, 다른 유저)이 먼저 주웠거나 바닥에서 사라졌으면 줍지 않는다.
+                if (Parent != null || m_Loc == null || !World.NewItems.ContainsKey(m_Serial))
+                    return;
+                PickUpCore(player);
+            }
+        }
+
+        // PickUp()의 잠금 안에서만 부른다.
+        protected virtual void PickUpCore(Player player)
         {
             var slot = player.GetFreeSlot();
 
@@ -693,7 +706,14 @@ namespace LKCamelot.script.item
         /// </summary>
         /// <param name="play">아이템 지급할 케릭터</param>
         /// <returns></returns>
-        public virtual Item Inventory(Player play)
+        public Item Inventory(Player play)
+        {
+            lock (play.InvLock)
+                return InventoryCore(play);
+        }
+
+        // Inventory()의 잠금 안에서만 부른다.
+        protected virtual Item InventoryCore(Player play)
         {
             int slot = play.GetFreeSlot();
             if (slot == -1) return null;

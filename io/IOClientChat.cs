@@ -399,7 +399,8 @@ namespace LKCamelot.io
             }
             else
             {
-                this.player.Gold = Convert.ToUInt32(str2[1]);
+                lock (player.InvLock)
+                    this.player.Gold = Convert.ToUInt32(str2[1]);
             }
         }
         private void GMSerialChange(string[] str2)
@@ -714,23 +715,10 @@ namespace LKCamelot.io
             World.SaveAll();
             SendPacket(new UpdateChatBox(0x00, 0xff, 1, "저장되었습니다.").Compile());
         }
-        private void GMPlayerSave()
-        {
-            var Playss = Server.playerHandler.Total.Where(xe => xe.Key != null && xe.Value != null).Select(xe => xe.Value).ToList();
-            BinaryIO.SavePlayers(Playss);
-            SendPacket(new UpdateChatBox(0x00, 0xff, 1, "플레이어가 저장되었습니다.").Compile());
-        }
-        private void GMItemSave()
-        {
-            var Itemss = World.NewItems.Values.Where(xe => xe.InvSlot >= 0).Select(xe => xe).ToList();
-            BinaryIO.SaveItems(Itemss);
-            SendPacket(new UpdateChatBox(0x00, 0xff, 1, "아이템이 저장되었습니다.").Compile());
-        }
-        private void GMGuildSave()
-        {
-            BinaryIO.SaveGuild(World.NewGuilds.Values.ToList());
-            SendPacket(new UpdateChatBox(0x00, 0xff, 1, "길드가 저장되었습니다.").Compile());
-        }
+        // 한 파일만 저장하면 캐릭터와 아이템 파일의 시점이 달라져 아이템이 복사될 수 있으므로, 항상 전체를 저장한다.
+        private void GMPlayerSave() { GMSave(); }
+        private void GMItemSave() { GMSave(); }
+        private void GMGuildSave() { GMSave(); }
 
         /// <summary>
         /// GM이 길드는 두고 길드 푯말(길드땅)만 없앤다. 길드는 @길드맵설정으로 다시 세울 수 있다.
@@ -1164,7 +1152,7 @@ namespace LKCamelot.io
             foreach (var npc in npcs)
             {
                 if (World.Dist2d(npc.Value.m_Loc, player.Loc) <= npc.Value.EventRange)
-                    npc.Value.Event_Message(player, str2, str);
+                    WithInvLock(npc.Value, () => npc.Value.Event_Message(player, str2, str));
             }
         }            
         public void HandleCommands(string[] str2, string str)
@@ -1456,7 +1444,7 @@ namespace LKCamelot.io
                 if (Convert.ToInt64(str2[1]) < 0)
                     return;
 
-                if (player.Gold >= Convert.ToUInt64(str2[1]))
+                lock (player.InvLock) if (player.Gold >= Convert.ToUInt64(str2[1]))
                 {
                     try
                     {
@@ -1485,17 +1473,17 @@ namespace LKCamelot.io
                 if (Convert.ToInt64(str2[1]) < 0)
                     return;
 
-                if (player.BankGold >= Convert.ToInt64(str2[1]))
+                lock (player.InvLock) if (player.BankGold >= Convert.ToInt64(str2[1]))
                 {
-                    try
+                    // 소지 골드가 넘치면 은행 잔액도 빼지 않는다.
+                    ulong amount = Convert.ToUInt64(str2[1]);
+                    if (ulong.MaxValue - player.Gold < amount)
                     {
-                        checked
-                        {
-                            player.BankGold -= Convert.ToInt64(str2[1]);
-                            player.Gold += Convert.ToUInt64(str2[1]);
-                        }
+                        SendPacket(new UpdateChatBox(0x00, 0xff, 1, "골드가 너무 많아 출금할 수 없습니다.").Compile());
+                        return;
                     }
-                    catch (OverflowException) { }
+                    player.BankGold -= (long)amount;
+                    player.Gold += amount;
                 }
                 else
                     SendPacket(new UpdateChatBox(0x00, 0xff, 1, "돈이 부족합니다").Compile());
@@ -1505,7 +1493,7 @@ namespace LKCamelot.io
             #region @송금
             else if (str2[0] == "@송금")
             {
-                if (str2.Count() <= 1 || !player.m_Map.Contains("시약상"))
+                if (str2.Count() < 3 || !player.m_Map.Contains("시약상"))
                     return;
                 if (World.NewNpcs[player.m_Channel].Where(xe => xe.Value.Name.Contains("로엔")).FirstOrDefault().Value.Alive == false)
                     return;
@@ -1521,17 +1509,14 @@ namespace LKCamelot.io
 
                 if (whisp != null && whisp.Name != this.player.Name)
                 {
-                    try
+                    lock (Player.First(player, whisp).InvLock)
+                    lock (Player.Last(player, whisp).InvLock)
                     {
-                        checked
-                        {
-                            player.Gold -= Sendgold;
-                            whisp.Gold += Sendgold;
-                        }
-                    }
-                    catch (OverflowException)
-                    {
-                        return;
+                        // 받는 쪽 골드가 넘치면 보내는 쪽도 빼지 않는다.
+                        if (player.Gold < Sendgold || ulong.MaxValue - whisp.Gold < Sendgold)
+                            return;
+                        player.Gold -= Sendgold;
+                        whisp.Gold += Sendgold;
                     }
 
                     SendPacket(new UpdateChatBox(0x00, 0xff, 1, string.Format("{0}님에게 {1:#,###} Gold 송금했습니다.", whisp.Name, Sendgold)).Compile());
@@ -1803,11 +1788,12 @@ namespace LKCamelot.io
 
                 else
                 {
-                    try
+                    lock (player.InvLock)
                     {
-                        player.Gold = checked(player.Gold - Settings.GuildCreateGold);
+                        if (player.Gold < Settings.GuildCreateGold)     // 확인한 뒤에 교환으로 골드가 빠졌다
+                            return;
+                        player.Gold -= Settings.GuildCreateGold;
                     }
-                    catch (OverflowException) { }
 
                     var guild = new model.BaseGuild();
                     guild.Name = str2[1];

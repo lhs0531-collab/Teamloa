@@ -105,7 +105,12 @@ namespace LKCamelot.io
                         WriteExchangePacketLog(string.Format("{0} {1} RecvData : {2} - {3}",
                             DateTime.Now.ToString("[HH:mm:ss.fff]"), player.Name, packet.Length, packet.ToFormatedHexString()));
 
-                    HandleIncoming(packet);
+                    // 자동 줍기·사냥 보상·교환 확정은 다른 스레드에서 처리되므로, 내 칸과 골드를 확인하고 바꾸는 동안 함께 잠근다.
+                    if (player != null && InvPackets.Contains(packet[0]))
+                        lock (player.InvLock)
+                            HandleIncoming(packet);
+                    else
+                        HandleIncoming(packet);
                 }
                 catch (NotImplementedException) { }
                 catch (Exception ee)
@@ -680,6 +685,32 @@ namespace LKCamelot.io
             return new Point2D(1, 1);
         }
 
+        // 내 인벤토리와 골드만 바꾸는 패킷. (다른 유저나 NPC에게 주는 패킷은 잠금 순서가 달라 여기에 넣으면 안 된다)
+        static readonly HashSet<byte> InvPackets = new HashSet<byte>
+        {
+            0x00, 0x1E, 0x20, 0x23, 0x25,       // 사용, 착용, 버리기, 해제, 칸 바꾸기
+            0x35, 0x36, 0x38, 0x3A,             // 팔기, 보관, 수리, 찾기
+        };
+
+        /// <summary>NPC와의 매매도 내 칸과 골드를 바꾸므로 잠근다. 중매사는 두 사람을 잠가야 하므로 스스로 순서대로 잠근다.</summary>
+        private void WithInvLock(script.npc.BaseNPC npc, Action action)
+        {
+            if (npc is script.npc.Exchange)
+                action();
+            else lock (player.InvLock)
+                action();
+        }
+
+        /// <summary>NPC에게 아이템을 준다. 화덕·모루는 이미 사라졌으면 받지 않는다. (사라진 뒤에 넣은 재료는 잃는다)</summary>
+        private void GiveToNpc(script.npc.BaseNPC npc, script.item.Item item, int amount)
+        {
+            if (!(npc is script.npc.BaseInstance))
+                WithInvLock(npc, () => { if (item.ParSer == player.m_Serial) npc.Event_Give(player, item, amount); });
+            else lock (npc) lock (player.InvLock)
+                if (npc.Alive && item.ParSer == player.m_Serial)
+                    npc.Event_Give(player, item, amount);
+        }
+
         public void HandleIncoming(Byte[] data)
         {
             if (nsa != null)
@@ -1033,6 +1064,7 @@ namespace LKCamelot.io
                     var npclook = World.NewNpcs[this.player.m_Channel].Where(xe => xe.Key == data[1]).FirstOrDefault();
                     if (npclook.Value != null)
                     {
+                        bool clicked = true;
                         if (npclook.Value is script.npc.Sign)
                         {
                             string message = npclook.Value.ChatString[0];
@@ -1043,12 +1075,11 @@ namespace LKCamelot.io
                         }
                         else if (npclook.Value is script.npc.BoardSign)
                             World.SendToRange(new QueDele(player.m_Channel, player.Map, new UpdateCharChatBox(npclook.Key, npclook.Value.ChatString[0]).Compile()), player, 12);
-                        else if (npclook.Value.Event_Click(player))
-                        {
-                            // NPC가 클릭을 직접 처리했다(도우미 등).
-                        }
-
                         else
+                            WithInvLock(npclook.Value, () => clicked = npclook.Value.Event_Click(player));     // 도우미는 골드를 받는다
+
+                        // NPC가 클릭을 직접 처리하지 않았으면(도우미 등) 상점창을 연다.
+                        if (!clicked)
                         {
                             if (npclook.Value.m_Map == player.Map && npclook.Value.Gump != null)
                                 SendPacket(new SpawnShopGump2(npclook.Value.Gump).Compile());
@@ -1072,7 +1103,7 @@ namespace LKCamelot.io
 
                     var npcitself = World.NewNpcs[this.player.m_Channel].Where(xe => xe.Key == npcid).FirstOrDefault();
                     if (npcitself.Value.m_Map == player.Map && npcitself.Value != null)
-                        npcitself.Value.Buy(player, buyslot);
+                        WithInvLock(npcitself.Value, () => npcitself.Value.Buy(player, buyslot));
 
                     break;
                 #endregion
@@ -1221,13 +1252,13 @@ namespace LKCamelot.io
                             World.NewNpcs[this.player.m_Channel].TryGetValue(targetid, out npc);
                             if (npc != null)
                             {
-                                npc.Event_Give(player, itemdragdrop, itemdragdrop.Quantity);
+                                GiveToNpc(npc, itemdragdrop, itemdragdrop.Quantity);
                                 return;
                             }
                             script.npc.AutoShopNPC autonpc = World.NewAutoShop.Where(xe => xe.Value.m_Channel == player.m_Channel && xe.Value.m_Serial == targetid).FirstOrDefault().Value;
                             if (autonpc != null)
                             {
-                                autonpc.Event_Give(player, itemdragdrop, itemdragdrop.Quantity);
+                                GiveToNpc(autonpc, itemdragdrop, itemdragdrop.Quantity);
                                 return;
                             }
 
@@ -1244,7 +1275,11 @@ namespace LKCamelot.io
                                     || World.Dist2d(targetitem.Loc, player.Loc) > 12)
                                     return;
 
-                                targetitem.Event_Give(player, itemdragdrop);
+                                // 그 사이에 재료가 교환으로 넘어갔거나 대상을 누가 주웠으면 쓰지 않는다.
+                                lock (player.InvLock)
+                                lock (targetitem)
+                                    if (itemdragdrop.ParSer == player.m_Serial && targetitem.Parent == null && World.NewItems.ContainsKey(targetitem.m_Serial))
+                                        targetitem.Event_Give(player, itemdragdrop);
                                 return;
                             }
 
@@ -1356,7 +1391,7 @@ namespace LKCamelot.io
                             World.NewNpcs[this.player.m_Channel].TryGetValue(Target, out npc);
                             if (npc != null && World.Dist2d(npc.m_Loc, player.Loc) <= 12 && npc.Alive == true)
                             {
-                                npc.Event_Give(player, invItem, amount);
+                                GiveToNpc(npc, invItem, amount);
                                 return;
                             }
                             //사람
@@ -1372,7 +1407,9 @@ namespace LKCamelot.io
                             }
                             else
                             {
-                                invItem.Drop(player, amount);
+                                lock (player.InvLock)
+                                    if (invItem.ParSer == player.m_Serial)
+                                        invItem.Drop(player, amount);
                             }
                         }
                     }

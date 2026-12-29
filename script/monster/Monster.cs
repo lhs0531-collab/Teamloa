@@ -394,7 +394,7 @@ namespace LKCamelot.script.monster
                         {
                             if (inst is script.item.Gold)
                                 AddGoldSafely(play, (inst as script.item.Item).Quantity);
-                            else
+                            else lock (play.InvLock)        // 빈 칸을 확인하고 넣는 사이에 칸이 차면 보상을 잃는다
                             {
                                 if (play.GetFreeSlots() > 0)
                                 {
@@ -438,9 +438,12 @@ namespace LKCamelot.script.monster
             if (amount <= 0)
                 return;
 
-            ulong current = player.Gold;
-            ulong addition = (uint)amount;
-            player.Gold = ulong.MaxValue - current < addition ? ulong.MaxValue : current + addition;
+            lock (player.InvLock)
+            {
+                ulong current = player.Gold;
+                ulong addition = (uint)amount;
+                player.Gold = ulong.MaxValue - current < addition ? ulong.MaxValue : current + addition;
+            }
         }
 
         private static void AwardExperience(Player recipient, float amount)
