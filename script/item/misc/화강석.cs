@@ -10,7 +10,8 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return "화강석"; } }
         public override bool Stackable { get { return true; } }
-        public override ulong BuyPrice { get { return 100; } }
+        public override ulong BuyPrice { get { return 500; } }
+        public override int SellPrice { get { return 100; } }
         public override short Limit { get { return 1000; } }
 
         public 화강석()
@@ -29,7 +30,8 @@ namespace LKCamelot.script.item
     {
         public override string Name { get { return "대리석"; } }
         public override bool Stackable { get { return true; } }
-        public override ulong BuyPrice { get { return 100; } }
+        public override ulong BuyPrice { get { return 500; } }
+        public override int SellPrice { get { return 100; } }
         public override short Limit { get { return 1000; } }
 
         public 대리석()

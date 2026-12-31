@@ -1,0 +1,352 @@
+﻿; ==== 00436060   (size 564)
+00436060  push    ebx                                          
+00436061  push    esi                                          
+00436062  push    edi                                          
+00436063  add     esp, 0xfffffbec                              
+00436069  mov     esi, edx                                     
+0043606b  lea     edi, [esp + 0x14]                            
+0043606f  push    ecx                                          
+00436070  mov     ecx, 0x100                                   
+00436075  rep movsd dword ptr es:[edi], dword ptr [esi]          
+00436077  pop     ecx                                          
+00436078  mov     dword ptr [esp], eax                         
+0043607b  mov     dword ptr [esp + 8], ecx                     
+0043607f  mov     eax, dword ptr [esp]                         
+00436082  mov     eax, dword ptr [eax + 0x29]                  
+00436085  mov     dword ptr [esp + 4], eax                     
+00436089  mov     eax, dword ptr [esp]                         
+0043608c  mov     eax, dword ptr [eax + 0x25]                  
+0043608f  dec     eax                                          
+00436090  test    eax, eax                                     
+00436092  jl      0x436143                                     
+00436098  inc     eax                                          
+00436099  mov     dword ptr [esp + 0xc], eax                   
+0043609d  mov     eax, dword ptr [esp]                         
+004360a0  mov     eax, dword ptr [eax + 0x21]                  
+004360a3  dec     eax                                          
+004360a4  test    eax, eax                                     
+004360a6  jl      0x436139                                     
+004360ac  inc     eax                                          
+004360ad  mov     dword ptr [esp + 0x10], eax                  
+004360b1  mov     eax, dword ptr [esp + 8]                     
+004360b5  movzx   eax, byte ptr [eax]                          
+004360b8  movzx   ebx, ax                                      
+004360bb  xor     edx, edx                                     
+004360bd  mov     dl, byte ptr [esp + ebx*4 + 0x14]            
+004360c1  xor     ecx, ecx                                     
+004360c3  mov     cl, byte ptr [esp + ebx*4 + 0x15]            
+004360c7  movzx   esi, byte ptr [esp + ebx*4 + 0x16]           
+004360cc  movzx   eax, dx                                      
+004360cf  shr     eax, 3                                       
+004360d2  test    dx, dx                                       
+004360d5  je      0x4360e2                                     
+004360d7  test    ax, ax                                       
+004360da  jne     0x4360e2                                     
+004360dc  mov     dx, 1                                        
+004360e0  jmp     0x4360e4                                     
+004360e2  mov     edx, eax                                     
+004360e4  movzx   eax, cx                                      
+004360e7  shr     eax, 3                                       
+004360ea  test    cx, cx                                       
+004360ed  je      0x4360fa                                     
+004360ef  test    ax, ax                                       
+004360f2  jne     0x4360fa                                     
+004360f4  mov     cx, 1                                        
+004360f8  jmp     0x4360fc                                     
+004360fa  mov     ecx, eax                                     
+004360fc  movzx   eax, si                                      
+004360ff  shr     eax, 3                                       
+00436102  test    si, si                                       
+00436105  je      0x436112                                     
+00436107  test    ax, ax                                       
+0043610a  jne     0x436112                                     
+0043610c  mov     si, 1                                        
+00436110  jmp     0x436114                                     
+00436112  mov     esi, eax                                     
+00436114  push    esi                                          
+00436115  mov     ebx, dword ptr [esp + 4]                     
+00436119  mov     eax, dword ptr [ebx + 9]                     
+0043611c  call    dword ptr [ebx + 5]                          
+0043611f  mov     edx, dword ptr [esp + 4]                     
+00436123  mov     word ptr [edx], ax                           
+00436126  inc     dword ptr [esp + 8]                          
+0043612a  add     dword ptr [esp + 4], 2                       
+0043612f  dec     dword ptr [esp + 0x10]                       
+00436133  jne     0x4360b1                                     
+00436139  dec     dword ptr [esp + 0xc]                        
+0043613d  jne     0x43609d                                     
+00436143  add     esp, 0x414                                   
+00436149  pop     edi                                          
+0043614a  pop     esi                                          
+0043614b  pop     ebx                                          
+0043614c  ret                                                  
+0043614d  lea     eax, [eax]                                   
+00436150  push    ebp                                          
+00436151  mov     ebp, esp                                     
+00436153  xor     eax, eax                                     
+00436155  push    ebp                                          
+00436156  push    0x436181                                     
+0043615b  push    dword ptr fs:[eax]                           
+0043615e  mov     dword ptr fs:[eax], esp                      
+00436161  inc     dword ptr [0x49a72c]                         ; [g_49a72c]
+00436167  jne     0x436173                                     
+00436169  mov     eax, dword ptr [0x49a728]                    ; [g_49a728]
+0043616e  call    0x402d18                                     ; TObject.Free
+00436173  xor     eax, eax                                     
+00436175  pop     edx                                          
+00436176  pop     ecx                                          
+00436177  pop     ecx                                          
+00436178  mov     dword ptr fs:[eax], edx                      
+0043617b  push    0x436188                                     
+00436180  ret                                                  
+00436181  jmp     0x4032a4                                     
+00436186  jmp     0x436180                                     
+00436188  pop     ebp                                          
+00436189  ret                                                  
+0043618a  mov     eax, eax                                     
+0043618c  push    ebx                                          
+0043618d  push    esi                                          
+0043618e  sub     dword ptr [0x49a72c], 1                      ; [g_49a72c]
+00436195  jae     0x436212                                     
+00436197  mov     eax, 0x436220                                ; 'bitmask.dat'
+0043619c  call    0x406f84                                     ; FileExists
+004361a1  test    al, al                                       
+004361a3  je      0x4361d2                                     
+004361a5  push    0                                            
+004361a7  mov     ecx, 0x436220                                ; 'bitmask.dat'
+004361ac  mov     dl, 1                                        
+004361ae  mov     eax, dword ptr [0x40ad8c]                    
+004361b3  call    0x40dff4                                     ; TFileStream.Create
+004361b8  mov     ebx, eax                                     
+004361ba  mov     edx, 0x478970                                
+004361bf  mov     ecx, 1                                       
+004361c4  mov     eax, ebx                                     
+004361c6  call    0x40de50                                     ; TStream.ReadBuffer?
+004361cb  mov     eax, ebx                                     
+004361cd  call    0x402d18                                     ; TObject.Free
+004361d2  push    4                                            
+004361d4  push    0                                            
+004361d6  push    0                                            
+004361d8  mov     ecx, 4                                       
+004361dd  mov     dl, 1                                        
+004361df  mov     eax, dword ptr [0x434d5c]                    
+004361e4  call    0x435010                                     
+004361e9  mov     dword ptr [0x49a728], eax                    ; [g_49a728]
+004361ee  xor     esi, esi                                     
+004361f0  mov     ebx, 0x47a728                                ; g_47a728
+004361f5  mov     cl, 4                                        
+004361f7  mov     edx, esi                                     
+004361f9  mov     eax, dword ptr [0x49a728]                    ; [g_49a728]
+004361fe  call    0x434f08                                     
+00436203  mov     word ptr [ebx], ax                           
+00436206  inc     esi                                          
+00436207  add     ebx, 2                                       
+0043620a  cmp     esi, 0x10000                                 
+00436210  jne     0x4361f5                                     
+00436212  pop     esi                                          
+00436213  pop     ebx                                          
+00436214  ret                                                  
+00436215  add     byte ptr [eax], al                           
+00436217  add     bh, bh                                       
+
+; ==== 00435c44   (size 824)
+00435c44  push    ebp                                          
+00435c45  mov     ebp, esp                                     
+00435c47  add     esp, 0xfffffb8c                              
+00435c4d  push    ebx                                          
+00435c4e  push    esi                                          
+00435c4f  push    edi                                          
+00435c50  xor     ecx, ecx                                     
+00435c52  mov     dword ptr [ebp - 0x474], ecx                 
+00435c58  mov     dword ptr [ebp - 4], edx                     
+00435c5b  mov     edi, eax                                     
+00435c5d  mov     eax, dword ptr [ebp - 4]                     
+00435c60  call    0x403cb4                                     ; @LStrAddRef
+00435c65  xor     eax, eax                                     
+00435c67  push    ebp                                          
+00435c68  push    0x435eeb                                     
+00435c6d  push    dword ptr fs:[eax]                           
+00435c70  mov     dword ptr fs:[eax], esp                      
+00435c73  mov     eax, dword ptr [ebp - 4]                     
+00435c76  call    0x406f84                                     ; FileExists
+00435c7b  test    al, al                                       
+00435c7d  jne     0x435cbd                                     
+00435c7f  lea     eax, [ebp - 0x474]                           
+00435c85  mov     ecx, 0x435f04                                ; '이 없습니다.'
+00435c8a  mov     edx, dword ptr [ebp - 4]                     
+00435c8d  call    0x403b4c                                     ; @LStrCat3
+00435c92  mov     edx, dword ptr [ebp - 0x474]                 
+00435c98  lea     eax, [ebp - 0x46d]                           
+00435c9e  call    0x407268                                     ; StrPLCopy_LStr
+00435ca3  push    0                                            
+00435ca5  push    0x435f14                                     
+00435caa  lea     eax, [ebp - 0x46d]                           
+00435cb0  push    eax                                          
+00435cb1  push    0                                            
+00435cb3  call    0x405c94                                     ; MessageBoxA
+00435cb8  jmp     0x435eca                                     
+00435cbd  push    0                                            
+00435cbf  mov     ecx, dword ptr [ebp - 4]                     
+00435cc2  mov     dl, 1                                        
+00435cc4  mov     eax, dword ptr [0x40ad8c]                    
+00435cc9  call    0x40dff4                                     ; TFileStream.Create
+00435cce  mov     dword ptr [ebp - 8], eax                     
+00435cd1  mov     eax, dword ptr [edi + 8]                     
+00435cd4  mov     esi, dword ptr [eax + 8]                     
+00435cd7  dec     esi                                          
+00435cd8  test    esi, esi                                     
+00435cda  jl      0x435cf2                                     
+00435cdc  inc     esi                                          
+00435cdd  xor     ebx, ebx                                     
+00435cdf  mov     edx, ebx                                     
+00435ce1  mov     eax, dword ptr [edi + 8]                     
+00435ce4  call    0x40bb20                                     ; TList.Get
+00435ce9  call    0x402d18                                     ; TObject.Free
+00435cee  inc     ebx                                          
+00435cef  dec     esi                                          
+00435cf0  jne     0x435cdf                                     
+00435cf2  mov     eax, dword ptr [edi + 8]                     
+00435cf5  call    0x40ba2c                                     ; TList.Clear
+00435cfa  lea     edx, [ebp - 0x418]                           
+00435d00  mov     ecx, 0x40c                                   
+00435d05  mov     eax, dword ptr [ebp - 8]                     
+00435d08  call    0x40de50                                     ; TStream.ReadBuffer?
+00435d0d  lea     edx, [ebp - 0x418]                           
+00435d13  mov     eax, 0x435f20                                
+00435d18  mov     ecx, 4                                       
+00435d1d  call    0x4072ac                                     
+00435d22  test    eax, eax                                     
+00435d24  jne     0x435deb                                     
+00435d2a  mov     esi, dword ptr [ebp - 0x414]                 
+00435d30  dec     esi                                          
+00435d31  test    esi, esi                                     
+00435d33  jl      0x435ec2                                     
+00435d39  inc     esi                                          
+00435d3a  lea     edx, [ebp - 0x42c]                           
+00435d40  mov     ecx, 0x14                                    
+00435d45  mov     eax, dword ptr [ebp - 8]                     
+00435d48  call    0x40de50                                     ; TStream.ReadBuffer?
+00435d4d  mov     eax, dword ptr [ebp - 0x428]                 
+00435d53  push    eax                                          
+00435d54  mov     eax, dword ptr [ebp - 0x424]                 
+00435d5a  push    eax                                          
+00435d5b  mov     eax, dword ptr [ebp - 0x420]                 
+00435d61  push    eax                                          
+00435d62  mov     ecx, dword ptr [ebp - 0x42c]                 
+00435d68  mov     dl, 1                                        
+00435d6a  mov     eax, dword ptr [0x434d5c]                    
+00435d6f  call    0x435010                                     
+00435d74  mov     ebx, eax                                     
+00435d76  test    ebx, ebx                                     
+00435d78  jne     0x435d90                                     
+00435d7a  mov     ecx, 0x435f30                                ; 'TAns2Image: GemMem Failed '
+00435d7f  mov     dl, 1                                        
+00435d81  mov     eax, dword ptr [0x405f9c]                    
+00435d86  call    0x408334                                     
+00435d8b  call    0x4032dc                                     ; @RaiseExcept
+00435d90  mov     eax, dword ptr [ebx + 0x21]                  
+00435d93  imul    dword ptr [ebx + 0x25]                       
+00435d96  call    0x402680                                     ; @GetMem
+00435d9b  mov     dword ptr [ebp - 0xc], eax                   
+00435d9e  mov     ecx, dword ptr [ebx + 0x21]                  
+00435da1  imul    ecx, dword ptr [ebx + 0x25]                  
+00435da5  mov     edx, dword ptr [ebp - 0xc]                   
+00435da8  mov     eax, dword ptr [ebp - 8]                     
+00435dab  call    0x40de50                                     ; TStream.ReadBuffer?
+00435db0  mov     ecx, dword ptr [ebp - 0xc]                   
+00435db3  lea     edx, [ebp - 0x40c]                           
+00435db9  mov     eax, ebx                                     
+00435dbb  call    0x436060                                     
+00435dc0  mov     edx, dword ptr [ebx + 0x21]                  
+00435dc3  imul    edx, dword ptr [ebx + 0x25]                  
+00435dc7  mov     eax, dword ptr [ebp - 0xc]                   
+00435dca  call    0x402698                                     ; @FreeMem
+00435dcf  movzx   eax, word ptr [edi + 0xc]                    
+00435dd3  mov     dword ptr [ebx + 0x2d], eax                  
+00435dd6  mov     edx, ebx                                     
+00435dd8  mov     eax, edi                                     
+00435dda  call    0x435c38                                     
+00435ddf  dec     esi                                          
+00435de0  jne     0x435d3a                                     
+00435de6  jmp     0x435ec2                                     
+00435deb  lea     edx, [ebp - 0x418]                           
+00435df1  mov     eax, 0x435f4c                                
+00435df6  mov     ecx, 4                                       
+00435dfb  call    0x4072ac                                     
+00435e00  test    eax, eax                                     
+00435e02  jne     0x435eac                                     
+00435e08  mov     esi, dword ptr [ebp - 0x414]                 
+00435e0e  dec     esi                                          
+00435e0f  test    esi, esi                                     
+00435e11  jl      0x435ec2                                     
+00435e17  inc     esi                                          
+00435e18  lea     edx, [ebp - 0x42c]                           
+00435e1e  mov     ecx, 0x14                                    
+00435e23  mov     eax, dword ptr [ebp - 8]                     
+00435e26  call    0x40de50                                     ; TStream.ReadBuffer?
+00435e2b  mov     eax, dword ptr [ebp - 0x428]                 
+00435e31  push    eax                                          
+00435e32  mov     eax, dword ptr [ebp - 0x424]                 
+00435e38  push    eax                                          
+00435e39  mov     eax, dword ptr [ebp - 0x420]                 
+00435e3f  push    eax                                          
+00435e40  mov     ecx, dword ptr [ebp - 0x42c]                 
+00435e46  mov     dl, 1                                        
+00435e48  mov     eax, dword ptr [0x434d5c]                    
+00435e4d  call    0x435010                                     
+00435e52  mov     ebx, eax                                     
+00435e54  test    ebx, ebx                                     
+00435e56  jne     0x435e6e                                     
+00435e58  mov     ecx, 0x435f30                                ; 'TAns2Image: GemMem Failed '
+00435e5d  mov     dl, 1                                        
+00435e5f  mov     eax, dword ptr [0x405f9c]                    
+00435e64  call    0x408334                                     
+00435e69  call    0x4032dc                                     ; @RaiseExcept
+00435e6e  mov     eax, dword ptr [ebx + 0x21]                  
+00435e71  imul    dword ptr [ebx + 0x25]                       
+00435e74  mov     ecx, eax                                     
+00435e76  add     ecx, ecx                                     
+00435e78  mov     edx, dword ptr [ebx + 0x29]                  
+00435e7b  mov     eax, dword ptr [ebp - 8]                     
+00435e7e  call    0x40de50                                     ; TStream.ReadBuffer?
+00435e83  movzx   eax, word ptr [edi + 0xc]                    
+00435e87  mov     dword ptr [ebx + 0x2d], eax                  
+00435e8a  cmp     byte ptr [0x478970], 0                       
+00435e91  jne     0x435e9a                                     
+00435e93  mov     eax, ebx                                     
+00435e95  call    0x434fbc                                     
+00435e9a  mov     edx, ebx                                     
+00435e9c  mov     eax, edi                                     
+00435e9e  call    0x435c38                                     
+00435ea3  dec     esi                                          
+00435ea4  jne     0x435e18                                     
+00435eaa  jmp     0x435ec2                                     
+00435eac  mov     ecx, 0x435f5c                                ; 'Not a valid Image Library File'
+00435eb1  mov     dl, 1                                        
+00435eb3  mov     eax, dword ptr [0x405f9c]                    
+00435eb8  call    0x408334                                     
+00435ebd  call    0x4032dc                                     ; @RaiseExcept
+00435ec2  mov     eax, dword ptr [ebp - 8]                     
+00435ec5  call    0x402d18                                     ; TObject.Free
+00435eca  xor     eax, eax                                     
+00435ecc  pop     edx                                          
+00435ecd  pop     ecx                                          
+00435ece  pop     ecx                                          
+00435ecf  mov     dword ptr fs:[eax], edx                      
+00435ed2  push    0x435ef2                                     
+00435ed7  lea     eax, [ebp - 0x474]                           
+00435edd  call    0x403884                                     ; @LStrClr
+00435ee2  lea     eax, [ebp - 4]                               
+00435ee5  call    0x403884                                     ; @LStrClr
+00435eea  ret                                                  
+00435eeb  jmp     0x4032a4                                     
+00435ef0  jmp     0x435ed7                                     
+00435ef2  pop     edi                                          
+00435ef3  pop     esi                                          
+00435ef4  pop     ebx                                          
+00435ef5  mov     esp, ebp                                     
+00435ef7  pop     ebp                                          
+00435ef8  ret                                                  
+00435ef9  add     byte ptr [eax], al                           
+00435efb  add     bh, bh                                       
+

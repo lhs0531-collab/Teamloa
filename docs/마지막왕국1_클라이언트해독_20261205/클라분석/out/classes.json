@@ -1,0 +1,7926 @@
+[
+ {
+  "vmt": 4198624,
+  "name": "TObject",
+  "instsize": 4,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4198848,
+  "name": "TInterfacedObject",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4218844,
+  "name": "Exception",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4218936,
+  "name": "EAbort",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4219008,
+  "name": "EOutOfMemory",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4219088,
+  "name": "EInOutError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4219164,
+  "name": "EIntError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4219240,
+  "name": "EDivByZero",
+  "parent": "EIntError",
+  "parent_vmt": 4219164,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4219316,
+  "name": "ERangeError",
+  "parent": "EIntError",
+  "parent_vmt": 4219164,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4219392,
+  "name": "EIntOverflow",
+  "parent": "EIntError",
+  "parent_vmt": 4219164,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4219472,
+  "name": "EMathError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4219548,
+  "name": "EInvalidOp",
+  "parent": "EMathError",
+  "parent_vmt": 4219472,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4219624,
+  "name": "EZeroDivide",
+  "parent": "EMathError",
+  "parent_vmt": 4219472,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4219700,
+  "name": "EOverflow",
+  "parent": "EMathError",
+  "parent_vmt": 4219472,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4219776,
+  "name": "EUnderflow",
+  "parent": "EMathError",
+  "parent_vmt": 4219472,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4219852,
+  "name": "EInvalidPointer",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4219932,
+  "name": "EInvalidCast",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4220012,
+  "name": "EConvertError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4220092,
+  "name": "EAccessViolation",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4220176,
+  "name": "EPrivilege",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4220252,
+  "name": "EStackOverflow",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4220332,
+  "name": "EControlC",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4220408,
+  "name": "EVariantError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4220488,
+  "name": "EExternalException",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4220572,
+  "name": "EAssertionFailed",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4220656,
+  "name": "EAbstractError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4220736,
+  "name": "EIntfCastError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4220816,
+  "name": "EWin32Error",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4236216,
+  "name": "EStreamError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4236296,
+  "name": "EFCreateError",
+  "parent": "EStreamError",
+  "parent_vmt": 4236216,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4236376,
+  "name": "EFOpenError",
+  "parent": "EStreamError",
+  "parent_vmt": 4236216,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4236452,
+  "name": "EFilerError",
+  "parent": "EStreamError",
+  "parent_vmt": 4236216,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4236528,
+  "name": "EReadError",
+  "parent": "EFilerError",
+  "parent_vmt": 4236452,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4236604,
+  "name": "EWriteError",
+  "parent": "EFilerError",
+  "parent_vmt": 4236452,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4236680,
+  "name": "EClassNotFound",
+  "parent": "EFilerError",
+  "parent_vmt": 4236452,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4236760,
+  "name": "EResNotFound",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4236840,
+  "name": "EListError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4236916,
+  "name": "EBitsError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4236992,
+  "name": "EStringListError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4237076,
+  "name": "EComponentError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4237156,
+  "name": "EOutOfResources",
+  "parent": "EOutOfMemory",
+  "parent_vmt": 4219008,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4237236,
+  "name": "EInvalidOperation",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4237320,
+  "name": "TList",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4242308,
+   4242120
+  ]
+ },
+ {
+  "vmt": 4237400,
+  "name": "TThreadList",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 32,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4237476,
+  "name": "TBits",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4237548,
+  "name": "TPersistent",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 4,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65535,
+    4244652
+   ],
+   [
+    65534,
+    4244476
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4244472,
+   4244204
+  ]
+ },
+ {
+  "vmt": 4237692,
+  "name": "TCollectionItem",
+  "parent": "TPersistent",
+  "parent_vmt": 4237548,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65534,
+    4244848
+   ],
+   [
+    65535,
+    4245028
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4244472,
+   4244204,
+   4244808,
+   4245080,
+   4245072,
+   4244656
+  ]
+ },
+ {
+  "vmt": 4237860,
+  "name": "TCollection",
+  "parent": "TPersistent",
+  "parent_vmt": 4237548,
+  "instsize": 24,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65533,
+    4245548
+   ],
+   [
+    65532,
+    4245552
+   ],
+   [
+    65531,
+    4245564
+   ],
+   [
+    65534,
+    4245616
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4244472,
+   4245260,
+   4246272,
+   4246276
+  ]
+ },
+ {
+  "vmt": 4238092,
+  "name": "TStrings",
+  "parent": "TPersistent",
+  "parent_vmt": 4237548,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4246804,
+   4246580,
+   4204804,
+   4247360,
+   4204804,
+   4247368,
+   4247456,
+   4248296,
+   4248344,
+   4248704,
+   4248840,
+   4249032,
+   4246324,
+   4246360,
+   4246396,
+   4204804,
+   4204804,
+   4247128,
+   4247372,
+   4247688,
+   4204804,
+   4247864,
+   4247948,
+   4248120,
+   4248524,
+   4248612,
+   4248760
+  ]
+ },
+ {
+  "vmt": 4238368,
+  "name": "TStringList",
+  "parent": "TStrings",
+  "parent_vmt": 4238092,
+  "instsize": 44,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4246804,
+   4246580,
+   4249976,
+   4250088,
+   4250092,
+   4250096,
+   4247456,
+   4250552,
+   4250708,
+   4251016,
+   4248840,
+   4251072,
+   4249256,
+   4246360,
+   4246396,
+   4249464,
+   4249520,
+   4249680,
+   4247372,
+   4250252,
+   4250308,
+   4247864,
+   4247948,
+   4248120,
+   4248524,
+   4248612,
+   4248760,
+   4249408,
+   4249436,
+   4249872,
+   4251088
+  ]
+ },
+ {
+  "vmt": 4238612,
+  "name": "TStream",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 4,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4251212,
+   4204804,
+   4204804,
+   4204804
+  ]
+ },
+ {
+  "vmt": 4238700,
+  "name": "THandleStream",
+  "parent": "TStream",
+  "parent_vmt": 4238612,
+  "instsize": 8,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4251604,
+   4251560,
+   4251576,
+   4251592
+  ]
+ },
+ {
+  "vmt": 4238796,
+  "name": "TFileStream",
+  "parent": "THandleStream",
+  "parent_vmt": 4238700,
+  "instsize": 8,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4251604,
+   4251560,
+   4251576,
+   4251592
+  ]
+ },
+ {
+  "vmt": 4238888,
+  "name": "TCustomMemoryStream",
+  "parent": "TStream",
+  "parent_vmt": 4238612,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4251212,
+   4251928,
+   4204804,
+   4251984
+  ]
+ },
+ {
+  "vmt": 4238988,
+  "name": "TMemoryStream",
+  "parent": "TCustomMemoryStream",
+  "parent_vmt": 4238888,
+  "instsize": 20,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4252128,
+   4251928,
+   4252364,
+   4251984,
+   4252172
+  ]
+ },
+ {
+  "vmt": 4239088,
+  "name": "TResourceStream",
+  "parent": "TCustomMemoryStream",
+  "parent_vmt": 4238888,
+  "instsize": 24,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4251212,
+   4251928,
+   4252816,
+   4251984
+  ]
+ },
+ {
+  "vmt": 4239412,
+  "name": "TStreamAdapter",
+  "parent": "TInterfacedObject",
+  "parent_vmt": 4198848,
+  "instsize": 20,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4239492,
+  "name": "TFiler",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 36,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4204804,
+   4204804,
+   4204804
+  ]
+ },
+ {
+  "vmt": 4239576,
+  "name": "TReader",
+  "parent": "TFiler",
+  "parent_vmt": 4239492,
+  "instsize": 100,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4254160,
+   4254212,
+   4254844,
+   4254452,
+   4254484,
+   4261056,
+   4261032,
+   4260840
+  ]
+ },
+ {
+  "vmt": 4239700,
+  "name": "TThread",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 40,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4262116,
+   4204804
+  ]
+ },
+ {
+  "vmt": 4239800,
+  "name": "TComponent",
+  "parent": "TPersistent",
+  "parent_vmt": 4237548,
+  "instsize": 36,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65533,
+    4263208
+   ],
+   [
+    65532,
+    4263216
+   ],
+   [
+    65531,
+    4263220
+   ],
+   [
+    65534,
+    4263224
+   ],
+   [
+    65535,
+    4263244
+   ],
+   [
+    65530,
+    4263248
+   ],
+   [
+    65529,
+    4263256
+   ],
+   [
+    65528,
+    4263260
+   ],
+   [
+    65527,
+    4263272
+   ],
+   [
+    65526,
+    4264188
+   ],
+   [
+    65525,
+    4263492
+   ],
+   [
+    65524,
+    4263512
+   ],
+   [
+    65523,
+    4263252
+   ],
+   [
+    65522,
+    4263204
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4263072,
+   4244204,
+   4263284,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4262296
+  ]
+ },
+ {
+  "vmt": 4241148,
+  "name": "TIntConst",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4253072,
+  "name": "TPropFixup",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 24,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4265552,
+  "name": "EInvalidGraphic",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4265632,
+  "name": "EInvalidGraphicOperation",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4266316,
+  "name": "TGraphicsObject",
+  "parent": "TPersistent",
+  "parent_vmt": 4237548,
+  "instsize": 20,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65533,
+    4271004
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4244472,
+   4244204
+  ]
+ },
+ {
+  "vmt": 4266516,
+  "name": "TFont",
+  "parent": "TGraphicsObject",
+  "parent_vmt": 4266316,
+  "instsize": 32,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65533,
+    4271820
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4244472,
+   4271848
+  ]
+ },
+ {
+  "vmt": 4266884,
+  "name": "TPen",
+  "parent": "TGraphicsObject",
+  "parent_vmt": 4266316,
+  "instsize": 24,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4273104
+  ]
+ },
+ {
+  "vmt": 4267128,
+  "name": "TBrush",
+  "parent": "TGraphicsObject",
+  "parent_vmt": 4266316,
+  "instsize": 20,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4273804
+  ]
+ },
+ {
+  "vmt": 4267312,
+  "name": "TCanvas",
+  "parent": "TPersistent",
+  "parent_vmt": 4237548,
+  "instsize": 80,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4244204,
+   4276756,
+   4276736,
+   4276448
+  ]
+ },
+ {
+  "vmt": 4267692,
+  "name": "TGraphic",
+  "parent": "TPersistent",
+  "parent_vmt": 4237548,
+  "instsize": 24,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65533,
+    4282492
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4282000,
+   4244204,
+   4281840,
+   4281888,
+   4204804,
+   4282076,
+   4204804,
+   4204804,
+   4282400,
+   4282404,
+   4204804,
+   4282532,
+   4204804,
+   4282632,
+   4282636,
+   4204804,
+   4282652,
+   4282408,
+   4282544,
+   4204804,
+   4204804,
+   4204804,
+   4204804
+  ]
+ },
+ {
+  "vmt": 4267908,
+  "name": "TPicture",
+  "parent": "TPersistent",
+  "parent_vmt": 4237548,
+  "instsize": 28,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65533,
+    4285140
+   ],
+   [
+    65532,
+    4285176
+   ]
+  ],
+  "virtual": [
+   4284264,
+   4285668,
+   4284940
+  ]
+ },
+ {
+  "vmt": 4268064,
+  "name": "TSharedImage",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 8,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4204804
+  ]
+ },
+ {
+  "vmt": 4268148,
+  "name": "TMetafileImage",
+  "parent": "TSharedImage",
+  "parent_vmt": 4268064,
+  "instsize": 36,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4285848
+  ]
+ },
+ {
+  "vmt": 4268232,
+  "name": "TMetafile",
+  "parent": "TGraphic",
+  "parent_vmt": 4267692,
+  "instsize": 32,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4282000,
+   4285964,
+   4285852,
+   4281888,
+   4286112,
+   4282076,
+   4286260,
+   4286268,
+   4286368,
+   4282404,
+   4286508,
+   4286732,
+   4287496,
+   4282632,
+   4282636,
+   4287732,
+   4288076,
+   4282408,
+   4287328,
+   4286608,
+   4287468,
+   4288652,
+   4288844
+  ]
+ },
+ {
+  "vmt": 4268440,
+  "name": "TBitmapImage",
+  "parent": "TSharedImage",
+  "parent_vmt": 4268064,
+  "instsize": 112,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4289848
+  ]
+ },
+ {
+  "vmt": 4268524,
+  "name": "TBitmap",
+  "parent": "TGraphic",
+  "parent_vmt": 4267692,
+  "instsize": 44,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4282000,
+   4292560,
+   4292400,
+   4292984,
+   4293024,
+   4282076,
+   4293696,
+   4293864,
+   4293928,
+   4282404,
+   4294320,
+   4295220,
+   4296956,
+   4297168,
+   4282636,
+   4297800,
+   4297884,
+   4282408,
+   4282544,
+   4294948,
+   4298444,
+   4294756,
+   4298452,
+   4293784,
+   4293880,
+   4296648
+  ]
+ },
+ {
+  "vmt": 4268740,
+  "name": "TIconImage",
+  "parent": "TSharedImage",
+  "parent_vmt": 4268064,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4298656
+  ]
+ },
+ {
+  "vmt": 4268820,
+  "name": "TIcon",
+  "parent": "TGraphic",
+  "parent_vmt": 4267692,
+  "instsize": 28,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4282000,
+   4298808,
+   4298680,
+   4281888,
+   4298904,
+   4282076,
+   4298960,
+   4299004,
+   4282400,
+   4282404,
+   4299012,
+   4282532,
+   4299624,
+   4282632,
+   4282636,
+   4299696,
+   4282652,
+   4282408,
+   4282544,
+   4299304,
+   4299768,
+   4299812,
+   4299888
+  ]
+ },
+ {
+  "vmt": 4269040,
+  "name": "TResourceManager",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 36,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4282772,
+  "name": "TFileFormatsList",
+  "parent": "TList",
+  "parent_vmt": 4237320,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4242308,
+   4242120
+  ]
+ },
+ {
+  "vmt": 4283748,
+  "name": "TClipboardFormats",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4288960,
+  "name": "TBitmapCanvas",
+  "parent": "TCanvas",
+  "parent_vmt": 4267312,
+  "instsize": 92,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4244204,
+   4276756,
+   4276736,
+   4289496
+  ]
+ },
+ {
+  "vmt": 4301160,
+  "name": "TDragObject",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 4,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4306352,
+   4306400,
+   4306424,
+   4306304,
+   4306312,
+   4306432,
+   4306436
+  ]
+ },
+ {
+  "vmt": 4301264,
+  "name": "TDragControlObject",
+  "parent": "TDragObject",
+  "parent_vmt": 4301160,
+  "instsize": 8,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4306600,
+   4306676,
+   4306700,
+   4306304,
+   4306312,
+   4306612,
+   4306644
+  ]
+ },
+ {
+  "vmt": 4301376,
+  "name": "TControlCanvas",
+  "parent": "TCanvas",
+  "parent_vmt": 4267312,
+  "instsize": 92,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4244204,
+   4276756,
+   4276736,
+   4308672
+  ]
+ },
+ {
+  "vmt": 4302308,
+  "name": "TControl",
+  "parent": "TComponent",
+  "parent_vmt": 4239800,
+  "instsize": 180,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    513,
+    4313908
+   ],
+   [
+    161,
+    4313984
+   ],
+   [
+    516,
+    4314216
+   ],
+   [
+    519,
+    4314296
+   ],
+   [
+    515,
+    4314012
+   ],
+   [
+    518,
+    4314256
+   ],
+   [
+    521,
+    4314336
+   ],
+   [
+    512,
+    4314416
+   ],
+   [
+    514,
+    4314584
+   ],
+   [
+    517,
+    4314700
+   ],
+   [
+    520,
+    4314748
+   ],
+   [
+    31,
+    4314780
+   ],
+   [
+    45067,
+    4314836
+   ],
+   [
+    45068,
+    4314876
+   ],
+   [
+    45070,
+    4314884
+   ],
+   [
+    45069,
+    4314892
+   ],
+   [
+    45064,
+    4314976
+   ],
+   [
+    45109,
+    4315024
+   ],
+   [
+    45065,
+    4314900
+   ],
+   [
+    45091,
+    4314948
+   ],
+   [
+    45066,
+    4315056
+   ],
+   [
+    45075,
+    4315064
+   ],
+   [
+    45076,
+    4315088
+   ],
+   [
+    45084,
+    4315112
+   ],
+   [
+    65521,
+    4310332
+   ],
+   [
+    65520,
+    4313728
+   ],
+   [
+    65519,
+    4313760
+   ],
+   [
+    65518,
+    4312820
+   ],
+   [
+    65517,
+    4312836
+   ],
+   [
+    65516,
+    4312972
+   ],
+   [
+    65515,
+    4312940
+   ],
+   [
+    65514,
+    4309128
+   ],
+   [
+    65523,
+    4309140
+   ],
+   [
+    65513,
+    4314096
+   ],
+   [
+    65522,
+    4309132
+   ],
+   [
+    65512,
+    4313792
+   ],
+   [
+    65511,
+    4314376
+   ],
+   [
+    65510,
+    4314476
+   ],
+   [
+    65509,
+    4309180
+   ],
+   [
+    65529,
+    4309144
+   ],
+   [
+    65508,
+    4311836
+   ],
+   [
+    65507,
+    4313220
+   ],
+   [
+    65506,
+    4312896
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4309324,
+   4310668,
+   4263312,
+   4263304,
+   4308904,
+   4310060,
+   4309904,
+   4311872,
+   4309124,
+   4309304,
+   4310900,
+   4313224,
+   4312320,
+   4312360,
+   4309596,
+   4312336
+  ]
+ },
+ {
+  "vmt": 4303124,
+  "name": "TWinControl",
+  "parent": "TControl",
+  "parent_vmt": 4302308,
+  "instsize": 280,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    15,
+    4321044
+   ],
+   [
+    273,
+    4321392
+   ],
+   [
+    78,
+    4321424
+   ],
+   [
+    21,
+    4321460
+   ],
+   [
+    276,
+    4321540
+   ],
+   [
+    277,
+    4321572
+   ],
+   [
+    57,
+    4321604
+   ],
+   [
+    45,
+    4321640
+   ],
+   [
+    43,
+    4321676
+   ],
+   [
+    44,
+    4321712
+   ],
+   [
+    20,
+    4321748
+   ],
+   [
+    71,
+    4321808
+   ],
+   [
+    5,
+    4321952
+   ],
+   [
+    3,
+    4321984
+   ],
+   [
+    32,
+    4322004
+   ],
+   [
+    256,
+    4322832
+   ],
+   [
+    260,
+    4322864
+   ],
+   [
+    257,
+    4323036
+   ],
+   [
+    261,
+    4323068
+   ],
+   [
+    258,
+    4323240
+   ],
+   [
+    274,
+    4323272
+   ],
+   [
+    47,
+    4323392
+   ],
+   [
+    528,
+    4323424
+   ],
+   [
+    46,
+    4323476
+   ],
+   [
+    2,
+    4323508
+   ],
+   [
+    130,
+    4323560
+   ],
+   [
+    132,
+    4323588
+   ],
+   [
+    783,
+    4323724
+   ],
+   [
+    785,
+    4323760
+   ],
+   [
+    26,
+    4321488
+   ],
+   [
+    29,
+    4321508
+   ],
+   [
+    30,
+    4321524
+   ],
+   [
+    7,
+    4322240
+   ],
+   [
+    8,
+    4322260
+   ],
+   [
+    269,
+    4322280
+   ],
+   [
+    270,
+    4322300
+   ],
+   [
+    45111,
+    4323888
+   ],
+   [
+    45102,
+    4323908
+   ],
+   [
+    45061,
+    4323928
+   ],
+   [
+    45062,
+    4323936
+   ],
+   [
+    45063,
+    4323944
+   ],
+   [
+    45067,
+    4323952
+   ],
+   [
+    45068,
+    4324040
+   ],
+   [
+    45069,
+    4324104
+   ],
+   [
+    45070,
+    4324144
+   ],
+   [
+    45071,
+    4324204
+   ],
+   [
+    45072,
+    4324268
+   ],
+   [
+    45073,
+    4324332
+   ],
+   [
+    45081,
+    4324000
+   ],
+   [
+    45090,
+    4323792
+   ],
+   [
+    45082,
+    4323816
+   ],
+   [
+    45083,
+    4323836
+   ],
+   [
+    45084,
+    4323856
+   ],
+   [
+    45092,
+    4324396
+   ],
+   [
+    45109,
+    4324536
+   ],
+   [
+    45093,
+    4324404
+   ],
+   [
+    45094,
+    4324412
+   ],
+   [
+    45095,
+    4324420
+   ],
+   [
+    45103,
+    4324428
+   ],
+   [
+    48384,
+    4324700
+   ],
+   [
+    48385,
+    4324916
+   ],
+   [
+    48386,
+    4325000
+   ],
+   [
+    48388,
+    4325076
+   ],
+   [
+    48390,
+    4325168
+   ],
+   [
+    45100,
+    4324516
+   ],
+   [
+    45107,
+    4318836
+   ],
+   [
+    45108,
+    4326312
+   ],
+   [
+    65521,
+    4325500
+   ],
+   [
+    65505,
+    4322580
+   ],
+   [
+    65504,
+    4322612
+   ],
+   [
+    65533,
+    4327664
+   ],
+   [
+    65503,
+    4322644
+   ],
+   [
+    65502,
+    4322896
+   ],
+   [
+    65501,
+    4323100
+   ],
+   [
+    65509,
+    4323624
+   ],
+   [
+    65530,
+    4327736
+   ],
+   [
+    65508,
+    4326048
+   ],
+   [
+    65500,
+    4327272
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4315120,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4319656,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4316628,
+   4318636,
+   4317760,
+   4318392,
+   4318048,
+   4318548,
+   4318460,
+   4320480,
+   4325812,
+   4326548
+  ]
+ },
+ {
+  "vmt": 4303888,
+  "name": "TGraphicControl",
+  "parent": "TControl",
+  "parent_vmt": 4302308,
+  "instsize": 184,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    15,
+    4327932
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4309324,
+   4310668,
+   4263312,
+   4263304,
+   4327800,
+   4310060,
+   4309904,
+   4311872,
+   4309124,
+   4309304,
+   4310900,
+   4313224,
+   4312320,
+   4312360,
+   4309596,
+   4312336,
+   4328096
+  ]
+ },
+ {
+  "vmt": 4304108,
+  "name": "TCustomControl",
+  "parent": "TWinControl",
+  "parent_vmt": 4303124,
+  "instsize": 284,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    15,
+    4329312
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4329180,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4319656,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4316628,
+   4318636,
+   4317760,
+   4318392,
+   4318048,
+   4318548,
+   4318460,
+   4329320,
+   4325812,
+   4326548,
+   4329472
+  ]
+ },
+ {
+  "vmt": 4304368,
+  "name": "THintWindow",
+  "parent": "TCustomControl",
+  "parent_vmt": 4304108,
+  "instsize": 284,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    132,
+    4328308
+   ],
+   [
+    133,
+    4328316
+   ],
+   [
+    45074,
+    4328724
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4328100,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4319656,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4316628,
+   4318636,
+   4328264,
+   4318392,
+   4318048,
+   4318548,
+   4318460,
+   4329320,
+   4325812,
+   4326548,
+   4328468,
+   4328860,
+   4329052,
+   4329096,
+   4328616
+  ]
+ },
+ {
+  "vmt": 4304768,
+  "name": "TCustomImageList",
+  "parent": "TComponent",
+  "parent_vmt": 4239800,
+  "instsize": 100,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65521,
+    4333552
+   ]
+  ],
+  "virtual": [
+   4332548,
+   4334076,
+   4332360,
+   4263284,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4329604
+  ]
+ },
+ {
+  "vmt": 4304944,
+  "name": "TImageList",
+  "parent": "TCustomImageList",
+  "parent_vmt": 4304768,
+  "instsize": 100,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4332548,
+   4334076,
+   4332360,
+   4263284,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4329604
+  ]
+ },
+ {
+  "vmt": 4336688,
+  "name": "EMenuError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4336844,
+  "name": "TMenuItem",
+  "parent": "TComponent",
+  "parent_vmt": 4239800,
+  "instsize": 104,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65533,
+    4341680
+   ],
+   [
+    65523,
+    4342508
+   ],
+   [
+    65522,
+    4341120
+   ],
+   [
+    65530,
+    4341736
+   ],
+   [
+    65529,
+    4342528
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4341052,
+   4244204,
+   4263284,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4339640,
+   4342408,
+   4342216
+  ]
+ },
+ {
+  "vmt": 4337472,
+  "name": "TMenu",
+  "parent": "TComponent",
+  "parent_vmt": 4239800,
+  "instsize": 48,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65533,
+    4342796
+   ],
+   [
+    65530,
+    4342836
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4263072,
+   4244204,
+   4263284,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4342656,
+   4343848,
+   4342824
+  ]
+ },
+ {
+  "vmt": 4337688,
+  "name": "TMainMenu",
+  "parent": "TMenu",
+  "parent_vmt": 4337472,
+  "instsize": 56,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4263072,
+   4244204,
+   4263284,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4342656,
+   4343884,
+   4344012
+  ]
+ },
+ {
+  "vmt": 4337944,
+  "name": "TPopupMenu",
+  "parent": "TMenu",
+  "parent_vmt": 4337472,
+  "instsize": 64,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4263072,
+   4244204,
+   4263284,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4344744,
+   4343848,
+   4342824,
+   4344916
+  ]
+ },
+ {
+  "vmt": 4344092,
+  "name": "TPopupList",
+  "parent": "TList",
+  "parent_vmt": 4237320,
+  "instsize": 20,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4242308,
+   4242120
+  ]
+ },
+ {
+  "vmt": 4345400,
+  "name": "TControlScrollBar",
+  "parent": "TPersistent",
+  "parent_vmt": 4237548,
+  "instsize": 32,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4352156
+  ]
+ },
+ {
+  "vmt": 4345744,
+  "name": "TScrollingWinControl",
+  "parent": "TWinControl",
+  "parent_vmt": 4303124,
+  "instsize": 300,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    5,
+    4354736
+   ],
+   [
+    276,
+    4354848
+   ],
+   [
+    277,
+    4354884
+   ],
+   [
+    65521,
+    4354700
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4353480,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4319656,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4353672,
+   4318636,
+   4353636,
+   4318392,
+   4353652,
+   4318548,
+   4318460,
+   4320480,
+   4325812,
+   4326548
+  ]
+ },
+ {
+  "vmt": 4346824,
+  "name": "TCustomForm",
+  "parent": "TScrollingWinControl",
+  "parent_vmt": 4345744,
+  "instsize": 476,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    15,
+    4363540
+   ],
+   [
+    20,
+    4363728
+   ],
+   [
+    39,
+    4363632
+   ],
+   [
+    55,
+    4363784
+   ],
+   [
+    129,
+    4364056
+   ],
+   [
+    2,
+    4364108
+   ],
+   [
+    273,
+    4364204
+   ],
+   [
+    279,
+    4364256
+   ],
+   [
+    287,
+    4364280
+   ],
+   [
+    6,
+    4364452
+   ],
+   [
+    5,
+    4364484
+   ],
+   [
+    16,
+    4364592
+   ],
+   [
+    17,
+    4364600
+   ],
+   [
+    274,
+    4364732
+   ],
+   [
+    24,
+    4364780
+   ],
+   [
+    546,
+    4364932
+   ],
+   [
+    40,
+    4365020
+   ],
+   [
+    529,
+    4365064
+   ],
+   [
+    83,
+    4365156
+   ],
+   [
+    45056,
+    4365396
+   ],
+   [
+    45079,
+    4364644
+   ],
+   [
+    45057,
+    4365408
+   ],
+   [
+    45061,
+    4365428
+   ],
+   [
+    45069,
+    4360092
+   ],
+   [
+    45072,
+    4360152
+   ],
+   [
+    45070,
+    4360224
+   ],
+   [
+    45077,
+    4360256
+   ],
+   [
+    45081,
+    4365584
+   ],
+   [
+    45085,
+    4366536
+   ],
+   [
+    45089,
+    4366568
+   ],
+   [
+    45074,
+    4366576
+   ],
+   [
+    45097,
+    4366656
+   ],
+   [
+    45064,
+    4366664
+   ],
+   [
+    65499,
+    4363036
+   ],
+   [
+    65498,
+    4362504
+   ],
+   [
+    65521,
+    4356796
+   ],
+   [
+    65497,
+    4363068
+   ],
+   [
+    65496,
+    4357124
+   ],
+   [
+    65495,
+    4357156
+   ],
+   [
+    65533,
+    4357324
+   ],
+   [
+    65494,
+    4363100
+   ],
+   [
+    65509,
+    4363368
+   ],
+   [
+    65530,
+    4357432
+   ],
+   [
+    65493,
+    4363132
+   ],
+   [
+    65507,
+    4357712
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4356560,
+   4244204,
+   4355884,
+   4355940,
+   4356076,
+   4310668,
+   4357872,
+   4263304,
+   4354920,
+   4326696,
+   4357188,
+   4326144,
+   4309124,
+   4309304,
+   4357816,
+   4357932,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4358684,
+   4318636,
+   4360348,
+   4361160,
+   4360840,
+   4361416,
+   4318460,
+   4363192,
+   4325812,
+   4367236,
+   4357812
+  ]
+ },
+ {
+  "vmt": 4347364,
+  "name": "TForm",
+  "parent": "TCustomForm",
+  "parent_vmt": 4346824,
+  "instsize": 476,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4356560,
+   4244204,
+   4355884,
+   4355940,
+   4356076,
+   4310668,
+   4357872,
+   4263304,
+   4354920,
+   4326696,
+   4357188,
+   4326144,
+   4309124,
+   4309304,
+   4357816,
+   4357932,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4358684,
+   4318636,
+   4360348,
+   4361160,
+   4360840,
+   4361416,
+   4318460,
+   4363192,
+   4325812,
+   4367236,
+   4357812
+  ]
+ },
+ {
+  "vmt": 4349456,
+  "name": "TScreen",
+  "parent": "TComponent",
+  "parent_vmt": 4239800,
+  "instsize": 132,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4263072,
+   4244204,
+   4263284,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4368196
+  ]
+ },
+ {
+  "vmt": 4349652,
+  "name": "TApplication",
+  "parent": "TComponent",
+  "parent_vmt": 4239800,
+  "instsize": 228,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4263072,
+   4244204,
+   4263284,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4370556
+  ]
+ },
+ {
+  "vmt": 4378892,
+  "name": "TCustomLabel",
+  "parent": "TGraphicControl",
+  "parent_vmt": 4303888,
+  "instsize": 196,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    45074,
+    4390300
+   ],
+   [
+    45070,
+    4390320
+   ],
+   [
+    45062,
+    4390340
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4389832,
+   4390252,
+   4309324,
+   4310668,
+   4263312,
+   4263304,
+   4389124,
+   4310060,
+   4309904,
+   4311872,
+   4309124,
+   4309304,
+   4310900,
+   4313224,
+   4312320,
+   4312360,
+   4309596,
+   4312336,
+   4389604,
+   4389228,
+   4390040
+  ]
+ },
+ {
+  "vmt": 4379128,
+  "name": "TLabel",
+  "parent": "TCustomLabel",
+  "parent_vmt": 4378892,
+  "instsize": 196,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4389832,
+   4390252,
+   4309324,
+   4310668,
+   4263312,
+   4263304,
+   4389124,
+   4310060,
+   4309904,
+   4311872,
+   4309124,
+   4309304,
+   4310900,
+   4313224,
+   4312320,
+   4312360,
+   4309596,
+   4312336,
+   4389604,
+   4389228,
+   4390040
+  ]
+ },
+ {
+  "vmt": 4380440,
+  "name": "TCustomEdit",
+  "parent": "TWinControl",
+  "parent_vmt": 4303124,
+  "instsize": 304,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    48,
+    4392468
+   ],
+   [
+    45072,
+    4392532
+   ],
+   [
+    45082,
+    4392656
+   ],
+   [
+    45070,
+    4392584
+   ],
+   [
+    48401,
+    4392624
+   ],
+   [
+    45074,
+    4392716
+   ],
+   [
+    65499,
+    4392356
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4390480,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4319656,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4316628,
+   4318636,
+   4391728,
+   4318392,
+   4391916,
+   4318548,
+   4392092,
+   4320480,
+   4325812,
+   4326548,
+   4390644,
+   4391212,
+   4391144,
+   4391572,
+   4391260,
+   4391180,
+   4391360,
+   4391416
+  ]
+ },
+ {
+  "vmt": 4380788,
+  "name": "TEdit",
+  "parent": "TCustomEdit",
+  "parent_vmt": 4380440,
+  "instsize": 304,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4390480,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4319656,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4316628,
+   4318636,
+   4391728,
+   4318392,
+   4391916,
+   4318548,
+   4392092,
+   4320480,
+   4325812,
+   4326548,
+   4390644,
+   4391212,
+   4391144,
+   4391572,
+   4391260,
+   4391180,
+   4391360,
+   4391416
+  ]
+ },
+ {
+  "vmt": 4382620,
+  "name": "TCustomMemo",
+  "parent": "TCustomEdit",
+  "parent_vmt": 4380440,
+  "instsize": 316,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    135,
+    4394236
+   ],
+   [
+    130,
+    4394288
+   ],
+   [
+    65501,
+    4394296
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4394136,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4393792,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4319656,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4316628,
+   4318636,
+   4393968,
+   4394044,
+   4391916,
+   4318548,
+   4392092,
+   4320480,
+   4325812,
+   4326548,
+   4390644,
+   4391212,
+   4391144,
+   4391572,
+   4391260,
+   4391180,
+   4391360,
+   4391416
+  ]
+ },
+ {
+  "vmt": 4382912,
+  "name": "TMemo",
+  "parent": "TCustomMemo",
+  "parent_vmt": 4382620,
+  "instsize": 316,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4394136,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4393792,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4319656,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4316628,
+   4318636,
+   4393968,
+   4394044,
+   4391916,
+   4318548,
+   4392092,
+   4320480,
+   4325812,
+   4326548,
+   4390644,
+   4391212,
+   4391144,
+   4391572,
+   4391260,
+   4391180,
+   4391360,
+   4391416
+  ]
+ },
+ {
+  "vmt": 4384916,
+  "name": "TButtonControl",
+  "parent": "TWinControl",
+  "parent_vmt": 4303124,
+  "instsize": 284,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4315120,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4394332,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4316628,
+   4318636,
+   4317760,
+   4318392,
+   4318048,
+   4318548,
+   4318460,
+   4320480,
+   4325812,
+   4326548
+  ]
+ },
+ {
+  "vmt": 4385164,
+  "name": "TButton",
+  "parent": "TButtonControl",
+  "parent_vmt": 4384916,
+  "instsize": 292,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    45061,
+    4394812
+   ],
+   [
+    45062,
+    4394916
+   ],
+   [
+    45063,
+    4395044
+   ],
+   [
+    48401,
+    4394792
+   ],
+   [
+    20,
+    4395124
+   ],
+   [
+    65520,
+    4394536
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4394440,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4394332,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4316628,
+   4318636,
+   4394708,
+   4318392,
+   4394768,
+   4318548,
+   4318460,
+   4320480,
+   4325812,
+   4326548,
+   4394572
+  ]
+ },
+ {
+  "vmt": 4386516,
+  "name": "TCustomListBox",
+  "parent": "TWinControl",
+  "parent_vmt": 4303124,
+  "instsize": 340,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    15,
+    4398244
+   ],
+   [
+    5,
+    4398292
+   ],
+   [
+    48401,
+    4397836
+   ],
+   [
+    48171,
+    4398628
+   ],
+   [
+    48172,
+    4398816
+   ],
+   [
+    513,
+    4397688
+   ],
+   [
+    45072,
+    4398860
+   ],
+   [
+    65518,
+    4398312
+   ],
+   [
+    65499,
+    4396156
+   ],
+   [
+    65498,
+    4396188
+   ],
+   [
+    65497,
+    4396256
+   ],
+   [
+    65496,
+    4396224
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4395872,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4397588,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4316628,
+   4318636,
+   4397112,
+   4318392,
+   4397340,
+   4318548,
+   4397500,
+   4320480,
+   4325812,
+   4326548,
+   4398408,
+   4398596
+  ]
+ },
+ {
+  "vmt": 4386880,
+  "name": "TListBox",
+  "parent": "TCustomListBox",
+  "parent_vmt": 4386516,
+  "instsize": 340,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4395872,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4397588,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4316628,
+   4318636,
+   4397112,
+   4318392,
+   4397340,
+   4318548,
+   4397500,
+   4320480,
+   4325812,
+   4326548,
+   4398408,
+   4398596
+  ]
+ },
+ {
+  "vmt": 4388720,
+  "name": "TMemoStrings",
+  "parent": "TStrings",
+  "parent_vmt": 4238092,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4246804,
+   4246580,
+   4392872,
+   4247360,
+   4392772,
+   4247368,
+   4393560,
+   4392940,
+   4248344,
+   4248704,
+   4393580,
+   4393480,
+   4246324,
+   4246360,
+   4246396,
+   4393468,
+   4393324,
+   4247128,
+   4247372,
+   4247688,
+   4393056,
+   4247864,
+   4247948,
+   4248120,
+   4248524,
+   4248612,
+   4248760
+  ]
+ },
+ {
+  "vmt": 4388952,
+  "name": "TListBoxStrings",
+  "parent": "TStrings",
+  "parent_vmt": 4238092,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4246804,
+   4246580,
+   4395172,
+   4247360,
+   4395144,
+   4395336,
+   4247456,
+   4395448,
+   4395496,
+   4248704,
+   4248840,
+   4395820,
+   4395524,
+   4246360,
+   4246396,
+   4395804,
+   4395784,
+   4247128,
+   4247372,
+   4247688,
+   4395656,
+   4247864,
+   4247948,
+   4248120,
+   4248524,
+   4248612,
+   4248760
+  ]
+ },
+ {
+  "vmt": 4399024,
+  "name": "TImage",
+  "parent": "TGraphicControl",
+  "parent_vmt": 4303888,
+  "instsize": 204,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65514,
+    4402728
+   ],
+   [
+    65505,
+    4403260
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4309324,
+   4310668,
+   4263312,
+   4263304,
+   4402536,
+   4310060,
+   4309904,
+   4311872,
+   4309124,
+   4309304,
+   4310900,
+   4313224,
+   4312320,
+   4312360,
+   4309596,
+   4312336,
+   4402916
+  ]
+ },
+ {
+  "vmt": 4400104,
+  "name": "TTimer",
+  "parent": "TComponent",
+  "parent_vmt": 4239800,
+  "instsize": 56,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65521,
+    4404172
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4263072,
+   4244204,
+   4263284,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4403732
+  ]
+ },
+ {
+  "vmt": 4400472,
+  "name": "TCustomPanel",
+  "parent": "TCustomControl",
+  "parent_vmt": 4304108,
+  "instsize": 312,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    45074,
+    4404416
+   ],
+   [
+    45072,
+    4404428
+   ],
+   [
+    45106,
+    4404472
+   ],
+   [
+    71,
+    4404524
+   ],
+   [
+    65499,
+    4404492
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4404192,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4319656,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4404796,
+   4318636,
+   4404332,
+   4318392,
+   4318048,
+   4318548,
+   4318460,
+   4329320,
+   4325812,
+   4326548,
+   4404928
+  ]
+ },
+ {
+  "vmt": 4400752,
+  "name": "TPanel",
+  "parent": "TCustomPanel",
+  "parent_vmt": 4400472,
+  "instsize": 312,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4404192,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4319656,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4404796,
+   4318636,
+   4404332,
+   4318392,
+   4318048,
+   4318548,
+   4318460,
+   4329320,
+   4325812,
+   4326548,
+   4404928
+  ]
+ },
+ {
+  "vmt": 4405696,
+  "name": "TMessageForm",
+  "parent": "TForm",
+  "parent_vmt": 4347364,
+  "instsize": 476,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4356560,
+   4244204,
+   4355884,
+   4355940,
+   4356076,
+   4310668,
+   4357872,
+   4263304,
+   4354920,
+   4326696,
+   4357188,
+   4326144,
+   4309124,
+   4309304,
+   4357816,
+   4357932,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4358684,
+   4318636,
+   4360348,
+   4361160,
+   4360840,
+   4361416,
+   4318460,
+   4363192,
+   4325812,
+   4367236,
+   4357812
+  ]
+ },
+ {
+  "vmt": 4410780,
+  "name": "TAns2Image",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 49,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4410912,
+  "name": "TAns2ImageLib",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 14,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4416108,
+  "name": "TDragItem",
+  "parent": "TDragObject",
+  "parent_vmt": 4301160,
+  "instsize": 13,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4306352,
+   4306400,
+   4306424,
+   4306304,
+   4306312,
+   4306432,
+   4306436
+  ]
+ },
+ {
+  "vmt": 4416332,
+  "name": "TStringDb",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 36,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4418988,
+  "name": "TComDataList",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 22505,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4419068,
+  "name": "TBufferClass",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 8208,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4420752,
+  "name": "TComDataList",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 86137,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4424656,
+  "name": "TAnsImage",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 25,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4425292,
+  "name": "THangul",
+  "parent": "TComponent",
+  "parent_vmt": 4239800,
+  "instsize": 81257,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4263072,
+   4244204,
+   4425604,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4425512
+  ]
+ },
+ {
+  "vmt": 4429520,
+  "name": "EDirectXError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4429600,
+  "name": "TDirectX",
+  "parent": "TPersistent",
+  "parent_vmt": 4237548,
+  "instsize": 8,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4244204,
+   4430608
+  ]
+ },
+ {
+  "vmt": 4429728,
+  "name": "TControlSubClass",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 24,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4429812,
+  "name": "THashCollectionItem",
+  "parent": "TCollectionItem",
+  "parent_vmt": 4237692,
+  "instsize": 32,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4431080,
+   4431244,
+   4431280,
+   4245072,
+   4430932
+  ]
+ },
+ {
+  "vmt": 4430020,
+  "name": "THashCollection",
+  "parent": "TCollection",
+  "parent_vmt": 4237860,
+  "instsize": 1048,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4245260,
+   4246272,
+   4246276
+  ]
+ },
+ {
+  "vmt": 4431536,
+  "name": "TDIBSharedImage",
+  "parent": "TSharedImage",
+  "parent_vmt": 4268064,
+  "instsize": 1147,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4436728
+  ]
+ },
+ {
+  "vmt": 4431620,
+  "name": "TDIB",
+  "parent": "TGraphic",
+  "parent_vmt": 4267692,
+  "instsize": 1204,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4438484,
+   4437700,
+   4436944,
+   4281888,
+   4437844,
+   4282076,
+   4438424,
+   4438432,
+   4438436,
+   4282404,
+   4438480,
+   4439036,
+   4439412,
+   4439800,
+   4282636,
+   4439492,
+   4439352,
+   4282408,
+   4282544,
+   4438860,
+   4439248,
+   4438776,
+   4439080,
+   4438212
+  ]
+ },
+ {
+  "vmt": 4432336,
+  "name": "TPaletteItem",
+  "parent": "TCollectionItem",
+  "parent_vmt": 4237692,
+  "instsize": 1052,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4244204,
+   4244808,
+   4245080,
+   4245072,
+   4244656
+  ]
+ },
+ {
+  "vmt": 4432480,
+  "name": "TPaletteManager",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 8,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4438604,
+  "name": "TGlobalMemoryStream",
+  "parent": "TMemoryStream",
+  "parent_vmt": 4238988,
+  "instsize": 24,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4252128,
+   4251928,
+   4252364,
+   4251984,
+   4252172
+  ]
+ },
+ {
+  "vmt": 4440656,
+  "name": "EDirectDrawError",
+  "parent": "EDirectXError",
+  "parent_vmt": 4429520,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4440740,
+  "name": "EDirectDrawPaletteError",
+  "parent": "EDirectDrawError",
+  "parent_vmt": 4440656,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4440828,
+  "name": "EDirectDrawClipperError",
+  "parent": "EDirectDrawError",
+  "parent_vmt": 4440656,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4440916,
+  "name": "EDirectDrawSurfaceError",
+  "parent": "EDirectDrawError",
+  "parent_vmt": 4440656,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4441004,
+  "name": "TDirectDraw",
+  "parent": "TDirectX",
+  "parent_vmt": 4429600,
+  "instsize": 388,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4244204,
+   4430608
+  ]
+ },
+ {
+  "vmt": 4441156,
+  "name": "TDirectDrawPalette",
+  "parent": "TDirectX",
+  "parent_vmt": 4429600,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4244204,
+   4430608
+  ]
+ },
+ {
+  "vmt": 4441320,
+  "name": "TDirectDrawClipper",
+  "parent": "TDirectX",
+  "parent_vmt": 4429600,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4244204,
+   4430608
+  ]
+ },
+ {
+  "vmt": 4441484,
+  "name": "TDirectDrawSurfaceCanvas",
+  "parent": "TCanvas",
+  "parent_vmt": 4267312,
+  "instsize": 88,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4244204,
+   4276756,
+   4276736,
+   4447060
+  ]
+ },
+ {
+  "vmt": 4441652,
+  "name": "TDirectDrawSurface",
+  "parent": "TDirectX",
+  "parent_vmt": 4429600,
+  "instsize": 134,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4447720,
+   4244472,
+   4447424,
+   4430608
+  ]
+ },
+ {
+  "vmt": 4441824,
+  "name": "TDirectDrawDisplayMode",
+  "parent": "TCollectionItem",
+  "parent_vmt": 4237692,
+  "instsize": 120,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4244204,
+   4244808,
+   4245080,
+   4245072,
+   4244656
+  ]
+ },
+ {
+  "vmt": 4441988,
+  "name": "TDirectDrawDisplay",
+  "parent": "TPersistent",
+  "parent_vmt": 4237548,
+  "instsize": 27,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4450436
+  ]
+ },
+ {
+  "vmt": 4442344,
+  "name": "EDXDrawError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4442704,
+  "name": "TCustomDXDraw",
+  "parent": "TCustomControl",
+  "parent_vmt": 4304108,
+  "instsize": 3128,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    1,
+    4466368
+   ],
+   [
+    65509,
+    4464676
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4463336,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4461716,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4465780,
+   4319656,
+   4326296,
+   4326420,
+   4464940,
+   4326392,
+   4316628,
+   4318636,
+   4317760,
+   4318392,
+   4318048,
+   4318548,
+   4318460,
+   4329320,
+   4325812,
+   4326548,
+   4464064,
+   4462392,
+   4462424,
+   4462456,
+   4462488,
+   4462520,
+   4462552
+  ]
+ },
+ {
+  "vmt": 4443088,
+  "name": "TDXDraw",
+  "parent": "TCustomDXDraw",
+  "parent_vmt": 4442704,
+  "instsize": 3128,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4463336,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4461716,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4465780,
+   4319656,
+   4326296,
+   4326420,
+   4464940,
+   4326392,
+   4316628,
+   4318636,
+   4317760,
+   4318392,
+   4318048,
+   4318548,
+   4318460,
+   4329320,
+   4325812,
+   4326548,
+   4464064,
+   4462392,
+   4462424,
+   4462456,
+   4462488,
+   4462520,
+   4462552
+  ]
+ },
+ {
+  "vmt": 4457588,
+  "name": "TDXDrawDriver",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 8,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4457832,
+   4459008,
+   4204804,
+   4204804,
+   4459316
+  ]
+ },
+ {
+  "vmt": 4457688,
+  "name": "TDXDrawDriverBlt",
+  "parent": "TDXDrawDriver",
+  "parent_vmt": 4457588,
+  "instsize": 8,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4457832,
+   4459008,
+   4459460,
+   4459848,
+   4460716
+  ]
+ },
+ {
+  "vmt": 4457792,
+  "name": "TDXDrawDriverFlip",
+  "parent": "TDXDrawDriver",
+  "parent_vmt": 4457588,
+  "instsize": 8,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4457832,
+   4459008,
+   4460960,
+   4461100,
+   4459316
+  ]
+ },
+ {
+  "vmt": 4466568,
+  "name": "TObjectDataList",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 8,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4467456,
+  "name": "TTileDataList",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 8,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4468728,
+  "name": "TMap",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 524344,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4471600,
+  "name": "TSpeedButton",
+  "parent": "TGraphicControl",
+  "parent_vmt": 4303888,
+  "instsize": 208,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    515,
+    4478676
+   ],
+   [
+    45068,
+    4478712
+   ],
+   [
+    45080,
+    4478756
+   ],
+   [
+    45062,
+    4478832
+   ],
+   [
+    45070,
+    4478956
+   ],
+   [
+    45074,
+    4478964
+   ],
+   [
+    45092,
+    4478972
+   ],
+   [
+    45075,
+    4479008
+   ],
+   [
+    45076,
+    4479060
+   ],
+   [
+    65514,
+    4478196
+   ],
+   [
+    65512,
+    4477728
+   ],
+   [
+    65511,
+    4477808
+   ],
+   [
+    65510,
+    4477952
+   ],
+   [
+    65520,
+    4478188
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4477688,
+   4309452,
+   4309324,
+   4310668,
+   4263312,
+   4263304,
+   4476828,
+   4310060,
+   4309904,
+   4311872,
+   4309124,
+   4309304,
+   4310900,
+   4313224,
+   4312320,
+   4312360,
+   4309596,
+   4312336,
+   4477068
+  ]
+ },
+ {
+  "vmt": 4472624,
+  "name": "TGlyphList",
+  "parent": "TImageList",
+  "parent_vmt": 4304944,
+  "instsize": 108,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4332548,
+   4334076,
+   4332360,
+   4263284,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4329604
+  ]
+ },
+ {
+  "vmt": 4472776,
+  "name": "TGlyphCache",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 8,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4472852,
+  "name": "TButtonGlyph",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 44,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4479432,
+  "name": "TEventButton",
+  "parent": "TLabel",
+  "parent_vmt": 4379128,
+  "instsize": 197,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65512,
+    4479968
+   ],
+   [
+    65511,
+    4480036
+   ],
+   [
+    65510,
+    4480060
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4389832,
+   4390252,
+   4309324,
+   4310668,
+   4263312,
+   4263304,
+   4389124,
+   4310060,
+   4309904,
+   4311872,
+   4309124,
+   4309304,
+   4310900,
+   4313224,
+   4312320,
+   4312360,
+   4309596,
+   4312336,
+   4479676,
+   4389228,
+   4390040
+  ]
+ },
+ {
+  "vmt": 4480312,
+  "name": "TGauge",
+  "parent": "TGraphicControl",
+  "parent_vmt": 4303888,
+  "instsize": 208,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4263284,
+   4309452,
+   4309324,
+   4310668,
+   4263312,
+   4263304,
+   4481552,
+   4310060,
+   4309904,
+   4311872,
+   4309124,
+   4309304,
+   4310900,
+   4313224,
+   4312320,
+   4312360,
+   4309596,
+   4312336,
+   4481744
+  ]
+ },
+ {
+  "vmt": 4481136,
+  "name": "TBltBitmap",
+  "parent": "TBitmap",
+  "parent_vmt": 4268524,
+  "instsize": 44,
+  "methods": [
+   [
+    4481308,
+    "MakeLike"
+   ]
+  ],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4282000,
+   4292560,
+   4292400,
+   4292984,
+   4293024,
+   4282076,
+   4293696,
+   4293864,
+   4293928,
+   4282404,
+   4294320,
+   4295220,
+   4296956,
+   4297168,
+   4282636,
+   4297800,
+   4297884,
+   4282408,
+   4282544,
+   4294948,
+   4298444,
+   4294756,
+   4298452,
+   4293784,
+   4293880,
+   4296648
+  ]
+ },
+ {
+  "vmt": 4484352,
+  "name": "ELzrw1KHCompressor",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4484848,
+  "name": "TILabel",
+  "parent": "TLabel",
+  "parent_vmt": 4379128,
+  "instsize": 222,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4389832,
+   4390252,
+   4309324,
+   4310668,
+   4263312,
+   4263304,
+   4485120,
+   4310060,
+   4309904,
+   4311872,
+   4309124,
+   4309304,
+   4310900,
+   4313224,
+   4312320,
+   4312360,
+   4309596,
+   4312336,
+   4485348,
+   4389228,
+   4390040
+  ]
+ },
+ {
+  "vmt": 4485836,
+  "name": "TSynchroObject",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 4,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4485952,
+   4485956
+  ]
+ },
+ {
+  "vmt": 4485924,
+  "name": "TCriticalSection",
+  "parent": "TSynchroObject",
+  "parent_vmt": 4485836,
+  "instsize": 28,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4486060,
+   4486072
+  ]
+ },
+ {
+  "vmt": 4486324,
+  "name": "ESocketError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4486640,
+  "name": "TCustomWinSocket",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 68,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    1025,
+    4488700
+   ],
+   [
+    1026,
+    4488840
+   ],
+   [
+    65535,
+    4489940
+   ],
+   [
+    65534,
+    4489964
+   ]
+  ],
+  "virtual": [
+   4488412,
+   4488428,
+   4489716,
+   4490828,
+   4491332
+  ]
+ },
+ {
+  "vmt": 4486768,
+  "name": "TClientWinSocket",
+  "parent": "TCustomWinSocket",
+  "parent_vmt": 4486640,
+  "instsize": 72,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4488412,
+   4491380,
+   4489716,
+   4490828,
+   4491332
+  ]
+ },
+ {
+  "vmt": 4486872,
+  "name": "TCustomSocket",
+  "parent": "TComponent",
+  "parent_vmt": 4239800,
+  "instsize": 128,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4263072,
+   4244204,
+   4491900,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4262296,
+   4491584,
+   4491824,
+   4204804
+  ]
+ },
+ {
+  "vmt": 4487076,
+  "name": "TClientSocket",
+  "parent": "TCustomSocket",
+  "parent_vmt": 4486872,
+  "instsize": 132,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4263072,
+   4244204,
+   4491900,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4492492,
+   4491584,
+   4491824,
+   4492640
+  ]
+ },
+ {
+  "vmt": 4492848,
+  "name": "TWave",
+  "parent": "TPersistent",
+  "parent_vmt": 4237548,
+  "instsize": 20,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4493752,
+   4493604,
+   4493976,
+   4494224
+  ]
+ },
+ {
+  "vmt": 4492968,
+  "name": "EWaveStreamError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4493052,
+  "name": "TCustomWaveStream",
+  "parent": "TStream",
+  "parent_vmt": 4238612,
+  "instsize": 8,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4494436,
+   4494244,
+   4494440,
+   4494352,
+   4494232,
+   4204804,
+   4494236,
+   4494240,
+   4494348,
+   4204804,
+   4494492
+  ]
+ },
+ {
+  "vmt": 4493180,
+  "name": "TCustomWaveStream2",
+  "parent": "TCustomWaveStream",
+  "parent_vmt": 4493052,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4494436,
+   4494244,
+   4494440,
+   4494352,
+   4494232,
+   4494540,
+   4494544,
+   4494240,
+   4494348,
+   4494548,
+   4494492
+  ]
+ },
+ {
+  "vmt": 4493308,
+  "name": "TWaveStream",
+  "parent": "TCustomWaveStream2",
+  "parent_vmt": 4493180,
+  "instsize": 38,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4494436,
+   4494244,
+   4494440,
+   4494352,
+   4494232,
+   4494540,
+   4494544,
+   4494704,
+   4494744,
+   4494548,
+   4494884
+  ]
+ },
+ {
+  "vmt": 4493428,
+  "name": "TWaveFileStream",
+  "parent": "TWaveStream",
+  "parent_vmt": 4493308,
+  "instsize": 42,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4494436,
+   4494244,
+   4494440,
+   4494352,
+   4494232,
+   4494540,
+   4494544,
+   4494704,
+   4494744,
+   4494548,
+   4494884
+  ]
+ },
+ {
+  "vmt": 4496448,
+  "name": "EDirectSoundError",
+  "parent": "EDirectXError",
+  "parent_vmt": 4429520,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4496532,
+  "name": "EDirectSoundBufferError",
+  "parent": "EDirectSoundError",
+  "parent_vmt": 4496448,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4496620,
+  "name": "TDirectSound",
+  "parent": "TDirectX",
+  "parent_vmt": 4429600,
+  "instsize": 19,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4244204,
+   4430608,
+   4499432
+  ]
+ },
+ {
+  "vmt": 4496776,
+  "name": "TDirectSoundBuffer",
+  "parent": "TDirectX",
+  "parent_vmt": 4429600,
+  "instsize": 16,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4499744,
+   4500008
+  ]
+ },
+ {
+  "vmt": 4496944,
+  "name": "EAudioStreamError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4497028,
+  "name": "TAudioStream",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 48,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4497108,
+  "name": "TAudioFileStream",
+  "parent": "TAudioStream",
+  "parent_vmt": 4497028,
+  "instsize": 56,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4497208,
+  "name": "EDXSoundError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4497404,
+  "name": "TCustomDXSound",
+  "parent": "TComponent",
+  "parent_vmt": 4239800,
+  "instsize": 114,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4263072,
+   4244204,
+   4506276,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4505136,
+   4505560,
+   4505580,
+   4505600,
+   4505620
+  ]
+ },
+ {
+  "vmt": 4497584,
+  "name": "TDXSound",
+  "parent": "TCustomDXSound",
+  "parent_vmt": 4497404,
+  "instsize": 114,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4263072,
+   4244204,
+   4506276,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4505136,
+   4505560,
+   4505580,
+   4505600,
+   4505620
+  ]
+ },
+ {
+  "vmt": 4497980,
+  "name": "EWaveCollectionError",
+  "parent": "Exception",
+  "parent_vmt": 4218844,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4498068,
+  "name": "TWaveCollectionItem",
+  "parent": "THashCollectionItem",
+  "parent_vmt": 4429812,
+  "instsize": 54,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4431080,
+   4431244,
+   4431280,
+   4245072,
+   4506648
+  ]
+ },
+ {
+  "vmt": 4498292,
+  "name": "TWaveCollection",
+  "parent": "THashCollection",
+  "parent_vmt": 4430020,
+  "instsize": 1064,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65535,
+    4507832
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4244472,
+   4245260,
+   4246272,
+   4246276
+  ]
+ },
+ {
+  "vmt": 4498444,
+  "name": "TCustomDXWaveList",
+  "parent": "TComponent",
+  "parent_vmt": 4239800,
+  "instsize": 44,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4263072,
+   4244204,
+   4263284,
+   4508536,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4508420
+  ]
+ },
+ {
+  "vmt": 4498612,
+  "name": "TDXWaveList",
+  "parent": "TCustomDXWaveList",
+  "parent_vmt": 4498444,
+  "instsize": 44,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4263072,
+   4244204,
+   4263284,
+   4508536,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4508420
+  ]
+ },
+ {
+  "vmt": 4502132,
+  "name": "TAudioStreamNotify",
+  "parent": "TThread",
+  "parent_vmt": 4239700,
+  "instsize": 49,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4262116,
+   4502376
+  ]
+ },
+ {
+  "vmt": 4505028,
+  "name": "TDXSoundDirectSound",
+  "parent": "TDirectSound",
+  "parent_vmt": 4496620,
+  "instsize": 23,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4244472,
+   4244204,
+   4430608,
+   4505116
+  ]
+ },
+ {
+  "vmt": 4508836,
+  "name": "TSoundManager",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 21,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4509632,
+  "name": "TJPEGData",
+  "parent": "TSharedImage",
+  "parent_vmt": 4268064,
+  "instsize": 24,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4510304
+  ]
+ },
+ {
+  "vmt": 4509712,
+  "name": "TJPEGImage",
+  "parent": "TGraphic",
+  "parent_vmt": 4267692,
+  "instsize": 56,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4510608,
+   4282000,
+   4510480,
+   4510308,
+   4511604,
+   4512508,
+   4512540,
+   4513940,
+   4514076,
+   4513972,
+   4282404,
+   4514120,
+   4514320,
+   4514736,
+   4514808,
+   4282636,
+   4514884,
+   4514956,
+   4282408,
+   4282544,
+   4514212,
+   4514692,
+   4514180,
+   4514652
+  ]
+ },
+ {
+  "vmt": 4510084,
+  "name": "EJPEG",
+  "parent": "EInvalidGraphic",
+  "parent_vmt": 4265552,
+  "instsize": 12,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4590536,
+  "name": "TConversion",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 4,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4590620,
+   4590640
+  ]
+ },
+ {
+  "vmt": 4590944,
+  "name": "TADxForm",
+  "parent": "TComponent",
+  "parent_vmt": 4239800,
+  "instsize": 127,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4263072,
+   4244204,
+   4598816,
+   4262964,
+   4263296,
+   4263596,
+   4263312,
+   4263304,
+   4598524
+  ]
+ },
+ {
+  "vmt": 4591384,
+  "name": "TAdxLabel",
+  "parent": "TLabel",
+  "parent_vmt": 4379128,
+  "instsize": 201,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    45075,
+    4599892
+   ],
+   [
+    45076,
+    4599900
+   ],
+   [
+    65505,
+    4600372
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4600744,
+   4390252,
+   4309324,
+   4310668,
+   4263312,
+   4263304,
+   4389124,
+   4310060,
+   4309904,
+   4311872,
+   4309124,
+   4309304,
+   4310900,
+   4313224,
+   4312320,
+   4312360,
+   4309596,
+   4312336,
+   4600736,
+   4389228,
+   4390040
+  ]
+ },
+ {
+  "vmt": 4591680,
+  "name": "TADXImageLabel",
+  "parent": "TAdxLabel",
+  "parent_vmt": 4591384,
+  "instsize": 213,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65505,
+    4600856
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4600744,
+   4390252,
+   4309324,
+   4310668,
+   4263312,
+   4263304,
+   4389124,
+   4310060,
+   4309904,
+   4311872,
+   4309124,
+   4309304,
+   4310900,
+   4313224,
+   4312320,
+   4312360,
+   4309596,
+   4312336,
+   4600852,
+   4389228,
+   4390040
+  ]
+ },
+ {
+  "vmt": 4591940,
+  "name": "TAdxImage",
+  "parent": "TImage",
+  "parent_vmt": 4399024,
+  "instsize": 208,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4600844,
+   4309452,
+   4309324,
+   4310668,
+   4263312,
+   4263304,
+   4402536,
+   4310060,
+   4309904,
+   4311872,
+   4309124,
+   4309304,
+   4310900,
+   4313224,
+   4312320,
+   4312360,
+   4309596,
+   4312336,
+   4600836
+  ]
+ },
+ {
+  "vmt": 4592176,
+  "name": "TAdxEdit",
+  "parent": "TEdit",
+  "parent_vmt": 4380788,
+  "instsize": 350,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4602152,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4601052,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4319656,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4316628,
+   4318636,
+   4391728,
+   4318392,
+   4391916,
+   4318548,
+   4392092,
+   4320480,
+   4325812,
+   4326548,
+   4390644,
+   4391212,
+   4391144,
+   4391572,
+   4391260,
+   4391180,
+   4391360,
+   4391416
+  ]
+ },
+ {
+  "vmt": 4592532,
+  "name": "TAdxMemo",
+  "parent": "TMemo",
+  "parent_vmt": 4382912,
+  "instsize": 358,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4603404,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4602336,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4319656,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4316628,
+   4318636,
+   4393968,
+   4394044,
+   4391916,
+   4318548,
+   4392092,
+   4320480,
+   4325812,
+   4326548,
+   4390644,
+   4391212,
+   4391144,
+   4391572,
+   4391260,
+   4391180,
+   4391360,
+   4391416
+  ]
+ },
+ {
+  "vmt": 4593016,
+  "name": "TAdxListBox",
+  "parent": "TListBox",
+  "parent_vmt": 4386880,
+  "instsize": 361,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4597160,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4597036,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4397588,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4316628,
+   4318636,
+   4397112,
+   4318392,
+   4397340,
+   4318548,
+   4397500,
+   4320480,
+   4325812,
+   4326548,
+   4398408,
+   4398596
+  ]
+ },
+ {
+  "vmt": 4593432,
+  "name": "TAdxButton",
+  "parent": "TSpeedButton",
+  "parent_vmt": 4471600,
+  "instsize": 214,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    45075,
+    4596484
+   ],
+   [
+    45076,
+    4596504
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4596524,
+   4309452,
+   4309324,
+   4310668,
+   4263312,
+   4263304,
+   4596392,
+   4310060,
+   4309904,
+   4311872,
+   4309124,
+   4309304,
+   4310900,
+   4313224,
+   4312320,
+   4312360,
+   4309596,
+   4312336,
+   4477068
+  ]
+ },
+ {
+  "vmt": 4593720,
+  "name": "TAdxAnimateButton",
+  "parent": "TPanel",
+  "parent_vmt": 4400752,
+  "instsize": 337,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    45075,
+    4595820
+   ],
+   [
+    45076,
+    4595852
+   ],
+   [
+    65498,
+    4595492
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4595720,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4595244,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4319656,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4404796,
+   4318636,
+   4404332,
+   4318392,
+   4318048,
+   4318548,
+   4318460,
+   4329320,
+   4325812,
+   4326548,
+   4595576
+  ]
+ },
+ {
+  "vmt": 4594124,
+  "name": "TADXProgressBar",
+  "parent": "TAdxLabel",
+  "parent_vmt": 4591384,
+  "instsize": 217,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65505,
+    4595112
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4594996,
+   4390252,
+   4309324,
+   4310668,
+   4263312,
+   4263304,
+   4594816,
+   4310060,
+   4309904,
+   4311872,
+   4309124,
+   4309304,
+   4310900,
+   4313224,
+   4312320,
+   4312360,
+   4309596,
+   4312336,
+   4595004,
+   4389228,
+   4390040
+  ]
+ },
+ {
+  "vmt": 4594488,
+  "name": "TAdxAnimateImage",
+  "parent": "TPanel",
+  "parent_vmt": 4400752,
+  "instsize": 336,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65498,
+    4596116
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4313648,
+   4244204,
+   4596292,
+   4309452,
+   4315636,
+   4310668,
+   4263312,
+   4263304,
+   4595872,
+   4326696,
+   4326728,
+   4326144,
+   4309124,
+   4309304,
+   4310900,
+   4319656,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4404796,
+   4318636,
+   4404332,
+   4318392,
+   4318048,
+   4318548,
+   4318460,
+   4329320,
+   4325812,
+   4326548,
+   4596200
+  ]
+ },
+ {
+  "vmt": 4603664,
+  "name": "TFrmSockets",
+  "parent": "TForm",
+  "parent_vmt": 4347364,
+  "instsize": 8704,
+  "methods": [
+   [
+    4604184,
+    "FormCreate"
+   ],
+   [
+    4604272,
+    "FormDestroy"
+   ],
+   [
+    4604840,
+    "MainSocketConnect"
+   ],
+   [
+    4605252,
+    "MainSocketDisconnect"
+   ],
+   [
+    4605344,
+    "MainSocketError"
+   ],
+   [
+    4604404,
+    "MainSocketRead"
+   ],
+   [
+    4605784,
+    "BtnMainClick"
+   ],
+   [
+    4604320,
+    "MainSocketWrite"
+   ],
+   [
+    4605856,
+    "FormShow"
+   ]
+  ],
+  "fields": [
+   [
+    476,
+    "MainSocket",
+    0
+   ],
+   [
+    480,
+    "BtnMain",
+    1
+   ],
+   [
+    484,
+    "BtndownLoad",
+    2
+   ]
+  ],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4356560,
+   4244204,
+   4355884,
+   4355940,
+   4356076,
+   4310668,
+   4357872,
+   4263304,
+   4354920,
+   4326696,
+   4357188,
+   4326144,
+   4309124,
+   4309304,
+   4357816,
+   4357932,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4358684,
+   4318636,
+   4360348,
+   4361160,
+   4360840,
+   4361416,
+   4318460,
+   4363192,
+   4325812,
+   4367236,
+   4357812
+  ]
+ },
+ {
+  "vmt": 4605988,
+  "name": "TFrmAttrib",
+  "parent": "TForm",
+  "parent_vmt": 4347364,
+  "instsize": 588,
+  "methods": [
+   [
+    4606788,
+    "FormCreate"
+   ],
+   [
+    4608816,
+    "LbCStrengthClick"
+   ],
+   [
+    4609024,
+    "OnClick"
+   ],
+   [
+    4609044,
+    "FormKeyDown"
+   ],
+   [
+    4609072,
+    "FormKeyPress"
+   ],
+   [
+    4609088,
+    "FormKeyUp"
+   ],
+   [
+    4609132,
+    "ILbCLifePaint"
+   ],
+   [
+    4609136,
+    "ILbCManaPaint"
+   ],
+   [
+    4609140,
+    "LbGoldMouseMove"
+   ],
+   [
+    4609180,
+    "LbGoldStartDrag"
+   ]
+  ],
+  "fields": [
+   [
+    476,
+    "LbLevel",
+    0
+   ],
+   [
+    480,
+    "LbExperience",
+    0
+   ],
+   [
+    484,
+    "LbStrength",
+    0
+   ],
+   [
+    488,
+    "LbMagic",
+    0
+   ],
+   [
+    492,
+    "LbSpeed",
+    0
+   ],
+   [
+    496,
+    "LbDamage",
+    0
+   ],
+   [
+    500,
+    "LbToHit",
+    0
+   ],
+   [
+    504,
+    "LbArmor",
+    0
+   ],
+   [
+    508,
+    "LbGold",
+    0
+   ],
+   [
+    512,
+    "LbVitality",
+    0
+   ],
+   [
+    516,
+    "LbPoint",
+    0
+   ],
+   [
+    520,
+    "LbNextLevel",
+    0
+   ],
+   [
+    524,
+    "LbName",
+    0
+   ],
+   [
+    528,
+    "LbTrade",
+    0
+   ],
+   [
+    532,
+    "LbCStrength",
+    0
+   ],
+   [
+    536,
+    "LbCMagic",
+    0
+   ],
+   [
+    540,
+    "LbCSpeed",
+    0
+   ],
+   [
+    544,
+    "LbCVitality",
+    0
+   ],
+   [
+    548,
+    "Image1",
+    1
+   ],
+   [
+    552,
+    "LbAttrib1",
+    0
+   ],
+   [
+    556,
+    "LbAttrib2",
+    0
+   ],
+   [
+    560,
+    "LbAttrib3",
+    0
+   ],
+   [
+    564,
+    "LbAttrib4",
+    0
+   ]
+  ],
+  "dynamic": [
+   [
+    20,
+    4606736
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4356560,
+   4244204,
+   4355884,
+   4355940,
+   4356076,
+   4310668,
+   4357872,
+   4263304,
+   4354920,
+   4326696,
+   4357188,
+   4326144,
+   4309124,
+   4309304,
+   4357816,
+   4357932,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4358684,
+   4318636,
+   4360348,
+   4361160,
+   4360840,
+   4361416,
+   4318460,
+   4363192,
+   4325812,
+   4367236,
+   4357812
+  ]
+ },
+ {
+  "vmt": 4609352,
+  "name": "TFrmMagic",
+  "parent": "TForm",
+  "parent_vmt": 4347364,
+  "instsize": 164828,
+  "methods": [
+   [
+    4610096,
+    "FormCreate"
+   ],
+   [
+    4609940,
+    "FormKeyDown"
+   ],
+   [
+    4611240,
+    "ILabelsClick"
+   ],
+   [
+    4611288,
+    "Image1MouseMove"
+   ],
+   [
+    4610544,
+    "FormDestroy"
+   ],
+   [
+    4611308,
+    "ILabelsStartDrag"
+   ],
+   [
+    4611360,
+    "ILabelsEndDrag"
+   ],
+   [
+    4611368,
+    "ILabelsDragOver"
+   ],
+   [
+    4611416,
+    "ILabelsDragDrop"
+   ],
+   [
+    4609968,
+    "FormKeyPress"
+   ],
+   [
+    4609984,
+    "FormKeyUp"
+   ],
+   [
+    4611500,
+    "FormHide"
+   ],
+   [
+    4611540,
+    "BtnCloseClick"
+   ],
+   [
+    4611548,
+    "PMenuSelectClick"
+   ],
+   [
+    4611572,
+    "PMenuDeleteClick"
+   ]
+  ],
+  "fields": [
+   [
+    476,
+    "Image1",
+    0
+   ],
+   [
+    480,
+    "BtnClose",
+    1
+   ],
+   [
+    484,
+    "PopupMenu1",
+    2
+   ],
+   [
+    488,
+    "PMenuSelect",
+    3
+   ],
+   [
+    492,
+    "PMenuDelete",
+    3
+   ]
+  ],
+  "dynamic": [
+   [
+    20,
+    4610572
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4356560,
+   4244204,
+   4355884,
+   4355940,
+   4356076,
+   4310668,
+   4357872,
+   4263304,
+   4354920,
+   4326696,
+   4357188,
+   4326144,
+   4309124,
+   4309304,
+   4357816,
+   4357932,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4358684,
+   4318636,
+   4360348,
+   4361160,
+   4360840,
+   4361416,
+   4318460,
+   4363192,
+   4325812,
+   4367236,
+   4357812
+  ]
+ },
+ {
+  "vmt": 4611740,
+  "name": "TFrmItem",
+  "parent": "TForm",
+  "parent_vmt": 4347364,
+  "instsize": 103257,
+  "methods": [
+   [
+    4613132,
+    "FormCreate"
+   ],
+   [
+    4616012,
+    "PMDropClick"
+   ],
+   [
+    4616080,
+    "PMSellClick"
+   ],
+   [
+    4615988,
+    "PMUseClick"
+   ],
+   [
+    4616400,
+    "WearDblClick"
+   ],
+   [
+    4616216,
+    "PMIdentifyClick"
+   ],
+   [
+    4613600,
+    "FormKeyDown"
+   ],
+   [
+    4616544,
+    "ILabelsDblClick"
+   ],
+   [
+    4616800,
+    "ILbWearMouseMove"
+   ],
+   [
+    4616832,
+    "Image1MouseMove"
+   ],
+   [
+    4616148,
+    "PMEntrustClick"
+   ],
+   [
+    4616532,
+    "PMTakeOffClick"
+   ],
+   [
+    4616284,
+    "PMFixClick"
+   ],
+   [
+    4613520,
+    "FormDestroy"
+   ],
+   [
+    4616868,
+    "ILabelsStartDrag"
+   ],
+   [
+    4616920,
+    "ILabelsEndDrag"
+   ],
+   [
+    4616928,
+    "ILabelsDragOver"
+   ],
+   [
+    4616976,
+    "ILabelsDragDrop"
+   ],
+   [
+    4613628,
+    "FormKeyPress"
+   ],
+   [
+    4613644,
+    "FormKeyUp"
+   ],
+   [
+    4617060,
+    "FormHide"
+   ],
+   [
+    4616352,
+    "PMWearIdentifyClick"
+   ],
+   [
+    4617164,
+    "PMItemReturnClick"
+   ],
+   [
+    4617212,
+    "BtnCloseClick"
+   ],
+   [
+    4617220,
+    "EntrustMouseMove"
+   ],
+   [
+    4617252,
+    "Image2MouseMove"
+   ],
+   [
+    4617288,
+    "ILabel1DblClick"
+   ],
+   [
+    4617336,
+    "PmFixAllClick"
+   ]
+  ],
+  "fields": [
+   [
+    476,
+    "Image1",
+    0
+   ],
+   [
+    480,
+    "PopupMenu1",
+    1
+   ],
+   [
+    484,
+    "PMDrop",
+    2
+   ],
+   [
+    488,
+    "PMUse",
+    2
+   ],
+   [
+    492,
+    "PopupMenu2",
+    1
+   ],
+   [
+    496,
+    "PMTakeOff",
+    2
+   ],
+   [
+    500,
+    "ILbHelmet",
+    3
+   ],
+   [
+    504,
+    "ILbAmulet",
+    3
+   ],
+   [
+    508,
+    "ILbWeapon",
+    3
+   ],
+   [
+    512,
+    "ILbRing",
+    3
+   ],
+   [
+    516,
+    "ILbArmor",
+    3
+   ],
+   [
+    520,
+    "ILbShield",
+    3
+   ],
+   [
+    524,
+    "PMSell",
+    2
+   ],
+   [
+    528,
+    "PMEntrust",
+    2
+   ],
+   [
+    532,
+    "PMIdentify",
+    2
+   ],
+   [
+    536,
+    "PMFix",
+    2
+   ],
+   [
+    540,
+    "PMWearIdentify",
+    2
+   ],
+   [
+    544,
+    "PnEntrust",
+    4
+   ],
+   [
+    548,
+    "Image2",
+    0
+   ],
+   [
+    552,
+    "ILabel1",
+    3
+   ],
+   [
+    556,
+    "ILabel2",
+    3
+   ],
+   [
+    560,
+    "ILabel3",
+    3
+   ],
+   [
+    564,
+    "ILabel4",
+    3
+   ],
+   [
+    568,
+    "ILabel5",
+    3
+   ],
+   [
+    572,
+    "ILabel6",
+    3
+   ],
+   [
+    576,
+    "ILabel7",
+    3
+   ],
+   [
+    580,
+    "ILabel8",
+    3
+   ],
+   [
+    584,
+    "ILabel9",
+    3
+   ],
+   [
+    588,
+    "ILabel10",
+    3
+   ],
+   [
+    592,
+    "ILabel11",
+    3
+   ],
+   [
+    596,
+    "ILabel12",
+    3
+   ],
+   [
+    600,
+    "BtnClose",
+    5
+   ],
+   [
+    604,
+    "PopupMenu3",
+    1
+   ],
+   [
+    608,
+    "PMItemReturn",
+    2
+   ],
+   [
+    612,
+    "PmFixAll",
+    2
+   ]
+  ],
+  "dynamic": [
+   [
+    20,
+    4613548
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4356560,
+   4244204,
+   4355884,
+   4355940,
+   4356076,
+   4310668,
+   4357872,
+   4263304,
+   4354920,
+   4326696,
+   4357188,
+   4326144,
+   4309124,
+   4309304,
+   4357816,
+   4357932,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4358684,
+   4318636,
+   4360348,
+   4361160,
+   4360840,
+   4361416,
+   4318460,
+   4363192,
+   4325812,
+   4367236,
+   4357812
+  ]
+ },
+ {
+  "vmt": 4617548,
+  "name": "TFrmLogOn",
+  "parent": "TForm",
+  "parent_vmt": 4347364,
+  "instsize": 552,
+  "methods": [
+   [
+    4618300,
+    "FormCreate"
+   ],
+   [
+    4618784,
+    "BtnContinueClick"
+   ],
+   [
+    4618756,
+    "BtnNewClick"
+   ],
+   [
+    4618812,
+    "BtnDeleteClick"
+   ],
+   [
+    4618840,
+    "BtnPassWordClick"
+   ],
+   [
+    4618868,
+    "BtnQuitClick"
+   ],
+   [
+    4618916,
+    "EdIdKeyDown"
+   ],
+   [
+    4618980,
+    "EdPassKeyDown"
+   ],
+   [
+    4619932,
+    "EdConFormKeyDown"
+   ],
+   [
+    4621208,
+    "Timer1Timer"
+   ],
+   [
+    4621240,
+    "FormShow"
+   ],
+   [
+    4621368,
+    "FormHide"
+   ],
+   [
+    4618284,
+    "EdKeyPress"
+   ],
+   [
+    4621480,
+    "EdLogOnFocusKeyDown"
+   ],
+   [
+    4618640,
+    "FormDestroy"
+   ],
+   [
+    4621612,
+    "ILBNewMouseMove"
+   ]
+  ],
+  "fields": [
+   [
+    476,
+    "LbHelp",
+    0
+   ],
+   [
+    480,
+    "Timer1",
+    1
+   ],
+   [
+    484,
+    "EdLogOnFocus",
+    2
+   ],
+   [
+    488,
+    "Image1",
+    3
+   ],
+   [
+    492,
+    "ILBNew",
+    4
+   ],
+   [
+    496,
+    "ILBContinue",
+    4
+   ],
+   [
+    500,
+    "ILBDelete",
+    4
+   ],
+   [
+    504,
+    "ILBChange",
+    4
+   ],
+   [
+    508,
+    "ILBQuit",
+    4
+   ],
+   [
+    512,
+    "EdId",
+    2
+   ],
+   [
+    516,
+    "EdPass",
+    2
+   ],
+   [
+    520,
+    "EdConForm",
+    2
+   ]
+  ],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4356560,
+   4244204,
+   4355884,
+   4355940,
+   4356076,
+   4310668,
+   4357872,
+   4263304,
+   4354920,
+   4326696,
+   4357188,
+   4326144,
+   4309124,
+   4309304,
+   4357816,
+   4357932,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4358684,
+   4318636,
+   4360348,
+   4361160,
+   4360840,
+   4361416,
+   4318460,
+   4363192,
+   4325812,
+   4367236,
+   4357812
+  ]
+ },
+ {
+  "vmt": 4621844,
+  "name": "TFrmNotice",
+  "parent": "TForm",
+  "parent_vmt": 4347364,
+  "instsize": 532,
+  "methods": [
+   [
+    4622660,
+    "FormDestroy"
+   ],
+   [
+    4623332,
+    "ListBox1DblClick"
+   ],
+   [
+    4623520,
+    "BtnCloseClick"
+   ],
+   [
+    4623528,
+    "BtnSendClick"
+   ],
+   [
+    4624312,
+    "BtnDownClick"
+   ],
+   [
+    4624504,
+    "FormKeyDown"
+   ],
+   [
+    4622584,
+    "FormCreate"
+   ],
+   [
+    4624524,
+    "FormKeyPress"
+   ],
+   [
+    4624528,
+    "FormKeyUp"
+   ],
+   [
+    4622704,
+    "FormHide"
+   ],
+   [
+    4624552,
+    "HangulEnter"
+   ],
+   [
+    4624576,
+    "HangulExit"
+   ],
+   [
+    4622672,
+    "FormShow"
+   ],
+   [
+    4624596,
+    "MemoNoticeEnter"
+   ],
+   [
+    4624608,
+    "ListBox1KeyDown"
+   ],
+   [
+    4624656,
+    "EventButton2Click"
+   ],
+   [
+    4624716,
+    "EventButton3Click"
+   ],
+   [
+    4622668,
+    "FormPaint"
+   ]
+  ],
+  "fields": [
+   [
+    476,
+    "ListBox1",
+    0
+   ],
+   [
+    480,
+    "MemoNotice",
+    1
+   ],
+   [
+    484,
+    "MemoSend",
+    1
+   ],
+   [
+    488,
+    "EdTitle",
+    2
+   ],
+   [
+    492,
+    "Label1",
+    3
+   ],
+   [
+    496,
+    "LbHelp",
+    3
+   ],
+   [
+    500,
+    "EventButton1",
+    4
+   ],
+   [
+    504,
+    "BtnClose",
+    4
+   ],
+   [
+    508,
+    "BtnWrite",
+    4
+   ],
+   [
+    512,
+    "EventButton2",
+    4
+   ],
+   [
+    516,
+    "EventButton3",
+    4
+   ],
+   [
+    520,
+    "Image1",
+    5
+   ]
+  ],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4356560,
+   4244204,
+   4355884,
+   4355940,
+   4356076,
+   4310668,
+   4357872,
+   4263304,
+   4354920,
+   4326696,
+   4357188,
+   4326144,
+   4309124,
+   4309304,
+   4357816,
+   4357932,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4358684,
+   4318636,
+   4360348,
+   4361160,
+   4360840,
+   4361416,
+   4318460,
+   4363192,
+   4325812,
+   4367236,
+   4357812
+  ]
+ },
+ {
+  "vmt": 4624892,
+  "name": "TFrmHelp",
+  "parent": "TForm",
+  "parent_vmt": 4347364,
+  "instsize": 492,
+  "methods": [
+   [
+    4625328,
+    "FormCreate"
+   ],
+   [
+    4625468,
+    "ListBoxHelpKeyDown"
+   ],
+   [
+    4625460,
+    "BtnCloseClick"
+   ],
+   [
+    4625500,
+    "FormHide"
+   ],
+   [
+    4625860,
+    "ListBoxChatDrawItem"
+   ]
+  ],
+  "fields": [
+   [
+    476,
+    "ListBoxChat",
+    0
+   ],
+   [
+    480,
+    "ListBoxHelp",
+    0
+   ],
+   [
+    484,
+    "Image1",
+    1
+   ],
+   [
+    488,
+    "BtnClose",
+    2
+   ]
+  ],
+  "dynamic": [
+   [
+    20,
+    4625276
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4356560,
+   4244204,
+   4355884,
+   4355940,
+   4356076,
+   4310668,
+   4357872,
+   4263304,
+   4354920,
+   4326696,
+   4357188,
+   4326144,
+   4309124,
+   4309304,
+   4357816,
+   4357932,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4358684,
+   4318636,
+   4360348,
+   4361160,
+   4360840,
+   4361416,
+   4318460,
+   4363192,
+   4325812,
+   4367236,
+   4357812
+  ]
+ },
+ {
+  "vmt": 4626328,
+  "name": "TFrmExChange",
+  "parent": "TForm",
+  "parent_vmt": 4347364,
+  "instsize": 580,
+  "methods": [
+   [
+    4627088,
+    "FormCreate"
+   ],
+   [
+    4627596,
+    "ILabel0DragOver"
+   ],
+   [
+    4627652,
+    "ILabel0DragDrop"
+   ],
+   [
+    4627748,
+    "BtnLeftClick"
+   ],
+   [
+    4627792,
+    "FormShow"
+   ]
+  ],
+  "fields": [
+   [
+    476,
+    "Image1",
+    0
+   ],
+   [
+    480,
+    "ImageLeft",
+    0
+   ],
+   [
+    484,
+    "ImageRight",
+    0
+   ],
+   [
+    488,
+    "LbNameLeft",
+    1
+   ],
+   [
+    492,
+    "LbNameRight",
+    1
+   ],
+   [
+    496,
+    "BtnLeft",
+    1
+   ],
+   [
+    500,
+    "BtnRight",
+    1
+   ],
+   [
+    504,
+    "ILabel0",
+    2
+   ],
+   [
+    508,
+    "ILabel1",
+    2
+   ],
+   [
+    512,
+    "ILabel2",
+    2
+   ],
+   [
+    516,
+    "ILabel3",
+    2
+   ],
+   [
+    520,
+    "ILabel4",
+    2
+   ],
+   [
+    524,
+    "ILabel5",
+    2
+   ],
+   [
+    528,
+    "ILabel6",
+    2
+   ],
+   [
+    532,
+    "ILabel7",
+    2
+   ],
+   [
+    536,
+    "LbMoneyLeft",
+    1
+   ],
+   [
+    540,
+    "LbMoneyRight",
+    1
+   ]
+  ],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4356560,
+   4244204,
+   4355884,
+   4355940,
+   4356076,
+   4310668,
+   4357872,
+   4263304,
+   4354920,
+   4326696,
+   4357188,
+   4326144,
+   4309124,
+   4309304,
+   4357816,
+   4357932,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4358684,
+   4318636,
+   4360348,
+   4361160,
+   4360840,
+   4361416,
+   4318460,
+   4363192,
+   4325812,
+   4367236,
+   4357812
+  ]
+ },
+ {
+  "vmt": 4627940,
+  "name": "TFrmCount",
+  "parent": "TForm",
+  "parent_vmt": 4347364,
+  "instsize": 503,
+  "methods": [
+   [
+    4628376,
+    "FormCreate"
+   ],
+   [
+    4628424,
+    "BtnCancelClick"
+   ],
+   [
+    4628440,
+    "BtnOkClick"
+   ],
+   [
+    4628456,
+    "EditCountKeyDown"
+   ],
+   [
+    4628504,
+    "FormShow"
+   ],
+   [
+    4628512,
+    "FormHide"
+   ],
+   [
+    4628672,
+    "EditCountKeyPress"
+   ]
+  ],
+  "fields": [
+   [
+    476,
+    "Image1",
+    0
+   ],
+   [
+    480,
+    "BtnOk",
+    1
+   ],
+   [
+    484,
+    "BtnCancel",
+    1
+   ],
+   [
+    488,
+    "EditCount",
+    2
+   ],
+   [
+    492,
+    "LbItemName",
+    3
+   ]
+  ],
+  "dynamic": [],
+  "virtual": [
+   4244464,
+   4356560,
+   4244204,
+   4355884,
+   4355940,
+   4356076,
+   4310668,
+   4357872,
+   4263304,
+   4354920,
+   4326696,
+   4357188,
+   4326144,
+   4309124,
+   4309304,
+   4357816,
+   4357932,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4358684,
+   4318636,
+   4360348,
+   4361160,
+   4360840,
+   4361416,
+   4318460,
+   4363192,
+   4325812,
+   4367236,
+   4357812
+  ]
+ },
+ {
+  "vmt": 4629024,
+  "name": "TFrmHpMain",
+  "parent": "TForm",
+  "parent_vmt": 4347364,
+  "instsize": 17654,
+  "methods": [
+   [
+    4630544,
+    "FormCreate"
+   ],
+   [
+    4631108,
+    "FormDestroy"
+   ],
+   [
+    4631160,
+    "FormActivate"
+   ],
+   [
+    4636632,
+    "EdFocusKeyDown"
+   ],
+   [
+    4639648,
+    "LbBackScreenMouseDown"
+   ],
+   [
+    4640332,
+    "LbBackScreenMouseMove"
+   ],
+   [
+    4640424,
+    "LbBackScreenMouseUp"
+   ],
+   [
+    4640612,
+    "LbBackScreenClick"
+   ],
+   [
+    4631740,
+    "FormPaint"
+   ],
+   [
+    4632192,
+    "TimerNetStateTimer"
+   ],
+   [
+    4639588,
+    "EdFocusKeyPress"
+   ],
+   [
+    4639604,
+    "EdFocusKeyUp"
+   ],
+   [
+    4642364,
+    "FormDragDrop"
+   ],
+   [
+    4642568,
+    "FormDragOver"
+   ],
+   [
+    4642992,
+    "DXDrawInitialize"
+   ],
+   [
+    4643312,
+    "FormCloseQuery"
+   ],
+   [
+    4640456,
+    "DXDrawDblClick"
+   ],
+   [
+    4643352,
+    "Timer1Timer"
+   ],
+   [
+    4643720,
+    "TimerReEnterTimer"
+   ]
+  ],
+  "fields": [
+   [
+    476,
+    "Hangul1",
+    0
+   ],
+   [
+    480,
+    "EdFocus",
+    1
+   ],
+   [
+    484,
+    "TimerNetState",
+    2
+   ],
+   [
+    488,
+    "DXSound1",
+    3
+   ],
+   [
+    492,
+    "DXWaveList1",
+    4
+   ],
+   [
+    496,
+    "Timer1",
+    2
+   ],
+   [
+    500,
+    "LbBackScreen",
+    5
+   ],
+   [
+    504,
+    "TimerReEnter",
+    2
+   ],
+   [
+    508,
+    "DXDraw",
+    6
+   ]
+  ],
+  "dynamic": [
+   [
+    3,
+    4632580
+   ],
+   [
+    20,
+    4630048
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4356560,
+   4244204,
+   4355884,
+   4355940,
+   4356076,
+   4310668,
+   4357872,
+   4263304,
+   4354920,
+   4326696,
+   4357188,
+   4326144,
+   4309124,
+   4309304,
+   4357816,
+   4357932,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4358684,
+   4318636,
+   4360348,
+   4361160,
+   4360840,
+   4361416,
+   4318460,
+   4363192,
+   4325812,
+   4367236,
+   4357812
+  ]
+ },
+ {
+  "vmt": 4643908,
+  "name": "TFrmBottom",
+  "parent": "TForm",
+  "parent_vmt": 4347364,
+  "instsize": 1008,
+  "methods": [
+   [
+    4645816,
+    "BtnNoticeClick"
+   ],
+   [
+    4645864,
+    "BtnItemClick"
+   ],
+   [
+    4645960,
+    "BtnCloseClick"
+   ],
+   [
+    4645492,
+    "FormCreate"
+   ],
+   [
+    4646020,
+    "EdChatKeyDown"
+   ],
+   [
+    4645912,
+    "BtnMagicClick"
+   ],
+   [
+    4647232,
+    "FormKeyDown"
+   ],
+   [
+    4647272,
+    "FormKeyPress"
+   ],
+   [
+    4647300,
+    "FormKeyUp"
+   ],
+   [
+    4647340,
+    "LBEnter"
+   ],
+   [
+    4647360,
+    "BtnHelpClick"
+   ],
+   [
+    4647408,
+    "LBChatDrawItem"
+   ],
+   [
+    4647756,
+    "BtnEntrustClick"
+   ],
+   [
+    4647772,
+    "BtnOldCharClick"
+   ],
+   [
+    4647788,
+    "BtnCurrentUserClick"
+   ],
+   [
+    4647836,
+    "BtnGuildClick"
+   ],
+   [
+    4645692,
+    "FormDestroy"
+   ],
+   [
+    4646764,
+    "EdChatKeyUp"
+   ],
+   [
+    4647888,
+    "EventButton3Click"
+   ],
+   [
+    4647968,
+    "BtnButtonsClick"
+   ],
+   [
+    4648016,
+    "BtnHideButtonClick"
+   ],
+   [
+    4648032,
+    "BtnSaveChatClick"
+   ],
+   [
+    4648172,
+    "BtnWhisperClick"
+   ],
+   [
+    4648252,
+    "BtnChatClick"
+   ],
+   [
+    4648332,
+    "SpeedButton8Click"
+   ],
+   [
+    4648412,
+    "SpeedButton10Click"
+   ],
+   [
+    4648492,
+    "SpeedButton6Click"
+   ],
+   [
+    4648552,
+    "SpeedButton7Click"
+   ],
+   [
+    4648636,
+    "SpeedButton9Click"
+   ],
+   [
+    4648720,
+    "SpeedButton11Click"
+   ],
+   [
+    4648900,
+    "ILbCLifePaint"
+   ],
+   [
+    4649036,
+    "ILbCManaPaint"
+   ],
+   [
+    4649172,
+    "EBtnAttribClick"
+   ]
+  ],
+  "fields": [
+   [
+    476,
+    "LbMyPosition",
+    0
+   ],
+   [
+    480,
+    "LbMap",
+    0
+   ],
+   [
+    484,
+    "LbNetState",
+    0
+   ],
+   [
+    488,
+    "BtnMagic",
+    1
+   ],
+   [
+    492,
+    "BtnItem",
+    1
+   ],
+   [
+    496,
+    "BtnHelp",
+    1
+   ],
+   [
+    500,
+    "BtnNotice",
+    1
+   ],
+   [
+    504,
+    "BtnClose",
+    1
+   ],
+   [
+    508,
+    "LBChat",
+    2
+   ],
+   [
+    512,
+    "EdChat",
+    3
+   ],
+   [
+    516,
+    "BtnEntrust",
+    1
+   ],
+   [
+    520,
+    "BtnOldChar",
+    1
+   ],
+   [
+    524,
+    "BtnCurrentUser",
+    1
+   ],
+   [
+    528,
+    "BtnGuild",
+    1
+   ],
+   [
+    532,
+    "Gauge1",
+    4
+   ],
+   [
+    536,
+    "PnButtons",
+    5
+   ],
+   [
+    540,
+    "Image2",
+    6
+   ],
+   [
+    544,
+    "Image1",
+    6
+   ],
+   [
+    548,
+    "BtnHideButton",
+    7
+   ],
+   [
+    552,
+    "EventButton3",
+    1
+   ],
+   [
+    556,
+    "BtnWhisper",
+    7
+   ],
+   [
+    560,
+    "BtnChat",
+    7
+   ],
+   [
+    564,
+    "BtnSaveChat",
+    7
+   ],
+   [
+    568,
+    "SpeedButton5",
+    7
+   ],
+   [
+    572,
+    "SpeedButton6",
+    7
+   ],
+   [
+    576,
+    "SpeedButton7",
+    7
+   ],
+   [
+    580,
+    "SpeedButton8",
+    7
+   ],
+   [
+    584,
+    "SpeedButton9",
+    7
+   ],
+   [
+    588,
+    "SpeedButton10",
+    7
+   ],
+   [
+    592,
+    "SpeedButton11",
+    7
+   ],
+   [
+    596,
+    "BtnButtons",
+    1
+   ],
+   [
+    600,
+    "LbProfile",
+    0
+   ],
+   [
+    604,
+    "ILbCLife",
+    8
+   ],
+   [
+    608,
+    "ILbCurMagic",
+    8
+   ],
+   [
+    612,
+    "ILbCMana",
+    8
+   ],
+   [
+    616,
+    "LbMana",
+    0
+   ],
+   [
+    620,
+    "LbLife",
+    0
+   ],
+   [
+    624,
+    "EBtnAttrib",
+    1
+   ],
+   [
+    628,
+    "LbVersion",
+    0
+   ]
+  ],
+  "dynamic": [
+   [
+    20,
+    4645764
+   ]
+  ],
+  "virtual": [
+   4244464,
+   4356560,
+   4244204,
+   4355884,
+   4355940,
+   4356076,
+   4310668,
+   4357872,
+   4263304,
+   4354920,
+   4326696,
+   4357188,
+   4326144,
+   4309124,
+   4309304,
+   4357816,
+   4357932,
+   4326296,
+   4326420,
+   4325220,
+   4326392,
+   4358684,
+   4318636,
+   4360348,
+   4361160,
+   4360840,
+   4361416,
+   4318460,
+   4363192,
+   4325812,
+   4367236,
+   4357812
+  ]
+ },
+ {
+  "vmt": 4649340,
+  "name": "THpBasic",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 42,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65535,
+    4655180
+   ],
+   [
+    65534,
+    4655184
+   ],
+   [
+    65533,
+    4655196
+   ],
+   [
+    65532,
+    4655188
+   ],
+   [
+    65531,
+    4655192
+   ]
+  ],
+  "virtual": []
+ },
+ {
+  "vmt": 4649472,
+  "name": "THpObject",
+  "parent": "THpBasic",
+  "parent_vmt": 4649340,
+  "instsize": 58,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65534,
+    4655524
+   ],
+   [
+    65533,
+    4655576
+   ]
+  ],
+  "virtual": []
+ },
+ {
+  "vmt": 4649560,
+  "name": "THpItem",
+  "parent": "THpBasic",
+  "parent_vmt": 4649340,
+  "instsize": 62,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65534,
+    4655912
+   ],
+   [
+    65531,
+    4656336
+   ],
+   [
+    65533,
+    4656460
+   ],
+   [
+    65532,
+    4656468
+   ]
+  ],
+  "virtual": []
+ },
+ {
+  "vmt": 4649660,
+  "name": "THpChar",
+  "parent": "THpBasic",
+  "parent_vmt": 4649340,
+  "instsize": 44577,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65535,
+    4657420
+   ],
+   [
+    65534,
+    4658256
+   ],
+   [
+    65532,
+    4657680
+   ],
+   [
+    65531,
+    4660156
+   ],
+   [
+    65533,
+    4660328
+   ]
+  ],
+  "virtual": []
+ },
+ {
+  "vmt": 4649784,
+  "name": "THpMyChar",
+  "parent": "THpChar",
+  "parent_vmt": 4649660,
+  "instsize": 44577,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65532,
+    4660580
+   ]
+  ],
+  "virtual": []
+ },
+ {
+  "vmt": 4649868,
+  "name": "THpManager",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 46,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4649964,
+  "name": "THpStaticMagic",
+  "parent": "THpBasic",
+  "parent_vmt": 4649340,
+  "instsize": 67,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65534,
+    4652744
+   ],
+   [
+    65532,
+    4652880
+   ]
+  ],
+  "virtual": []
+ },
+ {
+  "vmt": 4650060,
+  "name": "THpCurveMagic",
+  "parent": "THpBasic",
+  "parent_vmt": 4649340,
+  "instsize": 354,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65535,
+    4653628
+   ],
+   [
+    65534,
+    4653644
+   ],
+   [
+    65532,
+    4654584
+   ]
+  ],
+  "virtual": []
+ },
+ {
+  "vmt": 4650160,
+  "name": "THpNPC",
+  "parent": "THpBasic",
+  "parent_vmt": 4649340,
+  "instsize": 107,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65534,
+    4651776
+   ],
+   [
+    65532,
+    4652100
+   ],
+   [
+    65531,
+    4652372
+   ],
+   [
+    65533,
+    4651696
+   ]
+  ],
+  "virtual": []
+ },
+ {
+  "vmt": 4650276,
+  "name": "THpObjectMonster",
+  "parent": "THpBasic",
+  "parent_vmt": 4649340,
+  "instsize": 95,
+  "methods": [],
+  "fields": [],
+  "dynamic": [
+   [
+    65534,
+    4650656
+   ],
+   [
+    65532,
+    4650980
+   ],
+   [
+    65531,
+    4651116
+   ]
+  ],
+  "virtual": []
+ },
+ {
+  "vmt": 4665600,
+  "name": "TBackScreen",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 77,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4665676,
+  "name": "TMenuClass",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 89,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4675276,
+  "name": "TCharImager",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 24,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ },
+ {
+  "vmt": 4675352,
+  "name": "TAnimater",
+  "parent": "TObject",
+  "parent_vmt": 4198624,
+  "instsize": 8,
+  "methods": [],
+  "fields": [],
+  "dynamic": [],
+  "virtual": []
+ }
+]

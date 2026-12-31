@@ -1,0 +1,326 @@
+{
+  "current_root": "D:\\게임제작\\마지막왕국",
+  "installer_root": "D:\\게임제작\\king1_3fc-전체추출\\game",
+  "mapping": {
+    "Group1": "",
+    "Group2": "Map",
+    "Group3": "Sprite",
+    "Group4": "wav",
+    "Group5": ""
+  },
+  "matched": 418,
+  "size_changed": [
+    {
+      "file": "addr.adr",
+      "current_bytes": 19,
+      "installer_bytes": 45,
+      "delta_current_minus_installer": -26
+    },
+    {
+      "file": "CPatch.ini",
+      "current_bytes": 99,
+      "installer_bytes": 97,
+      "delta_current_minus_installer": 2
+    },
+    {
+      "file": "ect.atz",
+      "current_bytes": 87340,
+      "installer_bytes": 85100,
+      "delta_current_minus_installer": 2240
+    },
+    {
+      "file": "Help.txt",
+      "current_bytes": 10,
+      "installer_bytes": 2738,
+      "delta_current_minus_installer": -2728
+    },
+    {
+      "file": "item.atz",
+      "current_bytes": 205604,
+      "installer_bytes": 77024,
+      "delta_current_minus_installer": 128580
+    },
+    {
+      "file": "nmagic.jpg",
+      "current_bytes": 34878,
+      "installer_bytes": 34715,
+      "delta_current_minus_installer": 163
+    }
+  ],
+  "same_size_count": 412,
+  "same_size_different_content": [
+    {
+      "file": "client.exe",
+      "current_bytes": 1259520,
+      "installer_bytes": 1259520,
+      "delta_current_minus_installer": 0
+    },
+    {
+      "file": "patch.dat",
+      "current_bytes": 4,
+      "installer_bytes": 4,
+      "delta_current_minus_installer": 0
+    }
+  ],
+  "installer_only": [
+    {
+      "file": "cw.ini",
+      "installer_bytes": 806,
+      "archive_path": "Group1\\cw.ini"
+    },
+    {
+      "file": "cwk.exe",
+      "installer_bytes": 485888,
+      "archive_path": "Group1\\cwk.exe"
+    },
+    {
+      "file": "cwlogo.bmp",
+      "installer_bytes": 91078,
+      "archive_path": "Group1\\cwlogo.bmp"
+    },
+    {
+      "file": "FileData.dat",
+      "installer_bytes": 176,
+      "archive_path": "Group1\\FileData.dat"
+    },
+    {
+      "file": "gg.exe",
+      "installer_bytes": 598016,
+      "archive_path": "Group1\\gg.exe"
+    },
+    {
+      "file": "lastking.exe",
+      "installer_bytes": 391168,
+      "archive_path": "Group1\\lastking.exe"
+    },
+    {
+      "file": "patchaddr.txt",
+      "installer_bytes": 24,
+      "archive_path": "Group1\\patchaddr.txt"
+    },
+    {
+      "file": "temp.atc",
+      "installer_bytes": 4621,
+      "archive_path": "Group1\\temp.atc"
+    },
+    {
+      "file": "Map/qweak.map",
+      "installer_bytes": 1708,
+      "archive_path": "Group2\\qweak.map"
+    },
+    {
+      "file": "Sprite/m214.atz",
+      "installer_bytes": 267436,
+      "archive_path": "Group3\\m214.atz"
+    },
+    {
+      "file": "hotkey.att",
+      "installer_bytes": 586,
+      "archive_path": "Group5\\hotkey.att"
+    },
+    {
+      "file": "qlog.att",
+      "installer_bytes": 1375,
+      "archive_path": "Group5\\qlog.att"
+    },
+    {
+      "file": "sword.bmp",
+      "installer_bytes": 3178,
+      "archive_path": "Group5\\sword.bmp"
+    }
+  ],
+  "current_only": [
+    {
+      "file": "ChatList.txt",
+      "current_bytes": 1450
+    },
+    {
+      "file": "ClientIni.ini",
+      "current_bytes": 84
+    },
+    {
+      "file": "DEISL1.1",
+      "current_bytes": 24515
+    },
+    {
+      "file": "DeIsL1.isu",
+      "current_bytes": 32501
+    },
+    {
+      "file": "etc.atz",
+      "current_bytes": 138732
+    },
+    {
+      "file": "gstmenu.ini",
+      "current_bytes": 591
+    },
+    {
+      "file": "OKGST.EXE",
+      "current_bytes": 141312
+    },
+    {
+      "file": "Swoosh.wav",
+      "current_bytes": 13920
+    },
+    {
+      "file": "URLini.ini",
+      "current_bytes": 107
+    },
+    {
+      "file": "_isreg32.dll",
+      "current_bytes": 47104
+    },
+    {
+      "file": "Map/anold1.Map",
+      "current_bytes": 3692
+    },
+    {
+      "file": "Map/bone01.map",
+      "current_bytes": 231628
+    },
+    {
+      "file": "Map/eabinc.map",
+      "current_bytes": 4156
+    },
+    {
+      "file": "Map/guild.MAP",
+      "current_bytes": 65804
+    },
+    {
+      "file": "Map/miner0.smp",
+      "current_bytes": 12802
+    },
+    {
+      "file": "Map/miner1.smp",
+      "current_bytes": 12802
+    },
+    {
+      "file": "Map/miner2.smp",
+      "current_bytes": 12802
+    },
+    {
+      "file": "Map/miner3.smp",
+      "current_bytes": 12802
+    },
+    {
+      "file": "Map/miro1.smp",
+      "current_bytes": 16002
+    },
+    {
+      "file": "Map/qweakba.map",
+      "current_bytes": 1708
+    },
+    {
+      "file": "Map/vv0.map",
+      "current_bytes": 76908
+    },
+    {
+      "file": "Sprite/05000000.atz",
+      "current_bytes": 243276
+    },
+    {
+      "file": "Sprite/05000100.atz",
+      "current_bytes": 274532
+    },
+    {
+      "file": "Sprite/05010000.atz",
+      "current_bytes": 291572
+    },
+    {
+      "file": "Sprite/05100000.atz",
+      "current_bytes": 251780
+    },
+    {
+      "file": "Sprite/05100100.atz",
+      "current_bytes": 284940
+    },
+    {
+      "file": "Sprite/05110000.atz",
+      "current_bytes": 301912
+    },
+    {
+      "file": "Sprite/E088.atz",
+      "current_bytes": 112996
+    },
+    {
+      "file": "Sprite/E094.ATZ",
+      "current_bytes": 167100
+    },
+    {
+      "file": "Sprite/E097.atz",
+      "current_bytes": 140020
+    },
+    {
+      "file": "Sprite/E110.atz",
+      "current_bytes": 334036
+    },
+    {
+      "file": "Sprite/E111.atz",
+      "current_bytes": 277684
+    },
+    {
+      "file": "Sprite/E112.atz",
+      "current_bytes": 181676
+    },
+    {
+      "file": "Sprite/E113.atz",
+      "current_bytes": 202880
+    },
+    {
+      "file": "tiles/boneobj.Obj",
+      "current_bytes": 620606
+    },
+    {
+      "file": "tiles/bonetil.Til",
+      "current_bytes": 61708
+    },
+    {
+      "file": "tiles/LkObj.Obj",
+      "current_bytes": 3156751
+    },
+    {
+      "file": "tiles/LkTil.Til",
+      "current_bytes": 1118371
+    },
+    {
+      "file": "tiles/psobj.obj",
+      "current_bytes": 140360
+    },
+    {
+      "file": "tiles/pstil.til",
+      "current_bytes": 74004
+    },
+    {
+      "file": "tiles/vv.obj",
+      "current_bytes": 526771
+    },
+    {
+      "file": "tiles/VV.Til",
+      "current_bytes": 155489
+    },
+    {
+      "file": "tiles/weakobj.obj",
+      "current_bytes": 1378580
+    },
+    {
+      "file": "tiles/weaktil.til",
+      "current_bytes": 269155
+    },
+    {
+      "file": "wav/1001.wav",
+      "current_bytes": 1870254
+    },
+    {
+      "file": "wav/1002.wav",
+      "current_bytes": 1767762
+    },
+    {
+      "file": "wav/1003.wav",
+      "current_bytes": 5698216
+    },
+    {
+      "file": "wav/1004.wav",
+      "current_bytes": 1536000
+    }
+  ]
+}

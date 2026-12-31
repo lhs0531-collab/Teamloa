@@ -22,10 +22,12 @@
 | HEAL | 회복 | `script/spells/common/Heal.cs` |
 | ICE BAG | 얼음봉다리 | `script/spells/common/IceBag.cs` |
 | ICE WALL | 얼음벽 | `script/spells/common/IceWall.cs` |
+| LIGHTNING | 줄전기 | `script/spells/common/-Lightning.cs` |
 | LIGHTNING WALL | 전기벽 | `script/spells/common/LightningWall.cs` |
 | OBLIVION | 망각 | `script/spells/common/Oblivion.cs` |
 | PICK UP | 줍기 | `script/spells/common/Pickup.cs` |
 | PLUS HEAL | 공력주입 | `script/spells/common/PlusHeal.cs` |
+| STARTING POINT | 원점 | `script/spells/common/Origin.cs` |
 | TELEPORT | 공간이동 | `script/spells/common/Teleport.cs` |
 | THUNDER CROSS | 십자형전기 | `script/spells/common/ThunderCross.cs` |
 | THUNDER STROKE | 벼락충격파 | `script/spells/common/ThunderStroke.cs` |

@@ -1,0 +1,28 @@
+어쌔신/어쌔신 스페셜 착탄 기준점 확인 (2026-10-18)
+
+이번 확인에서는 제품 소스, 실행 파일, 저장 파일을 변경하지 않았다.
+
+현재 두 스킬은 ImpactSprite=75, VisualType=3을 공유한다.
+SpellVisual.Draw의 명중 단계는 대상 표시 기준점 motion.End에 VisualType==3이면 Y+24를 추가한다.
+
+원본 서버 위키제작/script/spells/shaman/Assassin.cs 및 AssassinSpecial.cs:
+대상별 MagicEffect(serial,75)를 전송한다. Packets.MagicEffect의 opcode는0x25.
+따라서 Type=3 CurveMagic 투사체가 아니라 대상에 붙는 단발 이펙트 경로다.
+
+구 원본 보관 디스어셈블:
+THpChar 효과 설정0x47189F~0x4718C2는 효과 스프라이트를 +0x5B에 저장하고 +0x3E 프레임을0으로 초기화한다.
+THpChar 그리기0x4716AD~0x4716DA는 이 효과에 몸체와 같은 +0xAE19/+0xAE1D 기준점을 전달한다. Y+24 보정은 없다.
+
+신규0414 원본 D:\게임제작\마지막왕국\Client.exe:
+SHA256 2fe7f9b738f761618398754e38291194ef44dd79a4f1d3934dad60ccb7c19513
+0x47ADC3~0x47AE01도 +0x5B 스프라이트의 +0x3E 프레임을 조회한 뒤
+X=[object+0xAE19], Y=[object+0xAE1D]로0x47E9E4를 호출한다. 추가 Y 보정 없음.
+REA read_bytes Evidence ev_c21436b678ebec01296a270f1a4db3d2abd165168ff597964dbec274d0ff5b71
+구/신규 원본의 효과 그리기 기준점이 몸체와 동일한 것을 정적으로 대조했다.
+
+결론: 현재 대상이 있는 두 마법의 표시 기준점은 원본 처리보다24픽셀 아래다.
+원본대로라면 대상의 표시 기준점에 E075 자체의 Ox/Oy를 그대로 사용해야 한다.
+몬스터마다 달라지는 실제 이미지 발끝을 새로 검출해 붙이는 규칙은 원본 경로에서 확인되지 않는다.
+실제 원본 게임을 실행해 촬영한 비교는 아니며, 코드/서버/기준점 경로에 대한 확인이다.
+
+전기벽 왕복 재생 요청은 별도 수정 대기 사항이다. 이번 확인에서는 수정/빌드하지 않았다.

@@ -51,18 +51,27 @@ namespace LKCamelot.script.npc
             {
                 if ( (player.client.AliasStage == 1 || player.client.AliasStage ==2 ) && player.GetFreeSlots() >= 1)            //체력시약 주세요
                 {
-                    script.item.Item newitem = null;
-                    if (player.client.AliasStage == 1 && player.Inventory.Where(xe => xe.Name == "PROMOTE LIFE DRUG").FirstOrDefault() == null)
-                        newitem = new script.item.PromoteLifeDrug().Inventory(player);
-                    else if (player.client.AliasStage == 2 && player.Inventory.Where(xe => xe.Name == "PROMOTE LIFE DRUG").FirstOrDefault() == null)
-                        newitem = new script.item.PromoteMagicDrug().Inventory(player);
-                    else
+                    bool life = player.client.AliasStage == 1;
+                    player.client.AliasStage = 0;
+
+                    // 승급할 수 있는 레벨(80, 아론과 같은 기준)부터는 승급물약을, 그 전에는 마실 수 있는 물약을 1개 준다.
+                    // 첫 승급(0승)에도 승급물약이 필요하므로 승급 여부로 나누면 안 된다.
+                    bool promote = player.Level >= 80;
+                    string drug = (promote ? "PROMOTE " : "") + (life ? "LIFE DRUG" : "MAGIC DRUG");
+                    if (player.Inventory.Any(xe => xe.Name == drug))
                     {
-                        player.client.AliasStage = 0;
                         Event_Chat("짐이 많아 보이는군.", true);
                         return;
                     }
-                    player.client.AliasStage = 0;
+
+                    if (promote && life)
+                        new script.item.PromoteLifeDrug().Inventory(player);
+                    else if (promote)
+                        new script.item.PromoteMagicDrug().Inventory(player);
+                    else if (life)
+                        new script.item.LifeDrug().Inventory(player);
+                    else
+                        new script.item.MagicDrug().Inventory(player);
                     Event_Chat("유용하게 사용하세요.", true);
                 }
             }

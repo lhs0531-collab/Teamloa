@@ -38,13 +38,13 @@ namespace LKCamelot.script.item
     
     public class LightningBook : BaseSpellbook
     {
-        public override string Name { get { return "BOOK OF VIEW"; } }
-        public override int MenReq { get { return 0; } }
-        public override int MenReqPl { get { return 0; } }
+        public override string Name { get { return "BOOK OF LIGHTNING"; } }
+        public override int MenReq { get { return 38; } }
+        public override int MenReqPl { get { return 8; } }
         public override Class ClassReq { get { return Class.Wizard | Class.Beginner | Class.Knight | Class.Shaman | Class.Swordsman; } }
 
-        public override ulong BuyPrice { get { return 10000; } }
-        public override int SellPrice { get { return 5000; } }
+        public override ulong BuyPrice { get { return 2000; } }
+        public override int SellPrice { get { return 1000; } }
 
         public override spells.Spell SpellTaught { get { return new spells.Lightning(); } }
 
@@ -193,6 +193,29 @@ namespace LKCamelot.script.item
         }
 
         public ComeBackBook(Serial serial)
+            : base(serial)
+        {
+            m_ItemID = 3;
+        }
+    }
+    public class OriginBook : BaseSpellbook
+    {
+        public override string Name { get { return "BOOK OF STARTING POINT"; } }
+        public override int MenReq { get { return 20; } }
+        public override int LevelReq { get { return 15; } }
+        public override Class ClassReq { get { return Class.Wizard | Class.Beginner | Class.Knight | Class.Shaman | Class.Swordsman; } }
+
+        public override ulong BuyPrice { get { return 5000; } }
+        public override int SellPrice { get { return 2500; } }
+
+        public override spells.Spell SpellTaught { get { return new spells.Origin(); } }
+
+        public OriginBook()
+            : base(3)
+        {
+        }
+
+        public OriginBook(Serial serial)
             : base(serial)
         {
             m_ItemID = 3;

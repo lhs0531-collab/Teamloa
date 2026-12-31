@@ -28,7 +28,7 @@ namespace LKCamelot.script.spells
             get
             {
                 return new SpellSequence(
-                    0,   //oncast
+                    49,   //oncast
                     0,  //moving
                     0,   //impact
                     0,   //thickness
@@ -46,6 +46,7 @@ namespace LKCamelot.script.spells
 
         public override void UseSpell(model.Player player, int castonid, short castx, short casty)
         {
+            World.SendToAll(new QueDele(player.m_Channel, player.Map, new MagicEffect(player.m_Serial, Seq.OnCastSprite).Compile()));
             World.SendToAll(new QueDele(player.m_Channel, player.Map, new MagicMotion(player).Compile()));
 
             // 같은 맵에서 은신 마법이 걸려 있는 유저만 대상이다. 운영자 은신은 제외.

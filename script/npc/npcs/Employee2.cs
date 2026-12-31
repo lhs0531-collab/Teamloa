@@ -53,11 +53,17 @@ namespace LKCamelot.script.npc
             {
                 new script.item.ComeBackBook(1),
                 new script.item.TraceBook(1),
+                new script.item.OriginBook(1),
                 new script.item.ElectronicBallBook(1),
                 new script.item.FireBallBook(1),                
 
                 new script.item.ZigZagBook(1),
                 new script.item.TwinCobraBook(1),
+
+                new script.item.HealBook(1),
+                new script.item.PlusHealBook(1),
+                new script.item.MagicShieldBook(1),
+                new script.item.TeagueShieldBook(1),
             };
         List<script.item.Item> StaticList = new List<item.Item>()
         {

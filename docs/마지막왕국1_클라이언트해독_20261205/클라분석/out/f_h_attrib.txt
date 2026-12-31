@@ -1,0 +1,428 @@
+﻿; ==== 00464b98   (size 1944)
+00464b98  push    ebp                                          
+00464b99  mov     ebp, esp                                     
+00464b9b  add     esp, 0xfffff004                              
+00464ba1  push    eax                                          
+00464ba2  add     esp, -0x20                                   
+00464ba5  push    ebx                                          
+00464ba6  push    esi                                          
+00464ba7  push    edi                                          
+00464ba8  xor     ecx, ecx                                     
+00464baa  mov     dword ptr [ebp - 0x1018], ecx                
+00464bb0  mov     dword ptr [ebp - 0x1014], ecx                
+00464bb6  mov     dword ptr [ebp - 4], ecx                     
+00464bb9  mov     dword ptr [ebp - 8], ecx                     
+00464bbc  mov     esi, edx                                     
+00464bbe  lea     edi, [ebp - 0x1010]                          
+00464bc4  mov     ecx, 0x401                                   
+00464bc9  rep movsd dword ptr es:[edi], dword ptr [esi]          
+00464bcb  movsb   byte ptr es:[edi], byte ptr [esi]            
+00464bcc  mov     ebx, eax                                     
+00464bce  xor     eax, eax                                     
+00464bd0  push    ebp                                          
+00464bd1  push    0x4652b3                                     
+00464bd6  push    dword ptr fs:[eax]                           
+00464bd9  mov     dword ptr fs:[eax], esp                      
+00464bdc  xor     eax, eax                                     
+00464bde  mov     al, byte ptr [ebp - 0x100c]                  
+00464be4  cmp     eax, 0x12                                    
+00464be7  jg      0x464c07                                     
+00464be9  je      0x465082                                     
+00464bef  sub     eax, 0xf                                     
+00464bf2  je      0x464c25                                     
+00464bf4  dec     eax                                          
+00464bf5  je      0x464fe2                                     
+00464bfb  dec     eax                                          
+00464bfc  je      0x465032                                     
+00464c02  jmp     0x465222                                     
+00464c07  sub     eax, 0x13                                    
+00464c0a  je      0x465186                                     
+00464c10  dec     eax                                          
+00464c11  je      0x464da5                                     
+00464c17  sub     eax, 0x2d                                    
+00464c1a  je      0x464ccf                                     
+00464c20  jmp     0x465222                                     
+00464c25  lea     eax, [ebp - 0x100c]                          
+00464c2b  mov     esi, eax                                     
+00464c2d  lea     edx, [ebp - 0x1014]                          
+00464c33  xor     eax, eax                                     
+00464c35  mov     al, byte ptr [esi + 0x21]                    
+00464c38  call    0x406d8c                                     ; IntToStr
+00464c3d  mov     edx, dword ptr [ebp - 0x1014]                
+00464c43  mov     eax, dword ptr [ebx + 0x1dc]                 
+00464c49  call    0x41c8cc                                     ; TControl.SetText
+00464c4e  lea     edx, [ebp - 0x1014]                          
+00464c54  lea     eax, [esi + 1]                               
+00464c57  call    0x407368                                     ; StrPas
+00464c5c  mov     edx, dword ptr [ebp - 0x1014]                
+00464c62  mov     eax, dword ptr [ebx + 0x210]                 
+00464c68  call    0x41c8cc                                     ; TControl.SetText
+00464c6d  lea     edx, [ebp - 0x1014]                          
+00464c73  mov     eax, dword ptr [esi + 0x22]                  
+00464c76  call    0x406d8c                                     ; IntToStr
+00464c7b  mov     edx, dword ptr [ebp - 0x1014]                
+00464c81  mov     eax, dword ptr [ebx + 0x1e0]                 
+00464c87  call    0x41c8cc                                     ; TControl.SetText
+00464c8c  lea     edx, [ebp - 0x1014]                          
+00464c92  mov     eax, dword ptr [esi + 0x26]                  
+00464c95  call    0x406d8c                                     ; IntToStr
+00464c9a  mov     edx, dword ptr [ebp - 0x1014]                
+00464ca0  mov     eax, dword ptr [ebx + 0x208]                 
+00464ca6  call    0x41c8cc                                     ; TControl.SetText
+00464cab  lea     edx, [ebp - 0x1014]                          
+00464cb1  mov     eax, dword ptr [esi + 0x2a]                  
+00464cb4  call    0x406d8c                                     ; IntToStr
+00464cb9  mov     edx, dword ptr [ebp - 0x1014]                
+00464cbf  mov     eax, dword ptr [ebx + 0x1fc]                 
+00464cc5  call    0x41c8cc                                     ; TControl.SetText
+00464cca  jmp     0x465222                                     
+00464ccf  lea     esi, [ebp - 0x100c]                          
+00464cd5  lea     edx, [ebp - 4]                               
+00464cd8  lea     eax, [esi + 1]                               
+00464cdb  call    0x434cd4                                     
+00464ce0  lea     eax, [ebp - 0x1014]                          
+00464ce6  push    eax                                          
+00464ce7  lea     edx, [ebp - 8]                               
+00464cea  mov     cl, 0x2c                                     
+00464cec  mov     eax, dword ptr [ebp - 4]                     
+00464cef  call    0x434aa0                                     
+00464cf4  mov     edx, dword ptr [ebp - 0x1014]                
+00464cfa  lea     eax, [ebp - 4]                               
+00464cfd  call    0x40391c                                     ; @LStrAsg
+00464d02  mov     edx, dword ptr [ebp - 8]                     
+00464d05  mov     eax, dword ptr [ebx + 0x228]                 
+00464d0b  call    0x41c8cc                                     ; TControl.SetText
+00464d10  lea     eax, [ebp - 0x1014]                          
+00464d16  push    eax                                          
+00464d17  lea     edx, [ebp - 8]                               
+00464d1a  mov     cl, 0x2c                                     
+00464d1c  mov     eax, dword ptr [ebp - 4]                     
+00464d1f  call    0x434aa0                                     
+00464d24  mov     edx, dword ptr [ebp - 0x1014]                
+00464d2a  lea     eax, [ebp - 4]                               
+00464d2d  call    0x40391c                                     ; @LStrAsg
+00464d32  mov     edx, dword ptr [ebp - 8]                     
+00464d35  mov     eax, dword ptr [ebx + 0x22c]                 
+00464d3b  call    0x41c8cc                                     ; TControl.SetText
+00464d40  lea     eax, [ebp - 0x1014]                          
+00464d46  push    eax                                          
+00464d47  lea     edx, [ebp - 8]                               
+00464d4a  mov     cl, 0x2c                                     
+00464d4c  mov     eax, dword ptr [ebp - 4]                     
+00464d4f  call    0x434aa0                                     
+00464d54  mov     edx, dword ptr [ebp - 0x1014]                
+00464d5a  lea     eax, [ebp - 4]                               
+00464d5d  call    0x40391c                                     ; @LStrAsg
+00464d62  mov     edx, dword ptr [ebp - 8]                     
+00464d65  mov     eax, dword ptr [ebx + 0x230]                 
+00464d6b  call    0x41c8cc                                     ; TControl.SetText
+00464d70  lea     eax, [ebp - 0x1014]                          
+00464d76  push    eax                                          
+00464d77  lea     edx, [ebp - 8]                               
+00464d7a  mov     cl, 0x2c                                     
+00464d7c  mov     eax, dword ptr [ebp - 4]                     
+00464d7f  call    0x434aa0                                     
+00464d84  mov     edx, dword ptr [ebp - 0x1014]                
+00464d8a  lea     eax, [ebp - 4]                               
+00464d8d  call    0x40391c                                     ; @LStrAsg
+00464d92  mov     edx, dword ptr [ebp - 8]                     
+00464d95  mov     eax, dword ptr [ebx + 0x234]                 
+00464d9b  call    0x41c8cc                                     ; TControl.SetText
+00464da0  jmp     0x465222                                     
+00464da5  lea     eax, [ebp - 0x100c]                          
+00464dab  mov     esi, eax                                     
+00464dad  lea     edx, [ebp - 0x1014]                          
+00464db3  movzx   eax, word ptr [esi + 9]                      
+00464db7  call    0x406d8c                                     ; IntToStr
+00464dbc  mov     edx, dword ptr [ebp - 0x1014]                
+00464dc2  mov     eax, dword ptr [ebx + 0x1e4]                 
+00464dc8  call    0x41c8cc                                     ; TControl.SetText
+00464dcd  lea     edx, [ebp - 0x1014]                          
+00464dd3  movzx   eax, word ptr [esi + 0xb]                    
+00464dd7  call    0x406d8c                                     ; IntToStr
+00464ddc  mov     edx, dword ptr [ebp - 0x1014]                
+00464de2  mov     eax, dword ptr [ebx + 0x1e8]                 
+00464de8  call    0x41c8cc                                     ; TControl.SetText
+00464ded  lea     edx, [ebp - 0x1014]                          
+00464df3  movzx   eax, word ptr [esi + 0xd]                    
+00464df7  call    0x406d8c                                     ; IntToStr
+00464dfc  mov     edx, dword ptr [ebp - 0x1014]                
+00464e02  mov     eax, dword ptr [ebx + 0x1ec]                 
+00464e08  call    0x41c8cc                                     ; TControl.SetText
+00464e0d  lea     edx, [ebp - 0x1014]                          
+00464e13  movzx   eax, word ptr [esi + 0xf]                    
+00464e17  call    0x406d8c                                     ; IntToStr
+00464e1c  mov     edx, dword ptr [ebp - 0x1014]                
+00464e22  mov     eax, dword ptr [ebx + 0x200]                 
+00464e28  call    0x41c8cc                                     ; TControl.SetText
+00464e2d  lea     edx, [ebp - 0x1014]                          
+00464e33  movzx   eax, word ptr [esi + 0x11]                   
+00464e37  call    0x406d8c                                     ; IntToStr
+00464e3c  mov     edx, dword ptr [ebp - 0x1014]                
+00464e42  mov     eax, dword ptr [ebx + 0x214]                 
+00464e48  call    0x41c8cc                                     ; TControl.SetText
+00464e4d  lea     edx, [ebp - 0x1014]                          
+00464e53  movzx   eax, word ptr [esi + 0x13]                   
+00464e57  call    0x406d8c                                     ; IntToStr
+00464e5c  mov     edx, dword ptr [ebp - 0x1014]                
+00464e62  mov     eax, dword ptr [ebx + 0x218]                 
+00464e68  call    0x41c8cc                                     ; TControl.SetText
+00464e6d  lea     edx, [ebp - 0x1014]                          
+00464e73  movzx   eax, word ptr [esi + 0x15]                   
+00464e77  call    0x406d8c                                     ; IntToStr
+00464e7c  mov     edx, dword ptr [ebp - 0x1014]                
+00464e82  mov     eax, dword ptr [ebx + 0x21c]                 
+00464e88  call    0x41c8cc                                     ; TControl.SetText
+00464e8d  lea     edx, [ebp - 0x1014]                          
+00464e93  movzx   eax, word ptr [esi + 0x17]                   
+00464e97  call    0x406d8c                                     ; IntToStr
+00464e9c  mov     edx, dword ptr [ebp - 0x1014]                
+00464ea2  mov     eax, dword ptr [ebx + 0x220]                 
+00464ea8  call    0x41c8cc                                     ; TControl.SetText
+00464ead  lea     edx, [ebp - 0x1014]                          
+00464eb3  movzx   eax, word ptr [esi + 0x19]                   
+00464eb7  call    0x406d8c                                     ; IntToStr
+00464ebc  mov     edx, dword ptr [ebp - 0x1014]                
+00464ec2  mov     eax, dword ptr [ebx + 0x1f8]                 
+00464ec8  call    0x41c8cc                                     ; TControl.SetText
+00464ecd  lea     edx, [ebp - 0x1014]                          
+00464ed3  movzx   eax, word ptr [esi + 0x1b]                   
+00464ed7  call    0x406d8c                                     ; IntToStr
+00464edc  mov     edx, dword ptr [ebp - 0x1014]                
+00464ee2  mov     eax, dword ptr [ebx + 0x1f4]                 
+00464ee8  call    0x41c8cc                                     ; TControl.SetText
+00464eed  lea     edx, [ebp - 0x1014]                          
+00464ef3  movzx   eax, word ptr [esi + 0x1d]                   
+00464ef7  call    0x406d8c                                     ; IntToStr
+00464efc  mov     edx, dword ptr [ebp - 0x1014]                
+00464f02  mov     eax, dword ptr [ebx + 0x1f0]                 
+00464f08  call    0x41c8cc                                     ; TControl.SetText
+00464f0d  movzx   eax, word ptr [esi + 1]                      
+00464f11  mov     dword ptr [ebx + 0x23c], eax                 
+00464f17  lea     edx, [ebp - 0x1014]                          
+00464f1d  movzx   eax, word ptr [esi + 1]                      
+00464f21  call    0x406d8c                                     ; IntToStr
+00464f26  mov     edx, dword ptr [ebp - 0x1014]                
+00464f2c  mov     eax, dword ptr [0x47973c]                    ; [&FrmBottom]
+00464f31  mov     eax, dword ptr [eax]                         
+00464f33  mov     eax, dword ptr [eax + 0x26c]                 
+00464f39  call    0x41c8cc                                     ; TControl.SetText
+00464f3e  movzx   eax, word ptr [esi + 3]                      
+00464f42  mov     dword ptr [ebx + 0x244], eax                 
+00464f48  movzx   eax, word ptr [esi + 5]                      
+00464f4c  mov     dword ptr [ebx + 0x240], eax                 
+00464f52  lea     edx, [ebp - 0x1014]                          
+00464f58  movzx   eax, word ptr [esi + 5]                      
+00464f5c  call    0x406d8c                                     ; IntToStr
+00464f61  mov     edx, dword ptr [ebp - 0x1014]                
+00464f67  mov     eax, dword ptr [0x47973c]                    ; [&FrmBottom]
+00464f6c  mov     eax, dword ptr [eax]                         
+00464f6e  mov     eax, dword ptr [eax + 0x268]                 
+00464f74  call    0x41c8cc                                     ; TControl.SetText
+00464f79  movzx   eax, word ptr [esi + 7]                      
+00464f7d  mov     dword ptr [ebx + 0x248], eax                 
+00464f83  lea     edx, [ebp - 0x1014]                          
+00464f89  movzx   eax, word ptr [esi + 0x1f]                   
+00464f8d  call    0x406d8c                                     ; IntToStr
+00464f92  mov     edx, dword ptr [ebp - 0x1014]                
+00464f98  mov     eax, dword ptr [ebx + 0x204]                 
+00464f9e  call    0x41c8cc                                     ; TControl.SetText
+00464fa3  cmp     word ptr [esi + 0x1f], 0                     
+00464fa8  je      0x464fb9                                     
+00464faa  cmp     byte ptr [ebx + 0x44], 0                     
+00464fae  jne     0x464fb9                                     
+00464fb0  mov     dl, 1                                        
+00464fb2  mov     eax, ebx                                     
+00464fb4  call    0x427e24                                     ; TCustomForm.SetVisible
+00464fb9  mov     eax, dword ptr [0x47973c]                    ; [&FrmBottom]
+00464fbe  mov     eax, dword ptr [eax]                         
+00464fc0  mov     eax, dword ptr [eax + 0x25c]                 
+00464fc6  mov     edx, dword ptr [eax]                         
+00464fc8  call    dword ptr [edx + 0x44]                       
+00464fcb  mov     eax, dword ptr [0x47973c]                    ; [&FrmBottom]
+00464fd0  mov     eax, dword ptr [eax]                         
+00464fd2  mov     eax, dword ptr [eax + 0x264]                 
+00464fd8  mov     edx, dword ptr [eax]                         
+00464fda  call    dword ptr [edx + 0x44]                       
+00464fdd  jmp     0x465222                                     
+00464fe2  lea     eax, [ebp - 0x100c]                          
+00464fe8  mov     esi, eax                                     
+00464fea  movzx   eax, word ptr [esi + 1]                      
+00464fee  mov     dword ptr [ebx + 0x23c], eax                 
+00464ff4  lea     edx, [ebp - 0x1014]                          
+00464ffa  movzx   eax, word ptr [esi + 1]                      
+00464ffe  call    0x406d8c                                     ; IntToStr
+00465003  mov     edx, dword ptr [ebp - 0x1014]                
+00465009  mov     eax, dword ptr [0x47973c]                    ; [&FrmBottom]
+0046500e  mov     eax, dword ptr [eax]                         
+00465010  mov     eax, dword ptr [eax + 0x26c]                 
+00465016  call    0x41c8cc                                     ; TControl.SetText
+0046501b  mov     eax, dword ptr [0x47973c]                    ; [&FrmBottom]
+00465020  mov     eax, dword ptr [eax]                         
+00465022  mov     eax, dword ptr [eax + 0x25c]                 
+00465028  mov     edx, dword ptr [eax]                         
+0046502a  call    dword ptr [edx + 0x48]                       
+0046502d  jmp     0x465222                                     
+00465032  lea     eax, [ebp - 0x100c]                          
+00465038  mov     esi, eax                                     
+0046503a  movzx   eax, word ptr [esi + 1]                      
+0046503e  mov     dword ptr [ebx + 0x240], eax                 
+00465044  lea     edx, [ebp - 0x1014]                          
+0046504a  movzx   eax, word ptr [esi + 1]                      
+0046504e  call    0x406d8c                                     ; IntToStr
+00465053  mov     edx, dword ptr [ebp - 0x1014]                
+00465059  mov     eax, dword ptr [0x47973c]                    ; [&FrmBottom]
+0046505e  mov     eax, dword ptr [eax]                         
+00465060  mov     eax, dword ptr [eax + 0x268]                 
+00465066  call    0x41c8cc                                     ; TControl.SetText
+0046506b  mov     eax, dword ptr [0x47973c]                    ; [&FrmBottom]
+00465070  mov     eax, dword ptr [eax]                         
+00465072  mov     eax, dword ptr [eax + 0x264]                 
+00465078  mov     edx, dword ptr [eax]                         
+0046507a  call    dword ptr [edx + 0x48]                       
+0046507d  jmp     0x465222                                     
+00465082  lea     edx, [ebp - 0x1018]                          
+00465088  mov     eax, dword ptr [ebx + 0x1fc]                 
+0046508e  call    0x41c89c                                     ; TControl.GetText
+00465093  mov     eax, dword ptr [ebp - 0x1018]                
+00465099  call    0x4348a0                                     
+0046509e  mov     esi, eax                                     
+004650a0  lea     eax, [ebp - 0x100c]                          
+004650a6  mov     edi, eax                                     
+004650a8  lea     edx, [ebp - 0x1014]                          
+004650ae  mov     eax, dword ptr [edi + 1]                     
+004650b1  call    0x406d8c                                     ; IntToStr
+004650b6  mov     edx, dword ptr [ebp - 0x1014]                
+004650bc  mov     eax, dword ptr [ebx + 0x1fc]                 
+004650c2  call    0x41c8cc                                     ; TControl.SetText
+004650c7  mov     eax, dword ptr [edi + 1]                     
+004650ca  sub     eax, esi                                     
+004650cc  mov     esi, eax                                     
+004650ce  test    esi, esi                                     
+004650d0  je      0x465222                                     
+004650d6  test    esi, esi                                     
+004650d8  jle     0x46512f                                     
+004650da  push    0                                            
+004650dc  mov     cx, 0x16                                     
+004650e0  mov     dx, 0x16                                     
+004650e4  mov     ax, 0x16                                     
+004650e8  call    0x436294                                     
+004650ed  movzx   eax, ax                                      
+004650f0  push    eax                                          
+004650f1  lea     eax, [ebp - 0x1014]                          
+004650f7  push    eax                                          
+004650f8  mov     dword ptr [ebp - 0x1020], esi                
+004650fe  mov     byte ptr [ebp - 0x101c], 0                   
+00465105  lea     edx, [ebp - 0x1020]                          
+0046510b  xor     ecx, ecx                                     
+0046510d  mov     eax, 0x4652cc                                ; '돈이 %d원 올랐습니다.'
+00465112  call    0x407808                                     ; FmtStr
+00465117  mov     edx, dword ptr [ebp - 0x1014]                
+0046511d  mov     eax, dword ptr [0x479570]                    ; [&FrmHpMain]
+00465122  mov     eax, dword ptr [eax]                         
+00465124  pop     ecx                                          
+00465125  call    0x46b008                                     
+0046512a  jmp     0x465222                                     
+0046512f  push    0                                            
+00465131  mov     cx, 0x16                                     
+00465135  mov     dx, 0x16                                     
+00465139  mov     ax, 0x16                                     
+0046513d  call    0x436294                                     
+00465142  movzx   eax, ax                                      
+00465145  push    eax                                          
+00465146  lea     eax, [ebp - 0x1014]                          
+0046514c  push    eax                                          
+0046514d  neg     esi                                          
+0046514f  mov     dword ptr [ebp - 0x1020], esi                
+00465155  mov     byte ptr [ebp - 0x101c], 0                   
+0046515c  lea     edx, [ebp - 0x1020]                          
+00465162  xor     ecx, ecx                                     
+00465164  mov     eax, 0x4652ec                                ; '돈이 %d원 줄었습니다.'
+00465169  call    0x407808                                     ; FmtStr
+0046516e  mov     edx, dword ptr [ebp - 0x1014]                
+00465174  mov     eax, dword ptr [0x479570]                    ; [&FrmHpMain]
+00465179  mov     eax, dword ptr [eax]                         
+0046517b  pop     ecx                                          
+0046517c  call    0x46b008                                     
+00465181  jmp     0x465222                                     
+00465186  lea     edx, [ebp - 0x1018]                          
+0046518c  mov     eax, dword ptr [ebx + 0x1e0]                 
+00465192  call    0x41c89c                                     ; TControl.GetText
+00465197  mov     eax, dword ptr [ebp - 0x1018]                
+0046519d  call    0x4348a0                                     
+004651a2  mov     esi, eax                                     
+004651a4  lea     eax, [ebp - 0x100c]                          
+004651aa  mov     edi, eax                                     
+004651ac  lea     edx, [ebp - 0x1014]                          
+004651b2  mov     eax, dword ptr [edi + 1]                     
+004651b5  call    0x406d8c                                     ; IntToStr
+004651ba  mov     edx, dword ptr [ebp - 0x1014]                
+004651c0  mov     eax, dword ptr [ebx + 0x1e0]                 
+004651c6  call    0x41c8cc                                     ; TControl.SetText
+004651cb  mov     eax, dword ptr [edi + 1]                     
+004651ce  sub     eax, esi                                     
+004651d0  mov     esi, eax                                     
+004651d2  push    0                                            
+004651d4  mov     cx, 0x1d                                     
+004651d8  mov     dx, 0x1d                                     
+004651dc  mov     ax, 0x1d                                     
+004651e0  call    0x436294                                     
+004651e5  movzx   eax, ax                                      
+004651e8  push    eax                                          
+004651e9  lea     eax, [ebp - 0x1014]                          
+004651ef  push    eax                                          
+004651f0  mov     dword ptr [ebp - 0x1020], esi                
+004651f6  mov     byte ptr [ebp - 0x101c], 0                   
+004651fd  lea     edx, [ebp - 0x1020]                          
+00465203  xor     ecx, ecx                                     
+00465205  mov     eax, 0x46530c                                ; '경험치가 %d 올랐습니다.'
+0046520a  call    0x407808                                     ; FmtStr
+0046520f  mov     edx, dword ptr [ebp - 0x1014]                
+00465215  mov     eax, dword ptr [0x479570]                    ; [&FrmHpMain]
+0046521a  mov     eax, dword ptr [eax]                         
+0046521c  pop     ecx                                          
+0046521d  call    0x46b008                                     
+00465222  lea     edx, [ebp - 0x1018]                          
+00465228  mov     eax, dword ptr [ebx + 0x204]                 
+0046522e  call    0x41c89c                                     ; TControl.GetText
+00465233  mov     eax, dword ptr [ebp - 0x1018]                
+00465239  call    0x406dbc                                     
+0046523e  test    eax, eax                                     
+00465240  je      0x465282                                     
+00465242  mov     edx, 0x46532c                                ; '+'
+00465247  mov     eax, dword ptr [ebx + 0x214]                 
+0046524d  call    0x41c8cc                                     ; TControl.SetText
+00465252  mov     edx, 0x46532c                                ; '+'
+00465257  mov     eax, dword ptr [ebx + 0x218]                 
+0046525d  call    0x41c8cc                                     ; TControl.SetText
+00465262  mov     edx, 0x46532c                                ; '+'
+00465267  mov     eax, dword ptr [ebx + 0x21c]                 
+0046526d  call    0x41c8cc                                     ; TControl.SetText
+00465272  mov     edx, 0x46532c                                ; '+'
+00465277  mov     eax, dword ptr [ebx + 0x220]                 
+0046527d  call    0x41c8cc                                     ; TControl.SetText
+00465282  xor     eax, eax                                     
+00465284  pop     edx                                          
+00465285  pop     ecx                                          
+00465286  pop     ecx                                          
+00465287  mov     dword ptr fs:[eax], edx                      
+0046528a  push    0x4652ba                                     
+0046528f  lea     eax, [ebp - 0x1018]                          
+00465295  call    0x403884                                     ; @LStrClr
+0046529a  lea     eax, [ebp - 0x1014]                          
+004652a0  call    0x403884                                     ; @LStrClr
+004652a5  lea     eax, [ebp - 8]                               
+004652a8  mov     edx, 2                                       
+004652ad  call    0x4038a8                                     ; @LStrArrayClr
+004652b2  ret                                                  
+004652b3  jmp     0x4032a4                                     
+004652b8  jmp     0x46528f                                     
+004652ba  pop     edi                                          
+004652bb  pop     esi                                          
+004652bc  pop     ebx                                          
+004652bd  mov     esp, ebp                                     
+004652bf  pop     ebp                                          
+004652c0  ret                                                  
+004652c1  add     byte ptr [eax], al                           
+004652c3  add     bh, bh                                       
+

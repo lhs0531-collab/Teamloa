@@ -349,6 +349,8 @@ namespace LKCamelot
             { "TELEPORT", new List<string>{ "동굴 1층", "동굴 2층", "동굴 3층", 
                                             "아발론", "교환",
                                             "Qweak1", "Qweak2"} },
+            // 퀘스트 던전(퀘스트 맵에서 시간이 되면 보내는 맵)
+            { "STARTING POINT", new List<string>{ "Qweak1", "Qweak2", "Qweak3", "Qweak4", "Qweak5"} },
         };
         // 텔레포트로 도착할 수 없는 칸 (맵 파일명 → x, y). 걸어서 지나가는 것은 막지 않는다.
         // 좌표는 tools/MapViewer 로 확인할 수 있다.

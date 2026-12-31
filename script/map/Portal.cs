@@ -41,6 +41,25 @@ namespace LKCamelot.script.map
     {
         public static List<InnerMap>[] Portals;
 
+        /// <summary>
+        /// 맵의 입구(원점 마법이 돌아가는 자리). 그 맵으로 들어가는 포탈이 내려 주는 자리이고, 그런 포탈이 없으면 @이동으로 도착하는 자리다.
+        /// 둘 다 없으면 null.
+        /// </summary>
+        public static Point2D Entrance(int channel, string map)
+        {
+            var portals = Portals[channel];
+            for (int i = 0; i < portals.Count; i++)
+            {
+                // 같은 맵 안의 통로와, 안쪽 맵에서 되돌아오는 포탈(들어가는 포탈보다 뒤에 적혀 있다)은 입구가 아니다.
+                if (portals[i].Dest == map && portals[i].Map != map
+                    && !portals.Take(i).Any(xe => xe.Map == map && xe.Dest == portals[i].Map))
+                    return portals[i].Locs;
+            }
+
+            var go = GotoCmd.Gotocmd[channel].Where(xe => xe.Map == map).FirstOrDefault();
+            return go == null ? null : go.Loc;
+        }
+
         public static void PortalLoad()
         {
             Portals = new List<InnerMap>[Settings.VillageName.Count];

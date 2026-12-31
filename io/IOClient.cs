@@ -889,7 +889,8 @@ namespace LKCamelot.io
                         }
                         LastCast = Server.tickcount.ElapsedMilliseconds;
                         // 데몬데스 사용 후 이동 패널티 중에는 이동 마법도 쓸 수 없다. (마나를 빼기 전에 막는다)
-                        if ((castspell is script.spells.Teleport || castspell is script.spells.Comeback || castspell is script.spells.Trace)
+                        if ((castspell is script.spells.Teleport || castspell is script.spells.Comeback || castspell is script.spells.Trace
+                            || castspell is script.spells.Origin)
                             && player.CheckMoveLock())
                         {
                             return;
