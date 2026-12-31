@@ -44,22 +44,26 @@ namespace LKCamelot.script.npc
         public override void RefreshItem()
         {
             SellList.Clear();
+            SellList.AddRange(GearList);      // 첫 줄(4칸)은 무기·방패 고정, 아래 두 줄은 마법책
             SellList.AddRange(TotalList.OrderBy(arg => Guid.NewGuid()).Take(8).ToList());
             SellList.AddRange(StaticList.OrderBy(arg => Guid.NewGuid()).Take(2).ToList());    
         }
 
         List<script.item.Item> SellList = new List<script.item.Item>();
+        List<script.item.Item> GearList = new List<script.item.Item>()
+            {
+                new script.item.Rapier(1),
+                new script.item.Epee(1),
+                new script.item.SquareShield(1),
+                new script.item.TriangleShield(1),
+            };
         List<script.item.Item> TotalList = new List<script.item.Item>()
             {
-                new script.item.HealBook(1),
-                new script.item.PlusHealBook(1),
                 new script.item.MagicArmorBook(1),
                 new script.item.RainbowArmorBook(1),
                 new script.item.GuardianSwordBook(1),
 
                 new script.item.FireProtectorBook(1),
-                new script.item.TeagueShieldBook(1),
-                new script.item.MagicShieldBook(1),
                 //new script.item.MentalSwordBook(1),
                 new script.item.SidewinderBook(1),
 

@@ -130,6 +130,7 @@ namespace LKCamelot.script.npc
                 new script.item.가죽(1),
                 new script.item.종이(1),
                 new script.item.화강석(1),
+                new script.item.대리석(1),
                 new script.item.자갈(1),
                 new script.item.조가비(1),
             };
