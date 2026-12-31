@@ -1,0 +1,292 @@
+﻿; ==== 004766e4   (size 659)
+004766e4  push    ebp                                          
+004766e5  mov     ebp, esp                                     
+004766e7  add     esp, -0x28                                   
+004766ea  push    ebx                                          
+004766eb  push    esi                                          
+004766ec  push    edi                                          
+004766ed  xor     ebx, ebx                                     
+004766ef  mov     dword ptr [ebp - 0x20], ebx                  
+004766f2  mov     dword ptr [ebp - 0x10], ebx                  
+004766f5  mov     dword ptr [ebp - 8], ecx                     
+004766f8  mov     dword ptr [ebp - 4], edx                     
+004766fb  mov     eax, dword ptr [ebp - 4]                     
+004766fe  call    0x403cb4                                     ; @LStrAddRef
+00476703  xor     eax, eax                                     
+00476705  push    ebp                                          
+00476706  push    0x476aab                                     
+0047670b  push    dword ptr fs:[eax]                           
+0047670e  mov     dword ptr fs:[eax], esp                      
+00476711  mov     dl, 1                                        
+00476713  mov     eax, dword ptr [0x43630c]                    
+00476718  call    0x4363dc                                     
+0047671d  mov     edi, eax                                     
+0047671f  mov     edx, dword ptr [ebp - 4]                     
+00476722  mov     eax, edi                                     
+00476724  call    0x436618                                     
+00476729  mov     esi, 1                                       
+0047672e  lea     eax, [ebp - 0x10]                            
+00476731  push    eax                                          
+00476732  lea     edx, [ebp - 0x20]                            
+00476735  mov     eax, esi                                     
+00476737  call    0x406d8c                                     ; IntToStr
+0047673c  mov     edx, dword ptr [ebp - 0x20]                  
+0047673f  mov     ecx, 0x476ac4                                ; 'Name'
+00476744  mov     eax, edi                                     
+00476746  call    0x436abc                                     
+0047674b  cmp     dword ptr [ebp - 0x10], 0                    
+0047674f  je      0x476a7e                                     
+00476755  mov     eax, 0x148                                   
+0047675a  call    0x402680                                     ; @GetMem
+0047675f  mov     dword ptr [ebp - 0x18], eax                  
+00476762  mov     ebx, dword ptr [ebp - 0x18]                  
+00476765  lea     eax, [ebp - 0x10]                            
+00476768  push    eax                                          
+00476769  lea     edx, [ebp - 0x20]                            
+0047676c  mov     eax, esi                                     
+0047676e  call    0x406d8c                                     ; IntToStr
+00476773  mov     edx, dword ptr [ebp - 0x20]                  
+00476776  mov     ecx, 0x476ad4                                ; 'Action'
+0047677b  mov     eax, edi                                     
+0047677d  call    0x436abc                                     
+00476782  mov     dword ptr [ebx], 0xffffffff                  
+00476788  mov     edx, 0x476ae4                                ; 'TURN'
+0047678d  mov     eax, dword ptr [ebp - 0x10]                  
+00476790  call    0x406b80                                     ; CompareStr
+00476795  test    eax, eax                                     
+00476797  jne     0x47679d                                     
+00476799  xor     eax, eax                                     
+0047679b  mov     dword ptr [ebx], eax                         
+0047679d  mov     edx, 0x476af4                                ; 'MOVE'
+004767a2  mov     eax, dword ptr [ebp - 0x10]                  
+004767a5  call    0x406b80                                     ; CompareStr
+004767aa  test    eax, eax                                     
+004767ac  jne     0x4767b4                                     
+004767ae  mov     dword ptr [ebx], 1                           
+004767b4  mov     edx, 0x476b04                                ; 'TURN1'
+004767b9  mov     eax, dword ptr [ebp - 0x10]                  
+004767bc  call    0x406b80                                     ; CompareStr
+004767c1  test    eax, eax                                     
+004767c3  jne     0x4767cb                                     
+004767c5  mov     dword ptr [ebx], 5                           
+004767cb  mov     edx, 0x476b14                                ; 'MOVE1'
+004767d0  mov     eax, dword ptr [ebp - 0x10]                  
+004767d3  call    0x406b80                                     ; CompareStr
+004767d8  test    eax, eax                                     
+004767da  jne     0x4767e2                                     
+004767dc  mov     dword ptr [ebx], 6                           
+004767e2  mov     edx, 0x476b24                                ; 'TURN2'
+004767e7  mov     eax, dword ptr [ebp - 0x10]                  
+004767ea  call    0x406b80                                     ; CompareStr
+004767ef  test    eax, eax                                     
+004767f1  jne     0x4767f9                                     
+004767f3  mov     dword ptr [ebx], 7                           
+004767f9  mov     edx, 0x476b34                                ; 'MOVE2'
+004767fe  mov     eax, dword ptr [ebp - 0x10]                  
+00476801  call    0x406b80                                     ; CompareStr
+00476806  test    eax, eax                                     
+00476808  jne     0x476810                                     
+0047680a  mov     dword ptr [ebx], 8                           
+00476810  mov     edx, 0x476b44                                ; 'HIT'
+00476815  mov     eax, dword ptr [ebp - 0x10]                  
+00476818  call    0x406b80                                     ; CompareStr
+0047681d  test    eax, eax                                     
+0047681f  jne     0x476827                                     
+00476821  mov     dword ptr [ebx], 2                           
+00476827  mov     edx, 0x476b50                                ; 'MAGIC'
+0047682c  mov     eax, dword ptr [ebp - 0x10]                  
+0047682f  call    0x406b80                                     ; CompareStr
+00476834  test    eax, eax                                     
+00476836  jne     0x47683e                                     
+00476838  mov     dword ptr [ebx], 3                           
+0047683e  mov     edx, 0x476b60                                ; 'MOTION'
+00476843  mov     eax, dword ptr [ebp - 0x10]                  
+00476846  call    0x406b80                                     ; CompareStr
+0047684b  test    eax, eax                                     
+0047684d  jne     0x476855                                     
+0047684f  mov     dword ptr [ebx], 4                           
+00476855  mov     edx, 0x476b70                                ; 'TURNING'
+0047685a  mov     eax, dword ptr [ebp - 0x10]                  
+0047685d  call    0x406b80                                     ; CompareStr
+00476862  test    eax, eax                                     
+00476864  jne     0x47686c                                     
+00476866  mov     dword ptr [ebx], 9                           
+0047686c  cmp     dword ptr [ebx], -1                          
+0047686f  je      0x476a71                                     
+00476875  lea     eax, [ebp - 0x10]                            
+00476878  push    eax                                          
+00476879  lea     edx, [ebp - 0x20]                            
+0047687c  mov     eax, esi                                     
+0047687e  call    0x406d8c                                     ; IntToStr
+00476883  mov     edx, dword ptr [ebp - 0x20]                  
+00476886  mov     ecx, 0x476b80                                ; 'Direction'
+0047688b  mov     eax, edi                                     
+0047688d  call    0x436abc                                     
+00476892  mov     edx, 0x476b94                                ; 'DR_0'
+00476897  mov     eax, dword ptr [ebp - 0x10]                  
+0047689a  call    0x406b80                                     ; CompareStr
+0047689f  test    eax, eax                                     
+004768a1  jne     0x4768a8                                     
+004768a3  xor     eax, eax                                     
+004768a5  mov     dword ptr [ebx + 4], eax                     
+004768a8  mov     edx, 0x476ba4                                ; 'DR_1'
+004768ad  mov     eax, dword ptr [ebp - 0x10]                  
+004768b0  call    0x406b80                                     ; CompareStr
+004768b5  test    eax, eax                                     
+004768b7  jne     0x4768c0                                     
+004768b9  mov     dword ptr [ebx + 4], 1                       
+004768c0  mov     edx, 0x476bb4                                ; 'DR_2'
+004768c5  mov     eax, dword ptr [ebp - 0x10]                  
+004768c8  call    0x406b80                                     ; CompareStr
+004768cd  test    eax, eax                                     
+004768cf  jne     0x4768d8                                     
+004768d1  mov     dword ptr [ebx + 4], 2                       
+004768d8  mov     edx, 0x476bc4                                ; 'DR_3'
+004768dd  mov     eax, dword ptr [ebp - 0x10]                  
+004768e0  call    0x406b80                                     ; CompareStr
+004768e5  test    eax, eax                                     
+004768e7  jne     0x4768f0                                     
+004768e9  mov     dword ptr [ebx + 4], 3                       
+004768f0  mov     edx, 0x476bd4                                ; 'DR_4'
+004768f5  mov     eax, dword ptr [ebp - 0x10]                  
+004768f8  call    0x406b80                                     ; CompareStr
+004768fd  test    eax, eax                                     
+004768ff  jne     0x476908                                     
+00476901  mov     dword ptr [ebx + 4], 4                       
+00476908  mov     edx, 0x476be4                                ; 'DR_5'
+0047690d  mov     eax, dword ptr [ebp - 0x10]                  
+00476910  call    0x406b80                                     ; CompareStr
+00476915  test    eax, eax                                     
+00476917  jne     0x476920                                     
+00476919  mov     dword ptr [ebx + 4], 5                       
+00476920  mov     edx, 0x476bf4                                ; 'DR_6'
+00476925  mov     eax, dword ptr [ebp - 0x10]                  
+00476928  call    0x406b80                                     ; CompareStr
+0047692d  test    eax, eax                                     
+0047692f  jne     0x476938                                     
+00476931  mov     dword ptr [ebx + 4], 6                       
+00476938  mov     edx, 0x476c04                                ; 'DR_7'
+0047693d  mov     eax, dword ptr [ebp - 0x10]                  
+00476940  call    0x406b80                                     ; CompareStr
+00476945  test    eax, eax                                     
+00476947  jne     0x476950                                     
+00476949  mov     dword ptr [ebx + 4], 7                       
+00476950  lea     edx, [ebp - 0x20]                            
+00476953  mov     eax, esi                                     
+00476955  call    0x406d8c                                     ; IntToStr
+0047695a  mov     edx, dword ptr [ebp - 0x20]                  
+0047695d  mov     ecx, 0x476c14                                ; 'Frame'
+00476962  mov     eax, edi                                     
+00476964  call    0x436b9c                                     
+00476969  mov     dword ptr [ebx + 8], eax                     
+0047696c  lea     edx, [ebp - 0x20]                            
+0047696f  mov     eax, esi                                     
+00476971  call    0x406d8c                                     ; IntToStr
+
+; ==== 00476977   (size 1917)
+00476977  push    ebp                                          
+00476978  loopne  0x476933                                     
+0047697a  and     al, 0x6c                                     
+0047697c  inc     edi                                          
+0047697d  add     byte ptr [ebx + 0x217e8c7], cl               
+00476983  cld                                                  
+00476984  dec     dword ptr [ecx + 0x45c60c43]                 
+0047698a  out     dx, eax                                      
+0047698b  inc     ecx                                          
+0047698c  mov     eax, dword ptr [ebx + 8]                     
+0047698f  dec     eax                                          
+00476990  test    eax, eax                                     
+00476992  jl      0x476a66                                     
+00476998  inc     eax                                          
+00476999  mov     dword ptr [ebp - 0x1c], eax                  
+0047699c  mov     dword ptr [ebp - 0xc], 0                     
+004769a3  lea     eax, [ebp - 0x10]                            
+004769a6  push    eax                                          
+004769a7  mov     al, byte ptr [ebp - 0x11]                    
+004769aa  mov     byte ptr [ebp - 0x28], al                    
+004769ad  mov     byte ptr [ebp - 0x24], 2                     
+004769b1  lea     edx, [ebp - 0x28]                            
+004769b4  xor     ecx, ecx                                     
+004769b6  mov     eax, 0x476c38                                ; '%sF'
+004769bb  call    0x407808                                     ; FmtStr
+004769c0  lea     edx, [ebp - 0x20]                            
+004769c3  mov     eax, esi                                     
+004769c5  call    0x406d8c                                     ; IntToStr
+004769ca  mov     edx, dword ptr [ebp - 0x20]                  
+004769cd  mov     ecx, dword ptr [ebp - 0x10]                  
+004769d0  mov     eax, edi                                     
+004769d2  call    0x436b9c                                     
+004769d7  mov     edx, dword ptr [ebp - 0xc]                   
+004769da  mov     dword ptr [ebx + edx*4 + 0x10], eax          
+004769de  lea     eax, [ebp - 0x10]                            
+004769e1  push    eax                                          
+004769e2  mov     al, byte ptr [ebp - 0x11]                    
+004769e5  mov     byte ptr [ebp - 0x28], al                    
+004769e8  mov     byte ptr [ebp - 0x24], 2                     
+004769ec  lea     edx, [ebp - 0x28]                            
+004769ef  xor     ecx, ecx                                     
+004769f1  mov     eax, 0x476c44                                ; '%spx'
+004769f6  call    0x407808                                     ; FmtStr
+004769fb  lea     edx, [ebp - 0x20]                            
+004769fe  mov     eax, esi                                     
+00476a00  call    0x406d8c                                     ; IntToStr
+00476a05  mov     edx, dword ptr [ebp - 0x20]                  
+00476a08  mov     ecx, dword ptr [ebp - 0x10]                  
+00476a0b  mov     eax, edi                                     
+00476a0d  call    0x436b9c                                     
+00476a12  mov     edx, dword ptr [ebp - 0xc]                   
+00476a15  mov     dword ptr [ebx + edx*4 + 0x78], eax          
+00476a19  lea     eax, [ebp - 0x10]                            
+00476a1c  push    eax                                          
+00476a1d  mov     al, byte ptr [ebp - 0x11]                    
+00476a20  mov     byte ptr [ebp - 0x28], al                    
+00476a23  mov     byte ptr [ebp - 0x24], 2                     
+00476a27  lea     edx, [ebp - 0x28]                            
+00476a2a  xor     ecx, ecx                                     
+00476a2c  mov     eax, 0x476c54                                ; '%spy'
+00476a31  call    0x407808                                     ; FmtStr
+00476a36  lea     edx, [ebp - 0x20]                            
+00476a39  mov     eax, esi                                     
+00476a3b  call    0x406d8c                                     ; IntToStr
+00476a40  mov     edx, dword ptr [ebp - 0x20]                  
+00476a43  mov     ecx, dword ptr [ebp - 0x10]                  
+00476a46  mov     eax, edi                                     
+00476a48  call    0x436b9c                                     
+00476a4d  mov     edx, dword ptr [ebp - 0xc]                   
+00476a50  mov     dword ptr [ebx + edx*4 + 0xe0], eax          
+00476a57  inc     byte ptr [ebp - 0x11]                        
+00476a5a  inc     dword ptr [ebp - 0xc]                        
+00476a5d  dec     dword ptr [ebp - 0x1c]                       
+00476a60  jne     0x4769a3                                     
+00476a66  mov     edx, dword ptr [ebp - 0x18]                  
+00476a69  mov     eax, dword ptr [ebp - 8]                     
+00476a6c  call    0x40ba08                                     ; TList.Add
+00476a71  inc     esi                                          
+00476a72  cmp     esi, 0x3e9                                   
+00476a78  jne     0x47672e                                     
+00476a7e  mov     eax, edi                                     
+00476a80  call    0x402d18                                     ; TObject.Free
+00476a85  xor     eax, eax                                     
+00476a87  pop     edx                                          
+00476a88  pop     ecx                                          
+00476a89  pop     ecx                                          
+00476a8a  mov     dword ptr fs:[eax], edx                      
+00476a8d  push    0x476ab2                                     
+00476a92  lea     eax, [ebp - 0x20]                            
+00476a95  call    0x403884                                     ; @LStrClr
+00476a9a  lea     eax, [ebp - 0x10]                            
+00476a9d  call    0x403884                                     ; @LStrClr
+00476aa2  lea     eax, [ebp - 4]                               
+00476aa5  call    0x403884                                     ; @LStrClr
+00476aaa  ret                                                  
+00476aab  jmp     0x4032a4                                     
+00476ab0  jmp     0x476a92                                     
+00476ab2  pop     edi                                          
+00476ab3  pop     esi                                          
+00476ab4  pop     ebx                                          
+00476ab5  mov     esp, ebp                                     
+00476ab7  pop     ebp                                          
+00476ab8  ret                                                  
+00476ab9  add     byte ptr [eax], al                           
+00476abb  add     bh, bh                                       
+

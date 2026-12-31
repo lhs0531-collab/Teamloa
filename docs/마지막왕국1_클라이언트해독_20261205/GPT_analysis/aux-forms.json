@@ -1,0 +1,2572 @@
+{
+  "cwk": {
+    "TFRMABOUT": {
+      "cls": "TfrmAbout",
+      "name": "frmAbout",
+      "props": {
+        "Left": 353,
+        "Top": 263,
+        "BorderIcons": [
+          "biSystemMenu",
+          "biMinimize"
+        ],
+        "BorderStyle": "bsSingle",
+        "Caption": "연결 마법사",
+        "ClientHeight": 136,
+        "ClientWidth": 189,
+        "Color": "clBtnFace",
+        "Font.Charset": "DEFAULT_CHARSET",
+        "Font.Color": "clWindowText",
+        "Font.Height": -11,
+        "Font.Name": "MS Sans Serif",
+        "Font.Style": [],
+        "Icon.Data": {
+          "binary_bytes": 766
+        },
+        "OldCreateOrder": true,
+        "Position": "poScreenCenter",
+        "OnCreate": "FormCreate",
+        "PixelsPerInch": 96,
+        "TextHeight": 13
+      },
+      "children": [
+        {
+          "cls": "TGroupBox",
+          "name": "GroupBox1",
+          "props": {
+            "Left": 2,
+            "Top": -1,
+            "Width": 185,
+            "Height": 105,
+            "TabOrder": 0
+          },
+          "children": [
+            {
+              "cls": "TLabel",
+              "name": "Label1",
+              "props": {
+                "Left": 2,
+                "Top": 15,
+                "Width": 181,
+                "Height": 88,
+                "Align": "alClient",
+                "Alignment": "taCenter",
+                "AutoSize": false,
+                "Caption": "Connection Wizard V1.0"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "cls": "TButton",
+          "name": "Button1",
+          "props": {
+            "Left": 56,
+            "Top": 108,
+            "Width": 75,
+            "Height": 25,
+            "Cancel": true,
+            "Caption": "확인",
+            "Default": true,
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWindowText",
+            "Font.Height": -12,
+            "Font.Name": "굴림체",
+            "Font.Style": [],
+            "ParentFont": false,
+            "TabOrder": 1,
+            "OnClick": "Button1Click"
+          },
+          "children": []
+        }
+      ]
+    },
+    "TFRMAUTO": {
+      "cls": "TfrmAuto",
+      "name": "frmAuto",
+      "props": {
+        "Left": 387,
+        "Top": 208,
+        "BorderIcons": [
+          "biSystemMenu",
+          "biMinimize"
+        ],
+        "BorderStyle": "bsSingle",
+        "Caption": "자동반응",
+        "ClientHeight": 257,
+        "ClientWidth": 433,
+        "Color": "clBtnFace",
+        "Font.Charset": "DEFAULT_CHARSET",
+        "Font.Color": "clWindowText",
+        "Font.Height": -11,
+        "Font.Name": "MS Sans Serif",
+        "Font.Style": [],
+        "OldCreateOrder": false,
+        "Position": "poScreenCenter",
+        "OnShow": "FormShow",
+        "PixelsPerInch": 96,
+        "TextHeight": 13
+      },
+      "children": [
+        {
+          "cls": "TListView",
+          "name": "ListView1",
+          "props": {
+            "Left": 8,
+            "Top": 8,
+            "Width": 417,
+            "Height": 177,
+            "Checkboxes": true,
+            "Columns": [
+              {
+                "Caption": "번호"
+              },
+              {
+                "Caption": "대기 문자열",
+                "Width": 170
+              },
+              {
+                "Caption": "전송 문자열",
+                "Width": 170
+              }
+            ],
+            "ColumnClick": false,
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWindowText",
+            "Font.Height": -12,
+            "Font.Name": "굴림체",
+            "Font.Style": [],
+            "HotTrackStyles": [],
+            "Items.Data": {
+              "binary_bytes": 503
+            },
+            "ReadOnly": true,
+            "RowSelect": true,
+            "ParentFont": false,
+            "TabOrder": 0,
+            "ViewStyle": "vsReport",
+            "OnDblClick": "ListView1DblClick"
+          },
+          "children": []
+        },
+        {
+          "cls": "TButton",
+          "name": "Button1",
+          "props": {
+            "Left": 24,
+            "Top": 208,
+            "Width": 100,
+            "Height": 25,
+            "Caption": "편집(&E)",
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWindowText",
+            "Font.Height": -12,
+            "Font.Name": "굴림",
+            "Font.Style": [],
+            "ParentFont": false,
+            "TabOrder": 1,
+            "OnClick": "Button1Click"
+          },
+          "children": []
+        },
+        {
+          "cls": "TButton",
+          "name": "Button2",
+          "props": {
+            "Left": 304,
+            "Top": 192,
+            "Width": 100,
+            "Height": 25,
+            "Caption": "확인",
+            "Default": true,
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWindowText",
+            "Font.Height": -12,
+            "Font.Name": "굴림체",
+            "Font.Style": [],
+            "ParentFont": false,
+            "TabOrder": 3,
+            "OnClick": "Button2Click"
+          },
+          "children": []
+        },
+        {
+          "cls": "TButton",
+          "name": "Button3",
+          "props": {
+            "Left": 304,
+            "Top": 224,
+            "Width": 100,
+            "Height": 25,
+            "Cancel": true,
+            "Caption": "취소",
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWindowText",
+            "Font.Height": -12,
+            "Font.Name": "굴림체",
+            "Font.Style": [],
+            "ParentFont": false,
+            "TabOrder": 4,
+            "OnClick": "Button3Click"
+          },
+          "children": []
+        },
+        {
+          "cls": "TButton",
+          "name": "Button4",
+          "props": {
+            "Left": 144,
+            "Top": 208,
+            "Width": 97,
+            "Height": 25,
+            "Caption": "내용지움(&C)",
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWindowText",
+            "Font.Height": -12,
+            "Font.Name": "굴림체",
+            "Font.Style": [],
+            "ParentFont": false,
+            "TabOrder": 2,
+            "OnClick": "Button4Click"
+          },
+          "children": []
+        }
+      ]
+    },
+    "TFRMAUTOEDIT": {
+      "cls": "TfrmAutoEdit",
+      "name": "frmAutoEdit",
+      "props": {
+        "Left": 514,
+        "Top": 256,
+        "BorderIcons": [
+          "biSystemMenu",
+          "biMinimize"
+        ],
+        "BorderStyle": "bsSingle",
+        "Caption": "편집",
+        "ClientHeight": 138,
+        "ClientWidth": 275,
+        "Color": "clBtnFace",
+        "Font.Charset": "HANGEUL_CHARSET",
+        "Font.Color": "clWindowText",
+        "Font.Height": -12,
+        "Font.Name": "굴림체",
+        "Font.Style": [],
+        "OldCreateOrder": false,
+        "Position": "poScreenCenter",
+        "OnShow": "FormShow",
+        "PixelsPerInch": 96,
+        "TextHeight": 12
+      },
+      "children": [
+        {
+          "cls": "TLabel",
+          "name": "Label1",
+          "props": {
+            "Left": 8,
+            "Top": 20,
+            "Width": 60,
+            "Height": 12,
+            "Caption": "대기문자열"
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "Label2",
+          "props": {
+            "Left": 8,
+            "Top": 60,
+            "Width": 60,
+            "Height": 12,
+            "Caption": "전송문자열"
+          },
+          "children": []
+        },
+        {
+          "cls": "TEdit",
+          "name": "Edit1",
+          "props": {
+            "Left": 80,
+            "Top": 16,
+            "Width": 185,
+            "Height": 20,
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWindowText",
+            "Font.Height": -12,
+            "Font.Name": "굴림체",
+            "Font.Style": [],
+            "ImeName": "한국어(한글)",
+            "MaxLength": 50,
+            "ParentFont": false,
+            "TabOrder": 0,
+            "Text": "Edit1",
+            "OnEnter": "Edit1Enter"
+          },
+          "children": []
+        },
+        {
+          "cls": "TEdit",
+          "name": "Edit2",
+          "props": {
+            "Left": 80,
+            "Top": 56,
+            "Width": 185,
+            "Height": 20,
+            "ImeName": "한국어(한글)",
+            "MaxLength": 50,
+            "TabOrder": 1,
+            "Text": "Edit2",
+            "OnEnter": "Edit2Enter"
+          },
+          "children": []
+        },
+        {
+          "cls": "TButton",
+          "name": "Button1",
+          "props": {
+            "Left": 32,
+            "Top": 96,
+            "Width": 100,
+            "Height": 25,
+            "Caption": "확인",
+            "Default": true,
+            "TabOrder": 2,
+            "OnClick": "Button1Click"
+          },
+          "children": []
+        },
+        {
+          "cls": "TButton",
+          "name": "Button2",
+          "props": {
+            "Left": 152,
+            "Top": 96,
+            "Width": 100,
+            "Height": 25,
+            "Cancel": true,
+            "Caption": "취소",
+            "TabOrder": 3,
+            "OnClick": "Button2Click"
+          },
+          "children": []
+        }
+      ]
+    },
+    "TFRMINTRO": {
+      "cls": "TfrmIntro",
+      "name": "frmIntro",
+      "props": {
+        "Left": 413,
+        "Top": 269,
+        "BorderIcons": [
+          "biSystemMenu",
+          "biMinimize"
+        ],
+        "BorderStyle": "bsSingle",
+        "Caption": "마지막왕국 전화접속",
+        "ClientHeight": 211,
+        "ClientWidth": 349,
+        "Color": "clInfoBk",
+        "Font.Charset": "DEFAULT_CHARSET",
+        "Font.Color": "clWindowText",
+        "Font.Height": -11,
+        "Font.Name": "MS Sans Serif",
+        "Font.Style": [],
+        "OldCreateOrder": false,
+        "Position": "poDesktopCenter",
+        "OnCreate": "FormCreate",
+        "PixelsPerInch": 96,
+        "TextHeight": 13
+      },
+      "children": [
+        {
+          "cls": "TLabel",
+          "name": "Label1",
+          "props": {
+            "Left": 32,
+            "Top": 112,
+            "Width": 36,
+            "Height": 12,
+            "Caption": "Label1",
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clTeal",
+            "Font.Height": -12,
+            "Font.Name": "굴림체",
+            "Font.Style": [],
+            "ParentFont": false
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "Label2",
+          "props": {
+            "Left": 24,
+            "Top": 152,
+            "Width": 32,
+            "Height": 13,
+            "Caption": "Label2",
+            "Color": "clInfoBk",
+            "Font.Charset": "DEFAULT_CHARSET",
+            "Font.Color": "clNavy",
+            "Font.Height": -11,
+            "Font.Name": "MS Sans Serif",
+            "Font.Style": [],
+            "ParentColor": false,
+            "ParentFont": false
+          },
+          "children": []
+        },
+        {
+          "cls": "TBitBtn",
+          "name": "BitBtn1",
+          "props": {
+            "Left": 56,
+            "Top": 24,
+            "Width": 241,
+            "Height": 57,
+            "Caption": "마지막왕국 접속",
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWindowText",
+            "Font.Height": -16,
+            "Font.Name": "궁서체",
+            "Font.Style": [],
+            "ParentFont": false,
+            "TabOrder": 0,
+            "OnClick": "BitBtn1Click"
+          },
+          "children": []
+        },
+        {
+          "cls": "TBitBtn",
+          "name": "BitBtn2",
+          "props": {
+            "Left": 264,
+            "Top": 176,
+            "Width": 73,
+            "Height": 25,
+            "Caption": "취   소",
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWindowText",
+            "Font.Height": -16,
+            "Font.Name": "궁서체",
+            "Font.Style": [],
+            "ParentFont": false,
+            "TabOrder": 1,
+            "OnClick": "BitBtn2Click"
+          },
+          "children": []
+        }
+      ]
+    },
+    "TFRMMAIN": {
+      "cls": "TfrmMain",
+      "name": "frmMain",
+      "props": {
+        "Left": 264,
+        "Top": 157,
+        "BorderIcons": [
+          "biSystemMenu",
+          "biMinimize"
+        ],
+        "BorderStyle": "bsSingle",
+        "Caption": "연결 마법사 (CW)",
+        "ClientHeight": 393,
+        "ClientWidth": 561,
+        "Color": "clBtnFace",
+        "Font.Charset": "HANGEUL_CHARSET",
+        "Font.Color": "clWindowText",
+        "Font.Height": -13,
+        "Font.Name": "굴림",
+        "Font.Style": [],
+        "Icon.Data": {
+          "binary_bytes": 766
+        },
+        "Menu": "MainMenu1",
+        "OldCreateOrder": true,
+        "Position": "poScreenCenter",
+        "OnClose": "FormClose",
+        "OnCreate": "FormCreate",
+        "OnPaint": "FormPaint",
+        "OnResize": "FormResize",
+        "OnShow": "FormShow",
+        "PixelsPerInch": 96,
+        "TextHeight": 13
+      },
+      "children": [
+        {
+          "cls": "TPanel",
+          "name": "Panel2",
+          "props": {
+            "Left": 0,
+            "Top": 0,
+            "Width": 561,
+            "Height": 351,
+            "Align": "alClient",
+            "TabOrder": 2,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "cls": "TStatusBar",
+          "name": "sbar",
+          "props": {
+            "Left": 0,
+            "Top": 374,
+            "Width": 561,
+            "Height": 19,
+            "Panels": [
+              {
+                "Width": 50
+              },
+              {
+                "Width": 50
+              },
+              {
+                "Width": 50
+              }
+            ],
+            "SimplePanel": false
+          },
+          "children": []
+        },
+        {
+          "cls": "TPanel",
+          "name": "Panel1",
+          "props": {
+            "Left": 0,
+            "Top": 351,
+            "Width": 561,
+            "Height": 23,
+            "Align": "alBottom",
+            "BevelOuter": "bvNone",
+            "Caption": "Panel1",
+            "TabOrder": 0
+          },
+          "children": [
+            {
+              "cls": "TEdit",
+              "name": "Edit1",
+              "props": {
+                "Left": 0,
+                "Top": 2,
+                "Width": 649,
+                "Height": 21,
+                "Font.Charset": "HANGEUL_CHARSET",
+                "Font.Color": "clWindowText",
+                "Font.Height": -13,
+                "Font.Name": "굴림체",
+                "Font.Pitch": "fpFixed",
+                "Font.Style": [],
+                "ImeName": "한국어(한글)",
+                "ParentFont": false,
+                "TabOrder": 0,
+                "OnKeyPress": "Edit1KeyPress"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "cls": "TMainMenu",
+          "name": "MainMenu1",
+          "props": {
+            "Left": 136,
+            "Top": 96
+          },
+          "children": [
+            {
+              "cls": "TMenuItem",
+              "name": "File1",
+              "props": {
+                "Caption": "파일(&F)"
+              },
+              "children": [
+                {
+                  "cls": "TMenuItem",
+                  "name": "Connect1",
+                  "props": {
+                    "Caption": "연결(&C)",
+                    "ShortCut": 113,
+                    "OnClick": "Connect1Click"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TMenuItem",
+                  "name": "Disconnect1",
+                  "props": {
+                    "Caption": "연결끊기(&D)",
+                    "Enabled": false,
+                    "ShortCut": 114,
+                    "OnClick": "Disconnect1Click"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TMenuItem",
+                  "name": "Dial1",
+                  "props": {
+                    "Caption": "전화걸기",
+                    "Enabled": false,
+                    "ShortCut": 16452,
+                    "OnClick": "Dial1Click"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TMenuItem",
+                  "name": "N3",
+                  "props": {
+                    "Caption": "-"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TMenuItem",
+                  "name": "mResetTerm",
+                  "props": {
+                    "Caption": "화면 복구",
+                    "ShortCut": 16503,
+                    "OnClick": "mResetTermClick"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TMenuItem",
+                  "name": "N1",
+                  "props": {
+                    "Caption": "-"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TMenuItem",
+                  "name": "Exit1",
+                  "props": {
+                    "Caption": "종료(&X)",
+                    "ShortCut": 16465,
+                    "OnClick": "Exit1Click"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "cls": "TMenuItem",
+              "name": "Options1",
+              "props": {
+                "Caption": "설정(&S)"
+              },
+              "children": [
+                {
+                  "cls": "TMenuItem",
+                  "name": "Setting1",
+                  "props": {
+                    "Caption": "환경설정",
+                    "ShortCut": 16467,
+                    "OnClick": "Setting1Click"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TMenuItem",
+                  "name": "AnsSet",
+                  "props": {
+                    "Caption": "자동반응",
+                    "ShortCut": 16449,
+                    "OnClick": "AnsSetClick"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TMenuItem",
+                  "name": "N2",
+                  "props": {
+                    "Caption": "-"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TMenuItem",
+                  "name": "AnsEnable",
+                  "props": {
+                    "Caption": "자동반응 사용",
+                    "Checked": true,
+                    "OnClick": "AnsEnableClick"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "cls": "TMenuItem",
+              "name": "Help1",
+              "props": {
+                "Caption": "도움(&H)"
+              },
+              "children": [
+                {
+                  "cls": "TMenuItem",
+                  "name": "About1",
+                  "props": {
+                    "Caption": "CW정보(&A)...",
+                    "OnClick": "About1Click"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cls": "TTimer",
+          "name": "Timer1",
+          "props": {
+            "Enabled": false,
+            "Interval": 200,
+            "OnTimer": "Timer1Timer",
+            "Left": 40,
+            "Top": 112
+          },
+          "children": []
+        },
+        {
+          "cls": "TComm32",
+          "name": "Comm",
+          "props": {
+            "BaudRate": 0,
+            "CommPort": "COM2",
+            "OnReceiveData": "CommReceiveData",
+            "OnRequestHangup": "CommRequestHangup",
+            "Left": 232,
+            "Top": 48
+          },
+          "children": []
+        },
+        {
+          "cls": "TTnCnx",
+          "name": "telnet",
+          "props": {
+            "Port": "23",
+            "Location": "TNCNX",
+            "TermType": "VT100",
+            "LocalEcho": false,
+            "OnSessionConnected": "telnetSessionConnected",
+            "OnSessionClosed": "telnetSessionClosed",
+            "OnDataAvailable": "telnetDataAvailable",
+            "OnDisplay": "telnetDisplay",
+            "OnEndOfRecord": "telnetEndOfRecord",
+            "Left": 416,
+            "Top": 80
+          },
+          "children": []
+        },
+        {
+          "cls": "TClientSocket",
+          "name": "csock",
+          "props": {
+            "Active": false,
+            "ClientType": "ctNonBlocking",
+            "Port": 0,
+            "OnConnecting": "csockConnecting",
+            "OnConnect": "csockConnect",
+            "OnDisconnect": "csockDisconnect",
+            "OnRead": "csockRead",
+            "OnError": "csockError",
+            "Left": 72,
+            "Top": 56
+          },
+          "children": []
+        },
+        {
+          "cls": "TServerSocket",
+          "name": "ssock",
+          "props": {
+            "Active": true,
+            "Port": 2000,
+            "ServerType": "stNonBlocking",
+            "OnClientConnect": "ssockClientConnect",
+            "OnClientDisconnect": "ssockClientDisconnect",
+            "OnClientRead": "ssockClientRead",
+            "OnClientError": "ssockClientError",
+            "Left": 256,
+            "Top": 176
+          },
+          "children": []
+        }
+      ]
+    },
+    "TFRMSETUP": {
+      "cls": "TfrmSetup",
+      "name": "frmSetup",
+      "props": {
+        "Left": 258,
+        "Top": 145,
+        "BorderIcons": [
+          "biSystemMenu",
+          "biMinimize"
+        ],
+        "BorderStyle": "bsDialog",
+        "Caption": "환경설정",
+        "ClientHeight": 300,
+        "ClientWidth": 282,
+        "Color": "clBtnFace",
+        "Font.Charset": "HANGEUL_CHARSET",
+        "Font.Color": "clWindowText",
+        "Font.Height": -12,
+        "Font.Name": "굴림체",
+        "Font.Style": [],
+        "Icon.Data": {
+          "binary_bytes": 766
+        },
+        "OldCreateOrder": true,
+        "Position": "poScreenCenter",
+        "OnShow": "FormShow",
+        "PixelsPerInch": 96,
+        "TextHeight": 12
+      },
+      "children": [
+        {
+          "cls": "TLabel",
+          "name": "Label1",
+          "props": {
+            "Left": 15,
+            "Top": 237,
+            "Width": 108,
+            "Height": 12,
+            "Caption": "텔넷 접속 서버주소"
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "Label2",
+          "props": {
+            "Left": 15,
+            "Top": 213,
+            "Width": 114,
+            "Height": 12,
+            "Caption": "서버주소 (직접연결)"
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "Label3",
+          "props": {
+            "Left": 15,
+            "Top": 189,
+            "Width": 120,
+            "Height": 12,
+            "Caption": "모뎀 전화걸기 문자열"
+          },
+          "children": []
+        },
+        {
+          "cls": "TRadioGroup",
+          "name": "rg1",
+          "props": {
+            "Left": 4,
+            "Top": 3,
+            "Width": 273,
+            "Height": 73,
+            "Caption": "연결종류",
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWindowText",
+            "Font.Height": -12,
+            "Font.Name": "굴림",
+            "Font.Style": [],
+            "Items.Strings": [
+              "직접 접속 (LAN 또는 PPP)",
+              "모뎀으로 전화접속 (01410/01411 인포샵)",
+              "텔넷 접속 (LAN 또는 PPP)"
+            ],
+            "ParentFont": false,
+            "TabOrder": 0,
+            "OnClick": "rg1Click"
+          },
+          "children": []
+        },
+        {
+          "cls": "TRadioGroup",
+          "name": "rg2",
+          "props": {
+            "Left": 4,
+            "Top": 83,
+            "Width": 83,
+            "Height": 97,
+            "Caption": "모뎀포트",
+            "Items.Strings": [
+              "COM1",
+              "COM2",
+              "COM3",
+              "COM4"
+            ],
+            "TabOrder": 1
+          },
+          "children": []
+        },
+        {
+          "cls": "TRadioGroup",
+          "name": "rg3",
+          "props": {
+            "Left": 92,
+            "Top": 83,
+            "Width": 185,
+            "Height": 97,
+            "Caption": "포트속도",
+            "Columns": 2,
+            "Items.Strings": [
+              "2400 bps",
+              "9600 bps",
+              "14400 bps",
+              "19200 bps",
+              "38400 bps",
+              "56 Kbps",
+              "128 Kbps",
+              "256 Kbps"
+            ],
+            "TabOrder": 2
+          },
+          "children": []
+        },
+        {
+          "cls": "TButton",
+          "name": "Button1",
+          "props": {
+            "Left": 74,
+            "Top": 267,
+            "Width": 69,
+            "Height": 23,
+            "Caption": "확인(&O)",
+            "Default": true,
+            "TabOrder": 6,
+            "OnClick": "Button1Click"
+          },
+          "children": []
+        },
+        {
+          "cls": "TButton",
+          "name": "Button2",
+          "props": {
+            "Left": 150,
+            "Top": 267,
+            "Width": 65,
+            "Height": 23,
+            "Cancel": true,
+            "Caption": "취소(&C)",
+            "TabOrder": 7,
+            "OnClick": "Button2Click"
+          },
+          "children": []
+        },
+        {
+          "cls": "TEdit",
+          "name": "cbd",
+          "props": {
+            "Left": 152,
+            "Top": 186,
+            "Width": 121,
+            "Height": 20,
+            "ImeName": "한국어(한글)",
+            "TabOrder": 3
+          },
+          "children": []
+        },
+        {
+          "cls": "TEdit",
+          "name": "cbs",
+          "props": {
+            "Left": 152,
+            "Top": 210,
+            "Width": 121,
+            "Height": 20,
+            "ImeName": "한국어(한글)",
+            "TabOrder": 4
+          },
+          "children": []
+        },
+        {
+          "cls": "TEdit",
+          "name": "cbt",
+          "props": {
+            "Left": 152,
+            "Top": 234,
+            "Width": 121,
+            "Height": 20,
+            "ImeName": "한국어(한글)",
+            "TabOrder": 5
+          },
+          "children": []
+        }
+      ]
+    }
+  },
+  "gg": {
+    "TABOUTBOX": {
+      "cls": "TAboutBox",
+      "name": "AboutBox",
+      "props": {
+        "Left": 200,
+        "Top": 108,
+        "BorderStyle": "bsDialog",
+        "Caption": "About",
+        "ClientHeight": 213,
+        "ClientWidth": 298,
+        "Font.Charset": "HANGEUL_CHARSET",
+        "Font.Color": "clWindowText",
+        "Font.Height": -12,
+        "Font.Name": "굴림",
+        "Font.Style": [],
+        "Position": "poScreenCenter",
+        "PixelsPerInch": 96,
+        "TextHeight": 12
+      },
+      "children": [
+        {
+          "cls": "TPanel",
+          "name": "Panel1",
+          "props": {
+            "Left": 8,
+            "Top": 8,
+            "Width": 281,
+            "Height": 161,
+            "BevelInner": "bvRaised",
+            "BevelOuter": "bvLowered",
+            "ParentColor": true,
+            "TabOrder": 0
+          },
+          "children": [
+            {
+              "cls": "TImage",
+              "name": "ProgramIcon",
+              "props": {
+                "Left": 8,
+                "Top": 8,
+                "Width": 65,
+                "Height": 57,
+                "Picture.Data": {
+                  "binary_bytes": 642
+                },
+                "Stretch": true,
+                "IsControl": true
+              },
+              "children": []
+            },
+            {
+              "cls": "TLabel",
+              "name": "ProductName",
+              "props": {
+                "Left": 88,
+                "Top": 16,
+                "Width": 109,
+                "Height": 13,
+                "Caption": "게그 (게임머 클럽)",
+                "Font.Charset": "HANGEUL_CHARSET",
+                "Font.Color": "clWindowText",
+                "Font.Height": -13,
+                "Font.Name": "굴림",
+                "Font.Style": [],
+                "ParentFont": false,
+                "IsControl": true
+              },
+              "children": []
+            },
+            {
+              "cls": "TLabel",
+              "name": "Version",
+              "props": {
+                "Left": 88,
+                "Top": 40,
+                "Width": 69,
+                "Height": 12,
+                "Caption": "Version 0.99",
+                "IsControl": true
+              },
+              "children": []
+            },
+            {
+              "cls": "TLabel",
+              "name": "Copyright",
+              "props": {
+                "Left": 8,
+                "Top": 80,
+                "Width": 216,
+                "Height": 12,
+                "Caption": "Copyright  1999-2000    ATeam Project",
+                "IsControl": true
+              },
+              "children": []
+            },
+            {
+              "cls": "TLabel",
+              "name": "Comments",
+              "props": {
+                "Left": 11,
+                "Top": 104,
+                "Width": 246,
+                "Height": 41,
+                "AutoSize": false,
+                "Caption": "게이머를 위한 정보교환 및 메일 써비스",
+                "ParentShowHint": false,
+                "ShowHint": false,
+                "WordWrap": true,
+                "IsControl": true
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "cls": "TButton",
+          "name": "OKButton",
+          "props": {
+            "Left": 111,
+            "Top": 180,
+            "Width": 75,
+            "Height": 25,
+            "Caption": "OK",
+            "Default": true,
+            "ModalResult": 1,
+            "TabOrder": 1
+          },
+          "children": []
+        }
+      ]
+    },
+    "TFRMCHAT": {
+      "cls": "TFrmChat",
+      "name": "FrmChat",
+      "props": {
+        "Left": 217,
+        "Top": 286,
+        "ActiveControl": "CBChat",
+        "BorderStyle": "bsDialog",
+        "Caption": "FrmChat",
+        "ClientHeight": 330,
+        "ClientWidth": 508,
+        "Font.Charset": "HANGEUL_CHARSET",
+        "Font.Color": "clWindowText",
+        "Font.Height": -12,
+        "Font.Name": "굴림",
+        "Font.Style": [],
+        "OnCreate": "FormCreate",
+        "OnDestroy": "FormDestroy",
+        "OnHide": "FormHide",
+        "OnKeyPress": "FormKeyPress",
+        "OnShow": "FormShow",
+        "PixelsPerInch": 96,
+        "TextHeight": 12
+      },
+      "children": [
+        {
+          "cls": "TPanel",
+          "name": "Panel1",
+          "props": {
+            "Left": 374,
+            "Top": 0,
+            "Width": 134,
+            "Height": 330,
+            "Align": "alRight",
+            "BevelOuter": "bvNone",
+            "Caption": "Panel1",
+            "TabOrder": 0
+          },
+          "children": [
+            {
+              "cls": "TLabel",
+              "name": "Label1",
+              "props": {
+                "Left": 24,
+                "Top": 8,
+                "Width": 76,
+                "Height": 12,
+                "Caption": "대화방 리스트"
+              },
+              "children": []
+            },
+            {
+              "cls": "TListBox",
+              "name": "ListBoxRoomList",
+              "props": {
+                "Left": 8,
+                "Top": 32,
+                "Width": 119,
+                "Height": 269,
+                "ImeName": "한국어(한글) (MS-IME95)",
+                "ItemHeight": 12,
+                "TabOrder": 0,
+                "OnClick": "ListBoxRoomListClick",
+                "OnDblClick": "ListBoxRoomListDblClick"
+              },
+              "children": []
+            },
+            {
+              "cls": "TButton",
+              "name": "BtnClose",
+              "props": {
+                "Left": 72,
+                "Top": 306,
+                "Width": 54,
+                "Height": 20,
+                "Caption": "종료",
+                "TabOrder": 1,
+                "OnClick": "BtnCloseClick"
+              },
+              "children": []
+            },
+            {
+              "cls": "TButton",
+              "name": "BtnRepair",
+              "props": {
+                "Left": 11,
+                "Top": 306,
+                "Width": 54,
+                "Height": 20,
+                "Caption": "갱신",
+                "TabOrder": 2,
+                "OnClick": "BtnRepairClick"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "cls": "TPanel",
+          "name": "Panel2",
+          "props": {
+            "Left": 372,
+            "Top": 0,
+            "Width": 2,
+            "Height": 330,
+            "Align": "alRight",
+            "BevelInner": "bvLowered",
+            "BevelOuter": "bvNone",
+            "TabOrder": 1
+          },
+          "children": []
+        },
+        {
+          "cls": "TPanel",
+          "name": "Panel3",
+          "props": {
+            "Left": 0,
+            "Top": 0,
+            "Width": 372,
+            "Height": 330,
+            "Align": "alClient",
+            "BevelOuter": "bvNone",
+            "TabOrder": 2
+          },
+          "children": [
+            {
+              "cls": "TLabel",
+              "name": "LbChatInfo",
+              "props": {
+                "Left": 8,
+                "Top": 309,
+                "Width": 289,
+                "Height": 13,
+                "AutoSize": false,
+                "Caption": "게그 대화방"
+              },
+              "children": []
+            },
+            {
+              "cls": "TComboBox",
+              "name": "CBChat",
+              "props": {
+                "Left": 8,
+                "Top": 280,
+                "Width": 353,
+                "Height": 20,
+                "ImeName": "한국어(한글) (MS-IME95)",
+                "ItemHeight": 12,
+                "Items.Strings": [
+                  "안녕하세요",
+                  "하이",
+                  "하하"
+                ],
+                "MaxLength": 60,
+                "TabOrder": 0,
+                "OnKeyDown": "CBChatKeyDown",
+                "OnKeyPress": "FormKeyPress"
+              },
+              "children": []
+            },
+            {
+              "cls": "TListBox",
+              "name": "ListBoxChat",
+              "props": {
+                "Left": 8,
+                "Top": 8,
+                "Width": 353,
+                "Height": 265,
+                "ImeName": "한국어(한글) (MS-IME95)",
+                "ItemHeight": 13,
+                "Style": "lbOwnerDrawFixed",
+                "TabOrder": 1,
+                "OnDrawItem": "ListBoxChatDrawItem",
+                "OnEnter": "ListBoxChatEnter"
+              },
+              "children": []
+            },
+            {
+              "cls": "TButton",
+              "name": "BtnOut",
+              "props": {
+                "Left": 307,
+                "Top": 306,
+                "Width": 54,
+                "Height": 21,
+                "Caption": "나감",
+                "TabOrder": 2,
+                "OnClick": "BtnOutClick"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "TFRMFIND": {
+      "cls": "TFrmFind",
+      "name": "FrmFind",
+      "props": {
+        "Left": 220,
+        "Top": 137,
+        "ActiveControl": "BtnClose",
+        "BorderStyle": "bsDialog",
+        "Caption": "사용자 찾기",
+        "ClientHeight": 203,
+        "ClientWidth": 204,
+        "Font.Charset": "HANGEUL_CHARSET",
+        "Font.Color": "clWindowText",
+        "Font.Height": -12,
+        "Font.Name": "굴림",
+        "Font.Style": [],
+        "OnCreate": "FormCreate",
+        "OnDestroy": "FormDestroy",
+        "OnHide": "FormHide",
+        "OnKeyPress": "FormKeyPress",
+        "OnShow": "FormShow",
+        "PixelsPerInch": 96,
+        "TextHeight": 12
+      },
+      "children": [
+        {
+          "cls": "TLabel",
+          "name": "Label1",
+          "props": {
+            "Left": 40,
+            "Top": 8,
+            "Width": 92,
+            "Height": 12,
+            "Caption": "게임 사용자 찾기"
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "Label2",
+          "props": {
+            "Left": 18,
+            "Top": 32,
+            "Width": 56,
+            "Height": 12,
+            "Caption": "게임이름 :"
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "Label3",
+          "props": {
+            "Left": 6,
+            "Top": 64,
+            "Width": 68,
+            "Height": 12,
+            "Caption": "사용자이름 :"
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "Label4",
+          "props": {
+            "Left": 72,
+            "Top": 88,
+            "Width": 48,
+            "Height": 12,
+            "Caption": "검색결과"
+          },
+          "children": []
+        },
+        {
+          "cls": "TComboBox",
+          "name": "CBGameName",
+          "props": {
+            "Left": 79,
+            "Top": 28,
+            "Width": 98,
+            "Height": 20,
+            "ImeName": "한국어(한글) (MS-IME95)",
+            "ItemHeight": 12,
+            "TabOrder": 0,
+            "OnKeyPress": "FormKeyPress"
+          },
+          "children": []
+        },
+        {
+          "cls": "TButton",
+          "name": "BtnFind",
+          "props": {
+            "Left": 16,
+            "Top": 168,
+            "Width": 75,
+            "Height": 25,
+            "Caption": "찾기",
+            "TabOrder": 2,
+            "OnClick": "BtnFindClick"
+          },
+          "children": []
+        },
+        {
+          "cls": "TEdit",
+          "name": "EdGameId",
+          "props": {
+            "Left": 80,
+            "Top": 58,
+            "Width": 97,
+            "Height": 20,
+            "ImeName": "한국어(한글) (MS-IME95)",
+            "TabOrder": 1,
+            "OnKeyPress": "FormKeyPress"
+          },
+          "children": []
+        },
+        {
+          "cls": "TButton",
+          "name": "BtnClose",
+          "props": {
+            "Left": 112,
+            "Top": 168,
+            "Width": 75,
+            "Height": 25,
+            "Caption": "종료",
+            "TabOrder": 3,
+            "OnClick": "BtnCloseClick"
+          },
+          "children": []
+        },
+        {
+          "cls": "TMemo",
+          "name": "MemoResult",
+          "props": {
+            "Left": 16,
+            "Top": 104,
+            "Width": 169,
+            "Height": 57,
+            "Cursor": "crArrow",
+            "Color": "clBtnShadow",
+            "ImeName": "한국어(한글) (MS-IME95)",
+            "TabOrder": 4
+          },
+          "children": []
+        }
+      ]
+    },
+    "TFRMLOGON": {
+      "cls": "TFrmLogOn",
+      "name": "FrmLogOn",
+      "props": {
+        "Left": 256,
+        "Top": 249,
+        "ActiveControl": "EdUserName",
+        "BorderStyle": "bsNone",
+        "Caption": "FrmLogOn",
+        "ClientHeight": 85,
+        "ClientWidth": 177,
+        "Font.Charset": "HANGEUL_CHARSET",
+        "Font.Color": "clWindowText",
+        "Font.Height": -12,
+        "Font.Name": "굴림",
+        "Font.Style": [],
+        "OnCreate": "FormCreate",
+        "OnHide": "FormHide",
+        "OnKeyPress": "FormKeyPress",
+        "OnShow": "FormShow",
+        "PixelsPerInch": 96,
+        "TextHeight": 12
+      },
+      "children": [
+        {
+          "cls": "TImage",
+          "name": "ImageGray",
+          "props": {
+            "Left": 0,
+            "Top": 0,
+            "Width": 177,
+            "Height": 85,
+            "Align": "alClient",
+            "AutoSize": true,
+            "Picture.Data": {
+              "binary_bytes": 45286
+            }
+          },
+          "children": []
+        },
+        {
+          "cls": "TImage",
+          "name": "ImageRed",
+          "props": {
+            "Left": 0,
+            "Top": 0,
+            "Width": 177,
+            "Height": 85,
+            "Align": "alClient",
+            "AutoSize": true,
+            "Picture.Data": {
+              "binary_bytes": 45286
+            }
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "Lb1",
+          "props": {
+            "Left": 14,
+            "Top": 55,
+            "Width": 150,
+            "Height": 12,
+            "AutoSize": false,
+            "Caption": "연결되었습니다.",
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWhite",
+            "Font.Height": -12,
+            "Font.Name": "굴림",
+            "Font.Style": [],
+            "ParentFont": false,
+            "Transparent": true
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "Lb2",
+          "props": {
+            "Left": 14,
+            "Top": 68,
+            "Width": 150,
+            "Height": 12,
+            "AutoSize": false,
+            "Caption": "이름과 비번를 입력하세요.",
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWhite",
+            "Font.Height": -12,
+            "Font.Name": "굴림",
+            "Font.Style": [],
+            "ParentFont": false,
+            "Transparent": true
+          },
+          "children": []
+        },
+        {
+          "cls": "TEdit",
+          "name": "EdUserName",
+          "props": {
+            "Left": 56,
+            "Top": 8,
+            "Width": 74,
+            "Height": 20,
+            "ImeName": "한국어(한글) (MS-IME95)",
+            "MaxLength": 10,
+            "TabOrder": 0,
+            "OnKeyDown": "EdUserNameKeyDown",
+            "OnKeyPress": "FormKeyPress"
+          },
+          "children": []
+        },
+        {
+          "cls": "TEdit",
+          "name": "EdPassWord",
+          "props": {
+            "Left": 56,
+            "Top": 29,
+            "Width": 74,
+            "Height": 20,
+            "ImeName": "한국어(한글) (MS-IME95)",
+            "MaxLength": 10,
+            "PasswordChar": "*",
+            "TabOrder": 1,
+            "OnKeyDown": "EdPassWordKeyDown",
+            "OnKeyPress": "FormKeyPress"
+          },
+          "children": []
+        }
+      ]
+    },
+    "TFRMMAIL": {
+      "cls": "TFrmMail",
+      "name": "FrmMail",
+      "props": {
+        "Left": 240,
+        "Top": 154,
+        "ActiveControl": "BtnClose",
+        "BorderStyle": "bsDialog",
+        "Caption": "게그 우체국",
+        "ClientHeight": 313,
+        "ClientWidth": 362,
+        "Font.Charset": "HANGEUL_CHARSET",
+        "Font.Color": "clWindowText",
+        "Font.Height": -12,
+        "Font.Name": "굴림",
+        "Font.Style": [],
+        "OnCreate": "FormCreate",
+        "OnDestroy": "FormDestroy",
+        "OnHide": "FormHide",
+        "OnKeyPress": "FormKeyPress",
+        "OnShow": "FormShow",
+        "PixelsPerInch": 96,
+        "TextHeight": 12
+      },
+      "children": [
+        {
+          "cls": "TLabel",
+          "name": "LbMailInfo",
+          "props": {
+            "Left": 16,
+            "Top": 8,
+            "Width": 76,
+            "Height": 12,
+            "Caption": "우체국 메세지",
+            "Color": "clBtnShadow",
+            "ParentColor": false
+          },
+          "children": []
+        },
+        {
+          "cls": "TTabbedNotebook",
+          "name": "Notebook",
+          "props": {
+            "Left": 8,
+            "Top": 32,
+            "Width": 345,
+            "Height": 273,
+            "TabFont.Charset": "DEFAULT_CHARSET",
+            "TabFont.Color": "clBtnText",
+            "TabFont.Height": -11,
+            "TabFont.Name": "MS Sans Serif",
+            "TabFont.Style": [],
+            "TabOrder": 0
+          },
+          "children": [
+            {
+              "cls": "TTabPage",
+              "name": "",
+              "props": {
+                "Left": 4,
+                "Top": 24,
+                "Caption": "편지정보"
+              },
+              "children": [
+                {
+                  "cls": "TLabel",
+                  "name": "Label5",
+                  "props": {
+                    "Left": 40,
+                    "Top": 8,
+                    "Width": 92,
+                    "Height": 12,
+                    "Caption": "수신된 편지 정보"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TListBox",
+                  "name": "ListBoxLetterList",
+                  "props": {
+                    "Left": 8,
+                    "Top": 32,
+                    "Width": 233,
+                    "Height": 201,
+                    "ImeName": "한국어(한글) (MS-IME95)",
+                    "ItemHeight": 12,
+                    "TabOrder": 0,
+                    "OnDblClick": "ListBoxLetterListDblClick"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TButton",
+                  "name": "BtnRead",
+                  "props": {
+                    "Left": 248,
+                    "Top": 32,
+                    "Width": 75,
+                    "Height": 25,
+                    "Caption": "편지읽기",
+                    "TabOrder": 1,
+                    "OnClick": "BtnReadClick"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TButton",
+                  "name": "BtnDelete",
+                  "props": {
+                    "Left": 248,
+                    "Top": 104,
+                    "Width": 75,
+                    "Height": 25,
+                    "Caption": "편지지우기",
+                    "TabOrder": 2,
+                    "OnClick": "BtnDeleteClick"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "cls": "TTabPage",
+              "name": "",
+              "props": {
+                "Left": 4,
+                "Top": 24,
+                "Caption": "편지쓰기"
+              },
+              "children": [
+                {
+                  "cls": "TLabel",
+                  "name": "Label1",
+                  "props": {
+                    "Left": 8,
+                    "Top": 8,
+                    "Width": 32,
+                    "Height": 12,
+                    "Caption": "제목 :"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TLabel",
+                  "name": "Label2",
+                  "props": {
+                    "Left": 8,
+                    "Top": 29,
+                    "Width": 32,
+                    "Height": 12,
+                    "Caption": "수신 :"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TMemo",
+                  "name": "MemoLetter",
+                  "props": {
+                    "Left": 3,
+                    "Top": 52,
+                    "Width": 329,
+                    "Height": 191,
+                    "ImeName": "한국어(한글) (MS-IME95)",
+                    "TabOrder": 2
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TEdit",
+                  "name": "EdTitle",
+                  "props": {
+                    "Left": 56,
+                    "Top": 3,
+                    "Width": 177,
+                    "Height": 20,
+                    "ImeName": "한국어(한글) (MS-IME95)",
+                    "MaxLength": 32,
+                    "TabOrder": 0,
+                    "OnKeyDown": "EdTitleKeyDown",
+                    "OnKeyPress": "FormKeyPress"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TButton",
+                  "name": "BtnSend",
+                  "props": {
+                    "Left": 254,
+                    "Top": 3,
+                    "Width": 75,
+                    "Height": 25,
+                    "Caption": "보내기",
+                    "TabOrder": 3,
+                    "OnClick": "BtnSendClick"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TEdit",
+                  "name": "EdReciever",
+                  "props": {
+                    "Left": 56,
+                    "Top": 26,
+                    "Width": 105,
+                    "Height": 20,
+                    "ImeName": "한국어(한글) (MS-IME95)",
+                    "MaxLength": 12,
+                    "TabOrder": 1,
+                    "OnKeyDown": "EdRecieverKeyDown",
+                    "OnKeyPress": "FormKeyPress"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "cls": "TTabPage",
+              "name": "",
+              "props": {
+                "Left": 4,
+                "Top": 24,
+                "Caption": "편지내용"
+              },
+              "children": [
+                {
+                  "cls": "TLabel",
+                  "name": "Label3",
+                  "props": {
+                    "Left": 8,
+                    "Top": 8,
+                    "Width": 32,
+                    "Height": 12,
+                    "Caption": "제목 :"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TLabel",
+                  "name": "Label4",
+                  "props": {
+                    "Left": 8,
+                    "Top": 29,
+                    "Width": 32,
+                    "Height": 12,
+                    "Caption": "발신 :"
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TEdit",
+                  "name": "EDTitleR",
+                  "props": {
+                    "Left": 56,
+                    "Top": 3,
+                    "Width": 177,
+                    "Height": 20,
+                    "ImeName": "한국어(한글) (MS-IME95)",
+                    "TabOrder": 0
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TEdit",
+                  "name": "EDSender",
+                  "props": {
+                    "Left": 56,
+                    "Top": 26,
+                    "Width": 105,
+                    "Height": 20,
+                    "ImeName": "한국어(한글) (MS-IME95)",
+                    "TabOrder": 1
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TMemo",
+                  "name": "MemoR",
+                  "props": {
+                    "Left": 3,
+                    "Top": 52,
+                    "Width": 329,
+                    "Height": 191,
+                    "ImeName": "한국어(한글) (MS-IME95)",
+                    "Lines.Strings": [
+                      ""
+                    ],
+                    "TabOrder": 2
+                  },
+                  "children": []
+                },
+                {
+                  "cls": "TButton",
+                  "name": "BtnOk",
+                  "props": {
+                    "Left": 254,
+                    "Top": 3,
+                    "Width": 75,
+                    "Height": 25,
+                    "Caption": "확인",
+                    "TabOrder": 3,
+                    "OnClick": "BtnOkClick"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cls": "TButton",
+          "name": "BtnClose",
+          "props": {
+            "Left": 277,
+            "Top": 3,
+            "Width": 75,
+            "Height": 23,
+            "Caption": "종료",
+            "TabOrder": 1,
+            "OnClick": "BtnCloseClick"
+          },
+          "children": []
+        }
+      ]
+    },
+    "TFRMMAIN": {
+      "cls": "TFrmMain",
+      "name": "FrmMain",
+      "props": {
+        "Left": 262,
+        "Top": 241,
+        "BorderIcons": [
+          "biSystemMenu",
+          "biMinimize"
+        ],
+        "BorderStyle": "bsNone",
+        "Caption": "FrmMain",
+        "ClientHeight": 85,
+        "ClientWidth": 177,
+        "Font.Charset": "ANSI_CHARSET",
+        "Font.Color": "clWindowText",
+        "Font.Height": -13,
+        "Font.Name": "MS Sans Serif",
+        "Font.Style": [],
+        "Icon.Data": {
+          "binary_bytes": 766
+        },
+        "KeyPreview": true,
+        "OnActivate": "FormActivate",
+        "OnCreate": "FormCreate",
+        "OnDestroy": "FormDestroy",
+        "OnKeyDown": "FormKeyDown",
+        "OnKeyPress": "FormKeyPress",
+        "OnMouseDown": "FormMouseDown",
+        "OnMouseMove": "FormMouseMove",
+        "OnMouseUp": "FormMouseUp",
+        "PixelsPerInch": 96,
+        "TextHeight": 16
+      },
+      "children": [
+        {
+          "cls": "TImage",
+          "name": "ImageGray",
+          "props": {
+            "Left": 0,
+            "Top": 0,
+            "Width": 177,
+            "Height": 85,
+            "Align": "alClient",
+            "AutoSize": true,
+            "Picture.Data": {
+              "binary_bytes": 45286
+            },
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "cls": "TImage",
+          "name": "ImageRED",
+          "props": {
+            "Left": 0,
+            "Top": 0,
+            "Width": 177,
+            "Height": 85,
+            "Align": "alClient",
+            "Picture.Data": {
+              "binary_bytes": 45286
+            }
+          },
+          "children": []
+        },
+        {
+          "cls": "TSpeedButton",
+          "name": "BtnChat",
+          "props": {
+            "Left": 11,
+            "Top": 65,
+            "Width": 30,
+            "Height": 18,
+            "Hint": "대화방 [F2]",
+            "Caption": "대화",
+            "Flat": true,
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWhite",
+            "Font.Height": -12,
+            "Font.Name": "굴림",
+            "Font.Style": [],
+            "ParentFont": false,
+            "ParentShowHint": false,
+            "ShowHint": true,
+            "OnClick": "BtnChatClick"
+          },
+          "children": []
+        },
+        {
+          "cls": "TSpeedButton",
+          "name": "BtnMail",
+          "props": {
+            "Left": 43,
+            "Top": 65,
+            "Width": 30,
+            "Height": 18,
+            "Hint": "우체국 [F3]",
+            "Caption": "메일",
+            "Flat": true,
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWhite",
+            "Font.Height": -12,
+            "Font.Name": "굴림",
+            "Font.Style": [],
+            "ParentFont": false,
+            "ParentShowHint": false,
+            "ShowHint": true,
+            "OnClick": "BtnMailClick"
+          },
+          "children": []
+        },
+        {
+          "cls": "TSpeedButton",
+          "name": "BtnFind",
+          "props": {
+            "Left": 74,
+            "Top": 65,
+            "Width": 30,
+            "Height": 18,
+            "Hint": "사용자찾기 [F4]",
+            "Caption": "검색",
+            "Flat": true,
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWhite",
+            "Font.Height": -12,
+            "Font.Name": "굴림",
+            "Font.Style": [],
+            "ParentFont": false,
+            "ParentShowHint": false,
+            "ShowHint": true,
+            "OnClick": "BtnFindClick"
+          },
+          "children": []
+        },
+        {
+          "cls": "TSpeedButton",
+          "name": "BtnNotice",
+          "props": {
+            "Left": 106,
+            "Top": 65,
+            "Width": 30,
+            "Height": 18,
+            "Hint": "게시판 [F5]",
+            "Caption": "알림",
+            "Flat": true,
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWhite",
+            "Font.Height": -12,
+            "Font.Name": "굴림",
+            "Font.Style": [],
+            "ParentFont": false,
+            "ParentShowHint": false,
+            "ShowHint": true,
+            "OnClick": "BtnNoticeClick"
+          },
+          "children": []
+        },
+        {
+          "cls": "TSpeedButton",
+          "name": "BtnSet",
+          "props": {
+            "Left": 138,
+            "Top": 65,
+            "Width": 30,
+            "Height": 18,
+            "Hint": "게임설정 [F6]",
+            "Caption": "설정",
+            "Flat": true,
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWhite",
+            "Font.Height": -12,
+            "Font.Name": "굴림",
+            "Font.Style": [],
+            "ParentFont": false,
+            "ParentShowHint": false,
+            "ShowHint": true,
+            "OnClick": "BtnSetClick"
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "LbMinimize",
+          "props": {
+            "Left": 145,
+            "Top": 4,
+            "Width": 12,
+            "Height": 15,
+            "Hint": "작게",
+            "AutoSize": false,
+            "ParentShowHint": false,
+            "ShowHint": true,
+            "Transparent": true,
+            "OnClick": "LbMinimizeClick"
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "LbMenu",
+          "props": {
+            "Left": 3,
+            "Top": 3,
+            "Width": 12,
+            "Height": 14,
+            "Hint": "메뉴",
+            "AutoSize": false,
+            "ParentShowHint": false,
+            "ShowHint": true,
+            "Transparent": true,
+            "OnClick": "LbMenuClick"
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "LbClose",
+          "props": {
+            "Left": 160,
+            "Top": 5,
+            "Width": 12,
+            "Height": 15,
+            "Hint": "종료",
+            "AutoSize": false,
+            "ParentShowHint": false,
+            "ShowHint": true,
+            "Transparent": true,
+            "OnClick": "LbCloseClick"
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "LbCaption",
+          "props": {
+            "Left": 19,
+            "Top": 4,
+            "Width": 120,
+            "Height": 12,
+            "AutoSize": false,
+            "Caption": "연결중입니다.",
+            "Color": "clActiveCaption",
+            "Font.Charset": "HANGEUL_CHARSET",
+            "Font.Color": "clWhite",
+            "Font.Height": -12,
+            "Font.Name": "굴림",
+            "Font.Style": [],
+            "ParentColor": false,
+            "ParentFont": false,
+            "OnMouseDown": "FormMouseDown",
+            "OnMouseMove": "FormMouseMove",
+            "OnMouseUp": "FormMouseUp"
+          },
+          "children": []
+        },
+        {
+          "cls": "TPaintLabel",
+          "name": "PnScreen",
+          "props": {
+            "Left": 8,
+            "Top": 23,
+            "Width": 160,
+            "Height": 40,
+            "AutoSize": false,
+            "Caption": "PnScreen",
+            "OnClick": "PnScreenClick",
+            "OnPaint": "PnScreenPaint"
+          },
+          "children": []
+        },
+        {
+          "cls": "TClientSocket",
+          "name": "ClientSocket1",
+          "props": {
+            "Active": false,
+            "Address": "168.126.19.40",
+            "ClientType": "ctNonBlocking",
+            "Port": 3052,
+            "OnConnect": "ClientSocket1Connect",
+            "OnDisconnect": "ClientSocket1Disconnect",
+            "OnRead": "ClientSocket1Read",
+            "OnWrite": "ClientSocket1Write",
+            "OnError": "ClientSocket1Error",
+            "Left": 13,
+            "Top": 27
+          },
+          "children": []
+        },
+        {
+          "cls": "TTimer",
+          "name": "TimerProcess",
+          "props": {
+            "Interval": 20,
+            "OnTimer": "TimerProcessTimer",
+            "Left": 74,
+            "Top": 27
+          },
+          "children": []
+        },
+        {
+          "cls": "TPopupMenu",
+          "name": "PopupMenu1",
+          "props": {
+            "Left": 43,
+            "Top": 27
+          },
+          "children": [
+            {
+              "cls": "TMenuItem",
+              "name": "N1",
+              "props": {
+                "Caption": "대화방",
+                "OnClick": "BtnChatClick"
+              },
+              "children": []
+            },
+            {
+              "cls": "TMenuItem",
+              "name": "N2",
+              "props": {
+                "Caption": "우체국",
+                "OnClick": "BtnMailClick"
+              },
+              "children": []
+            },
+            {
+              "cls": "TMenuItem",
+              "name": "N3",
+              "props": {
+                "Caption": "사용자검색",
+                "OnClick": "BtnFindClick"
+              },
+              "children": []
+            },
+            {
+              "cls": "TMenuItem",
+              "name": "N4",
+              "props": {
+                "Caption": "게시판",
+                "OnClick": "BtnNoticeClick"
+              },
+              "children": []
+            },
+            {
+              "cls": "TMenuItem",
+              "name": "N5",
+              "props": {
+                "Caption": "게임설정",
+                "OnClick": "BtnSetClick"
+              },
+              "children": []
+            },
+            {
+              "cls": "TMenuItem",
+              "name": "N7",
+              "props": {
+                "Caption": "배경변경",
+                "OnClick": "N7Click"
+              },
+              "children": []
+            },
+            {
+              "cls": "TMenuItem",
+              "name": "N6",
+              "props": {
+                "Caption": "종료",
+                "OnClick": "LbCloseClick"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "cls": "TTimer",
+          "name": "TimerTryConnect",
+          "props": {
+            "OnTimer": "TimerTryConnectTimer",
+            "Left": 105,
+            "Top": 27
+          },
+          "children": []
+        },
+        {
+          "cls": "TTimer",
+          "name": "TimerShowTime",
+          "props": {
+            "Enabled": false,
+            "OnTimer": "TimerShowTimeTimer",
+            "Left": 136,
+            "Top": 27
+          },
+          "children": []
+        },
+        {
+          "cls": "TClientSocket",
+          "name": "DivClientSocket",
+          "props": {
+            "Active": true,
+            "Address": "168.126.19.15",
+            "ClientType": "ctNonBlocking",
+            "Port": 2002,
+            "OnConnect": "DivClientSocketConnect",
+            "OnRead": "DivClientSocketRead",
+            "OnError": "DivClientSocketError",
+            "Left": 16
+          },
+          "children": []
+        }
+      ]
+    },
+    "TFRMNOTICE": {
+      "cls": "TFrmNotice",
+      "name": "FrmNotice",
+      "props": {
+        "Left": 266,
+        "Top": 220,
+        "ActiveControl": "BtnClose",
+        "BorderStyle": "bsDialog",
+        "Caption": "게그 게시판",
+        "ClientHeight": 253,
+        "ClientWidth": 385,
+        "Font.Charset": "HANGEUL_CHARSET",
+        "Font.Color": "clWindowText",
+        "Font.Height": -12,
+        "Font.Name": "굴림",
+        "Font.Style": [],
+        "KeyPreview": true,
+        "OnCreate": "FormCreate",
+        "OnDestroy": "FormDestroy",
+        "OnHide": "FormHide",
+        "OnKeyPress": "FormKeyPress",
+        "OnShow": "FormShow",
+        "PixelsPerInch": 96,
+        "TextHeight": 12
+      },
+      "children": [
+        {
+          "cls": "TButton",
+          "name": "BtnClose",
+          "props": {
+            "Left": 304,
+            "Top": 225,
+            "Width": 72,
+            "Height": 21,
+            "Caption": "종료",
+            "TabOrder": 0,
+            "OnClick": "BtnCloseClick"
+          },
+          "children": []
+        },
+        {
+          "cls": "TEdit",
+          "name": "EdNotice",
+          "props": {
+            "Left": 7,
+            "Top": 225,
+            "Width": 289,
+            "Height": 20,
+            "ImeName": "한국어(한글) (MS-IME95)",
+            "TabOrder": 1,
+            "OnKeyDown": "EdNoticeKeyDown",
+            "OnKeyPress": "FormKeyPress"
+          },
+          "children": []
+        },
+        {
+          "cls": "TListBox",
+          "name": "ListBox1",
+          "props": {
+            "Left": 7,
+            "Top": 9,
+            "Width": 369,
+            "Height": 209,
+            "TabStop": false,
+            "Color": "clBtnShadow",
+            "ImeName": "한국어(한글) (MS-IME95)",
+            "ItemHeight": 12,
+            "TabOrder": 2,
+            "OnEnter": "ListBox1Enter"
+          },
+          "children": []
+        }
+      ]
+    },
+    "TFRMSETTING": {
+      "cls": "TFrmSetting",
+      "name": "FrmSetting",
+      "props": {
+        "Left": 255,
+        "Top": 248,
+        "ActiveControl": "BtnClose",
+        "BorderStyle": "bsDialog",
+        "Caption": "설정변경",
+        "ClientHeight": 121,
+        "ClientWidth": 296,
+        "Font.Charset": "HANGEUL_CHARSET",
+        "Font.Color": "clWindowText",
+        "Font.Height": -12,
+        "Font.Name": "굴림",
+        "Font.Style": [],
+        "OnCreate": "FormCreate",
+        "OnDestroy": "FormDestroy",
+        "OnHide": "FormHide",
+        "OnShow": "FormShow",
+        "PixelsPerInch": 96,
+        "TextHeight": 12
+      },
+      "children": [
+        {
+          "cls": "TLabel",
+          "name": "LbSettingInfo",
+          "props": {
+            "Left": 8,
+            "Top": 8,
+            "Width": 273,
+            "Height": 13,
+            "AutoSize": false,
+            "Caption": "게임아이디와 모임을 재설정할수 있습니다."
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "Label1",
+          "props": {
+            "Left": 24,
+            "Top": 40,
+            "Width": 56,
+            "Height": 12,
+            "Caption": "게임이름 :"
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "Label2",
+          "props": {
+            "Left": 15,
+            "Top": 66,
+            "Width": 68,
+            "Height": 12,
+            "Caption": "게임아이디 :"
+          },
+          "children": []
+        },
+        {
+          "cls": "TLabel",
+          "name": "Label3",
+          "props": {
+            "Left": 16,
+            "Top": 92,
+            "Width": 68,
+            "Height": 12,
+            "Caption": "게임내모임 :"
+          },
+          "children": []
+        },
+        {
+          "cls": "TButton",
+          "name": "BtnSetGameName",
+          "props": {
+            "Left": 208,
+            "Top": 30,
+            "Width": 73,
+            "Height": 25,
+            "Caption": "설정",
+            "TabOrder": 3,
+            "OnClick": "BtnSetGameNameClick"
+          },
+          "children": []
+        },
+        {
+          "cls": "TButton",
+          "name": "BtnClose",
+          "props": {
+            "Left": 208,
+            "Top": 80,
+            "Width": 73,
+            "Height": 25,
+            "Caption": "종료",
+            "TabOrder": 4,
+            "OnClick": "BtnCloseClick"
+          },
+          "children": []
+        },
+        {
+          "cls": "TComboBox",
+          "name": "CBGameName",
+          "props": {
+            "Left": 95,
+            "Top": 35,
+            "Width": 97,
+            "Height": 20,
+            "ImeName": "한국어(한글) (MS-IME95)",
+            "ItemHeight": 12,
+            "TabOrder": 0,
+            "OnChange": "CBGameNameChange"
+          },
+          "children": []
+        },
+        {
+          "cls": "TEdit",
+          "name": "EdGameId",
+          "props": {
+            "Left": 95,
+            "Top": 61,
+            "Width": 97,
+            "Height": 20,
+            "ImeName": "한국어(한글) (MS-IME95)",
+            "TabOrder": 1,
+            "OnChange": "EdGameIdChange"
+          },
+          "children": []
+        },
+        {
+          "cls": "TEdit",
+          "name": "EdGameGroup",
+          "props": {
+            "Left": 96,
+            "Top": 87,
+            "Width": 97,
+            "Height": 20,
+            "ImeName": "한국어(한글) (MS-IME95)",
+            "TabOrder": 2,
+            "OnChange": "EdGameIdChange"
+          },
+          "children": []
+        }
+      ]
+    }
+  }
+}

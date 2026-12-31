@@ -1,0 +1,207 @@
+0043721c 53                   push     ebx
+0043721d 33c9                 xor      ecx, ecx
+0043721f 80fa0a               cmp      dl, 0xa
+00437222 7423                 je       0x437247
+00437224 80fa0d               cmp      dl, 0xd
+00437227 741e                 je       0x437247
+00437229 8b18                 mov      ebx, dword ptr [eax]
+0043722b 81fbfe0f0000         cmp      ebx, 0xffe
+00437231 7d14                 jge      0x437247
+00437233 88541804             mov      byte ptr [eax + ebx + 4], dl
+00437237 ff00                 inc      dword ptr [eax]
+00437239 80fa2e               cmp      dl, 0x2e
+0043723c 7509                 jne      0x437247
+0043723e 8b10                 mov      edx, dword ptr [eax]
+00437240 c644100400           mov      byte ptr [eax + edx + 4], 0
+00437245 b101                 mov      cl, 1
+00437247 8bc1                 mov      eax, ecx
+00437249 5b                   pop      ebx
+0043724a c3                   ret      
+0043724b 90                   nop      
+0043724c 53                   push     ebx
+0043724d 83c4f8               add      esp, -8
+00437250 8bda                 mov      ebx, edx
+00437252 8bd4                 mov      edx, esp
+00437254 b904000000           mov      ecx, 4
+00437259 e822b5fcff           call     0x402780
+0043725e 8a0424               mov      al, byte ptr [esp]
+00437261 c1e002               shl      eax, 2
+00437264 33d2                 xor      edx, edx
+00437266 8a542401             mov      dl, byte ptr [esp + 1]
+0043726a c1ea04               shr      edx, 4
+0043726d 0ac2                 or       al, dl
+0043726f 8803                 mov      byte ptr [ebx], al
+00437271 43                   inc      ebx
+00437272 8a442401             mov      al, byte ptr [esp + 1]
+00437276 c1e004               shl      eax, 4
+00437279 33d2                 xor      edx, edx
+0043727b 8a542402             mov      dl, byte ptr [esp + 2]
+0043727f c1ea02               shr      edx, 2
+00437282 0ac2                 or       al, dl
+00437284 8803                 mov      byte ptr [ebx], al
+00437286 43                   inc      ebx
+00437287 8a442402             mov      al, byte ptr [esp + 2]
+0043728b c1e006               shl      eax, 6
+0043728e 8a542403             mov      dl, byte ptr [esp + 3]
+00437292 0ac2                 or       al, dl
+00437294 8803                 mov      byte ptr [ebx], al
+00437296 59                   pop      ecx
+00437297 5a                   pop      edx
+00437298 5b                   pop      ebx
+00437299 c3                   ret      
+0043729a 8bc0                 mov      eax, eax
+0043729c 53                   push     ebx
+0043729d 56                   push     esi
+0043729e 57                   push     edi
+0043729f 55                   push     ebp
+004372a0 81c404f0ffff         add      esp, 0xfffff004
+004372a6 50                   push     eax
+004372a7 83c4f0               add      esp, -0x10
+004372aa 8bfa                 mov      edi, edx
+004372ac 8bd8                 mov      ebx, eax
+004372ae 8b03                 mov      eax, dword ptr [ebx]
+004372b0 8bd0                 mov      edx, eax
+004372b2 4a                   dec      edx
+004372b3 85d2                 test     edx, edx
+004372b5 7903                 jns      0x4372ba
+004372b7 83c203               add      edx, 3
+004372ba c1fa02               sar      edx, 2
+004372bd 891424               mov      dword ptr [esp], edx
+004372c0 8bc8                 mov      ecx, eax
+004372c2 8d542404             lea      edx, [esp + 4]
+004372c6 8d4304               lea      eax, [ebx + 4]
+004372c9 e8b2b4fcff           call     0x402780
+004372ce 8b03                 mov      eax, dword ptr [ebx]
+004372d0 c644040400           mov      byte ptr [esp + eax + 4], 0
+004372d5 c644040500           mov      byte ptr [esp + eax + 5], 0
+004372da c644040600           mov      byte ptr [esp + eax + 6], 0
+004372df c644040700           mov      byte ptr [esp + eax + 7], 0
+004372e4 8b1c24               mov      ebx, dword ptr [esp]
+004372e7 c1e302               shl      ebx, 2
+004372ea 4b                   dec      ebx
+004372eb 85db                 test     ebx, ebx
+004372ed 7c0c                 jl       0x4372fb
+004372ef 43                   inc      ebx
+004372f0 8d442404             lea      eax, [esp + 4]
+004372f4 80283b               sub      byte ptr [eax], 0x3b
+004372f7 40                   inc      eax
+004372f8 4b                   dec      ebx
+004372f9 75f9                 jne      0x4372f4
+004372fb 8b1c24               mov      ebx, dword ptr [esp]
+004372fe 4b                   dec      ebx
+004372ff 85db                 test     ebx, ebx
+00437301 7c1a                 jl       0x43731d
+00437303 43                   inc      ebx
+00437304 8d742404             lea      esi, [esp + 4]
+00437308 8d6f04               lea      ebp, [edi + 4]
+0043730b 8bd5                 mov      edx, ebp
+0043730d 8bc6                 mov      eax, esi
+0043730f e838ffffff           call     0x43724c
+00437314 83c503               add      ebp, 3
+00437317 83c604               add      esi, 4
+0043731a 4b                   dec      ebx
+0043731b 75ee                 jne      0x43730b
+0043731d 8b0424               mov      eax, dword ptr [esp]
+00437320 8d0440               lea      eax, [eax + eax*2]
+00437323 8907                 mov      dword ptr [edi], eax
+00437325 3d00100000           cmp      eax, 0x1000
+0043732a 7d05                 jge      0x437331
+0043732c c644070400           mov      byte ptr [edi + eax + 4], 0
+00437331 81c410100000         add      esp, 0x1010
+00437337 5d                   pop      ebp
+00437338 5f                   pop      edi
+00437339 5e                   pop      esi
+0043733a 5b                   pop      ebx
+0043733b c3                   ret      
+0043733c 53                   push     ebx
+0043733d 83c4f8               add      esp, -8
+00437340 8bda                 mov      ebx, edx
+00437342 8bd4                 mov      edx, esp
+00437344 b903000000           mov      ecx, 3
+00437349 e832b4fcff           call     0x402780
+0043734e 33c0                 xor      eax, eax
+00437350 8a0424               mov      al, byte ptr [esp]
+00437353 c1e802               shr      eax, 2
+00437356 8803                 mov      byte ptr [ebx], al
+00437358 43                   inc      ebx
+00437359 8a0424               mov      al, byte ptr [esp]
+0043735c 2403                 and      al, 3
+0043735e c1e004               shl      eax, 4
+00437361 33d2                 xor      edx, edx
+00437363 8a542401             mov      dl, byte ptr [esp + 1]
+00437367 c1ea04               shr      edx, 4
+0043736a 0ac2                 or       al, dl
+0043736c 8803                 mov      byte ptr [ebx], al
+0043736e 43                   inc      ebx
+0043736f 8a442401             mov      al, byte ptr [esp + 1]
+00437373 240f                 and      al, 0xf
+00437375 c1e002               shl      eax, 2
+00437378 33d2                 xor      edx, edx
+0043737a 8a542402             mov      dl, byte ptr [esp + 2]
+0043737e c1ea06               shr      edx, 6
+00437381 0ac2                 or       al, dl
+00437383 8803                 mov      byte ptr [ebx], al
+00437385 43                   inc      ebx
+00437386 8a442402             mov      al, byte ptr [esp + 2]
+0043738a 243f                 and      al, 0x3f
+0043738c 8803                 mov      byte ptr [ebx], al
+0043738e 59                   pop      ecx
+0043738f 5a                   pop      edx
+00437390 5b                   pop      ebx
+00437391 c3                   ret      
+00437392 8bc0                 mov      eax, eax
+00437394 53                   push     ebx
+00437395 56                   push     esi
+00437396 57                   push     edi
+00437397 55                   push     ebp
+00437398 51                   push     ecx
+00437399 8bea                 mov      ebp, edx
+0043739b 8bc8                 mov      ecx, eax
+0043739d 8b01                 mov      eax, dword ptr [ecx]
+0043739f c644010400           mov      byte ptr [ecx + eax + 4], 0
+004373a4 8b19                 mov      ebx, dword ptr [ecx]
+004373a6 8bc3                 mov      eax, ebx
+004373a8 be03000000           mov      esi, 3
+004373ad 99                   cdq      
+004373ae f7fe                 idiv     esi
+004373b0 890424               mov      dword ptr [esp], eax
+004373b3 8bc3                 mov      eax, ebx
+004373b5 bb03000000           mov      ebx, 3
+004373ba 99                   cdq      
+004373bb f7fb                 idiv     ebx
+004373bd 85d2                 test     edx, edx
+004373bf 7403                 je       0x4373c4
+004373c1 ff0424               inc      dword ptr [esp]
+004373c4 8b3c24               mov      edi, dword ptr [esp]
+004373c7 4f                   dec      edi
+004373c8 85ff                 test     edi, edi
+004373ca 7c28                 jl       0x4373f4
+004373cc 47                   inc      edi
+004373cd 8d7104               lea      esi, [ecx + 4]
+004373d0 8d5d04               lea      ebx, [ebp + 4]
+004373d3 8bd3                 mov      edx, ebx
+004373d5 8bc6                 mov      eax, esi
+004373d7 e860ffffff           call     0x43733c
+004373dc 80033b               add      byte ptr [ebx], 0x3b
+004373df 8043013b             add      byte ptr [ebx + 1], 0x3b
+004373e3 8043023b             add      byte ptr [ebx + 2], 0x3b
+004373e7 8043033b             add      byte ptr [ebx + 3], 0x3b
+004373eb 83c304               add      ebx, 4
+004373ee 83c603               add      esi, 3
+004373f1 4f                   dec      edi
+004373f2 75df                 jne      0x4373d3
+004373f4 8b0424               mov      eax, dword ptr [esp]
+004373f7 c1e002               shl      eax, 2
+004373fa c64405042e           mov      byte ptr [ebp + eax + 4], 0x2e
+004373ff c64405050a           mov      byte ptr [ebp + eax + 5], 0xa
+00437404 8bd0                 mov      edx, eax
+00437406 83c202               add      edx, 2
+00437409 895500               mov      dword ptr [ebp], edx
+0043740c c644150400           mov      byte ptr [ebp + edx + 4], 0
+00437411 5a                   pop      edx
+00437412 5d                   pop      ebp
+00437413 5f                   pop      edi
+00437414 5e                   pop      esi
+00437415 5b                   pop      ebx
+00437416 c3                   ret      
+00437417 90                   nop      

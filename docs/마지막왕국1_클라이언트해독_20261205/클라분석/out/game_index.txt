@@ -1,0 +1,584 @@
+
+## game-lib (TAns2Image, TStringDb, TComDataList, THangul)
+00434d0c   292                                       
+00434e30    16                                       
+00434e40   200                                       
+00434f08   132                                       
+00434f8c    48                                       
+00434fbc    84                                       
+00435010   252                                      'TAns2Image: GemMem Failed for Bits' -> @ClassCreate, @GetMem, @RaiseExcept, FillChar
+0043510c    56 TAns2Image.Destroy                    -> @FreeMem, TObject.Destroy, @ClassDestroy
+00435144    32                                       
+00435164   192                                       -> Rect
+00435224    88                                       
+0043527c    88                                       
+004352d4   504                                       -> Rect
+004354cc   320                                       -> Rect, Move
+0043560c   296                                       -> Rect
+00435734   596                                       -> Rect
+00435988   324                                      'TAns2Image: GemMem Failed for Bits' -> @LStrAddRef, @FreeMem, @GetMem, @RaiseExcept, FillChar, @LStrClr
+00435acc    64                                       -> @ClassCreate, TObject.Create
+00435b0c    80 TAns2ImageLib.Destroy                 -> TList.Get, TObject.Free, TObject.Destroy, @ClassDestroy
+00435b5c   136                                       -> @LStrAddRef, TList.Get, @LStrCmp, @LStrClr
+00435be4     8                                       
+00435bec    24                                       -> TList.Get
+00435c04    52                                       -> TList.Get, TObject.Free, TList.Clear
+00435c38    12                                       -> TList.Add
+00435c44   824                                      '이 없습니다.' 'TAns2Image: GemMem Failed ' 'Not a valid Image Library File' -> @LStrAddRef, FileExists, @LStrCat3, StrPLCopy_LStr, MessageBoxA, TFileStream.Create, TList.Get, TObject.Free, TList.Clear, TStream.ReadBuffer?, @RaiseExcept, @GetMem, @FreeMem, @LStrClr
+00435f7c   228                                      'TNoryImage: Failed to allocate a DIB' -> @RaiseExcept, @FreeMem
+00436060   564                                      'bitmask.dat' -> TObject.Free, FileExists, TFileStream.Create, TStream.ReadBuffer?
+00436294    16                                       
+004362a4   204                                       
+00436370    48                                       
+004363a0    60                                       -> StrPas
+004363dc   168                                       -> @ClassCreate, @LStrLAsg, TObject.Create, @LStrClr
+00436484    84 TStringDb.Destroy                     -> TObject.Free, @FreeMem, TObject.Destroy, @ClassDestroy
+004364d8   160                                       -> @LStrAddRef, CompareStr, @LStrClr
+00436578   160                                       -> @LStrAddRef, @LStrClr
+00436618   184                                      '이 없습니다.' '의 크기가 틀립니다.' -> @LStrAddRef, @LStrCat3, StrPLCopy_LStr, MessageBoxA
+004366d0   524                                       -> MessageBoxA, TFileStream.Create, TStream.ReadBuffer?, TObject.Free, @LStrAsg, @LStrLAsg, @LStrClr, @LStrArrayClr
+004368dc   228                                       -> @LStrAddRef, @LStrAsg, @LStrLAsg, @LStrArrayClr, @LStrClr
+004369c0   252                                       -> @LStrClr, @LStrCatN, @LStrArrayClr
+00436abc   224                                      ' : Field Not Found : ' -> @LStrAddRef, @LStrClr, @LStrCmp, @LStrCatN, Ans_Draw?, @LStrArrayClr
+00436b9c   392                                       -> @LStrAddRef, @LStrArrayClr
+00436d24    52                                       
+00436d58   180                                       
+00436e0c    52                                       -> @ClassCreate
+00436e40    36 TBufferClass.Destroy                  -> TObject.Destroy, @ClassDestroy
+00436e64    28                                       
+00436e80    40                                       
+00436ea8   196                                       -> Move
+00436f6c   232                                       -> Move
+00437054    92                                       -> @ClassCreate, FillChar
+004370b0    36 TComDataList.Destroy                  -> TObject.Destroy, @ClassDestroy
+004370d4    72                                       -> Move
+0043711c   112                                       -> Move
+0043718c    44                                       -> Move
+004371b8    20                                       -> Move
+004371cc    20                                       -> FillChar
+004371e0    60                                       -> FillChar
+0043721c    48                                       
+0043724c    80                                       -> Move
+0043729c   160                                       -> Move
+0043733c    88                                       -> Move
+00437394   268                                       
+004374a0     8                                       
+004374a8     8                                       
+004374b0     8                                       
+004374b8     8                                       
+004374c0   136                                       
+00437548   168                                       -> @Real2Ext
+004375f0   168                                       -> @Real2Ext
+00437698   152                                       -> @LStrAddRef, @LStrLen, Copy, @LStrAsg, @LStrArrayClr
+00437730    88                                       -> @ClassCreate, TObject.Create, FillChar
+00437788    84 TComDataList.Destroy                  -> TList.Get, @FreeMem, TObject.Free, TObject.Destroy, @ClassDestroy
+004377dc   120                                       -> TList.Get, Move, @FreeMem
+00437854    92                                       -> Move
+004378b0   364                                       
+00437a1c    92                                       
+00437a78   172                                       
+00437b24  1252                                       -> @Real2Ext
+00438008   108                                       
+00438074   108                                       
+004380e0    60                                       
+0043811c    72                                       
+00438164   632                                      '%s 파일이 없습니다.' -> @LStrAddRef, FmtStr, StrPLCopy_LStr, MessageBoxA, TFileStream.Create, TStream.ReadBuffer?, TObject.Free, @LStrClr
+004383dc   192                                      'TAnsImage: GemMem Failed for Bits' -> @ClassCreate, @GetMem, @RaiseExcept, FillChar
+0043849c    56 TAnsImage.Destroy                     -> @FreeMem, TObject.Destroy, @ClassDestroy
+004384d4    28                                       -> FillChar
+004384f0   568                                       -> Rect
+00438728    56 THangul.v09                           -> @ClassCreate, TComponent.v09
+00438760    36 THangul.Destroy                       -> TComponent.Destroy, @ClassDestroy
+00438784    44 THangul.v03                           
+004387b0   470                                       -> FillChar
+00438986   106                                       
+004389f0    84                                       -> FillChar, Move
+00438a44   560                                       -> Move
+00438c74   312                                       -> Move
+00438dac    57                                       -> @LStrAddRef
+00438de5   147                                      '(Error!!) Hangul font file not found !' -> Ans_Draw?, @LStrClr
+00438e78   168                                      '(Error!!) FontTbl file not found !' -> @LStrAddRef, Ans_Draw?, @LStrClr
+00438f20   172                                      '(Error!!) English font file not found !' -> @LStrAddRef, Ans_Draw?, @LStrClr
+00438fcc     4                                       
+00438fd0  2372                                       -> @LStrAddRef, @LStrLen, @LStrClr
+
+## TMap / TObjectDataList / TTileDataList
+00442798    52                                       -> @ClassCreate, TObject.Create
+004427cc    52 TObjectDataList.Destroy               -> TObject.Free, TObject.Destroy, @ClassDestroy
+00442800    88                                       -> TList.Get, TObject.Free, @FreeMem, TList.Clear
+00442858   156                                       -> @LStrAddRef, StrPLCopy_LStr, TList.Get, @LStrClr
+004428f4    24                                       -> TList.Get
+0044290c   516                                      'Not a valid Object Library File' -> @LStrAddRef, FileExists, TFileStream.Create, TStream.ReadBuffer?, @RaiseExcept, @GetMem, TList.Add, TObject.Free, @LStrClr
+00442b10    52                                       -> @ClassCreate, TObject.Create
+00442b44    52 TTileDataList.Destroy                 -> TObject.Free, TObject.Destroy, @ClassDestroy
+00442b78   100                                       -> TList.Get, TObject.Free, @FreeMem, TList.Clear
+00442bdc    84                                       -> TList.Get
+00442c30    24                                       -> TList.Get
+00442c48   572                                      'Not a valid Tile Library File' -> @LStrAddRef, FileExists, TFileStream.Create, TStream.ReadBuffer?, @RaiseExcept, @GetMem, Move, @FreeMem, TList.Add, TObject.Free, @LStrClr
+00442e84   152                                       -> FillChar
+00442f1c   252                                       
+00443018   192                                       -> @ClassCreate, @LStrClr, TObject.Create
+004430d8   176 TMap.Destroy                          -> TList.Get, @FreeMem, TList.Clear, TObject.Free, TObject.Destroy, @ClassDestroy
+00443188   648                                      'Not a valid Image Library File' c'ЯW' c'ㅑW' -> @LStrAddRef, FileExists, TFileStream.Create, TStream.ReadBuffer?, @RaiseExcept, TList.Get, @FreeMem, TList.Clear, @GetMem, TList.Add, TObject.Free, @LStrClr
+00443410   288                                       -> @LStrAddRef, CompareStr, @LStrLAsg, @LStrClr
+00443530   228                                      c'ЯW' -> TList.Get
+00443614   224                                      c'ㅑW' -> @LStrClr
+004436f4   144                                       
+00443784   132                                       
+00443808    16                                       
+00443818  2060                                      c'ЯW' 
+
+## TEventButton/TGauge
+00445955   359                                       
+00445abc   292 TEventButton.v21                      -> Rect, TControl.GetText, @LStrClr
+00445be0    68 TEventButton.dyn-24                   -> TControl.dyn-24
+00445c24    24 TEventButton.dyn-25                   -> TControl.dyn-25
+00445c3c  1248 TEventButton.dyn-26                   -> TControl.dyn-26
+
+## TBltBitmap / LZRW1KH / TILabel
+0044611c   132 TBltBitmap.MakeLike                   -> Rect
+004461a0    56                                       
+004461d8    56                                       
+00446210   156 TGauge.v09                            -> @ClassCreate, TGraphicControl.v09, TControl.SetWidth, TControl.SetHeight
+004462ac    36                                       
+004462d0   424 TGauge.v21                            -> TBitmap.v03, TBltBitmap.MakeLike, TObject.Free
+00446478    84                                       -> Rect
+004464cc   356                                      '%d%%' -> TBitmap.v03, TBltBitmap.MakeLike, FmtStr, TObject.Free, @LStrClr
+00446630    64                                       
+00446670   260                                       -> Rect
+00446774   360                                       
+004468dc   192                                       
+0044699c  1636                                       
+00447000    80 TILabel.v09                           -> @ClassCreate, TCustomLabel.v09
+00447050    52 TILabel.Destroy                       -> TObject.Free, TGraphicControl.Destroy, @ClassDestroy
+00447084    80                                       -> TObject.Free
+004470d4    16                                       
+004470e4   184 TILabel.v21                           -> TCustomLabel.v21
+0044719c   420                                       -> TCustomLabel.v21
+
+## game forms & objects
+00460c1c    20 TConversion.v00                       
+00460c30  4176 TConversion.v01                       
+00461c80   132 TADXProgressBar.v09                   -> @ClassCreate, TCustomLabel.v09, TControl.SetWidth, TControl.SetHeight
+00461d04    48 TADXProgressBar.Destroy               -> TObject.Free, TGraphicControl.Destroy, @ClassDestroy
+00461d34     8 TADXProgressBar.v03                   -> TAdxLabel.v03
+00461d3c   108 TADXProgressBar.v21                   -> TAdxLabel.v21, TControl.SetWidth, TControl.SetHeight
+00461da8   132 TADXProgressBar.dyn-31                -> OffsetRect, TDirectDrawSurface.GetCanvas
+00461e2c   184 TAdxAnimateButton.v09                 -> @ClassCreate, TCustomPanel.v09, @LStrClr, TControl.SetText, TTimer.v09, TTimer.SetEnabled
+00461ee4    64 TAdxAnimateButton.Destroy             -> TObject.Free, TCustomControl.Destroy, @ClassDestroy
+00461f24    84 TAdxAnimateButton.dyn-38              
+00461f78   144 TAdxAnimateButton.v31                 -> TCustomPanel.v31, TTimer.SetEnabled
+00462008   100 TAdxAnimateButton.v03                 -> TComponent.v03, TControl.SetWidth, TControl.SetHeight
+0046206c    32 TAdxAnimateButton.WM_b013             -> TControl.WM_b013, TTimer.SetEnabled
+0046208c    20 TAdxAnimateButton.WM_b014             -> TControl.WM_b014
+004620a0   180 TAdxAnimateImage.v09                  -> @ClassCreate, TCustomPanel.v09, @LStrClr, TControl.SetText, TTimer.v09, TTimer.SetEnabled
+00462154    64 TAdxAnimateImage.Destroy              -> TObject.Free, TCustomControl.Destroy, @ClassDestroy
+00462194    84 TAdxAnimateImage.dyn-38               
+004621e8    92 TAdxAnimateImage.v31                  -> TCustomPanel.v31
+00462244   100 TAdxAnimateImage.v03                  -> TComponent.v03, TControl.SetWidth, TControl.SetHeight
+004622a8    56 TAdxButton.v09                        -> @ClassCreate, TSpeedButton.v09
+004622e0    36 TAdxButton.Destroy                    -> TSpeedButton.Destroy, @ClassDestroy
+00462304    20 TAdxButton.WM_b013                    -> TSpeedButton.WM_b013
+00462318    20 TAdxButton.WM_b014                    -> TSpeedButton.WM_b014
+0046232c     8 TAdxButton.v03                        -> TSpeedButton.v03
+00462334   504                                       -> OffsetRect, TDirectDrawSurface.GetCanvas, TControl.GetText, @LStrLen, @LStrToPChar, DrawTextA, @LStrClr
+0046252c    76 TAdxListBox.v09                       -> @ClassCreate, TCustomListBox.v09, @LStrClr
+00462578    48 TAdxListBox.Destroy                   -> TObject.Free, TCustomListBox.Destroy, @ClassDestroy
+004625a8    56 TAdxListBox.v03                       -> TComponent.v03
+004625e0   524                                       -> OffsetRect
+004627ec   784                                       -> OffsetRect, TDirectDrawSurface.GetCanvas, @LStrLen, @LStrToPChar, DrawTextA, @LStrClr
+00462afc   136 TADxForm.v09                          -> @ClassCreate, TComponent.v09, TObject.Create, @LStrClr
+00462b84    68 TADxForm.Destroy                      -> TObject.Free, TComponent.Destroy, @ClassDestroy
+00462bc8    88                                       -> @LStrAddRef, @LStrLAsg, @LStrClr
+00462c20   740 TADxForm.v03                          -> TComponent.v03, TList.Clear, @IsClass, TList.Add
+00462f04   336                                       -> TList.Get, @IsClass, @CallDynaInst
+00463054     8 TAdxLabel.WM_b013                     
+0046305c     8 TAdxLabel.WM_b014                     
+00463064   116                                       -> @LStrAddRef, TControl.SetText, @CallDynaInst, @LStrClr, TControl.GetText
+004630d8   348                                       -> @LStrCat, OffsetRect, @LStrLen, @LStrToPChar, DrawTextA, @LStrClr
+00463234   364 TAdxLabel.dyn-31                      -> TDirectDrawSurface.GetCanvas, OffsetRect
+004633a0     8 TAdxLabel.v21                         -> TCustomLabel.v21
+004633a8     8 TAdxLabel.v03                         -> TCustomLabel.v03
+004633b0    84                                       -> TDirectDrawSurface.GetCanvas
+00463404     8 TAdxImage.v21                         -> TImage.v21
+0046340c     8 TAdxImage.v03                         -> TComponent.v03
+00463414     4 TADXImageLabel.v21                    
+00463418   196 TADXImageLabel.dyn-31                 -> TDirectDrawSurface.GetCanvas, TAdxLabel.dyn-31
+004634dc   144 TAdxEdit.v09                          -> @ClassCreate, TCustomEdit.v09, @LStrClr, TTimer.v09, TTimer.SetEnabled
+0046356c    52 TAdxEdit.Destroy                      -> TObject.Free, TWinControl.Destroy, @ClassDestroy
+004635a0   620                                       -> TDirectDrawSurface.GetCanvas, OffsetRect, TControl.GetText, TControl.SetText, @LStrLen, @LStrLAsg, Copy, @LStrCatN, @LStrToPChar, DrawTextA, @LStrArrayClr, @LStrClr
+0046380c   116                                       -> TWinControl.GetHandle
+00463880   168                                       
+00463928   184 TAdxEdit.v03                          -> TComponent.v03
+004639e0   164 TAdxMemo.v09                          -> @ClassCreate, TCustomMemo.v09, @LStrClr, TTimer.v09, TTimer.SetEnabled
+00463a84    52 TAdxMemo.Destroy                      -> TObject.Free, TCustomMemo.Destroy, @ClassDestroy
+00463ab8   852                                       -> TDirectDrawSurface.GetCanvas, OffsetRect, TControl.SetText, TControl.GetText, @LStrLen, @LStrLAsg, Copy, @LStrCatN, @LStrToPChar, DrawTextA, @LStrArrayClr, @LStrClr
+00463e0c   696 TAdxMemo.v03                          -> TCustomMemo.v03
+004640c4    84                                       
+00464118    88 TFrmSockets.FormCreate               c'@훇' 
+00464170    12 TFrmSockets.FormDestroy               -> TObject.Free
+0046417c     8                                       
+00464184    28                                       
+004641a0     8 TFrmSockets.MainSocketWrite           
+004641a8    76                                       -> FillChar
+004641f4   100 TFrmSockets.MainSocketRead            
+00464258   336                                       -> Move
+004643a8   412 TFrmSockets.MainSocketConnect        c'P훇' 'azacom' c'를G' c'@훇' 'Connect' 'CONNECTED' -> @LStrCmp, StrPLCopy_LStr, TControl.SetText
+00464544    92 TFrmSockets.MainSocketDisconnect     c'@훇' 'DISCONNECTED' -> TControl.SetText
+004645a0   172 TFrmSockets.MainSocketError          'Connect Fail!!!' c'E훇' -> Ans_Draw?, IntToStr, TControl.SetText, @LStrClr
+0046464c    40                                       
+00464674    68                                       -> FillChar
+004646b8   160                                      c'@훇' -> FillChar
+00464758    72 TFrmSockets.BtnMainClick             'Connecting...' -> TControl.SetText
+004647a0   322 TFrmSockets.FormShow                  -> TControl.SetTop
+004648e2   558                                       
+00464b10    52 TFrmAttrib.WM_14                      -> TWinControl.GetHandle
+00464b44    84 TFrmAttrib.FormCreate                 -> TObject.Create, TControl.SetLeft, TControl.SetTop
+00464b98  1944                                      c'|훇' '돈이 %d원 올랐습니다.' c'@훇' '돈이 %d원 줄었습니다.' '경험치가 %d 올랐습니다.' -> IntToStr, TControl.SetText, StrPas, @LStrAsg, TCustomForm.SetVisible, TControl.GetText, FmtStr, @LStrClr, @LStrArrayClr
+00465330   196 TFrmAttrib.LbCStrengthClick          c'操W' c'@훇' -> TControl.GetText, @LStrCmp, @LStrClr
+004653f4    12                                       -> TCustomForm.SetVisible
+00465400    20 TFrmAttrib.OnClick                   c'@훇' 
+00465414    28 TFrmAttrib.FormKeyDown               c'@훇' -> TFrmHpMain.EdFocusKeyDown
+00465430    16 TFrmAttrib.FormKeyPress              c'@훇' -> TFrmHpMain.EdFocusKeyPress
+00465440    28 TFrmAttrib.FormKeyUp                 c'@훇' -> TFrmHpMain.EdFocusKeyUp
+0046545c    16                                      c'@훇' 
+0046546c     4 TFrmAttrib.ILbCLifePaint              
+00465470     4 TFrmAttrib.ILbCManaPaint              
+00465474    40 TFrmAttrib.LbGoldMouseMove            
+0046549c   760 TFrmAttrib.LbGoldStartDrag            -> @IsClass
+00465794    28 TFrmMagic.FormKeyDown                c'@훇' -> TFrmHpMain.EdFocusKeyDown
+004657b0    16 TFrmMagic.FormKeyPress               c'@훇' -> TFrmHpMain.EdFocusKeyPress
+004657c0    28 TFrmMagic.FormKeyUp                  c'@훇' -> TFrmHpMain.EdFocusKeyUp
+004657dc    84                                       
+00465830   448 TFrmMagic.FormCreate                 c'@훇' -> TObject.Create, TControl.SetLeft, TControl.SetTop, FillChar, TILabel.v09, TControl.SetWidth, TControl.SetHeight
+004659f0    12 TFrmMagic.FormDestroy                 -> TObject.Free
+004659fc    16                                      c'@훇' 
+00465a0c    52 TFrmMagic.WM_14                       -> TWinControl.GetHandle
+00465a40   108                                      c'豁W' -> TCustomForm.SetVisible, TCustomForm.Hide, TCustomForm.Show
+00465aac   508                                       -> @LStrAsg, IntToStr, @LStrCatN, FillChar, @LStrClr, @LStrArrayClr
+00465ca8    48 TFrmMagic.ILabelsClick               c'|훇' 
+00465cd8    20 TFrmMagic.Image1MouseMove             
+00465cec    52 TFrmMagic.ILabelsStartDrag            -> @IsClass
+00465d20     8 TFrmMagic.ILabelsEndDrag              
+00465d28    48 TFrmMagic.ILabelsDragOver             -> @AsClass
+00465d58    84 TFrmMagic.ILabelsDragDrop            c'操W' -> @AsClass
+00465dac    40 TFrmMagic.FormHide                   c'@훇' c'D훇' -> TCustomForm.Show
+00465dd4     8 TFrmMagic.BtnCloseClick               -> TCustomForm.Hide
+00465ddc    24 TFrmMagic.PMenuSelectClick            -> TFrmMagic.ILabelsClick
+00465df4   820 TFrmMagic.PMenuDeleteClick           c'操W' 
+00466128   656                                       
+004663b8    84                                       
+0046640c    27 TFrmItem.FormCreate                  c'@훇' -> TControl.SetLeft
+00466427   361                                       -> TControl.SetTop, TObject.Create, FillChar, TILabel.v09, TControl.SetLeft, TControl.SetWidth, TControl.SetHeight
+00466590    12 TFrmItem.FormDestroy                  -> TObject.Free
+0046659c    16                                      c'@훇' 
+004665ac    52 TFrmItem.WM_14                        -> TWinControl.GetHandle
+004665e0    28 TFrmItem.FormKeyDown                 c'@훇' -> TFrmHpMain.EdFocusKeyDown
+004665fc    16 TFrmItem.FormKeyPress                c'@훇' -> TFrmHpMain.EdFocusKeyPress
+0046660c    28 TFrmItem.FormKeyUp                   c'@훇' -> TFrmHpMain.EdFocusKeyUp
+00466628   240                                       -> @LStrAddRef, TControl.SetText, @LStrLAsg, @LStrClr
+00466718   132                                       -> @LStrAddRef, TControl.SetText, @LStrLAsg, @LStrClr
+0046679c    52                                       -> TCustomForm.Hide, TCustomForm.Show
+004667d0    92                                      'LIFE DRUG' -> Pos
+0046682c    92                                       -> Pos
+00466888  1708                                       -> @LStrAsg, StrPas, @LStrLAsg, FillChar, @LStrClr, @LStrArrayClr
+00466f34    24 TFrmItem.PMUseClick                   -> TFrmItem.ILabelsDblClick
+00466f4c    68 TFrmItem.PMDropClick                 c'操W' 
+00466f90    68 TFrmItem.PMSellClick                 c'操W' 
+00466fd4    68 TFrmItem.PMEntrustClick              c'操W' 
+00467018    68 TFrmItem.PMIdentifyClick             c'操W' 
+0046705c    68 TFrmItem.PMFixClick                  c'操W' 
+004670a0    48 TFrmItem.PMWearIdentifyClick         c'操W' 
+004670d0   132 TFrmItem.WearDblClick                c'操W' 
+00467154    12 TFrmItem.PMTakeOffClick               -> TFrmItem.WearDblClick
+00467160   256 TFrmItem.ILabelsDblClick             c'操W' c'|훇' 
+00467260    32 TFrmItem.ILbWearMouseMove            c'|훇' 
+00467280    36 TFrmItem.Image1MouseMove              
+004672a4    52 TFrmItem.ILabelsStartDrag             -> @IsClass
+004672d8     8 TFrmItem.ILabelsEndDrag               
+004672e0    48 TFrmItem.ILabelsDragOver              -> @AsClass
+00467310    84 TFrmItem.ILabelsDragDrop             c'操W' -> @AsClass
+00467364    40 TFrmItem.FormHide                    c'@훇' c'D훇' -> TCustomForm.Show
+0046738c    64                                       -> TControl.SetVisible, TCustomForm.Show
+004673cc    48 TFrmItem.PMItemReturnClick           c'操W' 
+004673fc     8 TFrmItem.BtnCloseClick                
+00467404    32 TFrmItem.EntrustMouseMove            c'|훇' 
+00467424    36 TFrmItem.Image2MouseMove              
+00467448    48 TFrmItem.ILabel1DblClick             c'操W' 
+00467478   948 TFrmItem.PmFixAllClick               c'操W' 
+0046782c    16 TFrmLogOn.EdKeyPress                 c'@훇' -> TFrmHpMain.EdFocusKeyPress
+0046783c   340 TFrmLogOn.FormCreate                 c'@훇' 
+00467990     4 TFrmLogOn.FormDestroy                 
+00467994   112                                       -> TControl.SetText, TControl.SetVisible
+00467a04    28 TFrmLogOn.BtnNewClick                 
+00467a20    28 TFrmLogOn.BtnContinueClick            
+00467a3c    28 TFrmLogOn.BtnDeleteClick              
+00467a58    28 TFrmLogOn.BtnPassWordClick            
+00467a74    48 TFrmLogOn.BtnQuitClick               c'操W' c'E훇' -> TCustomForm.Hide
+00467aa4    64 TFrmLogOn.EdIdKeyDown                 
+00467ae4   952 TFrmLogOn.EdPassKeyDown              '아이디를 지웁니다.' c'를G' c'H훇' c'L훇' '아이디가 잘못됬습니다.' '아이디는 2자 이상입니다' '비밀번호가 잘못됬습니다.' '비밀번호는 4자 이상입니다.' c'操W' '잠시 기다리세요.' -> TControl.GetText, @LStrCat, @LStrLAsg, Pos, Ans_Draw?, @LStrLen, TControl.SetText, @LStrClr
+00467e9c   452 TFrmLogOn.EdConFormKeyDown           '비밀번호는 4자 이상입니다.' '새 비밀번호가 잘못됬습니다.' c'操W' '잠시 기다리세요.' -> TControl.GetText, @LStrLen, Ans_Draw?, Pos, TControl.SetText, @LStrClr
+00468060   824                                      '홈페이지: http://corea.to에서 새버전은 다운 받으세요.' c'를G' c'E훇' '아이디를 만들었습니다.' '이미 아이디가 있습니다.' '아이디가 없습니다.' '이미사용중 입니다.' '비밀번호가 틀립니다.' '아이디를 지웠습니다.' '지울 아이디가 없습니다.' '아이디 지우기를 실패했습니다.' c'豁W' -> TTimer.SetEnabled, StrPLCopy_LStr, TControl.SetText, TControl.GetText, TCustomForm.Hide, @LStrClr
+00468398    32 TFrmLogOn.Timer1Timer                 -> TControl.SetText, TTimer.SetEnabled
+004683b8   128 TFrmLogOn.FormShow                   c'豁W' c'|훇' c'륵G' -> TControl.SetLeft, TControl.SetTop, TWinControl.GetHandle, TCustomForm.Hide
+00468438    96 TFrmLogOn.FormHide                   c'E훇' c'@훇' c'豁W' c'|훇' -> TWinControl.GetHandle, TCustomForm.Show
+00468498    16                                      c'@훇' 
+004684a8   132 TFrmLogOn.EdLogOnFocusKeyDown         -> TFrmLogOn.BtnQuitClick
+0046852c     8 TFrmLogOn.ILBNewMouseMove             
+00468534   964                                       
+004688f8    76 TFrmNotice.FormCreate                'nbox.jpg' -> TControl.SetLeft, TControl.SetTop
+00468944     8 TFrmNotice.FormDestroy                
+0046894c     4 TFrmNotice.FormPaint                  
+00468950    32 TFrmNotice.FormShow                   -> TControl.SetText
+00468970    56 TFrmNotice.FormHide                  c'@훇' c'D훇' -> TCustomForm.Show
+004689a8     4                                       
+004689ac   568                                       -> TCustomForm.Show, TControl.SetText, IntToStr, StrPas, @LStrCatN, @LStrAsg, @LStrArrayClr
+00468be4   188 TFrmNotice.ListBox1DblClick          c'操W' -> @LStrAsg, @LStrArrayClr
+00468ca0     8 TFrmNotice.BtnCloseClick              -> TCustomForm.Hide
+00468ca8   784 TFrmNotice.BtnSendClick              '제목이 없습니다.' '제목을 줄이세요.' '\r' '내용이 너무 적습니다.' '내용이 너무 많습니다.' c'操W' '보냈습니다.' -> TControl.GetText, TControl.SetText, @LStrLen, @LStrClr, @LStrCatN, TWinControl.GetHandle
+00468fb8   192 TFrmNotice.BtnDownClick              c'操W' -> @LStrAsg, @LStrClr, @LStrArrayClr
+00469078    20 TFrmNotice.FormKeyDown                
+0046908c     4 TFrmNotice.FormKeyPress               
+00469090     8 TFrmNotice.FormKeyUp                  
+00469098    16                                      c'@훇' 
+004690a8    24 TFrmNotice.HangulEnter                -> TWinControl.GetHandle
+004690c0    20 TFrmNotice.HangulExit                 -> TWinControl.GetHandle
+004690d4    12 TFrmNotice.MemoNoticeEnter            
+004690e0    48 TFrmNotice.ListBox1KeyDown           c'@훇' -> TCustomForm.Hide
+00469110    60 TFrmNotice.EventButton2Click         c'操W' 
+0046914c   544 TFrmNotice.EventButton3Click         c'操W' 
+0046936c    16                                      c'@훇' 
+0046937c    52 TFrmHelp.WM_14                        -> TWinControl.GetHandle
+004693b0   132 TFrmHelp.FormCreate                  'Help.txt' 'nbox.jpg' -> TControl.SetLeft, TControl.SetTop, TControl.SetWidth, TControl.SetHeight
+00469434     8 TFrmHelp.BtnCloseClick                -> TCustomForm.Hide
+0046943c    32 TFrmHelp.ListBoxHelpKeyDown           -> TCustomForm.Hide
+0046945c    40 TFrmHelp.FormHide                    c'@훇' c'D훇' -> TCustomForm.Show
+00469484    64                                       -> TCustomForm.Hide, TCustomForm.Show, TControl.SetVisible
+004694c4   108                                       -> TCustomForm.Hide, TCustomForm.Show, TControl.SetVisible
+00469530   148                                       -> @LStrAddRef, @LStrClr
+004695c4  1028 TFrmHelp.ListBoxChatDrawItem          -> @LStrClr
+004699c8   132                                       -> @LStrAddRef, TControl.SetText, @LStrLAsg, @LStrClr
+00469a4c    16                                      c'@훇' 
+00469a5c    52                                      c'操W' -> TCustomForm.SetVisible
+00469a90   160 TFrmExChange.FormCreate              c'@훇' -> TControl.SetLeft, TControl.SetTop, TObject.Create
+00469b30   348                                       -> TControl.SetVisible, IntToStr, TControl.SetText, @LStrAsg, TCustomForm.SetVisible, @LStrArrayClr
+00469c8c    56 TFrmExChange.ILabel0DragOver          -> @AsClass
+00469cc4    96 TFrmExChange.ILabel0DragDrop         c'操W' -> @AsClass
+00469d24    44 TFrmExChange.BtnLeftClick            c'操W' 
+00469d50   556 TFrmExChange.FormShow                 
+00469f7c    16                                      c'@훇' 
+00469f8c    12                                       -> TCustomForm.SetVisible
+00469f98    48 TFrmCount.FormCreate                 c'@훇' -> TControl.SetLeft, TControl.SetTop
+00469fc8    16 TFrmCount.BtnCancelClick              -> TCustomForm.SetVisible
+00469fd8    16 TFrmCount.BtnOkClick                  -> TCustomForm.SetVisible
+00469fe8    48 TFrmCount.EditCountKeyDown            -> TFrmCount.BtnOkClick, TFrmCount.BtnCancelClick
+0046a018     8 TFrmCount.FormShow                    
+0046a020   160 TFrmCount.FormHide                   c'操W' c'@훇' -> TControl.GetText, @LStrClr
+0046a0c0    16 TFrmCount.EditCountKeyPress           
+0046a0d0  1144                                       -> TControl.SetText, IntToStr, TCustomForm.SetVisible, @LStrClr
+0046a548   216                                      c'操W' -> timeGetTime
+0046a620    48 TFrmHpMain.WM_14                      -> TWinControl.GetHandle
+0046a650    60                                       
+0046a68c   388                                      'param.dat' '\r' c'를G' -> FileExists, TObject.Create, CompareStr, StrPLCopy_LStr, @LStrClr, @LStrCatN, TObject.Free
+0046a810   564 TFrmHpMain.FormCreate                c'를G' 'lktil.til' 'lkobj.obj' 'azacom' -> TControl.SetLeft, TControl.SetTop, @LStrLAsg, timeGetTime, FillChar, @LStrCmp
+0046aa44    52 TFrmHpMain.FormDestroy                -> TObject.Free
+0046aa78   580 TFrmHpMain.FormActivate              c'操W' 'azacom' 'Addr.adr' -> @LStrAsg, @LStrCmp, FileExists, TObject.Create, TObject.Free, @LStrArrayClr
+0046acbc     8 TFrmHpMain.FormPaint                  
+0046acc4   444                                      c'8훇' c'0훇' c'|훇' c' 훇' c'(훇' c'豁W' -> TCustomForm.Hide, FillChar
+0046ae80     8 TFrmHpMain.TimerNetStateTimer         
+0046ae88   380                                      c'를G' c' 훇' c'(훇' c'망W' -> timeGetTime, TDirectDrawSurface.GetCanvas
+0046b004     4 TFrmHpMain.WM_3                       
+0046b008   364                                      c'(훇' c'|훇' '=>' -> @LStrAddRef, @LStrAsg, Pos, @LStrCat3, @LStrArrayClr
+0046b174   176                                      c'豁W' c'8훇' c'0훇' c'(훇' c' 훇' -> TCustomForm.Hide
+0046b224  3508                                      c'0훇' c'8훇' c'操W' c'ЯW' c'ㅑW' c'|훇' '%5d' c'豁W' 'map\\' '%d:%d' c' 훇' -> TTimer.SetEnabled, timeGetTime, IntToStr, @LStrAsg, CompareStr, @LStrLAsg, FmtStr, TControl.SetText, @LStrCat3, Move, @LStrClr, @LStrArrayClr
+0046bfd8  2956 TFrmHpMain.EdFocusKeyDown            c'豁W' c'0훇' c'8훇' c'(훇' c' 훇' c'|훇' c'操W' c'를G' '%d:%d' -> TCustomForm.Hide, TWinControl.GetHandle, TControl.SetVisible, @LStrCat, TControl.SetText, TControl.GetText, @LStrLen, TCustomForm.Show, Pos, @LStrCat3, timeGetTime, FmtStr, @LStrClr
+0046cb64    16 TFrmHpMain.EdFocusKeyPress            
+0046cb74    44 TFrmHpMain.EdFocusKeyUp               
+0046cba0   684 TFrmHpMain.LbBackScreenMouseDown     c'操W' 
+0046ce4c    92 TFrmHpMain.LbBackScreenMouseMove      
+0046cea8    32 TFrmHpMain.LbBackScreenMouseUp        
+0046cec8   156 TFrmHpMain.DXDrawDblClick            c'操W' 
+0046cf64   328 TFrmHpMain.LbBackScreenClick          
+0046d0ac   324                                      c'操W' 
+0046d1f0   704                                      c'操W' '%d:%d' c'|훇' -> FmtStr, TControl.SetText, @LStrClr
+0046d4b0   124                                      c'망W' 
+0046d52c   272                                      c'망W' 
+0046d63c   204 TFrmHpMain.FormDragDrop              c'操W' -> @AsClass
+0046d708    48 TFrmHpMain.FormDragOver               -> @AsClass
+0046d738   376                                      'CONNECTED' 'The Last Kingdom' c'操W' 'DISCONNECTED' -> @LStrAddRef, @LStrCmp, TControl.SetText, TCustomForm.Show, TTimer.SetEnabled, @LStrClr
+0046d8b0   320 TFrmHpMain.DXDrawInitialize           -> TControl.SetVisible, TDirectDrawSurface.GetCanvas
+0046d9f0    40 TFrmHpMain.FormCloseQuery            c'操W' 
+0046da18   368 TFrmHpMain.Timer1Timer               c'|훇' 'Send' c'操W' -> timeGetTime, TControl.SetText, @LStrClr
+0046db88  1771 TFrmHpMain.TimerReEnterTimer         c'操W' -> @LStrClr
+0046e273     1                                       
+0046e274   200 TFrmBottom.FormCreate                'FileData.dat' -> TControl.SetLeft, TControl.SetTop, TObject.Create, FillChar, FileExists, TFileStream.Create, TStream.ReadBuffer?, TObject.Free
+0046e33c    72 TFrmBottom.FormDestroy                -> TList.Get, @FreeMem, TObject.Free
+0046e384    52 TFrmBottom.WM_14                      -> TWinControl.GetHandle
+0046e3b8    48 TFrmBottom.BtnNoticeClick            c'@훇' -> FillChar, TFrmHpMain.EdFocusKeyDown
+0046e3e8    48 TFrmBottom.BtnItemClick              c'@훇' -> FillChar, TFrmHpMain.EdFocusKeyDown
+0046e418    48 TFrmBottom.BtnMagicClick             c'@훇' -> FillChar, TFrmHpMain.EdFocusKeyDown
+0046e448    60 TFrmBottom.BtnCloseClick             c'@훇' -> FillChar, TFrmHpMain.EdFocusKeyDown
+0046e484   744 TFrmBottom.EdChatKeyDown             c'操W' c'@훇' -> TControl.GetText, Pos, @LStrAsg, @LStrCmp, TControl.SetText, TControl.SetVisible, TWinControl.GetHandle, @LStrCat, @LStrClr
+0046e76c   152 TFrmBottom.EdChatKeyUp                -> TControl.GetText, @LStrLen, @LStrClr
+0046e804    16                                      c'@훇' 
+0046e814   220                                      'FileData.dat' -> TControl.SetVisible, TList.Get, @FreeMem, TList.Clear, FillChar, FileExists, TFileStream.Create, TStream.ReadBuffer?, TObject.Free
+0046e8f0    80                                       -> @LStrAddRef, TControl.SetText, @LStrClr
+0046e940    40 TFrmBottom.FormKeyDown               c'@훇' -> TFrmHpMain.EdFocusKeyDown
+0046e968    28 TFrmBottom.FormKeyPress              c'@훇' -> TFrmHpMain.EdFocusKeyPress
+0046e984    40 TFrmBottom.FormKeyUp                 c'@훇' -> TFrmHpMain.EdFocusKeyUp
+0046e9ac    20 TFrmBottom.LBEnter                   c'@훇' 
+0046e9c0    48 TFrmBottom.BtnHelpClick              c'@훇' -> FillChar, TFrmHpMain.EdFocusKeyDown
+0046e9f0   348 TFrmBottom.LBChatDrawItem             -> @LStrClr
+0046eb4c    16 TFrmBottom.BtnEntrustClick            
+0046eb5c    16 TFrmBottom.BtnOldCharClick           c'(훇' 
+0046eb6c    48 TFrmBottom.BtnCurrentUserClick       c'@훇' -> FillChar, TFrmHpMain.EdFocusKeyDown
+0046eb9c    48 TFrmBottom.BtnGuildClick             c'@훇' -> FillChar, TFrmHpMain.EdFocusKeyDown
+0046ebcc     4                                       
+0046ebd0    80 TFrmBottom.EventButton3Click         '@서열' c'操W' 
+0046ec20    48 TFrmBottom.BtnButtonsClick           c'@훇' -> FillChar, TFrmHpMain.EdFocusKeyDown
+0046ec50    16 TFrmBottom.BtnHideButtonClick         -> TControl.SetVisible
+0046ec60   140 TFrmBottom.BtnSaveChatClick          c'(훇' 'ChatList.txt' c'@훇' 'ChatList.txt 파일에 저장 했습니다.' 
+0046ecec    80 TFrmBottom.BtnWhisperClick           '@귓속말' c'操W' 
+0046ed3c    80 TFrmBottom.BtnChatClick              '@채팅' c'操W' 
+0046ed8c    80 TFrmBottom.SpeedButton8Click         '@그룹' c'操W' 
+0046eddc    80 TFrmBottom.SpeedButton10Click        c'@훇' c'操W' 
+0046ee2c    60 TFrmBottom.SpeedButton6Click         c'@훇' -> FillChar, TFrmHpMain.EdFocusKeyDown
+0046ee68    84 TFrmBottom.SpeedButton7Click         '@길드표시' c'操W' 
+0046eebc    84 TFrmBottom.SpeedButton9Click         '@길드설정' c'操W' 
+0046ef10    84 TFrmBottom.SpeedButton11Click        '@그룹설정' c'操W' 
+0046ef64    96                                      c'操W' -> TControl.SetVisible
+0046efc4   136 TFrmBottom.ILbCLifePaint             c'豁W' -> Rect
+0046f04c   136 TFrmBottom.ILbCManaPaint             c'豁W' -> Rect
+0046f0d4  1144 TFrmBottom.EBtnAttribClick           c'@훇' -> FillChar, TFrmHpMain.EdFocusKeyDown
+0046f54c   296                                       -> @ClassCreate, @LStrAddRef, @LStrClr
+0046f674    44 THpObjectMonster.Destroy              -> TObject.Free, THpBasic.Destroy, @ClassDestroy
+0046f6a0   324 THpObjectMonster.dyn-2                -> THpBasic.dyn-2, @LStrLen
+0046f7e4    68 THpObjectMonster.dyn-4                
+0046f828    68                                       
+0046f86c   188 THpObjectMonster.dyn-5                
+0046f928   340                                       -> @ClassCreate, @LStrAddRef, @LStrClr
+0046fa7c    52 THpNPC.Destroy                        -> TObject.Free, THpBasic.Destroy, @ClassDestroy
+0046fab0    80 THpNPC.dyn-3                          -> THpBasic.dyn-3
+0046fb00   324 THpNPC.dyn-2                          -> THpBasic.dyn-2, @LStrLen
+0046fc44   104 THpNPC.dyn-4                          -> @LStrClr
+0046fcac   168                                       -> @LStrLAsg, timeGetTime, @LStrClr
+0046fd54   188 THpNPC.dyn-5                          
+0046fe10   148                                       -> @ClassCreate
+0046fea4    36 THpStaticMagic.Destroy                -> THpBasic.Destroy, @ClassDestroy
+0046fec8   136 THpStaticMagic.dyn-2                  -> THpBasic.dyn-2
+0046ff50    44 THpStaticMagic.dyn-4                  
+0046ff7c   564                                       -> @ClassCreate, FillChar, timeGetTime
+004701b0    36 THpCurveMagic.Destroy                 -> THpBasic.Destroy, @ClassDestroy
+004701d4   104                                       
+0047023c    16 THpCurveMagic.dyn-1                   
+0047024c   864 THpCurveMagic.dyn-2                   -> THpBasic.dyn-2
+004705ac    76                                       
+004705f8   396 THpCurveMagic.dyn-4                   
+00470784   164                                       -> @ClassCreate, @LStrAddRef, @LStrLAsg, FillChar, @LStrClr
+00470828    36 THpBasic.Destroy                      -> TObject.Destroy, @ClassDestroy
+0047084c     4 THpBasic.dyn-1                        
+00470850     4 THpBasic.dyn-2                        
+00470854     4 THpBasic.dyn-4                        
+00470858     4 THpBasic.dyn-5                        
+0047085c     4 THpBasic.dyn-3                        
+00470860   272                                      c'ㅑW' -> @ClassCreate, @LStrAddRef, @GetMem, Move, @LStrClr
+00470970    52 THpObject.Destroy                     -> @FreeMem, THpBasic.Destroy, @ClassDestroy
+004709a4    52 THpObject.dyn-2                       -> THpBasic.dyn-2
+004709d8     8 THpObject.dyn-3                       -> THpBasic.dyn-3
+004709e0   284                                       -> @ClassCreate, @LStrAddRef, @LStrClr
+00470afc    44 THpItem.Destroy                       -> TObject.Free, THpBasic.Destroy, @ClassDestroy
+00470b28   424 THpItem.dyn-2                         -> THpBasic.dyn-2, @LStrLen
+00470cd0   124 THpItem.dyn-5                         
+00470d4c     8 THpItem.dyn-3                         -> THpBasic.dyn-3
+00470d54    56 THpItem.dyn-4                         
+00470d8c    88                                       -> timeGetTime
+00470de4   512                                      c'$쬒' -> @ClassCreate, @LStrAddRef, FillChar, timeGetTime, @LStrClr
+00470fe4    84 THpChar.Destroy                       -> TObject.Free, THpBasic.Destroy, @ClassDestroy
+00471038   112                                       -> TList.Get
+004710a8   100                                      c'$쬒' 
+0047110c     4 THpChar.dyn-1                         
+00471110    80                                       -> FillChar
+00471160   176                                       
+00471210   576 THpChar.dyn-4                         -> @LStrClr
+00471450   776 THpChar.dyn-2                        c'$쬒' -> THpBasic.dyn-2, @LStrLen
+00471758  1124                                       -> timeGetTime, @LStrLAsg, @LStrClr
+00471bbc   172 THpChar.dyn-5                         
+00471c68    76 THpChar.dyn-3                         -> THpBasic.dyn-3
+00471cb4   176                                       -> @ClassCreate, @LStrAddRef, @LStrClr
+00471d64    60 THpMyChar.dyn-4                      c'망W' -> THpChar.dyn-4
+00471da0    88                                       -> @ClassCreate, TObject.Create, @LStrClr
+00471df8    52 THpManager.Destroy                    -> TObject.Free, TObject.Destroy, @ClassDestroy
+00471e2c    52                                       -> TList.Get, TObject.Free, TList.Clear
+00471e60    72                                       -> TList.Get
+00471ea8   132                                       -> TList.Get
+00471f2c   192                                       -> TList.Get, @CallDynaInst
+00471fec   176                                       -> TList.Get, @CallDynaInst, TObject.Free
+0047209c   280                                       -> TList.Get, @CallDynaInst
+004721b4   116                                       -> @LStrAddRef, TList.Add, @LStrClr
+00472228   464                                       -> TList.Add
+004723f8   188                                       -> @LStrAddRef, TList.Add, @LStrClr
+004724b4   188                                       -> @LStrAddRef, TList.Add, @LStrClr
+00472570   448                                       -> TList.Add
+00472730   204                                       -> @LStrAddRef, TList.Add, @LStrLAsg, @LStrClr
+004727fc   183                                       -> @LStrAddRef, TList.Add, @LStrLAsg, @LStrClr
+004728b3    17                                       
+004728c4   200                                       -> @LStrAddRef, TList.Add, @LStrClr
+0047298c   240                                      c'망W' c'ㅑW' -> @LStrAddRef, TList.Get, StrPas, @LStrArrayClr, @LStrClr
+00472a7c    80                                       -> TList.Get, TObject.Free
+00472acc   228                                       
+00472bb0   112                                      c'망W' 
+00472c20    52                                       
+00472c54   352                                       -> @LStrLAsg
+00472db4    32                                       
+00472dd4   360                                      c'망W' 
+00472f3c   568                                      c'망W' 
+00473174   128                                       -> @ClassCreate, TObject.Create
+004731f4    60 TMenuClass.Destroy                    -> TObject.Free, TObject.Destroy, @ClassDestroy
+00473230     8                                       
+00473238   320                                       -> timeGetTime, Move, StrPas, @LStrLAsg, @LStrAsg, @LStrClr, @LStrArrayClr
+00473378   568                                       -> timeGetTime, @LStrLen, Copy, @LStrArrayClr
+004735b0    96                                       
+00473610    92                                       
+0047366c    40                                       
+00473694  1032                                      'ect.atz' 'Grid1.Tbl' '%s 파일이 없습니다.' 'Grid2.Tbl' 'Grid3.Tbl' -> @ClassCreate, TBitmap.v03, TObject.Create, FileExists, FmtStr, StrPLCopy_LStr, MessageBoxA, TFileStream.Create, TStream.ReadBuffer?, TObject.Free, @LStrClr
+00473a9c   148 TBackScreen.Destroy                   -> TObject.Free, TObject.Destroy, @ClassDestroy
+00473b30    44                                       
+00473b5c  3840                                      c'L쬕' c'L쬗' c'L쬚' c'L쬜' c'L쬞' c'L쬢' c'L쬤' -> Pos, @LStrAsg, @LStrCat, Rect, @LStrArrayClr
+00474a5c     8                                       
+00474a64    84                                      c'L쬚' 
+00474ab8    84                                      c'L쬗' 
+00474b0c   288                                       
+00474c2c   288                                       
+00474d4c   120                                       -> @LStrAddRef, @LStrClr
+00474dc4    52                                       -> TList.Get, @FreeMem, TList.Clear
+00474df8   250                                       
+00474ef2   270                                       
+00475000   264                                       -> @LStrClr, @LStrCat, @LStrLen, Copy
+00475108   596                                       -> @LStrAddRef, TObject.Create, @LStrClr, @LStrAsg, @LStrCat, @LStrLen, @LStrCat3, TObject.Free, @LStrArrayClr
+0047535c    36                                       -> TObject.Free
+00475380   416                                       -> @LStrAddRef, FileExists, TObject.Free, timeGetTime, Pos, @LStrAsg, @LStrLAsg, @LStrArrayClr, @LStrClr
+00475520   192                                      'CreateDIBitmap failed' -> @RaiseExcept
+004755e0   324                                       
+00475724   224                                      'sprite\\none.atz' 'Item.Atz' 'magic.Atz' -> @ClassCreate, TObject.Create
+00475804   144 TCharImager.Destroy                   -> TObject.Free, TList.Get, TObject.Destroy, @ClassDestroy
+00475894   184                                      '00' '000' -> IntToStr, @LStrLen, @LStrCat3, @LStrAsg, @LStrClr
+0047594c   500                                      'sprite\\*.atz' 'sprite\\' -> Pos, @LStrCat3, @LStrArrayClr
+00475b40   160                                       -> @LStrAddRef, CompareStr, @LStrClr
+00475be0   412                                      'Sprite\\e%s.Atz' -> FmtStr, @LStrClr
+00475d7c   572                                      'sprite\\%d%d%d%d%d%d%d%d.Atz' 'sprite\\m%s.Atz' 'sprite\\e%s.Atz' 'sprite\\n%s.Atz' 'sprite\\o%s.Atz' -> FmtStr, @LStrClr
+00475fb8   168                                       -> TList.Get, CompareStr, timeGetTime, @LStrClr
+00476060   140                                       -> @LStrClr
+004760ec    88                                       -> TList.Get, TObject.Free
+00476144    80                                       -> TList.Get
+00476194   292                                      'sprite\\none.atz' -> timeGetTime, TList.Add, TObject.Create, @LStrLAsg, FileExists, @LStrClr
+004762b8   120                                       -> TList.Get
+00476330    60                                       -> TList.Get
+0047636c    48                                       
+0047639c    48                                       
+004763cc   188                                      'sprite\\e%s.atz' -> FmtStr, @LStrClr
+00476488   232                                      '.atd' -> @ClassCreate, TObject.Create, IntToStr, @LStrCat3, FileExists, @LStrArrayClr
+00476570   156 TAnimater.Destroy                     -> TList.Get, @FreeMem, TObject.Free, TObject.Destroy, @ClassDestroy
+0047660c   216                                      '.atd' -> IntToStr, @LStrCat3, @LStrCmp, @LStrArrayClr
+004766e4   659                                      'Name' 'Action' 'TURN' 'MOVE' 'TURN1' 'MOVE1' 'TURN2' 'MOVE2' 'HIT' 'MAGIC' 'MOTION' 'TURNING' 'Direction' 'DR_0' 'DR_1' 'DR_2' 'DR_3' 'DR_4' 'DR_5' 'DR_6' 'DR_7' 'Frame' -> @LStrAddRef, IntToStr, @GetMem, CompareStr
+00476977  1917                                      '%sF' '%spx' '%spy' -> FmtStr, IntToStr, TList.Add, TObject.Free, @LStrClr
+004770f4   268 EntryPoint                           c'를G' c'@훇' c'豁W' c' 훇' c'|훇' c'(훇' c'操W' c'8훇' c'0훇' 

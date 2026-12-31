@@ -1,0 +1,279 @@
+﻿; ==== 0046ae88   (size 380)
+0046ae88  push    ebx                                          
+0046ae89  mov     ebx, eax                                     
+0046ae8b  mov     eax, dword ptr [0x4796b8]                    ; [&Application]
+0046ae90  mov     eax, dword ptr [eax]                         
+0046ae92  cmp     byte ptr [eax + 0x7d], 0                     
+0046ae96  je      0x46b000                                     
+0046ae9c  cmp     dword ptr [ebx + 0x2245], 0                  
+0046aea3  je      0x46b000                                     
+0046aea9  mov     eax, dword ptr [0x4795ec]                    ; [&FrmMagic]
+0046aeae  mov     eax, dword ptr [eax]                         
+0046aeb0  cmp     byte ptr [eax + 0x44], 0                     
+0046aeb4  jne     0x46b000                                     
+0046aeba  mov     eax, dword ptr [0x4794cc]                    ; [&FrmNotice]
+0046aebf  mov     eax, dword ptr [eax]                         
+0046aec1  cmp     byte ptr [eax + 0x44], 0                     
+0046aec5  jne     0x46b000                                     
+0046aecb  mov     eax, dword ptr [0x479534]                    ; [&FrmHelp]
+0046aed0  mov     eax, dword ptr [eax]                         
+0046aed2  cmp     byte ptr [eax + 0x44], 0                     
+0046aed6  jne     0x46b000                                     
+0046aedc  call    0x4342c0                                     ; timeGetTime
+0046aee1  inc     dword ptr [0x4794b8]                         
+0046aee7  mov     edx, dword ptr [0x4794bc]                    
+0046aeed  add     edx, 0x3e8                                   
+0046aef3  cmp     eax, edx                                     
+0046aef5  jle     0x46af04                                     
+0046aef7  xor     edx, edx                                     
+0046aef9  mov     dword ptr [0x4794b8], edx                    
+0046aeff  mov     dword ptr [0x4794bc], eax                    
+0046af04  mov     eax, dword ptr [ebx + 0x1fc]                 
+0046af0a  call    0x4419ac                                     
+0046af0f  test    al, al                                       
+0046af11  je      0x46af97                                     
+0046af17  mov     eax, dword ptr [0x479568]                    ; [&g_57c48c]
+0046af1c  mov     eax, dword ptr [eax]                         
+0046af1e  call    0x473b30                                     
+0046af23  mov     eax, dword ptr [0x4797b8]                    ; [&g_57c1b8]
+0046af28  mov     eax, dword ptr [eax]                         
+0046af2a  call    0x443818                                     
+0046af2f  mov     eax, dword ptr [0x57c440]                    ; [FrmHpMain]
+0046af34  mov     eax, dword ptr [eax + 0x2241]                
+0046af3a  call    0x47209c                                     
+0046af3f  push    0                                            
+0046af41  mov     eax, dword ptr [0x479568]                    ; [&g_57c48c]
+0046af46  mov     eax, dword ptr [eax]                         
+0046af48  xor     ecx, ecx                                     
+0046af4a  xor     edx, edx                                     
+0046af4c  call    0x473b5c                                     
+0046af51  push    0                                            
+0046af53  mov     eax, dword ptr [ebx + 0x1fc]                 
+0046af59  mov     eax, dword ptr [eax + 0x1c0]                 
+0046af5f  call    0x43dff4                                     ; TDirectDrawSurface.GetCanvas
+0046af64  mov     edx, eax                                     
+0046af66  mov     eax, dword ptr [0x479568]                    ; [&g_57c48c]
+0046af6b  mov     eax, dword ptr [eax]                         
+0046af6d  xor     ecx, ecx                                     
+0046af6f  call    0x4755e0                                     
+0046af74  mov     eax, dword ptr [ebx + 0x1fc]                 
+0046af7a  mov     eax, dword ptr [eax + 0x1c0]                 
+0046af80  call    0x43dff4                                     ; TDirectDrawSurface.GetCanvas
+0046af85  call    0x43dbc4                                     
+0046af8a  mov     eax, dword ptr [ebx + 0x1fc]                 
+0046af90  call    0x44197c                                     
+0046af95  jmp     0x46b000                                     
+0046af97  mov     eax, dword ptr [0x479568]                    ; [&g_57c48c]
+0046af9c  mov     eax, dword ptr [eax]                         
+0046af9e  call    0x473b30                                     
+0046afa3  mov     eax, dword ptr [0x4797b8]                    ; [&g_57c1b8]
+0046afa8  mov     eax, dword ptr [eax]                         
+0046afaa  call    0x443818                                     
+0046afaf  mov     eax, dword ptr [0x57c440]                    ; [FrmHpMain]
+0046afb4  mov     eax, dword ptr [eax + 0x2241]                
+0046afba  call    0x47209c                                     
+0046afbf  push    0                                            
+0046afc1  mov     eax, dword ptr [0x479568]                    ; [&g_57c48c]
+0046afc6  mov     eax, dword ptr [eax]                         
+0046afc8  xor     ecx, ecx                                     
+0046afca  xor     edx, edx                                     
+0046afcc  call    0x473b5c                                     
+0046afd1  mov     eax, dword ptr [ebx + 0x1fc]                 
+0046afd7  cmp     byte ptr [eax + 0x11c], 0                    
+0046afde  jne     0x46b000                                     
+0046afe0  mov     eax, dword ptr [0x479568]                    ; [&g_57c48c]
+0046afe5  mov     eax, dword ptr [eax]                         
+0046afe7  mov     eax, dword ptr [eax + 0x2d]                  
+0046afea  push    eax                                          
+0046afeb  mov     eax, dword ptr [ebx + 0x1f4]                 
+0046aff1  mov     eax, dword ptr [eax + 0xb4]                  
+0046aff7  xor     ecx, ecx                                     
+0046aff9  xor     edx, edx                                     
+0046affb  call    0x435f7c                                     
+0046b000  pop     ebx                                          
+0046b001  ret                                                  
+0046b002  mov     eax, eax                                     
+
+; ==== 0046acc4   (size 444)
+0046acc4  push    ebx                                          
+0046acc5  push    esi                                          
+0046acc6  push    edi                                          
+0046acc7  push    ebp                                          
+0046acc8  add     esp, 0xfffff004                              
+0046acce  push    eax                                          
+0046accf  add     esp, -8                                      
+0046acd2  mov     ebp, eax                                     
+0046acd4  mov     esi, esp                                     
+0046acd6  mov     edi, dword ptr [0x479798]                    ; [&FrmItem]
+0046acdc  mov     eax, dword ptr [0x47956c]                    ; [&FrmCount]
+0046ace1  mov     eax, dword ptr [eax]                         
+0046ace3  call    0x469f7c                                     
+0046ace8  mov     eax, dword ptr [0x4796e8]                    ; [&FrmExChange]
+0046aced  mov     eax, dword ptr [eax]                         
+0046acef  call    0x469a4c                                     
+0046acf4  mov     eax, dword ptr [0x479660]                    ; [&FrmLogOn]
+0046acf9  mov     eax, dword ptr [eax]                         
+0046acfb  call    0x468498                                     
+0046ad00  mov     eax, dword ptr [0x47973c]                    ; [&FrmBottom]
+0046ad05  mov     eax, dword ptr [eax]                         
+0046ad07  call    0x46e804                                     
+0046ad0c  mov     eax, dword ptr [0x4794cc]                    ; [&FrmNotice]
+0046ad11  mov     eax, dword ptr [eax]                         
+0046ad13  call    0x469098                                     
+0046ad18  mov     eax, dword ptr [edi]                         
+0046ad1a  call    0x46659c                                     
+0046ad1f  mov     eax, dword ptr [0x4795ec]                    ; [&FrmMagic]
+0046ad24  mov     eax, dword ptr [eax]                         
+0046ad26  call    0x4659fc                                     
+0046ad2b  mov     eax, dword ptr [0x479534]                    ; [&FrmHelp]
+0046ad30  mov     eax, dword ptr [eax]                         
+0046ad32  call    0x46936c                                     
+0046ad37  mov     eax, dword ptr [0x479624]                    ; [&FrmAttrib]
+0046ad3c  mov     eax, dword ptr [eax]                         
+0046ad3e  call    0x46545c                                     
+0046ad43  mov     eax, dword ptr [0x47956c]                    ; [&FrmCount]
+0046ad48  mov     eax, dword ptr [eax]                         
+0046ad4a  call    0x42a364                                     ; TCustomForm.Hide
+0046ad4f  mov     eax, dword ptr [0x4796e8]                    ; [&FrmExChange]
+0046ad54  mov     eax, dword ptr [eax]                         
+0046ad56  call    0x42a364                                     ; TCustomForm.Hide
+0046ad5b  mov     eax, dword ptr [0x479660]                    ; [&FrmLogOn]
+0046ad60  mov     eax, dword ptr [eax]                         
+0046ad62  call    0x42a364                                     ; TCustomForm.Hide
+0046ad67  mov     eax, dword ptr [0x479624]                    ; [&FrmAttrib]
+0046ad6c  mov     eax, dword ptr [eax]                         
+0046ad6e  call    0x42a364                                     ; TCustomForm.Hide
+0046ad73  mov     eax, dword ptr [0x47973c]                    ; [&FrmBottom]
+0046ad78  mov     eax, dword ptr [eax]                         
+0046ad7a  call    0x42a364                                     ; TCustomForm.Hide
+0046ad7f  mov     eax, dword ptr [0x4794cc]                    ; [&FrmNotice]
+0046ad84  mov     eax, dword ptr [eax]                         
+0046ad86  call    0x42a364                                     ; TCustomForm.Hide
+0046ad8b  mov     eax, dword ptr [edi]                         
+0046ad8d  call    0x42a364                                     ; TCustomForm.Hide
+0046ad92  mov     eax, dword ptr [0x4795ec]                    ; [&FrmMagic]
+0046ad97  mov     eax, dword ptr [eax]                         
+0046ad99  call    0x42a364                                     ; TCustomForm.Hide
+0046ad9e  mov     eax, dword ptr [0x479534]                    ; [&FrmHelp]
+0046ada3  mov     eax, dword ptr [eax]                         
+0046ada5  call    0x42a364                                     ; TCustomForm.Hide
+0046adaa  mov     eax, esi                                     
+0046adac  xor     ecx, ecx                                     
+0046adae  mov     edx, 0x1005                                  
+0046adb3  call    0x402a44                                     ; FillChar
+0046adb8  mov     byte ptr [esi + 4], 0x1a                     
+0046adbc  xor     ebx, ebx                                     
+0046adbe  mov     byte ptr [esi + 5], bl                       
+0046adc1  mov     eax, dword ptr [0x4795ec]                    ; [&FrmMagic]
+0046adc6  mov     eax, dword ptr [eax]                         
+0046adc8  mov     edx, esi                                     
+0046adca  call    0x465aac                                     
+0046adcf  inc     ebx                                          
+0046add0  cmp     ebx, 0x28                                    
+0046add3  jne     0x46adbe                                     
+0046add5  mov     byte ptr [esi + 4], 0x18                     
+0046add9  xor     ebx, ebx                                     
+0046addb  mov     byte ptr [esi + 5], bl                       
+0046adde  mov     eax, dword ptr [edi]                         
+0046ade0  mov     edx, esi                                     
+0046ade2  call    0x466888                                     
+0046ade7  inc     ebx                                          
+0046ade8  cmp     ebx, 0x18                                    
+0046adeb  jne     0x46addb                                     
+0046aded  mov     byte ptr [esi + 4], 0x16                     
+0046adf1  xor     ebx, ebx                                     
+0046adf3  mov     byte ptr [esi + 5], bl                       
+0046adf6  mov     eax, dword ptr [edi]                         
+0046adf8  mov     edx, esi                                     
+0046adfa  call    0x466888                                     
+0046adff  inc     ebx                                          
+0046ae00  cmp     ebx, 6                                       
+0046ae03  jne     0x46adf3                                     
+0046ae05  mov     byte ptr [esi + 4], 0x32                     
+0046ae09  xor     ebx, ebx                                     
+0046ae0b  mov     byte ptr [esi + 5], bl                       
+0046ae0e  mov     eax, dword ptr [edi]                         
+0046ae10  mov     edx, esi                                     
+0046ae12  call    0x466888                                     
+0046ae17  inc     ebx                                          
+0046ae18  cmp     ebx, 0xc                                     
+0046ae1b  jne     0x46ae0b                                     
+0046ae1d  mov     eax, dword ptr [0x57c440]                    ; [FrmHpMain]
+0046ae22  mov     eax, dword ptr [eax + 0x2241]                
+0046ae28  call    0x471e2c                                     
+0046ae2d  mov     byte ptr [ebp + 0x2238], 0                   
+0046ae34  mov     eax, dword ptr [0x47973c]                    ; [&FrmBottom]
+0046ae39  mov     eax, dword ptr [eax]                         
+0046ae3b  call    0x46e814                                     
+0046ae40  xor     eax, eax                                     
+0046ae42  mov     dword ptr [ebp + 0x2245], eax                
+0046ae48  mov     eax, ebp                                     
+0046ae4a  call    0x46a650                                     
+0046ae4f  mov     eax, dword ptr [0x47973c]                    ; [&FrmBottom]
+0046ae54  mov     eax, dword ptr [eax]                         
+0046ae56  mov     eax, dword ptr [eax + 0x260]                 
+0046ae5c  xor     edx, edx                                     
+0046ae5e  call    0x447084                                     
+0046ae63  mov     eax, dword ptr [0x4795ec]                    ; [&FrmMagic]
+0046ae68  mov     eax, dword ptr [eax]                         
+0046ae6a  mov     dword ptr [eax + 0x283d8], 0xffffffff        
+0046ae74  add     esp, 0x1008                                  
+0046ae7a  pop     ebp                                          
+0046ae7b  pop     edi                                          
+0046ae7c  pop     esi                                          
+0046ae7d  pop     ebx                                          
+0046ae7e  ret                                                  
+0046ae7f  nop                                                  
+
+; ==== 0046b174   (size 176)
+0046b174  mov     eax, dword ptr [0x479624]                    ; [&FrmAttrib]
+0046b179  mov     eax, dword ptr [eax]                         
+0046b17b  cmp     byte ptr [eax + 0x44], 0                     
+0046b17f  je      0x46b18d                                     
+0046b181  mov     eax, dword ptr [0x479624]                    ; [&FrmAttrib]
+0046b186  mov     eax, dword ptr [eax]                         
+0046b188  call    0x42a364                                     ; TCustomForm.Hide
+0046b18d  mov     eax, dword ptr [0x47956c]                    ; [&FrmCount]
+0046b192  mov     eax, dword ptr [eax]                         
+0046b194  cmp     byte ptr [eax + 0x44], 0                     
+0046b198  je      0x46b1a6                                     
+0046b19a  mov     eax, dword ptr [0x47956c]                    ; [&FrmCount]
+0046b19f  mov     eax, dword ptr [eax]                         
+0046b1a1  call    0x469f8c                                     
+0046b1a6  mov     eax, dword ptr [0x4796e8]                    ; [&FrmExChange]
+0046b1ab  mov     eax, dword ptr [eax]                         
+0046b1ad  cmp     byte ptr [eax + 0x44], 0                     
+0046b1b1  je      0x46b1bf                                     
+0046b1b3  mov     eax, dword ptr [0x4796e8]                    ; [&FrmExChange]
+0046b1b8  mov     eax, dword ptr [eax]                         
+0046b1ba  call    0x469a5c                                     
+0046b1bf  mov     eax, dword ptr [0x479798]                    ; [&FrmItem]
+0046b1c4  mov     eax, dword ptr [eax]                         
+0046b1c6  cmp     byte ptr [eax + 0x44], 0                     
+0046b1ca  je      0x46b1d8                                     
+0046b1cc  mov     eax, dword ptr [0x479798]                    ; [&FrmItem]
+0046b1d1  mov     eax, dword ptr [eax]                         
+0046b1d3  call    0x46679c                                     
+0046b1d8  mov     eax, dword ptr [0x4795ec]                    ; [&FrmMagic]
+0046b1dd  mov     eax, dword ptr [eax]                         
+0046b1df  cmp     byte ptr [eax + 0x44], 0                     
+0046b1e3  je      0x46b1f1                                     
+0046b1e5  mov     eax, dword ptr [0x4795ec]                    ; [&FrmMagic]
+0046b1ea  mov     eax, dword ptr [eax]                         
+0046b1ec  call    0x465a40                                     
+0046b1f1  mov     eax, dword ptr [0x479534]                    ; [&FrmHelp]
+0046b1f6  mov     eax, dword ptr [eax]                         
+0046b1f8  cmp     byte ptr [eax + 0x44], 0                     
+0046b1fc  je      0x46b20a                                     
+0046b1fe  mov     eax, dword ptr [0x479534]                    ; [&FrmHelp]
+0046b203  mov     eax, dword ptr [eax]                         
+0046b205  call    0x469484                                     
+0046b20a  mov     eax, dword ptr [0x4794cc]                    ; [&FrmNotice]
+0046b20f  mov     eax, dword ptr [eax]                         
+0046b211  cmp     byte ptr [eax + 0x44], 0                     
+0046b215  je      0x46b223                                     
+0046b217  mov     eax, dword ptr [0x4794cc]                    ; [&FrmNotice]
+0046b21c  mov     eax, dword ptr [eax]                         
+0046b21e  call    0x42a364                                     ; TCustomForm.Hide
+0046b223  ret                                                  
+

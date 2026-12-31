@@ -1,0 +1,1433 @@
+﻿; ==== 00471e60   (size 72)
+00471e60  push    ebx                                          
+00471e61  push    esi                                          
+00471e62  push    edi                                          
+00471e63  push    ebp                                          
+00471e64  push    ecx                                          
+00471e65  mov     ebp, edx                                     
+00471e67  mov     edi, eax                                     
+00471e69  xor     eax, eax                                     
+00471e6b  mov     dword ptr [esp], eax                         
+00471e6e  mov     eax, dword ptr [edi + 0x29]                  
+00471e71  mov     esi, dword ptr [eax + 8]                     
+00471e74  dec     esi                                          
+00471e75  test    esi, esi                                     
+00471e77  jl      0x471e9e                                     
+00471e79  inc     esi                                          
+00471e7a  xor     ebx, ebx                                     
+00471e7c  mov     edx, ebx                                     
+00471e7e  mov     eax, dword ptr [edi + 0x29]                  
+00471e81  call    0x40bb20                                     ; TList.Get
+00471e86  cmp     ebp, dword ptr [eax + 0xc]                   
+00471e89  jne     0x471e9a                                     
+00471e8b  mov     edx, ebx                                     
+00471e8d  mov     eax, dword ptr [edi + 0x29]                  
+00471e90  call    0x40bb20                                     ; TList.Get
+00471e95  mov     dword ptr [esp], eax                         
+00471e98  jmp     0x471e9e                                     
+00471e9a  inc     ebx                                          
+00471e9b  dec     esi                                          
+00471e9c  jne     0x471e7c                                     
+00471e9e  mov     eax, dword ptr [esp]                         
+00471ea1  pop     edx                                          
+00471ea2  pop     ebp                                          
+00471ea3  pop     edi                                          
+00471ea4  pop     esi                                          
+00471ea5  pop     ebx                                          
+00471ea6  ret                                                  
+00471ea7  nop                                                  
+
+; ==== 00471ea8   (size 132)
+00471ea8  push    ebp                                          
+00471ea9  mov     ebp, esp                                     
+00471eab  add     esp, -8                                      
+00471eae  push    ebx                                          
+00471eaf  push    esi                                          
+00471eb0  push    edi                                          
+00471eb1  mov     word ptr [ebp - 4], cx                       
+00471eb5  mov     word ptr [ebp - 2], dx                       
+00471eb9  mov     esi, eax                                     
+00471ebb  xor     eax, eax                                     
+00471ebd  mov     dword ptr [ebp - 8], eax                     
+00471ec0  mov     eax, dword ptr [esi + 0x29]                  
+00471ec3  mov     edi, dword ptr [eax + 8]                     
+00471ec6  dec     edi                                          
+00471ec7  test    edi, edi                                     
+00471ec9  jl      0x471f1d                                     
+00471ecb  inc     edi                                          
+00471ecc  xor     ebx, ebx                                     
+00471ece  mov     edx, ebx                                     
+00471ed0  mov     eax, dword ptr [esi + 0x29]                  
+00471ed3  call    0x40bb20                                     ; TList.Get
+00471ed8  mov     eax, dword ptr [eax + 0x14]                  
+00471edb  movzx   edx, word ptr [ebp - 2]                      
+00471edf  cmp     eax, edx                                     
+00471ee1  jne     0x471f19                                     
+00471ee3  mov     edx, ebx                                     
+00471ee5  mov     eax, dword ptr [esi + 0x29]                  
+00471ee8  call    0x40bb20                                     ; TList.Get
+00471eed  mov     eax, dword ptr [eax + 0x18]                  
+00471ef0  movzx   edx, word ptr [ebp - 4]                      
+00471ef4  cmp     eax, edx                                     
+00471ef6  jne     0x471f19                                     
+00471ef8  mov     edx, ebx                                     
+00471efa  mov     eax, dword ptr [esi + 0x29]                  
+00471efd  call    0x40bb20                                     ; TList.Get
+00471f02  mov     eax, dword ptr [eax + 0x25]                  
+00471f05  cmp     eax, dword ptr [ebp + 8]                     
+00471f08  jne     0x471f19                                     
+00471f0a  mov     edx, ebx                                     
+00471f0c  mov     eax, dword ptr [esi + 0x29]                  
+00471f0f  call    0x40bb20                                     ; TList.Get
+00471f14  mov     dword ptr [ebp - 8], eax                     
+00471f17  jmp     0x471f1d                                     
+00471f19  inc     ebx                                          
+00471f1a  dec     edi                                          
+00471f1b  jne     0x471ece                                     
+00471f1d  mov     eax, dword ptr [ebp - 8]                     
+00471f20  pop     edi                                          
+00471f21  pop     esi                                          
+00471f22  pop     ebx                                          
+00471f23  pop     ecx                                          
+00471f24  pop     ecx                                          
+00471f25  pop     ebp                                          
+00471f26  ret     4                                            
+00471f29  lea     eax, [eax]                                   
+
+; ==== 00471f2c   (size 192)
+00471f2c  push    ebp                                          
+00471f2d  mov     ebp, esp                                     
+00471f2f  add     esp, -8                                      
+00471f32  push    ebx                                          
+00471f33  push    esi                                          
+00471f34  push    edi                                          
+00471f35  mov     word ptr [ebp - 4], cx                       
+00471f39  mov     word ptr [ebp - 2], dx                       
+00471f3d  mov     edi, eax                                     
+00471f3f  xor     eax, eax                                     
+00471f41  mov     dword ptr [ebp - 8], eax                     
+00471f44  mov     eax, dword ptr [edi + 0x29]                  
+00471f47  mov     esi, dword ptr [eax + 8]                     
+00471f4a  dec     esi                                          
+00471f4b  cmp     esi, 0                                       
+00471f4e  jl      0x471fa8                                     
+00471f50  mov     edx, esi                                     
+00471f52  mov     eax, dword ptr [edi + 0x29]                  
+00471f55  call    0x40bb20                                     ; TList.Get
+00471f5a  mov     eax, dword ptr [eax + 0xc]                   
+00471f5d  cmp     eax, dword ptr [edi + 4]                     
+00471f60  je      0x471fa2                                     
+00471f62  mov     edx, esi                                     
+00471f64  mov     eax, dword ptr [edi + 0x29]                  
+00471f67  call    0x40bb20                                     ; TList.Get
+00471f6c  mov     cx, word ptr [ebp - 4]                       
+00471f70  mov     dx, word ptr [ebp - 2]                       
+00471f74  mov     bx, 0xfffb                                   
+00471f78  call    0x402e4c                                     ; @CallDynaInst
+00471f7d  test    al, al                                       
+00471f7f  je      0x471fa2                                     
+00471f81  mov     edx, esi                                     
+00471f83  mov     eax, dword ptr [edi + 0x29]                  
+00471f86  call    0x40bb20                                     ; TList.Get
+00471f8b  mov     eax, dword ptr [eax + 0x25]                  
+00471f8e  cmp     eax, dword ptr [ebp + 8]                     
+00471f91  jne     0x471fa2                                     
+00471f93  mov     edx, esi                                     
+00471f95  mov     eax, dword ptr [edi + 0x29]                  
+00471f98  call    0x40bb20                                     ; TList.Get
+00471f9d  mov     dword ptr [ebp - 8], eax                     
+00471fa0  jmp     0x471fa8                                     
+00471fa2  dec     esi                                          
+00471fa3  cmp     esi, -1                                      
+00471fa6  jne     0x471f50                                     
+00471fa8  mov     eax, dword ptr [ebp - 8]                     
+00471fab  pop     edi                                          
+00471fac  pop     esi                                          
+00471fad  pop     ebx                                          
+00471fae  pop     ecx                                          
+00471faf  pop     ecx                                          
+00471fb0  pop     ebp                                          
+00471fb1  ret     4                                            
+00471fb4  push    esi                                          
+00471fb5  push    edi                                          
+00471fb6  mov     esi, eax                                     
+00471fb8  mov     ecx, dword ptr [esi + 0x18]                  
+00471fbb  mov     edi, edx                                     
+00471fbd  sub     ecx, dword ptr [edi + 0x18]                  
+00471fc0  test    ecx, ecx                                     
+00471fc2  jne     0x471fe5                                     
+00471fc4  mov     ecx, dword ptr [esi + 0x25]                  
+00471fc7  sub     ecx, dword ptr [edi + 0x25]                  
+00471fca  test    ecx, ecx                                     
+00471fcc  jne     0x471fe5                                     
+00471fce  mov     ecx, dword ptr [esi + 0x14]                  
+00471fd1  sub     ecx, dword ptr [edi + 0x14]                  
+00471fd4  test    ecx, ecx                                     
+00471fd6  jne     0x471fe5                                     
+00471fd8  mov     eax, dword ptr [esi + 8]                     
+00471fdb  mov     edx, dword ptr [edi + 8]                     
+00471fde  call    0x406b30                                     
+00471fe3  mov     ecx, eax                                     
+00471fe5  mov     eax, ecx                                     
+00471fe7  pop     edi                                          
+00471fe8  pop     esi                                          
+00471fe9  ret                                                  
+00471fea  mov     eax, eax                                     
+
+; ==== 00471fec   (size 176)
+00471fec  push    ebx                                          
+00471fed  push    esi                                          
+00471fee  push    edi                                          
+00471fef  push    ebp                                          
+00471ff0  add     esp, -0xc                                    
+00471ff3  mov     dword ptr [esp], edx                         
+00471ff6  mov     edi, eax                                     
+00471ff8  xor     eax, eax                                     
+00471ffa  mov     dword ptr [esp + 4], eax                     
+00471ffe  mov     eax, dword ptr [edi + 0x29]                  
+00472001  mov     ebp, dword ptr [eax + 8]                     
+00472004  dec     ebp                                          
+00472005  test    ebp, ebp                                     
+00472007  jl      0x472039                                     
+00472009  inc     ebp                                          
+0047200a  xor     esi, esi                                     
+0047200c  mov     edx, esi                                     
+0047200e  mov     eax, dword ptr [edi + 0x29]                  
+00472011  call    0x40bb20                                     ; TList.Get
+00472016  mov     dword ptr [esp + 8], eax                     
+0047201a  mov     edx, dword ptr [esp]                         
+0047201d  mov     eax, dword ptr [esp + 8]                     
+00472021  mov     bx, 0xfffc                                   
+00472025  call    0x402e4c                                     ; @CallDynaInst
+0047202a  dec     eax                                          
+0047202b  jne     0x472035                                     
+0047202d  mov     dword ptr [esp + 4], 1                       
+00472035  inc     esi                                          
+00472036  dec     ebp                                          
+00472037  jne     0x47200c                                     
+00472039  mov     eax, dword ptr [edi + 0x29]                  
+0047203c  mov     esi, dword ptr [eax + 8]                     
+0047203f  dec     esi                                          
+00472040  cmp     esi, 0                                       
+00472043  jl      0x47207b                                     
+00472045  mov     edx, esi                                     
+00472047  mov     eax, dword ptr [edi + 0x29]                  
+0047204a  call    0x40bb20                                     ; TList.Get
+0047204f  mov     bx, 0xffff                                   
+00472053  call    0x402e4c                                     ; @CallDynaInst
+00472058  test    al, al                                       
+0047205a  je      0x472075                                     
+0047205c  mov     edx, esi                                     
+0047205e  mov     eax, dword ptr [edi + 0x29]                  
+00472061  call    0x40bb20                                     ; TList.Get
+00472066  call    0x402d18                                     ; TObject.Free
+0047206b  mov     edx, esi                                     
+0047206d  mov     eax, dword ptr [edi + 0x29]                  
+00472070  call    0x40ba44                                     
+00472075  dec     esi                                          
+00472076  cmp     esi, -1                                      
+00472079  jne     0x472045                                     
+0047207b  cmp     byte ptr [edi + 8], 0                        
+0047207f  je      0x47208d                                     
+00472081  mov     dword ptr [esp + 4], 1                       
+00472089  mov     byte ptr [edi + 8], 0                        
+0047208d  mov     eax, dword ptr [esp + 4]                     
+00472091  add     esp, 0xc                                     
+00472094  pop     ebp                                          
+00472095  pop     edi                                          
+00472096  pop     esi                                          
+00472097  pop     ebx                                          
+00472098  ret                                                  
+00472099  lea     eax, [eax]                                   
+
+; ==== 0047209c   (size 280)
+0047209c  push    ebx                                          
+0047209d  push    esi                                          
+0047209e  push    edi                                          
+0047209f  push    ebp                                          
+004720a0  add     esp, -0xc                                    
+004720a3  mov     esi, eax                                     
+004720a5  mov     edx, 0x471fb4                                
+004720aa  mov     eax, dword ptr [esi + 0x29]                  
+004720ad  call    0x40bf20                                     
+004720b2  mov     edx, dword ptr [esi + 4]                     
+004720b5  mov     eax, esi                                     
+004720b7  call    0x471e60                                     
+004720bc  mov     dword ptr [esp + 8], eax                     
+004720c0  mov     eax, dword ptr [esi + 0x29]                  
+004720c3  mov     edi, dword ptr [eax + 8]                     
+004720c6  dec     edi                                          
+004720c7  test    edi, edi                                     
+004720c9  jl      0x472184                                     
+004720cf  inc     edi                                          
+004720d0  xor     ebp, ebp                                     
+004720d2  mov     edx, ebp                                     
+004720d4  mov     eax, dword ptr [esi + 0x29]                  
+004720d7  call    0x40bb20                                     ; TList.Get
+004720dc  mov     ebx, eax                                     
+004720de  cmp     dword ptr [esi + 9], 1                       
+004720e2  jne     0x47212f                                     
+004720e4  cmp     dword ptr [ebx + 0x25], 4                    
+004720e8  jne     0x47212f                                     
+004720ea  mov     eax, dword ptr [esp + 8]                     
+004720ee  mov     eax, dword ptr [eax + 0xc]                   
+004720f1  cmp     eax, dword ptr [ebx + 0xc]                   
+004720f4  je      0x47212f                                     
+004720f6  mov     eax, dword ptr [ebx + 0x14]                  
+004720f9  mov     dword ptr [esp], eax                         
+004720fc  mov     eax, dword ptr [ebx + 0x18]                  
+004720ff  mov     dword ptr [esp + 4], eax                     
+00472103  push    esp                                          
+00472104  lea     eax, [esp + 8]                               
+00472108  push    eax                                          
+00472109  mov     eax, dword ptr [esp + 0x10]                  
+0047210d  mov     ecx, dword ptr [eax + 0x18]                  
+00472110  mov     eax, dword ptr [esp + 0x10]                  
+00472114  mov     edx, dword ptr [eax + 0x14]                  
+00472117  mov     eax, esi                                     
+00472119  call    0x472f3c                                     
+0047211e  mov     eax, dword ptr [ebx + 0x14]                  
+00472121  cmp     eax, dword ptr [esp]                         
+00472124  jne     0x47217c                                     
+00472126  mov     eax, dword ptr [ebx + 0x18]                  
+00472129  cmp     eax, dword ptr [esp + 4]                     
+0047212d  jne     0x47217c                                     
+0047212f  mov     eax, dword ptr [ebx + 0xc]                   
+00472132  cmp     eax, dword ptr [esi + 0xe]                   
+00472135  je      0x472145                                     
+00472137  mov     eax, dword ptr [ebx + 0xc]                   
+0047213a  cmp     eax, dword ptr [esi + 4]                     
+0047213d  jne     0x47216f                                     
+0047213f  cmp     byte ptr [esi + 0xd], 0                      
+00472143  je      0x47216f                                     
+00472145  cmp     byte ptr [esi + 0x2d], 0                     
+00472149  je      0x47215d                                     
+0047214b  mov     edx, 2                                       
+00472150  mov     eax, ebx                                     
+00472152  mov     bx, 0xfffe                                   
+00472156  call    0x402e4c                                     ; @CallDynaInst
+0047215b  jmp     0x47217c                                     
+0047215d  mov     edx, 1                                       
+00472162  mov     eax, ebx                                     
+00472164  mov     bx, 0xfffe                                   
+00472168  call    0x402e4c                                     ; @CallDynaInst
+0047216d  jmp     0x47217c                                     
+0047216f  xor     edx, edx                                     
+00472171  mov     eax, ebx                                     
+00472173  mov     bx, 0xfffe                                   
+00472177  call    0x402e4c                                     ; @CallDynaInst
+0047217c  inc     ebp                                          
+0047217d  dec     edi                                          
+0047217e  jne     0x4720d2                                     
+00472184  mov     eax, dword ptr [esi + 0x29]                  
+00472187  mov     edi, dword ptr [eax + 8]                     
+0047218a  dec     edi                                          
+0047218b  test    edi, edi                                     
+0047218d  jl      0x4721a9                                     
+0047218f  inc     edi                                          
+00472190  xor     ebp, ebp                                     
+00472192  mov     edx, ebp                                     
+00472194  mov     eax, dword ptr [esi + 0x29]                  
+00472197  call    0x40bb20                                     ; TList.Get
+0047219c  mov     bx, 0xfffd                                   
+004721a0  call    0x402e4c                                     ; @CallDynaInst
+004721a5  inc     ebp                                          
+004721a6  dec     edi                                          
+004721a7  jne     0x472192                                     
+004721a9  add     esp, 0xc                                     
+004721ac  pop     ebp                                          
+004721ad  pop     edi                                          
+004721ae  pop     esi                                          
+004721af  pop     ebx                                          
+004721b0  ret                                                  
+004721b1  lea     eax, [eax]                                   
+
+; ==== 004721b4   (size 116)
+004721b4  push    ebp                                          
+004721b5  mov     ebp, esp                                     
+004721b7  push    ecx                                          
+004721b8  push    ebx                                          
+004721b9  push    esi                                          
+004721ba  mov     esi, ecx                                     
+004721bc  mov     dword ptr [ebp - 4], edx                     
+004721bf  mov     ebx, eax                                     
+004721c1  mov     eax, dword ptr [ebp - 4]                     
+004721c4  call    0x403cb4                                     ; @LStrAddRef
+004721c9  xor     eax, eax                                     
+004721cb  push    ebp                                          
+004721cc  push    0x472217                                     
+004721d1  push    dword ptr fs:[eax]                           
+004721d4  mov     dword ptr fs:[eax], esp                      
+004721d7  push    esi                                          
+004721d8  mov     ax, word ptr [ebp + 0xc]                     
+004721dc  push    eax                                          
+004721dd  mov     ax, word ptr [ebp + 8]                       
+004721e1  push    eax                                          
+004721e2  mov     ecx, dword ptr [ebp - 4]                     
+004721e5  mov     dl, 1                                        
+004721e7  mov     eax, dword ptr [0x46f1c0]                    
+004721ec  call    0x470860                                     
+004721f1  mov     edx, eax                                     
+004721f3  mov     eax, dword ptr [ebx + 0x29]                  
+004721f6  call    0x40ba08                                     ; TList.Add
+004721fb  mov     byte ptr [ebx + 8], 1                        
+004721ff  mov     bl, 1                                        
+00472201  xor     eax, eax                                     
+00472203  pop     edx                                          
+00472204  pop     ecx                                          
+00472205  pop     ecx                                          
+00472206  mov     dword ptr fs:[eax], edx                      
+00472209  push    0x47221e                                     
+0047220e  lea     eax, [ebp - 4]                               
+00472211  call    0x403884                                     ; @LStrClr
+00472216  ret                                                  
+00472217  jmp     0x4032a4                                     
+0047221c  jmp     0x47220e                                     
+0047221e  mov     eax, ebx                                     
+00472220  pop     esi                                          
+00472221  pop     ebx                                          
+00472222  pop     ecx                                          
+00472223  pop     ebp                                          
+00472224  ret     8                                            
+00472227  nop                                                  
+
+; ==== 00472228   (size 464)
+00472228  push    ebp                                          
+00472229  mov     ebp, esp                                     
+0047222b  push    eax                                          
+0047222c  mov     eax, 2                                       
+00472231  add     esp, 0xfffff004                              
+00472237  push    eax                                          
+00472238  dec     eax                                          
+00472239  jne     0x472231                                     
+0047223b  mov     eax, dword ptr [ebp - 4]                     
+0047223e  add     esp, 0xfffffd48                              
+00472244  push    ebx                                          
+00472245  push    esi                                          
+00472246  push    edi                                          
+00472247  mov     esi, dword ptr [ebp + 0x14]                  
+0047224a  lea     edi, [ebp - 0x1c]                            
+0047224d  push    ecx                                          
+0047224e  mov     ecx, 3                                       
+00472253  rep movsd dword ptr es:[edi], dword ptr [esi]          
+00472255  pop     ecx                                          
+00472256  movsb   byte ptr es:[edi], byte ptr [esi]            
+00472257  mov     word ptr [ebp - 2], cx                       
+0047225b  mov     ebx, edx                                     
+0047225d  mov     edi, eax                                     
+0047225f  mov     byte ptr [ebp - 3], 0                        
+00472263  mov     edx, ebx                                     
+00472265  mov     eax, edi                                     
+00472267  call    0x471e60                                     
+0047226c  mov     ebx, eax                                     
+0047226e  test    ebx, ebx                                     
+00472270  je      0x4723ea                                     
+00472276  mov     ax, word ptr [ebx + 0x14]                    
+0047227a  push    eax                                          
+0047227b  mov     ax, word ptr [ebx + 0x18]                    
+0047227f  push    eax                                          
+00472280  lea     eax, [ebx + 0x4a]                            
+00472283  push    eax                                          
+00472284  lea     eax, [ebp - 0x22bc]                          
+0047228a  push    eax                                          
+0047228b  push    0                                            
+0047228d  mov     cx, word ptr [ebx + 0x10]                    
+00472291  mov     dx, 0x27                                     
+00472295  mov     eax, ebx                                     
+00472297  call    0x471758                                     
+0047229c  mov     al, byte ptr [ebp + 0x10]                    
+0047229f  sub     al, 1                                        
+004722a1  jb      0x4722b2                                     
+004722a3  je      0x47230e                                     
+004722a5  dec     al                                           
+004722a7  je      0x472399                                     
+004722ad  jmp     0x4723e2                                     
+004722b2  movzx   eax, word ptr [ebp + 0x18]                   
+004722b6  push    eax                                          
+004722b7  movzx   ecx, word ptr [ebp + 0x1c]                   
+004722bb  mov     edx, dword ptr [ebx + 0x18]                  
+004722be  mov     eax, dword ptr [ebx + 0x14]                  
+004722c1  call    0x437548                                     
+004722c6  mov     word ptr [ebp - 0xe], ax                     
+004722ca  mov     ax, word ptr [ebp - 2]                       
+004722ce  push    eax                                          
+004722cf  mov     ax, word ptr [ebx + 0x14]                    
+004722d3  push    eax                                          
+004722d4  mov     ax, word ptr [ebx + 0x18]                    
+004722d8  push    eax                                          
+004722d9  mov     ax, word ptr [ebp + 0x1c]                    
+004722dd  push    eax                                          
+004722de  mov     ax, word ptr [ebp + 0x18]                    
+004722e2  push    eax                                          
+004722e3  lea     eax, [ebp - 0x1c]                            
+004722e6  push    eax                                          
+004722e7  mov     eax, dword ptr [ebp + 0xc]                   
+004722ea  push    eax                                          
+004722eb  mov     eax, dword ptr [ebp + 8]                     
+004722ee  push    eax                                          
+004722ef  mov     cx, word ptr [ebp - 0xe]                     
+004722f3  mov     dl, 1                                        
+004722f5  mov     eax, dword ptr [0x46f40c]                    
+004722fa  call    0x46ff7c                                     
+004722ff  mov     edx, eax                                     
+00472301  mov     eax, dword ptr [edi + 0x29]                  
+00472304  call    0x40ba08                                     ; TList.Add
+00472309  jmp     0x4723e2                                     
+0047230e  xor     esi, esi                                     
+00472310  mov     eax, dword ptr [ebx + 0x14]                  
+00472313  mov     dword ptr [ebp - 8], eax                     
+00472316  mov     eax, dword ptr [ebx + 0x18]                  
+00472319  mov     dword ptr [ebp - 0xc], eax                   
+0047231c  imul    eax, esi, 0xe1                               
+00472322  mov     ecx, 0xa                                     
+00472327  cdq                                                  
+00472328  idiv    ecx                                          
+0047232a  mov     word ptr [ebp - 0xe], ax                     
+0047232e  lea     eax, [ebp - 0xc]                             
+00472331  push    eax                                          
+00472332  lea     ecx, [ebp - 8]                               
+00472335  mov     dx, 7                                        
+00472339  mov     ax, word ptr [ebp - 0xe]                     
+0047233d  call    0x4375f0                                     
+00472342  cmp     dword ptr [ebp - 8], 0                       
+00472346  jl      0x47238d                                     
+00472348  cmp     dword ptr [ebp - 0xc], 0                     
+0047234c  jl      0x47238d                                     
+0047234e  mov     ax, word ptr [ebp - 2]                       
+00472352  push    eax                                          
+00472353  mov     ax, word ptr [ebx + 0x14]                    
+00472357  push    eax                                          
+00472358  mov     ax, word ptr [ebx + 0x18]                    
+0047235c  push    eax                                          
+0047235d  mov     ax, word ptr [ebp - 8]                       
+00472361  push    eax                                          
+00472362  mov     ax, word ptr [ebp - 0xc]                     
+00472366  push    eax                                          
+00472367  lea     eax, [ebp - 0x1c]                            
+0047236a  push    eax                                          
+0047236b  mov     eax, dword ptr [ebp + 0xc]                   
+0047236e  push    eax                                          
+0047236f  mov     eax, dword ptr [ebp + 8]                     
+00472372  push    eax                                          
+00472373  mov     cx, word ptr [ebp - 0xe]                     
+00472377  mov     dl, 1                                        
+00472379  mov     eax, dword ptr [0x46f40c]                    
+0047237e  call    0x46ff7c                                     
+00472383  mov     edx, eax                                     
+00472385  mov     eax, dword ptr [edi + 0x29]                  
+00472388  call    0x40ba08                                     ; TList.Add
+0047238d  inc     esi                                          
+0047238e  cmp     esi, 0x10                                    
+00472391  jne     0x472310                                     
+00472397  jmp     0x4723e2                                     
+00472399  xor     esi, esi                                     
+0047239b  mov     ax, word ptr [ebp - 2]                       
+0047239f  push    eax                                          
+004723a0  mov     ax, word ptr [ebx + 0x14]                    
+004723a4  push    eax                                          
+004723a5  mov     ax, word ptr [ebx + 0x18]                    
+004723a9  push    eax                                          
+004723aa  mov     ax, word ptr [ebp + 0x1c]                    
+004723ae  push    eax                                          
+004723af  mov     ax, word ptr [ebp + 0x18]                    
+004723b3  push    eax                                          
+004723b4  lea     eax, [ebp - 0x1c]                            
+004723b7  push    eax                                          
+004723b8  mov     eax, dword ptr [ebp + 0xc]                   
+004723bb  push    eax                                          
+004723bc  mov     eax, dword ptr [ebp + 8]                     
+004723bf  push    eax                                          
+004723c0  lea     ecx, [esi + esi*4]                           
+004723c3  lea     ecx, [ecx + ecx*8]                           
+004723c6  mov     dl, 1                                        
+004723c8  mov     eax, dword ptr [0x46f40c]                    
+004723cd  call    0x46ff7c                                     
+004723d2  mov     edx, eax                                     
+004723d4  mov     eax, dword ptr [edi + 0x29]                  
+004723d7  call    0x40ba08                                     ; TList.Add
+004723dc  inc     esi                                          
+004723dd  cmp     esi, 8                                       
+004723e0  jne     0x47239b                                     
+004723e2  mov     byte ptr [edi + 8], 1                        
+004723e6  mov     byte ptr [ebp - 3], 1                        
+004723ea  mov     al, byte ptr [ebp - 3]                       
+004723ed  pop     edi                                          
+004723ee  pop     esi                                          
+004723ef  pop     ebx                                          
+004723f0  mov     esp, ebp                                     
+004723f2  pop     ebp                                          
+004723f3  ret     0x18                                         
+004723f6  mov     eax, eax                                     
+
+; ==== 004723f8   (size 188)
+004723f8  push    ebp                                          
+004723f9  mov     ebp, esp                                     
+004723fb  add     esp, -0x28                                   
+004723fe  push    ebx                                          
+004723ff  push    esi                                          
+00472400  push    edi                                          
+00472401  mov     esi, dword ptr [ebp + 8]                     
+00472404  lea     edi, [ebp - 0x26]                            
+00472407  push    ecx                                          
+00472408  mov     ecx, 5                                       
+0047240d  rep movsd dword ptr es:[edi], dword ptr [esi]          
+0047240f  pop     ecx                                          
+00472410  mov     esi, dword ptr [ebp + 0x14]                  
+00472413  lea     edi, [ebp - 0x12]                            
+00472416  push    ecx                                          
+00472417  mov     ecx, 3                                       
+0047241c  rep movsd dword ptr es:[edi], dword ptr [esi]          
+0047241e  pop     ecx                                          
+0047241f  movsb   byte ptr es:[edi], byte ptr [esi]            
+00472420  mov     esi, ecx                                     
+00472422  mov     dword ptr [ebp - 4], edx                     
+00472425  mov     ebx, eax                                     
+00472427  mov     eax, dword ptr [ebp - 4]                     
+0047242a  call    0x403cb4                                     ; @LStrAddRef
+0047242f  mov     eax, dword ptr [ebp + 0x10]                  
+00472432  call    0x403cb4                                     ; @LStrAddRef
+00472437  xor     eax, eax                                     
+00472439  push    ebp                                          
+0047243a  push    0x47249f                                     
+0047243f  push    dword ptr fs:[eax]                           
+00472442  mov     dword ptr fs:[eax], esp                      
+00472445  push    esi                                          
+00472446  mov     ax, word ptr [ebp + 0x20]                    
+0047244a  push    eax                                          
+0047244b  mov     ax, word ptr [ebp + 0x1c]                    
+0047244f  push    eax                                          
+00472450  mov     ax, word ptr [ebp + 0x18]                    
+00472454  push    eax                                          
+00472455  lea     eax, [ebp - 0x12]                            
+00472458  push    eax                                          
+00472459  mov     eax, dword ptr [ebp + 0x10]                  
+0047245c  push    eax                                          
+0047245d  mov     ax, word ptr [ebp + 0xc]                     
+00472461  push    eax                                          
+00472462  lea     eax, [ebp - 0x26]                            
+00472465  push    eax                                          
+00472466  mov     ecx, dword ptr [ebp - 4]                     
+00472469  mov     dl, 1                                        
+0047246b  mov     eax, dword ptr [0x46f470]                    
+00472470  call    0x46f928                                     
+00472475  mov     edx, eax                                     
+00472477  mov     eax, dword ptr [ebx + 0x29]                  
+0047247a  call    0x40ba08                                     ; TList.Add
+0047247f  mov     bl, 1                                        
+00472481  xor     eax, eax                                     
+00472483  pop     edx                                          
+00472484  pop     ecx                                          
+00472485  pop     ecx                                          
+00472486  mov     dword ptr fs:[eax], edx                      
+00472489  push    0x4724a6                                     
+0047248e  lea     eax, [ebp - 4]                               
+00472491  call    0x403884                                     ; @LStrClr
+00472496  lea     eax, [ebp + 0x10]                            
+00472499  call    0x403884                                     ; @LStrClr
+0047249e  ret                                                  
+0047249f  jmp     0x4032a4                                     
+004724a4  jmp     0x47248e                                     
+004724a6  mov     eax, ebx                                     
+004724a8  pop     edi                                          
+004724a9  pop     esi                                          
+004724aa  pop     ebx                                          
+004724ab  mov     esp, ebp                                     
+004724ad  pop     ebp                                          
+004724ae  ret     0x1c                                         
+004724b1  lea     eax, [eax]                                   
+
+; ==== 00472570   (size 448)
+00472570  push    ebp                                          
+00472571  mov     ebp, esp                                     
+00472573  add     esp, -0x1c                                   
+00472576  push    ebx                                          
+00472577  push    esi                                          
+00472578  push    edi                                          
+00472579  mov     esi, dword ptr [ebp + 8]                     
+0047257c  lea     edi, [ebp - 0x1a]                            
+0047257f  push    ecx                                          
+00472580  mov     ecx, 3                                       
+00472585  rep movsd dword ptr es:[edi], dword ptr [esi]          
+00472587  pop     ecx                                          
+00472588  movsb   byte ptr es:[edi], byte ptr [esi]            
+00472589  mov     word ptr [ebp - 6], cx                       
+0047258d  mov     dword ptr [ebp - 4], edx                     
+00472590  mov     ebx, eax                                     
+00472592  mov     edx, dword ptr [ebp - 4]                     
+00472595  mov     eax, ebx                                     
+00472597  call    0x471e60                                     
+0047259c  test    eax, eax                                     
+0047259e  jne     0x472722                                     
+004725a4  movzx   eax, word ptr [ebp - 6]                      
+004725a8  cmp     eax, 7                                       
+004725ab  ja      0x47271a                                     
+004725b1  jmp     dword ptr [eax*4 + 0x4725b8]                 
+004725b8  fsub    dword ptr [0x26290047]                       
+004725be  inc     edi                                          
+004725bf  add     byte ptr [edi + 0x26], bh                    
+004725c2  inc     edi                                          
+004725c3  add     ch, cl                                       
+004725c5  inc     edi                                          
+004725c7  add     al, bl                                       
+004725c9  and     eax, 0x26290047                              
+004725ce  inc     edi                                          
+004725cf  add     byte ptr [edi + 0x26], bh                    
+004725d2  inc     edi                                          
+004725d3  add     ch, cl                                       
+004725d5  inc     edi                                          
+004725d7  add     byte ptr [ebx], dh                           
+004725d9  ror     byte ptr [edx - 0xf740dbb], 0xf7             
+004725e0  fimul   word ptr [ebx + 0xfd62bd0]                   
+004725e6  mov     word ptr [edi], gs                           
+004725e8  add     dword ptr [eax], eax                         
+004725ea  add     byte ptr [edx - 0x77], al                    
+004725ed  push    ebp                                          
+004725ee  hlt                                                  
+004725ef  mov     ax, word ptr [ebp - 6]                       
+004725f3  push    eax                                          
+004725f4  mov     ax, word ptr [ebp + 0x10]                    
+004725f8  push    eax                                          
+004725f9  mov     ax, word ptr [ebp + 0xc]                     
+004725fd  add     ax, si                                       
+00472600  push    eax                                          
+00472601  lea     eax, [ebp - 0x1a]                            
+00472604  push    eax                                          
+00472605  mov     ecx, dword ptr [ebp - 4]                     
+00472608  mov     dl, 1                                        
+0047260a  mov     eax, dword ptr [0x46f3ac]                    
+0047260f  call    0x46fe10                                     
+00472614  mov     edx, eax                                     
+00472616  mov     eax, dword ptr [ebx + 0x29]                  
+00472619  call    0x40ba08                                     ; TList.Add
+0047261e  inc     esi                                          
+0047261f  dec     dword ptr [ebp - 0xc]                        
+00472622  jne     0x4725ef                                     
+00472624  jmp     0x47271a                                     
+00472629  xor     eax, eax                                     
+0047262b  mov     al, byte ptr [ebp - 0xe]                     
+0047262e  mov     esi, eax                                     
+00472630  neg     esi                                          
+00472632  mov     edx, eax                                     
+00472634  sub     edx, esi                                     
+00472636  jl      0x47271a                                     
+0047263c  inc     edx                                          
+0047263d  mov     dword ptr [ebp - 0xc], edx                   
+00472640  mov     dx, word ptr [ebp - 6]                       
+00472644  push    edx                                          
+00472645  mov     dx, word ptr [ebp + 0x10]                    
+00472649  mov     eax, esi                                     
+0047264b  add     dx, ax                                       
+0047264e  push    edx                                          
+0047264f  mov     dx, word ptr [ebp + 0xc]                     
+00472653  sub     dx, ax                                       
+00472656  push    edx                                          
+00472657  lea     eax, [ebp - 0x1a]                            
+0047265a  push    eax                                          
+0047265b  mov     ecx, dword ptr [ebp - 4]                     
+0047265e  mov     dl, 1                                        
+00472660  mov     eax, dword ptr [0x46f3ac]                    
+00472665  call    0x46fe10                                     
+0047266a  mov     edx, eax                                     
+0047266c  mov     eax, dword ptr [ebx + 0x29]                  
+0047266f  call    0x40ba08                                     ; TList.Add
+00472674  inc     esi                                          
+00472675  dec     dword ptr [ebp - 0xc]                        
+00472678  jne     0x472640                                     
+0047267a  jmp     0x47271a                                     
+0047267f  xor     eax, eax                                     
+00472681  mov     al, byte ptr [ebp - 0xe]                     
+00472684  mov     esi, eax                                     
+00472686  neg     esi                                          
+00472688  mov     edx, eax                                     
+0047268a  sub     edx, esi                                     
+0047268c  jl      0x47271a                                     
+00472692  inc     edx                                          
+00472693  mov     dword ptr [ebp - 0xc], edx                   
+00472696  mov     ax, word ptr [ebp - 6]                       
+0047269a  push    eax                                          
+0047269b  mov     ax, word ptr [ebp + 0x10]                    
+0047269f  add     ax, si                                       
+004726a2  push    eax                                          
+004726a3  mov     ax, word ptr [ebp + 0xc]                     
+004726a7  push    eax                                          
+004726a8  lea     eax, [ebp - 0x1a]                            
+004726ab  push    eax                                          
+004726ac  mov     ecx, dword ptr [ebp - 4]                     
+004726af  mov     dl, 1                                        
+004726b1  mov     eax, dword ptr [0x46f3ac]                    
+004726b6  call    0x46fe10                                     
+004726bb  mov     edx, eax                                     
+004726bd  mov     eax, dword ptr [ebx + 0x29]                  
+004726c0  call    0x40ba08                                     ; TList.Add
+004726c5  inc     esi                                          
+004726c6  dec     dword ptr [ebp - 0xc]                        
+004726c9  jne     0x472696                                     
+004726cb  jmp     0x47271a                                     
+004726cd  xor     eax, eax                                     
+004726cf  mov     al, byte ptr [ebp - 0xe]                     
+004726d2  mov     esi, eax                                     
+004726d4  neg     esi                                          
+004726d6  mov     edx, eax                                     
+004726d8  sub     edx, esi                                     
+004726da  jl      0x47271a                                     
+004726dc  inc     edx                                          
+004726dd  mov     dword ptr [ebp - 0xc], edx                   
+004726e0  mov     dx, word ptr [ebp - 6]                       
+004726e4  push    edx                                          
+004726e5  mov     dx, word ptr [ebp + 0x10]                    
+004726e9  mov     eax, esi                                     
+004726eb  add     dx, ax                                       
+004726ee  push    edx                                          
+004726ef  mov     dx, word ptr [ebp + 0xc]                     
+004726f3  add     dx, ax                                       
+004726f6  push    edx                                          
+004726f7  lea     eax, [ebp - 0x1a]                            
+004726fa  push    eax                                          
+004726fb  mov     ecx, dword ptr [ebp - 4]                     
+004726fe  mov     dl, 1                                        
+00472700  mov     eax, dword ptr [0x46f3ac]                    
+00472705  call    0x46fe10                                     
+0047270a  mov     edx, eax                                     
+0047270c  mov     eax, dword ptr [ebx + 0x29]                  
+0047270f  call    0x40ba08                                     ; TList.Add
+00472714  inc     esi                                          
+00472715  dec     dword ptr [ebp - 0xc]                        
+00472718  jne     0x4726e0                                     
+0047271a  mov     byte ptr [ebx + 8], 1                        
+0047271e  mov     al, 1                                        
+00472720  jmp     0x472724                                     
+00472722  xor     eax, eax                                     
+00472724  pop     edi                                          
+00472725  pop     esi                                          
+00472726  pop     ebx                                          
+00472727  mov     esp, ebp                                     
+00472729  pop     ebp                                          
+0047272a  ret     0xc                                          
+0047272d  lea     eax, [eax]                                   
+
+; ==== 00472730   (size 204)
+00472730  push    ebp                                          
+00472731  mov     ebp, esp                                     
+00472733  add     esp, -0x1c                                   
+00472736  push    ebx                                          
+00472737  push    esi                                          
+00472738  push    edi                                          
+00472739  mov     esi, dword ptr [ebp + 8]                     
+0047273c  lea     edi, [ebp - 0xd]                             
+0047273f  movsd   dword ptr es:[edi], dword ptr [esi]          
+00472740  movsd   dword ptr es:[edi], dword ptr [esi]          
+00472741  movsb   byte ptr es:[edi], byte ptr [esi]            
+00472742  mov     esi, dword ptr [ebp + 0x10]                  
+00472745  lea     edi, [ebp - 0x1a]                            
+00472748  push    ecx                                          
+00472749  mov     ecx, 3                                       
+0047274e  rep movsd dword ptr es:[edi], dword ptr [esi]          
+00472750  pop     ecx                                          
+00472751  movsb   byte ptr es:[edi], byte ptr [esi]            
+00472752  mov     esi, ecx                                     
+00472754  mov     dword ptr [ebp - 4], edx                     
+00472757  mov     ebx, eax                                     
+00472759  mov     eax, dword ptr [ebp - 4]                     
+0047275c  call    0x403cb4                                     ; @LStrAddRef
+00472761  mov     eax, dword ptr [ebp + 0xc]                   
+00472764  call    0x403cb4                                     ; @LStrAddRef
+00472769  xor     eax, eax                                     
+0047276b  push    ebp                                          
+0047276c  push    0x4727ea                                     
+00472771  push    dword ptr fs:[eax]                           
+00472774  mov     dword ptr fs:[eax], esp                      
+00472777  mov     edx, esi                                     
+00472779  mov     eax, ebx                                     
+0047277b  call    0x471e60                                     
+00472780  test    eax, eax                                     
+00472782  jne     0x4727ca                                     
+00472784  push    esi                                          
+00472785  mov     ax, word ptr [ebp + 0x1c]                    
+00472789  push    eax                                          
+0047278a  mov     ax, word ptr [ebp + 0x18]                    
+0047278e  push    eax                                          
+0047278f  mov     ax, word ptr [ebp + 0x14]                    
+00472793  push    eax                                          
+00472794  lea     eax, [ebp - 0x1a]                            
+00472797  push    eax                                          
+00472798  lea     eax, [ebp - 0xd]                             
+0047279b  push    eax                                          
+0047279c  mov     ecx, dword ptr [ebp - 4]                     
+0047279f  mov     dl, 1                                        
+004727a1  mov     eax, dword ptr [0x46f27c]                    
+004727a6  call    0x470de4                                     
+004727ab  mov     esi, eax                                     
+004727ad  mov     edx, esi                                     
+004727af  mov     eax, dword ptr [ebx + 0x29]                  
+004727b2  call    0x40ba08                                     ; TList.Add
+004727b7  lea     eax, [esi + 4]                               
+004727ba  mov     edx, dword ptr [ebp + 0xc]                   
+004727bd  call    0x4038d8                                     ; @LStrLAsg
+004727c2  mov     byte ptr [ebx + 8], 1                        
+004727c6  mov     bl, 1                                        
+004727c8  jmp     0x4727cc                                     
+004727ca  xor     ebx, ebx                                     
+004727cc  xor     eax, eax                                     
+004727ce  pop     edx                                          
+004727cf  pop     ecx                                          
+004727d0  pop     ecx                                          
+004727d1  mov     dword ptr fs:[eax], edx                      
+004727d4  push    0x4727f1                                     
+004727d9  lea     eax, [ebp - 4]                               
+004727dc  call    0x403884                                     ; @LStrClr
+004727e1  lea     eax, [ebp + 0xc]                             
+004727e4  call    0x403884                                     ; @LStrClr
+004727e9  ret                                                  
+004727ea  jmp     0x4032a4                                     
+004727ef  jmp     0x4727d9                                     
+004727f1  mov     eax, ebx                                     
+004727f3  pop     edi                                          
+004727f4  pop     esi                                          
+004727f5  pop     ebx                                          
+004727f6  mov     esp, ebp                                     
+004727f8  pop     ebp                                          
+004727f9  ret     0x18                                         
+
+; ==== 0047298c   (size 240)
+0047298c  push    ebp                                          
+0047298d  mov     ebp, esp                                     
+0047298f  add     esp, -0x14                                   
+00472992  push    ebx                                          
+00472993  push    esi                                          
+00472994  push    edi                                          
+00472995  xor     ecx, ecx                                     
+00472997  mov     dword ptr [ebp - 0x14], ecx                  
+0047299a  mov     dword ptr [ebp - 0x10], ecx                  
+0047299d  mov     dword ptr [ebp - 8], edx                     
+004729a0  mov     dword ptr [ebp - 4], eax                     
+004729a3  mov     eax, dword ptr [ebp - 8]                     
+004729a6  call    0x403cb4                                     ; @LStrAddRef
+004729ab  xor     eax, eax                                     
+004729ad  push    ebp                                          
+004729ae  push    0x472a6b                                     
+004729b3  push    dword ptr fs:[eax]                           
+004729b6  mov     dword ptr fs:[eax], esp                      
+004729b9  mov     byte ptr [ebp - 9], 1                        
+004729bd  mov     eax, dword ptr [ebp - 4]                     
+004729c0  call    0x471e2c                                     
+004729c5  mov     eax, dword ptr [0x4797b8]                    ; [&g_57c1b8]
+004729ca  mov     eax, dword ptr [eax]                         
+004729cc  mov     edx, dword ptr [ebp - 8]                     
+004729cf  call    0x443410                                     
+004729d4  mov     eax, dword ptr [0x4797b8]                    ; [&g_57c1b8]
+004729d9  mov     eax, dword ptr [eax]                         
+004729db  mov     eax, dword ptr [eax + 0x80034]               
+004729e1  mov     esi, dword ptr [eax + 8]                     
+004729e4  dec     esi                                          
+004729e5  test    esi, esi                                     
+004729e7  jl      0x472a48                                     
+004729e9  inc     esi                                          
+004729ea  xor     edi, edi                                     
+004729ec  mov     eax, dword ptr [0x4797b8]                    ; [&g_57c1b8]
+004729f1  mov     eax, dword ptr [eax]                         
+004729f3  mov     eax, dword ptr [eax + 0x80034]               
+004729f9  mov     edx, edi                                     
+004729fb  call    0x40bb20                                     ; TList.Get
+00472a00  mov     ebx, eax                                     
+00472a02  lea     eax, [ebp - 0x14]                            
+00472a05  lea     edx, [ebx + 0x10]                            
+00472a08  mov     ecx, 0x10                                    
+00472a0d  call    0x403ab0                                     
+00472a12  mov     edx, dword ptr [ebp - 0x14]                  
+00472a15  mov     eax, dword ptr [0x479700]                    ; [&g_57c1a4]
+00472a1a  mov     eax, dword ptr [eax]                         
+00472a1c  call    0x442858                                     
+00472a21  inc     eax                                          
+00472a22  je      0x472a44                                     
+00472a24  lea     edx, [ebp - 0x10]                            
+00472a27  lea     eax, [ebx + 0x10]                            
+00472a2a  call    0x407368                                     ; StrPas
+00472a2f  mov     eax, dword ptr [ebx]                         
+00472a31  push    eax                                          
+00472a32  mov     eax, dword ptr [ebx + 4]                     
+00472a35  push    eax                                          
+00472a36  or      ecx, 0xffffffff                              
+00472a39  mov     edx, dword ptr [ebp - 0x10]                  
+00472a3c  mov     eax, dword ptr [ebp - 4]                     
+00472a3f  call    0x4721b4                                     
+00472a44  inc     edi                                          
+00472a45  dec     esi                                          
+00472a46  jne     0x4729ec                                     
+00472a48  xor     eax, eax                                     
+00472a4a  pop     edx                                          
+00472a4b  pop     ecx                                          
+00472a4c  pop     ecx                                          
+00472a4d  mov     dword ptr fs:[eax], edx                      
+00472a50  push    0x472a72                                     
+00472a55  lea     eax, [ebp - 0x14]                            
+00472a58  mov     edx, 2                                       
+00472a5d  call    0x4038a8                                     ; @LStrArrayClr
+00472a62  lea     eax, [ebp - 8]                               
+00472a65  call    0x403884                                     ; @LStrClr
+00472a6a  ret                                                  
+00472a6b  jmp     0x4032a4                                     
+00472a70  jmp     0x472a55                                     
+00472a72  mov     al, byte ptr [ebp - 9]                       
+00472a75  pop     edi                                          
+00472a76  pop     esi                                          
+00472a77  pop     ebx                                          
+00472a78  mov     esp, ebp                                     
+00472a7a  pop     ebp                                          
+00472a7b  ret                                                  
+
+; ==== 00472a7c   (size 80)
+00472a7c  push    ebx                                          
+00472a7d  push    esi                                          
+00472a7e  push    edi                                          
+00472a7f  push    ebp                                          
+00472a80  mov     edi, edx                                     
+00472a82  mov     esi, eax                                     
+00472a84  mov     bl, 1                                        
+00472a86  mov     eax, dword ptr [esi + 0x29]                  
+00472a89  mov     ebp, dword ptr [eax + 8]                     
+00472a8c  dec     ebp                                          
+00472a8d  cmp     ebp, 0                                       
+00472a90  jl      0x472ac4                                     
+00472a92  mov     edx, ebp                                     
+00472a94  mov     eax, dword ptr [esi + 0x29]                  
+00472a97  call    0x40bb20                                     ; TList.Get
+00472a9c  cmp     edi, dword ptr [eax + 0xc]                   
+00472a9f  jne     0x472abe                                     
+00472aa1  mov     edx, ebp                                     
+00472aa3  mov     eax, dword ptr [esi + 0x29]                  
+00472aa6  call    0x40bb20                                     ; TList.Get
+00472aab  call    0x402d18                                     ; TObject.Free
+00472ab0  mov     edx, ebp                                     
+00472ab2  mov     eax, dword ptr [esi + 0x29]                  
+00472ab5  call    0x40ba44                                     
+00472aba  mov     byte ptr [esi + 8], 1                        
+00472abe  dec     ebp                                          
+00472abf  cmp     ebp, -1                                      
+00472ac2  jne     0x472a92                                     
+00472ac4  mov     eax, ebx                                     
+00472ac6  pop     ebp                                          
+00472ac7  pop     edi                                          
+00472ac8  pop     esi                                          
+00472ac9  pop     ebx                                          
+00472aca  ret                                                  
+00472acb  nop                                                  
+
+; ==== 00472acc   (size 228)
+00472acc  push    ebp                                          
+00472acd  mov     ebp, esp                                     
+00472acf  add     esp, -0x1c                                   
+00472ad2  push    ebx                                          
+00472ad3  push    esi                                          
+00472ad4  push    edi                                          
+00472ad5  mov     esi, dword ptr [ebp + 0xc]                   
+00472ad8  lea     edi, [ebp - 0x1a]                            
+00472adb  push    ecx                                          
+00472adc  mov     ecx, 3                                       
+00472ae1  rep movsd dword ptr es:[edi], dword ptr [esi]          
+00472ae3  pop     ecx                                          
+00472ae4  movsb   byte ptr es:[edi], byte ptr [esi]            
+00472ae5  mov     esi, ecx                                     
+00472ae7  mov     dword ptr [ebp - 8], edx                     
+00472aea  mov     dword ptr [ebp - 4], eax                     
+00472aed  mov     edi, dword ptr [ebp + 0x18]                  
+00472af0  xor     eax, eax                                     
+00472af2  mov     dword ptr [ebp - 0xc], eax                   
+00472af5  mov     edx, dword ptr [ebp - 8]                     
+00472af8  mov     eax, dword ptr [ebp - 4]                     
+00472afb  call    0x471e60                                     
+00472b00  mov     ebx, eax                                     
+00472b02  test    ebx, ebx                                     
+00472b04  jne     0x472b12                                     
+00472b06  mov     dword ptr [ebp - 0xc], 0xffffffff            
+00472b0d  jmp     0x472ba2                                     
+00472b12  cmp     dword ptr [ebx + 0x25], 4                    
+00472b16  jne     0x472b37                                     
+00472b18  mov     eax, ebx                                     
+00472b1a  mov     dx, word ptr [ebp + 0x14]                    
+00472b1e  push    edx                                          
+00472b1f  mov     dx, word ptr [ebp + 0x10]                    
+00472b23  push    edx                                          
+00472b24  lea     edx, [ebp - 0x1a]                            
+00472b27  push    edx                                          
+00472b28  mov     edx, dword ptr [ebp + 8]                     
+00472b2b  push    edx                                          
+00472b2c  push    0                                            
+00472b2e  mov     ecx, edi                                     
+00472b30  mov     edx, esi                                     
+00472b32  call    0x471758                                     
+00472b37  cmp     dword ptr [ebx + 0x25], 3                    
+00472b3b  jne     0x472b5a                                     
+00472b3d  mov     eax, ebx                                     
+00472b3f  mov     dx, word ptr [ebp + 0x14]                    
+00472b43  push    edx                                          
+00472b44  mov     dx, word ptr [ebp + 0x10]                    
+00472b48  push    edx                                          
+00472b49  lea     edx, [ebp - 0x1a]                            
+00472b4c  push    edx                                          
+00472b4d  mov     edx, dword ptr [ebp + 8]                     
+00472b50  push    edx                                          
+00472b51  mov     ecx, edi                                     
+00472b53  mov     edx, esi                                     
+00472b55  call    0x46f828                                     
+00472b5a  cmp     dword ptr [ebx + 0x25], 8                    
+00472b5e  jne     0x472b7d                                     
+00472b60  mov     eax, ebx                                     
+00472b62  mov     dx, word ptr [ebp + 0x14]                    
+00472b66  push    edx                                          
+00472b67  mov     dx, word ptr [ebp + 0x10]                    
+00472b6b  push    edx                                          
+00472b6c  lea     edx, [ebp - 0x1a]                            
+00472b6f  push    edx                                          
+00472b70  mov     edx, dword ptr [ebp + 8]                     
+00472b73  push    edx                                          
+00472b74  mov     ecx, edi                                     
+00472b76  mov     edx, esi                                     
+00472b78  call    0x46fcac                                     
+00472b7d  cmp     dword ptr [ebx + 0x25], 2                    
+00472b81  jne     0x472ba2                                     
+00472b83  mov     eax, ebx                                     
+00472b85  mov     dx, word ptr [ebp + 0x14]                    
+00472b89  push    edx                                          
+00472b8a  mov     dx, word ptr [ebp + 0x10]                    
+00472b8e  push    edx                                          
+00472b8f  lea     edx, [ebp - 0x1a]                            
+00472b92  push    edx                                          
+00472b93  mov     edx, dword ptr [ebp + 8]                     
+00472b96  push    edx                                          
+00472b97  push    0                                            
+00472b99  mov     ecx, edi                                     
+00472b9b  mov     edx, esi                                     
+00472b9d  call    0x470d8c                                     
+00472ba2  mov     eax, dword ptr [ebp - 0xc]                   
+00472ba5  pop     edi                                          
+00472ba6  pop     esi                                          
+00472ba7  pop     ebx                                          
+00472ba8  mov     esp, ebp                                     
+00472baa  pop     ebp                                          
+00472bab  ret     0x14                                         
+00472bae  mov     eax, eax                                     
+
+; ==== 00472bb0   (size 112)
+00472bb0  push    ebx                                          
+00472bb1  push    esi                                          
+00472bb2  push    edi                                          
+00472bb3  push    ecx                                          
+00472bb4  mov     word ptr [esp], cx                           
+00472bb8  mov     edi, edx                                     
+00472bba  mov     esi, eax                                     
+00472bbc  movzx   ecx, word ptr [esp]                          
+00472bc0  movzx   edx, di                                      
+00472bc3  mov     eax, dword ptr [0x4797b8]                    ; [&g_57c1b8]
+00472bc8  mov     eax, dword ptr [eax]                         
+00472bca  call    0x4436f4                                     
+00472bcf  mov     ebx, eax                                     
+00472bd1  test    bl, bl                                       
+00472bd3  je      0x472c19                                     
+00472bd5  push    4                                            
+00472bd7  mov     cx, word ptr [esp + 4]                       
+00472bdc  mov     edx, edi                                     
+00472bde  mov     eax, esi                                     
+00472be0  call    0x471ea8                                     
+00472be5  test    eax, eax                                     
+00472be7  je      0x472beb                                     
+00472be9  xor     ebx, ebx                                     
+00472beb  push    8                                            
+00472bed  mov     cx, word ptr [esp + 4]                       
+00472bf2  mov     edx, edi                                     
+00472bf4  mov     eax, esi                                     
+00472bf6  call    0x471ea8                                     
+00472bfb  test    eax, eax                                     
+00472bfd  je      0x472c01                                     
+00472bff  xor     ebx, ebx                                     
+00472c01  push    3                                            
+00472c03  mov     cx, word ptr [esp + 4]                       
+00472c08  mov     edx, edi                                     
+00472c0a  mov     eax, esi                                     
+00472c0c  call    0x471ea8                                     
+00472c11  test    eax, eax                                     
+00472c13  je      0x472c17                                     
+00472c15  xor     ebx, ebx                                     
+00472c17  test    bl, bl                                       
+00472c19  mov     eax, ebx                                     
+00472c1b  pop     edx                                          
+00472c1c  pop     edi                                          
+00472c1d  pop     esi                                          
+00472c1e  pop     ebx                                          
+00472c1f  ret                                                  
+
+; ==== 00472c54   (size 352)
+00472c54  push    ebp                                          
+00472c55  mov     ebp, esp                                     
+00472c57  add     esp, -8                                      
+00472c5a  push    ebx                                          
+00472c5b  push    esi                                          
+00472c5c  push    edi                                          
+00472c5d  mov     ebx, eax                                     
+00472c5f  mov     edx, dword ptr [ebp + 8]                     
+00472c62  mov     eax, dword ptr [ebp + 0xc]                   
+00472c65  mov     dword ptr [ebx + 0x21], eax                  
+00472c68  mov     dword ptr [ebx + 0x25], edx                  
+00472c6b  mov     ecx, dword ptr [ebx + 0xe]                   
+00472c6e  mov     dword ptr [ebp - 8], ecx                     
+00472c71  mov     ecx, dword ptr [0x479568]                    ; [&g_57c48c]
+00472c77  mov     ecx, dword ptr [ecx]                         
+00472c79  mov     ecx, dword ptr [ecx + 0x2d]                  
+00472c7c  mov     ecx, dword ptr [ecx + 0x21]                  
+00472c7f  sar     ecx, 1                                       
+00472c81  jns     0x472c86                                     
+00472c83  adc     ecx, 0                                       
+00472c86  mov     edi, eax                                     
+00472c88  sub     edi, ecx                                     
+00472c8a  mov     eax, dword ptr [0x479568]                    ; [&g_57c48c]
+00472c8f  mov     eax, dword ptr [eax]                         
+00472c91  add     edi, dword ptr [eax + 0x25]                  
+00472c94  mov     eax, dword ptr [0x479568]                    ; [&g_57c48c]
+00472c99  mov     eax, dword ptr [eax]                         
+00472c9b  mov     eax, dword ptr [eax + 0x2d]                  
+00472c9e  mov     eax, dword ptr [eax + 0x25]                  
+00472ca1  sar     eax, 1                                       
+00472ca3  jns     0x472ca8                                     
+00472ca5  adc     eax, 0                                       
+00472ca8  sub     edx, eax                                     
+00472caa  mov     eax, dword ptr [0x479568]                    ; [&g_57c48c]
+00472caf  mov     eax, dword ptr [eax]                         
+00472cb1  add     edx, dword ptr [eax + 0x29]                  
+00472cb4  mov     dword ptr [ebp - 4], edx                     
+00472cb7  mov     eax, edi                                     
+00472cb9  test    eax, eax                                     
+00472cbb  jns     0x472cc0                                     
+00472cbd  add     eax, 0x1f                                    
+00472cc0  sar     eax, 5                                       
+00472cc3  mov     dword ptr [ebx + 0x19], eax                  
+00472cc6  mov     eax, dword ptr [ebp - 4]                     
+00472cc9  mov     ecx, 0x18                                    
+00472cce  cdq                                                  
+00472ccf  idiv    ecx                                          
+00472cd1  mov     dword ptr [ebx + 0x1d], eax                  
+00472cd4  push    4                                            
+00472cd6  mov     cx, word ptr [ebp - 4]                       
+00472cda  mov     edx, edi                                     
+00472cdc  mov     eax, ebx                                     
+00472cde  call    0x471f2c                                     
+00472ce3  mov     esi, eax                                     
+00472ce5  test    esi, esi                                     
+00472ce7  je      0x472cf3                                     
+00472ce9  mov     eax, dword ptr [esi + 0xc]                   
+00472cec  cmp     eax, dword ptr [ebx + 4]                     
+00472cef  jne     0x472cf3                                     
+00472cf1  xor     esi, esi                                     
+00472cf3  test    esi, esi                                     
+00472cf5  jne     0x472d08                                     
+00472cf7  push    2                                            
+00472cf9  mov     cx, word ptr [ebp - 4]                       
+00472cfd  mov     edx, edi                                     
+00472cff  mov     eax, ebx                                     
+00472d01  call    0x471f2c                                     
+00472d06  mov     esi, eax                                     
+00472d08  test    esi, esi                                     
+00472d0a  jne     0x472d1d                                     
+00472d0c  push    8                                            
+00472d0e  mov     cx, word ptr [ebp - 4]                       
+00472d12  mov     edx, edi                                     
+00472d14  mov     eax, ebx                                     
+00472d16  call    0x471f2c                                     
+00472d1b  mov     esi, eax                                     
+00472d1d  test    esi, esi                                     
+00472d1f  jne     0x472d32                                     
+00472d21  push    3                                            
+00472d23  mov     cx, word ptr [ebp - 4]                       
+00472d27  mov     edx, edi                                     
+00472d29  mov     eax, ebx                                     
+00472d2b  call    0x471f2c                                     
+00472d30  mov     esi, eax                                     
+00472d32  test    esi, esi                                     
+00472d34  jne     0x472d41                                     
+00472d36  mov     byte ptr [ebx + 0x16], 1                     
+00472d3a  xor     eax, eax                                     
+00472d3c  mov     dword ptr [ebx + 0xe], eax                   
+00472d3f  jmp     0x472d9e                                     
+00472d41  mov     eax, dword ptr [esi + 0xc]                   
+00472d44  mov     dword ptr [ebx + 0xe], eax                   
+00472d47  lea     eax, [ebx + 0x12]                            
+00472d4a  mov     edx, dword ptr [esi + 4]                     
+00472d4d  call    0x4038d8                                     ; @LStrLAsg
+00472d52  mov     eax, dword ptr [esi + 0x14]                  
+00472d55  mov     dword ptr [ebx + 0x19], eax                  
+00472d58  mov     eax, dword ptr [esi + 0x18]                  
+00472d5b  mov     dword ptr [ebx + 0x1d], eax                  
+00472d5e  cmp     dword ptr [esi + 0x25], 2                    
+00472d62  jne     0x472d68                                     
+00472d64  mov     byte ptr [ebx + 0x16], 2                     
+00472d68  cmp     dword ptr [esi + 0x25], 8                    
+00472d6c  jne     0x472d72                                     
+00472d6e  mov     byte ptr [ebx + 0x16], 4                     
+00472d72  cmp     dword ptr [esi + 0x25], 3                    
+00472d76  jne     0x472d88                                     
+00472d78  cmp     byte ptr [esi + 0x52], 0xb                   
+00472d7c  jne     0x472d84                                     
+00472d7e  mov     byte ptr [ebx + 0x16], 3                     
+00472d82  jmp     0x472d88                                     
+00472d84  mov     byte ptr [ebx + 0x16], 1                     
+00472d88  cmp     dword ptr [esi + 0x25], 4                    
+00472d8c  jne     0x472d9e                                     
+00472d8e  cmp     byte ptr [esi + 0x4a], 1                     
+00472d92  jne     0x472d9a                                     
+00472d94  mov     byte ptr [ebx + 0x16], 3                     
+00472d98  jmp     0x472d9e                                     
+00472d9a  mov     byte ptr [ebx + 0x16], 1                     
+00472d9e  mov     eax, dword ptr [ebp - 8]                     
+00472da1  cmp     eax, dword ptr [ebx + 0xe]                   
+00472da4  je      0x472daa                                     
+00472da6  mov     byte ptr [ebx + 8], 1                        
+00472daa  pop     edi                                          
+00472dab  pop     esi                                          
+00472dac  pop     ebx                                          
+00472dad  pop     ecx                                          
+00472dae  pop     ecx                                          
+00472daf  pop     ebp                                          
+00472db0  ret     8                                            
+00472db3  nop                                                  
+
+; ==== 00472dd4   (size 360)
+00472dd4  push    ebp                                          
+00472dd5  mov     ebp, esp                                     
+00472dd7  add     esp, -0x2c                                   
+00472dda  push    ebx                                          
+00472ddb  push    esi                                          
+00472ddc  push    edi                                          
+00472ddd  mov     dword ptr [ebp - 0xc], ecx                   
+00472de0  mov     dword ptr [ebp - 8], edx                     
+00472de3  mov     dword ptr [ebp - 4], eax                     
+00472de6  xor     eax, eax                                     
+00472de8  mov     dword ptr [ebp - 0x10], eax                  
+00472deb  mov     eax, dword ptr [ebp + 0xc]                   
+00472dee  mov     eax, dword ptr [eax]                         
+00472df0  sub     eax, dword ptr [ebp - 8]                     
+00472df3  shl     eax, 5                                       
+00472df6  mov     dword ptr [ebp - 0x18], eax                  
+00472df9  mov     eax, dword ptr [ebp + 8]                     
+00472dfc  mov     eax, dword ptr [eax]                         
+00472dfe  sub     eax, dword ptr [ebp - 0xc]                   
+00472e01  shl     eax, 3                                       
+00472e04  lea     eax, [eax + eax*2]                           
+00472e07  mov     dword ptr [ebp - 0x1c], eax                  
+00472e0a  mov     edi, dword ptr [ebp - 8]                     
+00472e0d  mov     eax, dword ptr [ebp - 0xc]                   
+00472e10  mov     dword ptr [ebp - 0x20], eax                  
+00472e13  mov     dword ptr [ebp - 0x14], 1                    
+00472e1a  mov     eax, dword ptr [ebp - 0x18]                  
+00472e1d  imul    dword ptr [ebp - 0x14]                       
+00472e20  mov     ecx, 0xf                                     
+00472e25  cdq                                                  
+00472e26  idiv    ecx                                          
+00472e28  mov     ecx, dword ptr [ebp - 0x18]                  
+00472e2b  sub     ecx, eax                                     
+00472e2d  mov     eax, dword ptr [ebp - 0x1c]                  
+00472e30  imul    dword ptr [ebp - 0x14]                       
+00472e33  mov     ebx, 0xf                                     
+00472e38  cdq                                                  
+00472e39  idiv    ebx                                          
+00472e3b  mov     esi, dword ptr [ebp - 0x1c]                  
+00472e3e  sub     esi, eax                                     
+00472e40  mov     eax, dword ptr [ebp + 0xc]                   
+00472e43  mov     ebx, dword ptr [eax]                         
+00472e45  shl     ebx, 5                                       
+00472e48  sub     ebx, ecx                                     
+00472e4a  add     ebx, 0x10                                    
+00472e4d  test    ebx, ebx                                     
+00472e4f  jns     0x472e54                                     
+00472e51  add     ebx, 0x1f                                    
+00472e54  sar     ebx, 5                                       
+00472e57  mov     eax, dword ptr [ebp + 8]                     
+00472e5a  mov     eax, dword ptr [eax]                         
+00472e5c  shl     eax, 3                                       
+00472e5f  lea     eax, [eax + eax*2]                           
+00472e62  sub     eax, esi                                     
+00472e64  add     eax, 0xc                                     
+00472e67  mov     ecx, 0x18                                    
+00472e6c  cdq                                                  
+00472e6d  idiv    ecx                                          
+00472e6f  mov     esi, eax                                     
+00472e71  test    ebx, ebx                                     
+00472e73  jl      0x472e79                                     
+00472e75  test    esi, esi                                     
+00472e77  jge     0x472e83                                     
+00472e79  mov     ebx, edi                                     
+00472e7b  mov     esi, dword ptr [ebp - 0x20]                  
+00472e7e  jmp     0x472f1f                                     
+00472e83  mov     eax, ebx                                     
+00472e85  sub     eax, dword ptr [ebp - 8]                     
+00472e88  cdq                                                  
+00472e89  xor     eax, edx                                     
+00472e8b  sub     eax, edx                                     
+00472e8d  mov     ecx, eax                                     
+00472e8f  mov     eax, ebx                                     
+00472e91  sub     eax, dword ptr [ebp - 8]                     
+00472e94  cdq                                                  
+00472e95  xor     eax, edx                                     
+00472e97  sub     eax, edx                                     
+00472e99  imul    ecx, eax                                     
+00472e9c  mov     eax, esi                                     
+00472e9e  sub     eax, dword ptr [ebp - 0xc]                   
+00472ea1  cdq                                                  
+00472ea2  xor     eax, edx                                     
+00472ea4  sub     eax, edx                                     
+00472ea6  mov     edi, eax                                     
+00472ea8  mov     eax, esi                                     
+00472eaa  sub     eax, dword ptr [ebp - 0xc]                   
+00472ead  cdq                                                  
+00472eae  xor     eax, edx                                     
+00472eb0  sub     eax, edx                                     
+00472eb2  imul    edi, eax                                     
+00472eb5  add     ecx, edi                                     
+00472eb7  mov     dword ptr [ebp - 0x2c], ecx                  
+00472eba  fild    dword ptr [ebp - 0x2c]                       
+00472ebd  fsqrt                                                
+00472ebf  fstp    qword ptr [ebp - 0x28]                       
+00472ec2  wait                                                 
+00472ec3  fld     qword ptr [ebp - 0x28]                       
+00472ec6  fcomp   dword ptr [0x472f38]                         
+00472ecc  fnstsw  ax                                           
+00472ece  sahf                                                 
+00472ecf  jae     0x472f1f                                     
+00472ed1  mov     eax, dword ptr [0x4797b8]                    ; [&g_57c1b8]
+00472ed6  mov     eax, dword ptr [eax]                         
+00472ed8  mov     ecx, esi                                     
+00472eda  mov     edx, ebx                                     
+00472edc  call    0x443784                                     
+00472ee1  test    al, al                                       
+00472ee3  je      0x472f1f                                     
+00472ee5  push    4                                            
+00472ee7  mov     ecx, esi                                     
+00472ee9  mov     edx, ebx                                     
+00472eeb  mov     eax, dword ptr [ebp - 4]                     
+00472eee  call    0x471ea8                                     
+00472ef3  test    eax, eax                                     
+00472ef5  je      0x472f0a                                     
+00472ef7  mov     edx, dword ptr [eax + 0xc]                   
+00472efa  mov     ecx, dword ptr [ebp - 4]                     
+00472efd  cmp     edx, dword ptr [ecx + 4]                     
+00472f00  je      0x472f0a                                     
+00472f02  mov     eax, dword ptr [eax + 0xc]                   
+00472f05  mov     dword ptr [ebp - 0x10], eax                  
+00472f08  jmp     0x472f1f                                     
+00472f0a  mov     edi, ebx                                     
+00472f0c  mov     dword ptr [ebp - 0x20], esi                  
+00472f0f  inc     dword ptr [ebp - 0x14]                       
+00472f12  cmp     dword ptr [ebp - 0x14], 0x7d1                
+00472f19  jne     0x472e1a                                     
+00472f1f  mov     eax, dword ptr [ebp + 0xc]                   
+00472f22  mov     dword ptr [eax], ebx                         
+00472f24  mov     eax, dword ptr [ebp + 8]                     
+00472f27  mov     dword ptr [eax], esi                         
+00472f29  mov     eax, dword ptr [ebp - 0x10]                  
+00472f2c  pop     edi                                          
+00472f2d  pop     esi                                          
+00472f2e  pop     ebx                                          
+00472f2f  mov     esp, ebp                                     
+00472f31  pop     ebp                                          
+00472f32  ret     8                                            
+00472f35  add     byte ptr [eax], al                           
+00472f37  add     byte ptr [eax], al                           
+00472f39  add     byte ptr [eax + 0x41], dl                    
+

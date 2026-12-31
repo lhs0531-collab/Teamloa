@@ -1,0 +1,809 @@
+﻿--- 004646a8  00464674
+   00464688 mov    edx, 0x1005
+   0046468d call   0x402a44  ; FillChar
+   00464692 mov    dword ptr [esp], 3
+   00464699 mov    byte ptr [esp + 4], bl
+   0046469d lea    ecx, [esp + 4]
+   004646a1 mov    edx, 3
+--- 004653aa  TFrmAttrib.LbCStrengthClick
+   0046533b mov    dword ptr [ebp - 8], ecx
+   00465350 lea    edx, [ebp - 8]
+   00465357 call   0x41c89c  ; TControl.GetText
+   0046535c mov    eax, dword ptr [ebp - 8]
+   0046535f mov    edx, 0x4653f0  ; '+'
+   00465364 call   0x403c10  ; @LStrCmp
+   00465373 mov    byte ptr [ebp - 4], 0x2c
+   0046537f mov    byte ptr [ebp - 4], 0x2d
+   0046538b mov    byte ptr [ebp - 4], 0x2e
+   00465397 mov    byte ptr [ebp - 4], 0x2f
+   0046539b lea    ecx, [ebp - 4]
+   004653a5 mov    edx, 3
+--- 00465d9e  TFrmMagic.ILabelsDragDrop
+   00465d6a mov    edx, dword ptr [0x43622c]
+   00465d70 call   0x402e00  ; @AsClass
+   00465d7b mov    byte ptr [ebp - 6], 0x26
+   00465d83 mov    word ptr [ebp - 5], ax
+   00465d8b mov    word ptr [ebp - 3], ax
+   00465d8f lea    ecx, [ebp - 6]
+   00465d99 mov    edx, 5
+--- 00465e1c  TFrmMagic.PMenuDeleteClick
+   00465dfe mov    byte ptr [esp], 0x49
+   00465e09 mov    word ptr [esp + 1], ax
+   00465e0e mov    ecx, esp
+   00465e17 mov    edx, 3
+--- 00466f86  TFrmItem.PMDropClick
+   00466f4d mov    edx, dword ptr [eax + 0x1934d]
+   00466f68 mov    byte ptr [esp], 0x20
+   00466f73 mov    word ptr [esp + 1], ax
+   00466f78 mov    ecx, esp
+   00466f81 mov    edx, 3
+--- 00466fca  TFrmItem.PMSellClick
+   00466f91 mov    edx, dword ptr [eax + 0x1934d]
+   00466fac mov    byte ptr [esp], 0x35
+   00466fb7 mov    word ptr [esp + 1], ax
+   00466fbc mov    ecx, esp
+   00466fc5 mov    edx, 3
+--- 0046700e  TFrmItem.PMEntrustClick
+   00466fd5 mov    edx, dword ptr [eax + 0x1934d]
+   00466ff0 mov    byte ptr [esp], 0x36
+   00466ffb mov    word ptr [esp + 1], ax
+   00467000 mov    ecx, esp
+   00467009 mov    edx, 3
+--- 00467052  TFrmItem.PMIdentifyClick
+   00467019 mov    edx, dword ptr [eax + 0x1934d]
+   00467034 mov    byte ptr [esp], 0x37
+   0046703f mov    word ptr [esp + 1], ax
+   00467044 mov    ecx, esp
+   0046704d mov    edx, 3
+--- 00467096  TFrmItem.PMFixClick
+   0046705d mov    edx, dword ptr [eax + 0x1934d]
+   00467078 mov    byte ptr [esp], 0x38
+   00467083 mov    word ptr [esp + 1], ax
+   00467088 mov    ecx, esp
+   00467091 mov    edx, 3
+--- 004670c6  TFrmItem.PMWearIdentifyClick
+   004670a1 mov    edx, dword ptr [eax + 0x19351]
+   004670ab mov    byte ptr [esp], 0x33
+   004670b3 mov    word ptr [esp + 1], ax
+   004670b8 mov    ecx, esp
+   004670c1 mov    edx, 3
+--- 0046714c  TFrmItem.WearDblClick
+   004670d1 mov    word ptr [esp + 1], 0x64
+   004670e0 mov    word ptr [esp + 1], 0
+   004670ef mov    word ptr [esp + 1], 1
+   004670fe mov    word ptr [esp + 1], 2
+   0046710d mov    word ptr [esp + 1], 3
+   0046711c mov    word ptr [esp + 1], 4
+   0046712b mov    word ptr [esp + 1], 5
+   0046713a mov    byte ptr [esp], 0x23
+   0046713e mov    ecx, esp
+   00467147 mov    edx, 3
+--- 00467203  TFrmItem.ILabelsDblClick
+   004671b5 mov    byte ptr [esp], 0x1d
+   004671bb mov    byte ptr [esp], 0x1e
+   004671c1 mov    byte ptr [esp], 0x22
+   004671c7 mov    byte ptr [esp], 0x22
+   004671cd mov    byte ptr [esp], 0x22
+   004671d3 mov    byte ptr [esp], 0x22
+   004671d9 mov    byte ptr [esp], 0x22
+   004671df mov    byte ptr [esp], 0x22
+   004671e5 mov    byte ptr [esp], 0x1e
+   004671eb mov    byte ptr [esp], 0x1e
+   004671f1 mov    byte ptr [esp], 0x1e
+   004671f5 mov    ecx, esp
+   004671fe mov    edx, 3
+--- 00467356  TFrmItem.ILabelsDragDrop
+   00467322 mov    edx, dword ptr [0x43622c]
+   00467328 call   0x402e00  ; @AsClass
+   00467333 mov    byte ptr [ebp - 6], 0x25
+   0046733b mov    word ptr [ebp - 5], ax
+   00467343 mov    word ptr [ebp - 3], ax
+   00467347 lea    ecx, [ebp - 6]
+   00467351 mov    edx, 5
+--- 004673f2  TFrmItem.PMItemReturnClick
+   004673cd mov    edx, dword ptr [eax + 0x19355]
+   004673d7 mov    byte ptr [esp], 0x3a
+   004673df mov    word ptr [esp + 1], ax
+   004673e4 mov    ecx, esp
+   004673ed mov    edx, 3
+--- 0046746e  TFrmItem.ILabel1DblClick
+   00467449 mov    edx, dword ptr [eax + 0x19355]
+   00467453 mov    byte ptr [esp], 0x3a
+   0046745b mov    word ptr [esp + 1], ax
+   00467460 mov    ecx, esp
+   00467469 mov    edx, 3
+--- 00467492  TFrmItem.PmFixAllClick
+   00467479 mov    byte ptr [esp], 0x3c
+   0046747d mov    word ptr [esp + 1], 0
+   00467484 mov    ecx, esp
+   0046748d mov    edx, 3
+--- 00467d5a  TFrmLogOn.EdPassKeyDown
+   00467c92 call   0x41c89c  ; TControl.GetText
+   00467c97 mov    edx, dword ptr [ebp - 0x88]
+   00467ca2 call   0x403d8c  ; Pos
+   00467cb0 call   0x4340d0  ; Ans_Draw?
+   00467cba lea    edx, [ebp - 0x88]
+   00467cc6 call   0x41c89c  ; TControl.GetText
+   00467ccb mov    eax, dword ptr [ebp - 0x88]
+   00467cd1 call   0x403b00  ; @LStrLen
+   00467ce0 call   0x4340d0  ; Ans_Draw?
+   00467cea lea    edx, [ebp - 0x88]
+   00467cf6 call   0x41c89c  ; TControl.GetText
+   00467cfb mov    edx, dword ptr [ebp - 0x88]
+   00467d06 call   0x403d8c  ; Pos
+   00467d14 call   0x4340d0  ; Ans_Draw?
+   00467d1b lea    edx, [ebp - 0x88]
+   00467d27 call   0x41c89c  ; TControl.GetText
+   00467d2c mov    eax, dword ptr [ebp - 0x88]
+   00467d32 call   0x403b00  ; @LStrLen
+   00467d41 call   0x4340d0  ; Ans_Draw?
+   00467d48 lea    ecx, [ebp - 0x81]
+   00467d55 mov    edx, 0x41
+--- 00467f86  TFrmLogOn.EdConFormKeyDown
+   00467ed0 lea    edx, [ebp - 0x68]
+   00467ed9 call   0x41c89c  ; TControl.GetText
+   00467ede mov    eax, dword ptr [ebp - 0x68]
+   00467ee1 call   0x403b00  ; @LStrLen
+   00467ef0 call   0x4340d0  ; Ans_Draw?
+   00467efa lea    edx, [ebp - 0x68]
+   00467f03 call   0x41c89c  ; TControl.GetText
+   00467f08 mov    edx, dword ptr [ebp - 0x68]
+   00467f10 call   0x403d8c  ; Pos
+   00467f1e call   0x4340d0  ; Ans_Draw?
+   00467f28 mov    byte ptr [ebp - 0x61], 6
+   00467f2c lea    edx, [ebp - 0x68]
+   00467f35 call   0x41c89c  ; TControl.GetText
+   00467f3a mov    edx, dword ptr [ebp - 0x68]
+   00467f40 call   0x434a38
+   00467f45 lea    edx, [ebp - 0x68]
+   00467f4e call   0x41c89c  ; TControl.GetText
+   00467f53 mov    edx, dword ptr [ebp - 0x68]
+   00467f59 call   0x434a38
+   00467f5e lea    edx, [ebp - 0x68]
+   00467f67 call   0x41c89c  ; TControl.GetText
+   00467f6c mov    edx, dword ptr [ebp - 0x68]
+   00467f72 call   0x434a38
+   00467f77 lea    ecx, [ebp - 0x61]
+   00467f81 mov    edx, 0x61
+--- 00468c73  TFrmNotice.ListBox1DblClick
+   00468c05 call   0x431588
+   00468c16 call   0x431588
+   00468c1b mov    edx, eax
+   00468c1d lea    ecx, [ebp - 8]
+   00468c28 call   dword ptr [esi + 0xc]
+   00468c2f lea    edx, [ebp - 0xc]
+   00468c34 mov    eax, dword ptr [ebp - 8]
+   00468c37 call   0x434aa0
+   00468c3c mov    edx, dword ptr [ebp - 0x10]
+   00468c42 call   0x40391c  ; @LStrAsg
+   00468c47 mov    eax, dword ptr [ebp - 0xc]
+   00468c4a call   0x406dbc
+   00468c4f mov    byte ptr [ebp - 4], 0x31
+   00468c53 mov    word ptr [ebp - 3], ax
+   00468c60 mov    byte ptr [ebp - 4], 0x3f
+   00468c64 lea    ecx, [ebp - 4]
+   00468c6e mov    edx, 3
+--- 00468e7a  TFrmNotice.BtnSendClick
+   00468db7 mov    eax, dword ptr [ebp - 8]
+   00468dba call   0x403b00  ; @LStrLen
+   00468dc4 mov    edx, 0x468f6c  ; '내용이 너무 적습니다.'
+   00468dcf call   0x41c8cc  ; TControl.SetText
+   00468dda mov    edx, dword ptr [eax]
+   00468ddc call   dword ptr [edx + 0x78]
+   00468de4 mov    eax, dword ptr [ebp - 8]
+   00468de7 call   0x403b00  ; @LStrLen
+   00468df3 mov    edx, 0x468f8c  ; '내용이 너무 많습니다.'
+   00468dfe call   0x41c8cc  ; TControl.SetText
+   00468e09 mov    edx, dword ptr [eax]
+   00468e0b call   dword ptr [edx + 0x78]
+   00468e13 mov    byte ptr [ebp - 0x102d], 0x32
+   00468e1a lea    edx, [ebp - 0x1034]
+   00468e26 call   0x41c89c  ; TControl.GetText
+   00468e2b mov    edx, dword ptr [ebp - 0x1034]
+   00468e37 call   0x434a38
+   00468e42 mov    edx, dword ptr [ebp - 8]
+   00468e45 call   0x434c4c
+   00468e53 mov    byte ptr [ebp - 0x102d], 0x40
+   00468e60 call   0x434d0c
+   00468e6b lea    ecx, [ebp - 0x102d]
+   00468e71 mov    edx, dword ptr [0x479518]  ; [&FrmSockets]
+   00468e77 mov    edx, dword ptr [edx]
+--- 00468ec6  TFrmNotice.BtnSendClick
+   00468df3 mov    edx, 0x468f8c  ; '내용이 너무 많습니다.'
+   00468dfe call   0x41c8cc  ; TControl.SetText
+   00468e09 mov    edx, dword ptr [eax]
+   00468e0b call   dword ptr [edx + 0x78]
+   00468e13 mov    byte ptr [ebp - 0x102d], 0x32
+   00468e1a lea    edx, [ebp - 0x1034]
+   00468e26 call   0x41c89c  ; TControl.GetText
+   00468e2b mov    edx, dword ptr [ebp - 0x1034]
+   00468e37 call   0x434a38
+   00468e42 mov    edx, dword ptr [ebp - 8]
+   00468e45 call   0x434c4c
+   00468e53 mov    byte ptr [ebp - 0x102d], 0x40
+   00468e60 call   0x434d0c
+   00468e6b lea    ecx, [ebp - 0x102d]
+   00468e71 mov    edx, dword ptr [0x479518]  ; [&FrmSockets]
+   00468e77 mov    edx, dword ptr [edx]
+   00468e7a call   0x46464c
+   00468e81 call   0x420514  ; TWinControl.GetHandle
+   00468e88 call   0x43811c
+   00468e8d mov    edx, 0x468fac  ; '보냈습니다.'
+   00468e98 call   0x41c8cc  ; TControl.SetText
+   00468e9d mov    byte ptr [ebp - 0xc], 0x30
+   00468ea1 mov    word ptr [ebp - 0xb], 0
+   00468eb0 mov    byte ptr [ebp - 0x102d], 0x3e
+   00468eb7 lea    ecx, [ebp - 0xc]
+   00468ec1 mov    edx, 3
+--- 00469042  TFrmNotice.BtnDownClick
+   00468fdf mov    edx, dword ptr [eax]
+   00468fe1 call   dword ptr [edx + 0x14]
+   00468fe4 mov    edx, eax
+   00468fe7 lea    ecx, [ebp - 4]
+   00468ff2 call   dword ptr [esi + 0xc]
+   00468ff9 lea    edx, [ebp - 8]
+   00468ffe mov    eax, dword ptr [ebp - 4]
+   00469001 call   0x434aa0
+   00469006 mov    edx, dword ptr [ebp - 0x10]
+   0046900c call   0x40391c  ; @LStrAsg
+   00469011 mov    eax, dword ptr [ebp - 8]
+   00469014 call   0x406dbc
+   0046901e mov    byte ptr [ebp - 0xc], 0x30
+   00469022 mov    word ptr [ebp - 0xb], ax
+   0046902f mov    byte ptr [ebp - 0xc], 0x3e
+   00469033 lea    ecx, [ebp - 0xc]
+   0046903d mov    edx, 3
+--- 00469142  TFrmNotice.EventButton2Click
+   0046911a call   0x4314fc
+   00469129 mov    byte ptr [esp], 0x3e
+   0046912d mov    word ptr [esp + 1], 0
+   00469134 mov    ecx, esp
+   0046913d mov    edx, 3
+--- 0046917c  TFrmNotice.EventButton3Click
+   00469156 call   0x4314fc
+   00469163 mov    byte ptr [esp], 0x30
+   00469167 mov    word ptr [esp + 1], 0
+   0046916e mov    ecx, esp
+   00469177 mov    edx, 3
+--- 00469a85  00469a5c
+   00469a68 call   0x427e24  ; TCustomForm.SetVisible
+   00469a73 mov    byte ptr [esp], 0x4f
+   00469a77 mov    ecx, esp
+   00469a80 mov    edx, 3
+--- 00469d16  TFrmExChange.ILabel0DragDrop
+   00469cd3 mov    edx, dword ptr [0x43622c]
+   00469cd9 call   0x402e00  ; @AsClass
+   00469cde mov    edx, dword ptr [eax + 9]
+   00469ceb mov    byte ptr [ebp - 0xc], 0x4a
+   00469cf2 mov    byte ptr [ebp - 0xb], dl
+   00469cf9 mov    word ptr [ebp - 5], ax
+   00469cfd mov    byte ptr [ebp - 0xa], 6
+   00469d01 mov    word ptr [ebp - 3], 0
+   00469d07 lea    ecx, [ebp - 0xc]
+   00469d11 mov    edx, 0xb
+--- 00469d45  TFrmExChange.BtnLeftClick
+   00469d27 mov    byte ptr [esp], 0x4c
+   00469d2b mov    byte ptr [esp + 1], 6
+   00469d30 mov    word ptr [esp + 6], 0xa
+   00469d37 mov    ecx, esp
+   00469d40 mov    edx, 8
+--- 0046a085  TFrmCount.FormHide
+   0046a029 mov    dword ptr [ebp - 0x10], ecx
+   0046a03c mov    byte ptr [ebp - 0xc], 0x4e
+   0046a046 mov    byte ptr [ebp - 0xb], al
+   0046a04f mov    dword ptr [ebp - 8], eax
+   0046a059 mov    word ptr [ebp - 0xa], ax
+   0046a05d lea    edx, [ebp - 0x10]
+   0046a066 call   0x41c89c  ; TControl.GetText
+   0046a06b mov    eax, dword ptr [ebp - 0x10]
+   0046a06e call   0x4348a0
+   0046a073 mov    dword ptr [ebp - 4], eax
+   0046a076 lea    ecx, [ebp - 0xc]
+   0046a080 mov    edx, 0xc
+--- 0046a5cc  0046a548
+   0046a551 call   0x4342c0  ; timeGetTime
+   0046a556 mov    edx, dword ptr [0x4794b4]
+   0046a56c mov    edx, dword ptr [esi + 0x2245]
+   0046a578 call   0x471e60
+   0046a5a8 mov    ecx, ebp
+   0046a5b0 call   0x471758
+   0046a5b5 mov    byte ptr [esp], 0x14
+   0046a5b9 mov    word ptr [esp + 1], bp
+   0046a5be mov    ecx, esp
+   0046a5c7 mov    edx, 3
+--- 0046a5ea  0046a548
+   0046a551 call   0x4342c0  ; timeGetTime
+   0046a556 mov    edx, dword ptr [0x4794b4]
+   0046a56c mov    edx, dword ptr [esi + 0x2245]
+   0046a578 call   0x471e60
+   0046a5a8 mov    ecx, ebp
+   0046a5b0 call   0x471758
+   0046a5b5 mov    byte ptr [esp], 0x14
+   0046a5b9 mov    word ptr [esp + 1], bp
+   0046a5be mov    ecx, esp
+   0046a5c7 mov    edx, 3
+   0046a5cc call   0x46464c
+   0046a5d1 mov    byte ptr [esp], 0x17
+   0046a5d7 mov    word ptr [esp + 1], bp
+   0046a5dc mov    ecx, esp
+   0046a5e5 mov    edx, 3
+--- 0046b760  0046b224
+   0046b6a4 call   0x40391c  ; @LStrAsg
+   0046b6af mov    edx, dword ptr [ebp - 8]
+   0046b6b8 call   0x406b80  ; CompareStr
+   0046b6c7 mov    edx, dword ptr [ebp - 8]
+   0046b6ca call   0x4038d8  ; @LStrLAsg
+   0046b6d6 mov    edx, dword ptr [ebp - 8]
+   0046b6d9 call   0x44290c
+   0046b6e4 call   0x44cd48
+   0046b6f5 lea    edx, [ebp - 0x104c]
+   0046b6fb call   0x46ebcc
+   0046b70b mov    dword ptr [ebp - 0x28], eax
+   0046b70e mov    eax, dword ptr [ebp - 0x28]
+   0046b720 mov    byte ptr [ebp - 0x204d], 0xfe
+   0046b734 mov    edx, dword ptr [eax + 0x74]
+   0046b73d call   0x434c4c
+   0046b748 call   0x434d0c
+   0046b751 lea    ecx, [ebp - 0x204d]
+   0046b757 mov    edx, dword ptr [0x479518]  ; [&FrmSockets]
+   0046b75d mov    edx, dword ptr [edx]
+--- 0046c7d8  TFrmHpMain.EdFocusKeyDown
+   0046c732 call   0x471e60
+   0046c741 call   0x4342c0  ; timeGetTime
+   0046c757 call   0x4342c0  ; timeGetTime
+   0046c761 mov    eax, dword ptr [ebp - 4]
+   0046c7c5 mov    byte ptr [ebp - 8], 0x46
+   0046c7c9 lea    ecx, [ebp - 8]
+   0046c7d3 mov    edx, 3
+--- 0046c7f7  TFrmHpMain.EdFocusKeyDown
+   0046c757 call   0x4342c0  ; timeGetTime
+   0046c761 mov    eax, dword ptr [ebp - 4]
+   0046c7c5 mov    byte ptr [ebp - 8], 0x46
+   0046c7c9 lea    ecx, [ebp - 8]
+   0046c7d3 mov    edx, 3
+   0046c7d8 call   0x46464c
+   0046c7e4 mov    byte ptr [ebp - 8], 0x47
+   0046c7e8 lea    ecx, [ebp - 8]
+   0046c7f2 mov    edx, 3
+--- 0046c816  TFrmHpMain.EdFocusKeyDown
+   0046c7c5 mov    byte ptr [ebp - 8], 0x46
+   0046c7c9 lea    ecx, [ebp - 8]
+   0046c7d3 mov    edx, 3
+   0046c7d8 call   0x46464c
+   0046c7e4 mov    byte ptr [ebp - 8], 0x47
+   0046c7e8 lea    ecx, [ebp - 8]
+   0046c7f2 mov    edx, 3
+   0046c7f7 call   0x46464c
+   0046c803 mov    byte ptr [ebp - 8], 0x48
+   0046c807 lea    ecx, [ebp - 8]
+   0046c811 mov    edx, 3
+--- 0046c885  TFrmHpMain.EdFocusKeyDown
+   0046c7e4 mov    byte ptr [ebp - 8], 0x47
+   0046c7e8 lea    ecx, [ebp - 8]
+   0046c7f2 mov    edx, 3
+   0046c7f7 call   0x46464c
+   0046c803 mov    byte ptr [ebp - 8], 0x48
+   0046c807 lea    ecx, [ebp - 8]
+   0046c811 mov    edx, 3
+   0046c816 call   0x46464c
+   0046c829 call   0x46ef64
+   0046c849 call   0x42a364  ; TCustomForm.Hide
+   0046c85c call   0x464674
+   0046c868 mov    byte ptr [ebp - 8], 0xa
+   0046c86c mov    eax, dword ptr [ebp - 4]
+   0046c872 mov    word ptr [ebp - 7], ax
+   0046c876 lea    ecx, [ebp - 8]
+   0046c880 mov    edx, 3
+--- 0046c8ae  TFrmHpMain.EdFocusKeyDown
+   0046c807 lea    ecx, [ebp - 8]
+   0046c811 mov    edx, 3
+   0046c816 call   0x46464c
+   0046c829 call   0x46ef64
+   0046c849 call   0x42a364  ; TCustomForm.Hide
+   0046c85c call   0x464674
+   0046c868 mov    byte ptr [ebp - 8], 0xa
+   0046c86c mov    eax, dword ptr [ebp - 4]
+   0046c872 mov    word ptr [ebp - 7], ax
+   0046c876 lea    ecx, [ebp - 8]
+   0046c880 mov    edx, 3
+   0046c885 call   0x46464c
+   0046c891 mov    byte ptr [ebp - 8], 0x3b
+   0046c895 mov    eax, dword ptr [ebp - 4]
+   0046c89b mov    word ptr [ebp - 7], ax
+   0046c89f lea    ecx, [ebp - 8]
+   0046c8a9 mov    edx, 3
+--- 0046c9af  TFrmHpMain.EdFocusKeyDown
+   0046c924 mov    word ptr [ebp - 0xa], 1
+   0046c92c mov    word ptr [ebp - 0xa], 2
+   0046c934 mov    word ptr [ebp - 0xa], 3
+   0046c93c mov    word ptr [ebp - 0xa], 4
+   0046c944 mov    word ptr [ebp - 0xa], 5
+   0046c94c mov    word ptr [ebp - 0xa], 6
+   0046c954 mov    word ptr [ebp - 0xa], 7
+   0046c95c mov    word ptr [ebp - 0xa], 0
+   0046c962 movzx  eax, word ptr [ebp - 0xa]
+   0046c985 mov    cx, word ptr [ebp - 0xa]
+   0046c98f call   0x471758
+   0046c994 mov    byte ptr [ebp - 8], 0x14
+   0046c998 mov    ax, word ptr [ebp - 0xa]
+   0046c99c mov    word ptr [ebp - 7], ax
+   0046c9a0 lea    ecx, [ebp - 8]
+   0046c9aa mov    edx, 3
+--- 0046ca1e  TFrmHpMain.EdFocusKeyDown
+   0046c985 mov    cx, word ptr [ebp - 0xa]
+   0046c98f call   0x471758
+   0046c994 mov    byte ptr [ebp - 8], 0x14
+   0046c998 mov    ax, word ptr [ebp - 0xa]
+   0046c99c mov    word ptr [ebp - 7], ax
+   0046c9a0 lea    ecx, [ebp - 8]
+   0046c9aa mov    edx, 3
+   0046c9af call   0x46464c
+   0046c9bd mov    word ptr [ebp - 0xc], ax
+   0046c9c5 mov    word ptr [ebp - 0xe], ax
+   0046c9c9 lea    ecx, [ebp - 0xe]
+   0046c9cc lea    edx, [ebp - 0xc]
+   0046c9d3 call   0x437a1c
+   0046c9d8 mov    cx, word ptr [ebp - 0xe]
+   0046c9dc mov    dx, word ptr [ebp - 0xc]
+   0046c9e6 call   0x472bb0
+   0046c9f3 mov    byte ptr [ebp - 0x16], 0x15
+   0046c9fb mov    word ptr [ebp - 0x15], ax
+   0046ca03 mov    word ptr [ebp - 0x13], ax
+   0046ca0b mov    word ptr [ebp - 0x11], ax
+   0046ca0f lea    ecx, [ebp - 0x16]
+   0046ca19 mov    edx, 7
+--- 0046ccb2  TFrmHpMain.LbBackScreenMouseDown
+   0046cc0a mov    edx, dword ptr [0x4795ec]  ; [&FrmMagic]
+   0046cc10 mov    edx, dword ptr [edx]
+   0046cc1f mov    ecx, 0x402
+   0046cc33 mov    edx, dword ptr [ebx + 0x2245]
+   0046cc3f call   0x471e60
+   0046cc65 call   0x437b24
+   0046cc8e mov    ecx, edi
+   0046cc96 call   0x471758
+   0046cc9b mov    byte ptr [ebp - 0x10], 0x14
+   0046cc9f mov    word ptr [ebp - 0xf], di
+   0046cca3 lea    ecx, [ebp - 0x10]
+   0046ccad mov    edx, 3
+--- 0046ccff  TFrmHpMain.LbBackScreenMouseDown
+   0046cc65 call   0x437b24
+   0046cc8e mov    ecx, edi
+   0046cc96 call   0x471758
+   0046cc9b mov    byte ptr [ebp - 0x10], 0x14
+   0046cc9f mov    word ptr [ebp - 0xf], di
+   0046cca3 lea    ecx, [ebp - 0x10]
+   0046ccad mov    edx, 3
+   0046ccb2 call   0x46464c
+   0046ccb7 mov    al, byte ptr [ebp - 0x101e]
+   0046ccda mov    byte ptr [ebp - 4], 0x19
+   0046ccec mov    word ptr [ebp - 3], ax
+   0046ccf0 lea    ecx, [ebp - 4]
+   0046ccfa mov    edx, 3
+--- 0046cd84  TFrmHpMain.LbBackScreenMouseDown
+   0046ccda mov    byte ptr [ebp - 4], 0x19
+   0046ccec mov    word ptr [ebp - 3], ax
+   0046ccf0 lea    ecx, [ebp - 4]
+   0046ccfa mov    edx, 3
+   0046ccff call   0x46464c
+   0046cd09 mov    byte ptr [ebp - 0x102c], 0x18
+   0046cd1e mov    word ptr [ebp - 0x102b], ax
+   0046cd2e mov    dword ptr [ebp - 0x14], eax
+   0046cd3a mov    dword ptr [ebp - 0x18], eax
+   0046cd45 mov    ecx, dword ptr [esi + 0x18]
+   0046cd48 mov    edx, dword ptr [esi + 0x14]
+   0046cd51 call   0x472dd4
+   0046cd56 mov    dword ptr [ebp - 0x1029], eax
+   0046cd5c mov    ax, word ptr [ebp - 0x14]
+   0046cd60 mov    word ptr [ebp - 0x1025], ax
+   0046cd67 mov    ax, word ptr [ebp - 0x18]
+   0046cd6b mov    word ptr [ebp - 0x1023], ax
+   0046cd72 lea    ecx, [ebp - 0x102c]
+   0046cd7f mov    edx, 0xb
+--- 0046cdc9  TFrmHpMain.LbBackScreenMouseDown
+   0046cd09 mov    byte ptr [ebp - 0x102c], 0x18
+   0046cd1e mov    word ptr [ebp - 0x102b], ax
+   0046cd2e mov    dword ptr [ebp - 0x14], eax
+   0046cd3a mov    dword ptr [ebp - 0x18], eax
+   0046cd45 mov    ecx, dword ptr [esi + 0x18]
+   0046cd48 mov    edx, dword ptr [esi + 0x14]
+   0046cd51 call   0x472dd4
+   0046cd56 mov    dword ptr [ebp - 0x1029], eax
+   0046cd5c mov    ax, word ptr [ebp - 0x14]
+   0046cd60 mov    word ptr [ebp - 0x1025], ax
+   0046cd67 mov    ax, word ptr [ebp - 0x18]
+   0046cd6b mov    word ptr [ebp - 0x1023], ax
+   0046cd72 lea    ecx, [ebp - 0x102c]
+   0046cd7f mov    edx, 0xb
+   0046cd84 call   0x46464c
+   0046cd8e mov    byte ptr [ebp - 0xc], 0x1b
+   0046cda0 mov    word ptr [ebp - 0xb], ax
+   0046cdae mov    word ptr [ebp - 9], dx
+   0046cdb6 mov    word ptr [ebp - 7], ax
+   0046cdba lea    ecx, [ebp - 0xc]
+   0046cdc4 mov    edx, 7
+--- 0046ce3b  TFrmHpMain.LbBackScreenMouseDown
+   0046cd6b mov    word ptr [ebp - 0x1023], ax
+   0046cd72 lea    ecx, [ebp - 0x102c]
+   0046cd7f mov    edx, 0xb
+   0046cd84 call   0x46464c
+   0046cd8e mov    byte ptr [ebp - 0xc], 0x1b
+   0046cda0 mov    word ptr [ebp - 0xb], ax
+   0046cdae mov    word ptr [ebp - 9], dx
+   0046cdb6 mov    word ptr [ebp - 7], ax
+   0046cdba lea    ecx, [ebp - 0xc]
+   0046cdc4 mov    edx, 7
+   0046cdc9 call   0x46464c
+   0046cdd0 mov    byte ptr [ebp - 0x1038], 0x3d
+   0046cde5 mov    word ptr [ebp - 0x1037], ax
+   0046cdf5 mov    dword ptr [ebp - 0x14], eax
+   0046ce01 mov    dword ptr [ebp - 0x18], eax
+   0046ce0d mov    dword ptr [ebp - 0x1035], eax
+   0046ce13 mov    ax, word ptr [ebp - 0x14]
+   0046ce17 mov    word ptr [ebp - 0x1031], ax
+   0046ce1e mov    ax, word ptr [ebp - 0x18]
+   0046ce22 mov    word ptr [ebp - 0x102f], ax
+   0046ce29 lea    ecx, [ebp - 0x1038]
+   0046ce36 mov    edx, 0xb
+--- 0046cf54  TFrmHpMain.DXDrawDblClick
+   0046cedc mov    ecx, dword ptr [esi + 0x25]
+   0046cee9 mov    edx, dword ptr [esi + 0x21]
+   0046cefd call   0x473610
+   0046cf05 mov    byte ptr [esp], 0x2b
+   0046cf13 mov    dword ptr [esp + 1], eax
+   0046cf22 mov    word ptr [esp + 5], ax
+   0046cf2e mov    edx, dword ptr [eax + 0x49]
+   0046cf35 call   0x434c4c
+   0046cf3e call   0x434d0c
+   0046cf49 mov    ecx, esp
+   0046cf4b mov    edx, dword ptr [0x479518]  ; [&FrmSockets]
+   0046cf51 mov    edx, dword ptr [edx]
+--- 0046d163  0046d0ac
+   0046d0f5 call   0x46d1f0
+   0046d135 call   0x46d1f0
+   0046d14a mov    byte ptr [esp], 0x1f
+   0046d14e mov    word ptr [esp + 1], 0
+   0046d155 mov    ecx, esp
+   0046d15e mov    edx, 3
+--- 0046d1df  0046d0ac
+   0046d135 call   0x46d1f0
+   0046d14a mov    byte ptr [esp], 0x1f
+   0046d14e mov    word ptr [esp + 1], 0
+   0046d155 mov    ecx, esp
+   0046d15e mov    edx, 3
+   0046d163 call   0x46464c
+   0046d183 call   0x46d1f0
+   0046d1a6 call   0x46a548
+   0046d1bd mov    byte ptr [esp + 4], 0x45
+   0046d1cb mov    dword ptr [esp + 5], eax
+   0046d1cf lea    ecx, [esp + 4]
+   0046d1da mov    edx, 5
+--- 0046d380  0046d1f0
+   0046d2fd mov    ax, word ptr [ebp - 6]
+   0046d32b mov    cx, word ptr [ebp - 0xc]
+   0046d335 call   0x471758
+   0046d356 mov    cx, word ptr [ebp - 0xc]
+   0046d360 call   0x471758
+   0046d365 mov    byte ptr [ebp - 0x24], 0x14
+   0046d369 mov    ax, word ptr [ebp - 0xc]
+   0046d36d mov    word ptr [ebp - 0x23], ax
+   0046d371 lea    ecx, [ebp - 0x24]
+   0046d37b mov    edx, 3
+--- 0046d3f5  0046d1f0
+   0046d356 mov    cx, word ptr [ebp - 0xc]
+   0046d360 call   0x471758
+   0046d365 mov    byte ptr [ebp - 0x24], 0x14
+   0046d369 mov    ax, word ptr [ebp - 0xc]
+   0046d36d mov    word ptr [ebp - 0x23], ax
+   0046d371 lea    ecx, [ebp - 0x24]
+   0046d37b mov    edx, 3
+   0046d380 call   0x46464c
+   0046d38e mov    word ptr [ebp - 0x16], ax
+   0046d396 mov    word ptr [ebp - 0x18], ax
+   0046d39a lea    ecx, [ebp - 0x18]
+   0046d39d lea    edx, [ebp - 0x16]
+   0046d3a0 mov    ax, word ptr [ebp - 0xc]
+   0046d3a4 call   0x437a1c
+   0046d3a9 mov    cx, word ptr [ebp - 0x18]
+   0046d3ad mov    dx, word ptr [ebp - 0x16]
+   0046d3b7 call   0x472bb0
+   0046d3ca mov    byte ptr [ebp - 0x20], 0x15
+   0046d3ce mov    ax, word ptr [ebp - 0xc]
+   0046d3d2 mov    word ptr [ebp - 0x1f], ax
+   0046d3da mov    word ptr [ebp - 0x1d], ax
+   0046d3e2 mov    word ptr [ebp - 0x1b], ax
+   0046d3e6 lea    ecx, [ebp - 0x20]
+   0046d3f0 mov    edx, 7
+--- 0046d6cf  TFrmHpMain.FormDragDrop
+   0046d652 mov    edx, dword ptr [0x43622c]
+   0046d658 call   0x402e00  ; @AsClass
+   0046d67a mov    edx, dword ptr [0x479798]  ; [&FrmItem]
+   0046d680 mov    edx, dword ptr [edx]
+   0046d68c mov    edx, dword ptr [ebp + 0xc]
+   0046d690 mov    edx, dword ptr [ebp + 8]
+   0046d69f call   0x472c54
+   0046d6b1 mov    byte ptr [ebp - 8], 0x24
+   0046d6b9 mov    word ptr [ebp - 7], dx
+   0046d6bd mov    dword ptr [ebp - 5], eax
+   0046d6c0 lea    ecx, [ebp - 8]
+   0046d6ca mov    edx, 7
+--- 0046d6fb  TFrmHpMain.FormDragDrop
+   0046d652 mov    edx, dword ptr [0x43622c]
+   0046d658 call   0x402e00  ; @AsClass
+   0046d67a mov    edx, dword ptr [0x479798]  ; [&FrmItem]
+   0046d680 mov    edx, dword ptr [edx]
+   0046d68c mov    edx, dword ptr [ebp + 0xc]
+   0046d690 mov    edx, dword ptr [ebp + 8]
+   0046d69f call   0x472c54
+   0046d6b1 mov    byte ptr [ebp - 8], 0x24
+   0046d6b9 mov    word ptr [ebp - 7], dx
+   0046d6bd mov    dword ptr [ebp - 5], eax
+   0046d6c0 lea    ecx, [ebp - 8]
+   0046d6ca mov    edx, 7
+   0046d6cf call   0x46464c
+   0046d6d6 mov    byte ptr [ebp - 0xc], 0x20
+   0046d6e8 mov    word ptr [ebp - 0xb], ax
+   0046d6ec lea    ecx, [ebp - 0xc]
+   0046d6f6 mov    edx, 3
+--- 0046d792  0046d738
+   0046d73f mov    dword ptr [ebp - 4], edx
+   0046d744 mov    eax, dword ptr [ebp - 4]
+   0046d747 call   0x403cb4  ; @LStrAddRef
+   0046d75a mov    eax, dword ptr [ebp - 4]
+   0046d75d mov    edx, 0x46d870  ; 'CONNECTED'
+   0046d762 call   0x403c10  ; @LStrCmp
+   0046d76d mov    edx, 0x46d884  ; 'The Last Kingdom'
+   0046d774 call   0x41c8cc  ; TControl.SetText
+   0046d779 mov    byte ptr [ebp - 8], 2
+   0046d77d mov    word ptr [ebp - 7], 0xa
+   0046d783 lea    ecx, [ebp - 8]
+   0046d78d mov    edx, 3
+--- 0046d7b2  0046d738
+   0046d73f mov    dword ptr [ebp - 4], edx
+   0046d744 mov    eax, dword ptr [ebp - 4]
+   0046d747 call   0x403cb4  ; @LStrAddRef
+   0046d75a mov    eax, dword ptr [ebp - 4]
+   0046d75d mov    edx, 0x46d870  ; 'CONNECTED'
+   0046d762 call   0x403c10  ; @LStrCmp
+   0046d76d mov    edx, 0x46d884  ; 'The Last Kingdom'
+   0046d774 call   0x41c8cc  ; TControl.SetText
+   0046d779 mov    byte ptr [ebp - 8], 2
+   0046d77d mov    word ptr [ebp - 7], 0xa
+   0046d783 lea    ecx, [ebp - 8]
+   0046d78d mov    edx, 3
+   0046d792 call   0x46464c
+   0046d797 mov    byte ptr [ebp - 0x10], 0xff
+   0046d79b call   0x43498c
+   0046d7a0 mov    dword ptr [ebp - 0xf], eax
+   0046d7a3 lea    ecx, [ebp - 0x10]
+   0046d7ad mov    edx, 5
+--- 0046d7ef  0046d738
+   0046d73f mov    dword ptr [ebp - 4], edx
+   0046d744 mov    eax, dword ptr [ebp - 4]
+   0046d747 call   0x403cb4  ; @LStrAddRef
+   0046d75a mov    eax, dword ptr [ebp - 4]
+   0046d75d mov    edx, 0x46d870  ; 'CONNECTED'
+   0046d762 call   0x403c10  ; @LStrCmp
+   0046d76d mov    edx, 0x46d884  ; 'The Last Kingdom'
+   0046d774 call   0x41c8cc  ; TControl.SetText
+   0046d779 mov    byte ptr [ebp - 8], 2
+   0046d77d mov    word ptr [ebp - 7], 0xa
+   0046d783 lea    ecx, [ebp - 8]
+   0046d78d mov    edx, 3
+   0046d792 call   0x46464c
+   0046d797 mov    byte ptr [ebp - 0x10], 0xff
+   0046d79b call   0x43498c
+   0046d7a0 mov    dword ptr [ebp - 0xf], eax
+   0046d7a3 lea    ecx, [ebp - 0x10]
+   0046d7ad mov    edx, 5
+   0046d7b2 call   0x46464c
+   0046d7c0 mov    byte ptr [ebp - 0x51], 3
+   0046d7c7 mov    edx, dword ptr [0x57c448]  ; [g_57c448]
+   0046d7cd call   0x434a38
+   0046d7d5 mov    edx, dword ptr [0x57c44c]  ; [g_57c44c]
+   0046d7db call   0x434a38
+   0046d7e0 lea    ecx, [ebp - 0x51]
+   0046d7ea mov    edx, 0x41
+--- 0046e5e1  TFrmBottom.EdChatKeyDown
+   0046e530 mov    edx, dword ptr [eax]
+   0046e532 call   dword ptr [edx + 0x14]
+   0046e53b mov    dword ptr [ebp - 0x10], eax
+   0046e53e mov    dword ptr [ebp - 4], 0
+   0046e545 lea    ecx, [ebp - 0x101c]
+   0046e54b mov    edx, dword ptr [ebp - 4]
+   0046e556 call   dword ptr [edi + 0xc]
+   0046e559 mov    eax, dword ptr [ebp - 0x101c]
+   0046e55f mov    edx, dword ptr [ebx + 0x3e0]
+   0046e565 call   0x403c10  ; @LStrCmp
+   0046e56c mov    byte ptr [ebp - 9], 0
+   0046e57e mov    edx, dword ptr [ebx + 0x3e0]
+   0046e58a mov    ecx, dword ptr [eax]
+   0046e58c call   dword ptr [ecx + 0x34]
+   0046e595 mov    edx, dword ptr [eax]
+   0046e597 call   dword ptr [edx + 0x7c]
+   0046e59a mov    byte ptr [ebp - 0x1011], 0x16
+   0046e5a1 lea    edx, [ebp - 0x1018]
+   0046e5ad call   0x41c89c  ; TControl.GetText
+   0046e5b2 mov    edx, dword ptr [ebp - 0x1018]
+   0046e5be call   0x434c4c
+   0046e5c9 call   0x434d0c
+   0046e5d2 lea    ecx, [ebp - 0x1011]
+   0046e5d8 mov    edx, dword ptr [0x479518]  ; [&FrmSockets]
+   0046e5de mov    edx, dword ptr [edx]
+--- 0046ec04  TFrmBottom.EventButton3Click
+   0046ebda mov    byte ptr [esp], 0x16
+   0046ebe2 mov    edx, 0x46ec18  ; '@서열'
+   0046ebe7 call   0x434c4c
+   0046ebf0 call   0x434d0c
+   0046ebf9 mov    ecx, esp
+   0046ebfb mov    edx, dword ptr [0x479518]  ; [&FrmSockets]
+   0046ec01 mov    edx, dword ptr [edx]
+--- 0046ed20  TFrmBottom.BtnWhisperClick
+   0046ecf6 mov    byte ptr [esp], 0x16
+   0046ecfe mov    edx, 0x46ed34  ; '@귓속말'
+   0046ed03 call   0x434c4c
+   0046ed0c call   0x434d0c
+   0046ed15 mov    ecx, esp
+   0046ed17 mov    edx, dword ptr [0x479518]  ; [&FrmSockets]
+   0046ed1d mov    edx, dword ptr [edx]
+--- 0046ed70  TFrmBottom.BtnChatClick
+   0046ed46 mov    byte ptr [esp], 0x16
+   0046ed4e mov    edx, 0x46ed84  ; '@채팅'
+   0046ed53 call   0x434c4c
+   0046ed5c call   0x434d0c
+   0046ed65 mov    ecx, esp
+   0046ed67 mov    edx, dword ptr [0x479518]  ; [&FrmSockets]
+   0046ed6d mov    edx, dword ptr [edx]
+--- 0046edc0  TFrmBottom.SpeedButton8Click
+   0046ed96 mov    byte ptr [esp], 0x16
+   0046ed9e mov    edx, 0x46edd4  ; '@그룹'
+   0046eda3 call   0x434c4c
+   0046edac call   0x434d0c
+   0046edb5 mov    ecx, esp
+   0046edb7 mov    edx, dword ptr [0x479518]  ; [&FrmSockets]
+   0046edbd mov    edx, dword ptr [edx]
+--- 0046ee22  TFrmBottom.SpeedButton10Click
+   0046edf0 mov    edx, dword ptr [0x479570]  ; [&FrmHpMain]
+   0046edf8 call   0x44cd4c
+   0046edfd mov    byte ptr [esp], 0x44
+   0046ee03 mov    edx, dword ptr [0x479570]  ; [&FrmHpMain]
+   0046ee0b call   0x44cd4c
+   0046ee10 mov    byte ptr [esp], 0x43
+   0046ee14 mov    ecx, esp
+   0046ee1d mov    edx, 3
+--- 0046ee9c  TFrmBottom.SpeedButton7Click
+   0046ee72 mov    byte ptr [esp], 0x16
+   0046ee7a mov    edx, 0x46eeb0  ; '@길드표시'
+   0046ee7f call   0x434c4c
+   0046ee88 call   0x434d0c
+   0046ee91 mov    ecx, esp
+   0046ee93 mov    edx, dword ptr [0x479518]  ; [&FrmSockets]
+   0046ee99 mov    edx, dword ptr [edx]
+--- 0046eef0  TFrmBottom.SpeedButton9Click
+   0046eec6 mov    byte ptr [esp], 0x16
+   0046eece mov    edx, 0x46ef04  ; '@길드설정'
+   0046eed3 call   0x434c4c
+   0046eedc call   0x434d0c
+   0046eee5 mov    ecx, esp
+   0046eee7 mov    edx, dword ptr [0x479518]  ; [&FrmSockets]
+   0046eeed mov    edx, dword ptr [edx]
+--- 0046ef44  TFrmBottom.SpeedButton11Click
+   0046ef1a mov    byte ptr [esp], 0x16
+   0046ef22 mov    edx, 0x46ef58  ; '@그룹설정'
+   0046ef27 call   0x434c4c
+   0046ef30 call   0x434d0c
+   0046ef39 mov    ecx, esp
+   0046ef3b mov    edx, dword ptr [0x479518]  ; [&FrmSockets]
+   0046ef41 mov    edx, dword ptr [edx]
+--- 0046ef86  0046ef64
+   0046ef74 mov    byte ptr [esp], 0x42
+   0046ef78 mov    ecx, esp
+   0046ef81 mov    edx, 3
+--- 0046efad  0046ef64
+   0046ef74 mov    byte ptr [esp], 0x42
+   0046ef78 mov    ecx, esp
+   0046ef81 mov    edx, 3
+   0046ef86 call   0x46464c
+   0046ef93 call   0x41c7f8  ; TControl.SetVisible
+   0046ef9b mov    byte ptr [esp], 0x41
+   0046ef9f mov    ecx, esp
+   0046efa8 mov    edx, 3

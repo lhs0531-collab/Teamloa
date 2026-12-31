@@ -1,0 +1,578 @@
+﻿; ==== 0046a68c   (size 388)
+0046a68c  push    ebp                                          
+0046a68d  mov     ebp, esp                                     
+0046a68f  add     esp, 0xfffff7ec                              
+0046a695  push    ebx                                          
+0046a696  push    esi                                          
+0046a697  push    edi                                          
+0046a698  xor     edx, edx                                     
+0046a69a  mov     dword ptr [ebp - 0x814], edx                 
+0046a6a0  mov     dword ptr [ebp - 0xc], edx                   
+0046a6a3  xor     eax, eax                                     
+0046a6a5  push    ebp                                          
+0046a6a6  push    0x46a7df                                     
+0046a6ab  push    dword ptr fs:[eax]                           
+0046a6ae  mov     dword ptr fs:[eax], esp                      
+0046a6b1  mov     byte ptr [ebp - 1], 1                        
+0046a6b5  mov     eax, 0x46a7f8                                ; 'param.dat'
+0046a6ba  call    0x406f84                                     ; FileExists
+0046a6bf  test    al, al                                       
+0046a6c1  je      0x46a7be                                     
+0046a6c7  mov     dl, 1                                        
+0046a6c9  mov     eax, dword ptr [0x40abe0]                    
+0046a6ce  call    0x402cf0                                     ; TObject.Create
+0046a6d3  mov     ebx, eax                                     
+0046a6d5  mov     edx, 0x46a7f8                                ; 'param.dat'
+0046a6da  mov     eax, ebx                                     
+0046a6dc  mov     ecx, dword ptr [eax]                         
+0046a6de  call    dword ptr [ecx + 0x58]                       
+0046a6e1  mov     eax, ebx                                     
+0046a6e3  mov     edx, dword ptr [eax]                         
+0046a6e5  call    dword ptr [edx + 0x14]                       
+0046a6e8  cmp     eax, 2                                       
+0046a6eb  jl      0x46a7b7                                     
+0046a6f1  lea     ecx, [ebp - 0x814]                           
+0046a6f7  xor     edx, edx                                     
+0046a6f9  mov     eax, ebx                                     
+0046a6fb  mov     esi, dword ptr [eax]                         
+0046a6fd  call    dword ptr [esi + 0xc]                        
+0046a700  mov     edx, dword ptr [ebp - 0x814]                 
+0046a706  mov     eax, dword ptr [0x57c450]                    ; [g_57c450]
+0046a70b  call    0x406b80                                     ; CompareStr
+0046a710  test    eax, eax                                     
+0046a712  je      0x46a7b7                                     
+0046a718  lea     ecx, [ebp - 0x814]                           
+0046a71e  mov     edx, 1                                       
+0046a723  mov     eax, ebx                                     
+0046a725  mov     esi, dword ptr [eax]                         
+0046a727  call    dword ptr [esi + 0xc]                        
+0046a72a  mov     edx, dword ptr [ebp - 0x814]                 
+0046a730  lea     eax, [ebp - 0x40d]                           
+0046a736  call    0x407268                                     ; StrPLCopy_LStr
+0046a73b  lea     eax, [ebp - 0xc]                             
+0046a73e  call    0x403884                                     ; @LStrClr
+0046a743  mov     eax, ebx                                     
+0046a745  mov     edx, dword ptr [eax]                         
+0046a747  call    dword ptr [edx + 0x14]                       
+0046a74a  mov     esi, eax                                     
+0046a74c  dec     esi                                          
+0046a74d  sub     esi, 2                                       
+0046a750  jl      0x46a78b                                     
+0046a752  inc     esi                                          
+0046a753  mov     dword ptr [ebp - 8], 2                       
+0046a75a  push    dword ptr [ebp - 0xc]                        
+0046a75d  lea     ecx, [ebp - 0x814]                           
+0046a763  mov     edx, dword ptr [ebp - 8]                     
+0046a766  mov     eax, ebx                                     
+0046a768  mov     edi, dword ptr [eax]                         
+0046a76a  call    dword ptr [edi + 0xc]                        
+0046a76d  push    dword ptr [ebp - 0x814]                      
+0046a773  push    0x46a80c                                     ; '\r'
+0046a778  lea     eax, [ebp - 0xc]                             
+0046a77b  mov     edx, 3                                       
+0046a780  call    0x403bc0                                     ; @LStrCatN
+0046a785  inc     dword ptr [ebp - 8]                          
+0046a788  dec     esi                                          
+0046a789  jne     0x46a75a                                     
+0046a78b  lea     eax, [ebp - 0x80e]                           
+0046a791  mov     edx, dword ptr [ebp - 0xc]                   
+0046a794  call    0x407268                                     ; StrPLCopy_LStr
+0046a799  push    0                                            
+0046a79b  lea     ecx, [ebp - 0x40d]                           
+0046a7a1  lea     edx, [ebp - 0x80e]                           
+0046a7a7  mov     eax, dword ptr [0x4796b8]                    ; [&Application]
+0046a7ac  mov     eax, dword ptr [eax]                         
+0046a7ae  call    0x42c388                                     
+0046a7b3  mov     byte ptr [ebp - 1], 0                        
+0046a7b7  mov     eax, ebx                                     
+0046a7b9  call    0x402d18                                     ; TObject.Free
+0046a7be  xor     eax, eax                                     
+0046a7c0  pop     edx                                          
+0046a7c1  pop     ecx                                          
+0046a7c2  pop     ecx                                          
+0046a7c3  mov     dword ptr fs:[eax], edx                      
+0046a7c6  push    0x46a7e6                                     
+0046a7cb  lea     eax, [ebp - 0x814]                           
+0046a7d1  call    0x403884                                     ; @LStrClr
+0046a7d6  lea     eax, [ebp - 0xc]                             
+0046a7d9  call    0x403884                                     ; @LStrClr
+0046a7de  ret                                                  
+0046a7df  jmp     0x4032a4                                     
+0046a7e4  jmp     0x46a7cb                                     
+0046a7e6  mov     al, byte ptr [ebp - 1]                       
+0046a7e9  pop     edi                                          
+0046a7ea  pop     esi                                          
+0046a7eb  pop     ebx                                          
+0046a7ec  mov     esp, ebp                                     
+0046a7ee  pop     ebp                                          
+0046a7ef  ret                                                  
+
+; ==== 0046a810 TFrmHpMain.FormCreate  (size 564)
+0046a810  push    ebp                                          
+0046a811  mov     ebp, esp                                     
+0046a813  push    ecx                                          
+0046a814  push    ebx                                          
+0046a815  push    esi                                          
+0046a816  push    edi                                          
+0046a817  mov     dword ptr [ebp - 4], eax                     
+0046a81a  mov     byte ptr [0x57c445], 0                       ; [g_57c445]
+0046a821  mov     eax, dword ptr [ebp - 4]                     
+0046a824  mov     byte ptr [eax + 0x201], 0                    
+0046a82b  xor     edx, edx                                     
+0046a82d  mov     eax, dword ptr [ebp - 4]                     
+0046a830  call    0x41c2c8                                     ; TControl.SetLeft
+0046a835  xor     edx, edx                                     
+0046a837  mov     eax, dword ptr [ebp - 4]                     
+0046a83a  call    0x41c2e8                                     ; TControl.SetTop
+0046a83f  mov     eax, dword ptr [0x4796b8]                    ; [&Application]
+0046a844  mov     eax, dword ptr [eax]                         
+0046a846  mov     edx, dword ptr [ebp - 4]                     
+0046a849  mov     dword ptr [eax + 0xe0], edx                  
+0046a84f  mov     dword ptr [eax + 0xdc], 0x46d990             
+0046a859  mov     eax, dword ptr [ebp - 4]                     
+0046a85c  xor     edx, edx                                     
+0046a85e  mov     dword ptr [eax + 0x222], edx                 
+0046a864  mov     eax, dword ptr [ebp - 4]                     
+0046a867  xor     edx, edx                                     
+0046a869  mov     dword ptr [eax + 0x21e], edx                 
+0046a86f  mov     dl, 1                                        
+0046a871  mov     eax, dword ptr [0x437450]                    
+0046a876  call    0x437730                                     
+0046a87b  mov     edx, dword ptr [ebp - 4]                     
+0046a87e  mov     dword ptr [edx + 0x21a], eax                 
+0046a884  call    0x402884                                     
+0046a889  mov     eax, dword ptr [ebp - 4]                     
+0046a88c  add     eax, 0x212                                   
+0046a891  mov     edx, 0x46a9f0                                ; 'lktil.til'
+0046a896  call    0x4038d8                                     ; @LStrLAsg
+0046a89b  mov     eax, dword ptr [ebp - 4]                     
+0046a89e  add     eax, 0x216                                   
+0046a8a3  mov     edx, 0x46aa04                                ; 'lkobj.obj'
+0046a8a8  call    0x4038d8                                     ; @LStrLAsg
+0046a8ad  mov     eax, dword ptr [ebp - 4]                     
+0046a8b0  xor     edx, edx                                     
+0046a8b2  mov     dword ptr [eax + 0x226], edx                 
+0046a8b8  call    0x4342c0                                     ; timeGetTime
+0046a8bd  mov     edx, dword ptr [ebp - 4]                     
+0046a8c0  mov     dword ptr [edx + 0x22a], eax                 
+0046a8c6  mov     eax, dword ptr [ebp - 4]                     
+0046a8c9  add     eax, 0x22e                                   
+0046a8ce  xor     ecx, ecx                                     
+0046a8d0  mov     edx, 0x1005                                  
+0046a8d5  call    0x402a44                                     ; FillChar
+0046a8da  mov     eax, dword ptr [ebp - 4]                     
+0046a8dd  add     eax, 0x1233                                  
+0046a8e2  xor     ecx, ecx                                     
+0046a8e4  mov     edx, 0x1005                                  
+0046a8e9  call    0x402a44                                     ; FillChar
+0046a8ee  mov     esi, 1                                       
+0046a8f3  mov     ebx, 0x57c450                                ; g_57c450
+0046a8f8  mov     edx, ebx                                     
+0046a8fa  mov     eax, esi                                     
+0046a8fc  call    0x40282c                                     
+0046a901  inc     esi                                          
+0046a902  add     ebx, 4                                       
+0046a905  cmp     esi, 0xb                                     
+0046a908  jne     0x46a8f8                                     
+0046a90a  mov     eax, dword ptr [0x57c450]                    ; [g_57c450]
+0046a90f  mov     edx, 0x46aa18                                ; 'azacom'
+0046a914  call    0x403c10                                     ; @LStrCmp
+0046a919  jne     0x46a948                                     
+0046a91b  call    0x4640c4                                     
+0046a920  test    al, al                                       
+0046a922  jne     0x46a948                                     
+0046a924  push    0                                            
+0046a926  mov     ecx, 0x46aa20                                
+0046a92b  mov     edx, 0x46aa2c                                
+0046a930  mov     eax, dword ptr [0x4796b8]                    ; [&Application]
+0046a935  mov     eax, dword ptr [eax]                         
+0046a937  call    0x42c388                                     
+0046a93c  mov     byte ptr [0x4794ac], 1                       
+0046a943  jmp     0x46a9df                                     
+0046a948  mov     eax, dword ptr [ebp - 4]                     
+0046a94b  call    0x46a68c                                     
+0046a950  test    al, al                                       
+0046a952  jne     0x46a95b                                     
+0046a954  mov     byte ptr [0x4794ac], 1                       
+0046a95b  mov     eax, dword ptr [ebp - 4]                     
+0046a95e  mov     byte ptr [eax + 0x2238], 0                   
+0046a965  mov     dl, 1                                        
+0046a967  mov     eax, dword ptr [0x46f34c]                    
+0046a96c  call    0x471da0                                     
+0046a971  mov     edx, dword ptr [ebp - 4]                     
+0046a974  mov     dword ptr [edx + 0x2241], eax                
+0046a97a  xor     eax, eax                                     
+0046a97c  push    ebp                                          
+0046a97d  push    0x46a9b7                                     
+0046a982  push    dword ptr fs:[eax]                           
+0046a985  mov     dword ptr fs:[eax], esp                      
+0046a988  mov     eax, dword ptr [ebp - 4]                     
+0046a98b  mov     eax, dword ptr [eax + 0x1e8]                 
+0046a991  call    0x44c0fc                                     
+0046a996  mov     eax, dword ptr [ebp - 4]                     
+0046a999  mov     edx, dword ptr [eax + 0x1e8]                 
+0046a99f  mov     eax, dword ptr [ebp - 4]                     
+0046a9a2  mov     eax, dword ptr [eax + 0x1ec]                 
+0046a9a8  call    0x44cbdc                                     
+0046a9ad  xor     eax, eax                                     
+0046a9af  pop     edx                                          
+0046a9b0  pop     ecx                                          
+0046a9b1  pop     ecx                                          
+0046a9b2  mov     dword ptr fs:[eax], edx                      
+0046a9b5  jmp     0x46a9c1                                     
+0046a9b7  jmp     0x4030a8                                     
+0046a9bc  call    0x40334c                                     
+0046a9c1  mov     eax, dword ptr [ebp - 4]                     
+0046a9c4  mov     ecx, dword ptr [eax + 0x1e8]                 
+0046a9ca  mov     dl, 1                                        
+0046a9cc  mov     eax, dword ptr [0x44cc64]                    
+0046a9d1  call    0x44ccc4                                     
+0046a9d6  mov     edx, dword ptr [ebp - 4]                     
+0046a9d9  mov     dword ptr [edx + 0x20e], eax                 
+0046a9df  pop     edi                                          
+0046a9e0  pop     esi                                          
+0046a9e1  pop     ebx                                          
+0046a9e2  pop     ecx                                          
+0046a9e3  pop     ebp                                          
+0046a9e4  ret                                                  
+0046a9e5  add     byte ptr [eax], al                           
+0046a9e7  add     bh, bh                                       
+
+; ==== 0046aa78 TFrmHpMain.FormActivate  (size 580)
+0046aa78  push    ebp                                          
+0046aa79  mov     ebp, esp                                     
+0046aa7b  push    0                                            
+0046aa7d  push    0                                            
+0046aa7f  push    0                                            
+0046aa81  push    ebx                                          
+0046aa82  push    esi                                          
+0046aa83  xor     edx, edx                                     
+0046aa85  push    ebp                                          
+0046aa86  push    0x46ac8a                                     
+0046aa8b  push    dword ptr fs:[edx]                           
+0046aa8e  mov     dword ptr fs:[edx], esp                      
+0046aa91  mov     edx, dword ptr [0x4796d4]                    ; [&g_57c490]
+0046aa97  mov     eax, dword ptr [eax + 0x1dc]                 
+0046aa9d  mov     dword ptr [edx], eax                         
+0046aa9f  mov     eax, dword ptr [0x479518]                    ; [&FrmSockets]
+0046aaa4  mov     eax, dword ptr [eax]                         
+0046aaa6  mov     eax, dword ptr [eax + 0x1dc]                 
+0046aaac  cmp     byte ptr [eax + 0x24], 0                     
+0046aab0  jne     0x46ac6f                                     
+0046aab6  lea     eax, [ebp - 4]                               
+0046aab9  mov     edx, dword ptr [0x57c450]                    ; [g_57c450]
+0046aabf  call    0x40391c                                     ; @LStrAsg
+0046aac4  cmp     dword ptr [ebp - 4], 0                       
+0046aac8  je      0x46ab55                                     
+0046aace  mov     eax, dword ptr [ebp - 4]                     
+0046aad1  mov     edx, 0x46aca0                                ; 'azacom'
+0046aad6  call    0x403c10                                     ; @LStrCmp
+0046aadb  je      0x46ab55                                     
+0046aadd  lea     eax, [ebp - 0xc]                             
+0046aae0  push    eax                                          
+0046aae1  lea     edx, [ebp - 8]                               
+0046aae4  mov     cl, 0x2c                                     
+0046aae6  mov     eax, dword ptr [ebp - 4]                     
+0046aae9  call    0x434aa0                                     
+0046aaee  mov     edx, dword ptr [ebp - 0xc]                   
+0046aaf1  lea     eax, [ebp - 4]                               
+0046aaf4  call    0x40391c                                     ; @LStrAsg
+0046aaf9  mov     eax, dword ptr [0x479518]                    ; [&FrmSockets]
+0046aafe  mov     eax, dword ptr [eax]                         
+0046ab00  mov     eax, dword ptr [eax + 0x1dc]                 
+0046ab06  mov     edx, dword ptr [ebp - 8]                     
+0046ab09  call    0x448a94                                     
+0046ab0e  lea     eax, [ebp - 0xc]                             
+0046ab11  push    eax                                          
+0046ab12  lea     edx, [ebp - 8]                               
+0046ab15  mov     cl, 0x2c                                     
+0046ab17  mov     eax, dword ptr [ebp - 4]                     
+0046ab1a  call    0x434aa0                                     
+0046ab1f  mov     edx, dword ptr [ebp - 0xc]                   
+0046ab22  lea     eax, [ebp - 4]                               
+0046ab25  call    0x40391c                                     ; @LStrAsg
+0046ab2a  cmp     dword ptr [ebp - 8], 0                       
+0046ab2e  je      0x46ac5b                                     
+0046ab34  mov     eax, dword ptr [ebp - 8]                     
+0046ab37  call    0x406dbc                                     
+0046ab3c  mov     edx, eax                                     
+0046ab3e  mov     eax, dword ptr [0x479518]                    ; [&FrmSockets]
+0046ab43  mov     eax, dword ptr [eax]                         
+0046ab45  mov     eax, dword ptr [eax + 0x1dc]                 
+0046ab4b  call    0x448bc4                                     
+0046ab50  jmp     0x46ac5b                                     
+0046ab55  mov     eax, dword ptr [ebp - 4]                     
+0046ab58  mov     edx, 0x46aca0                                ; 'azacom'
+0046ab5d  call    0x403c10                                     ; @LStrCmp
+0046ab62  jne     0x46ab9a                                     
+0046ab64  mov     eax, dword ptr [0x479518]                    ; [&FrmSockets]
+0046ab69  mov     eax, dword ptr [eax]                         
+0046ab6b  mov     eax, dword ptr [eax + 0x1dc]                 
+0046ab71  mov     edx, dword ptr [0x57c454]                    ; [g_57c454]
+0046ab77  call    0x448a94                                     
+0046ab7c  mov     eax, dword ptr [0x57c458]                    ; [g_57c458]
+0046ab81  call    0x4348a0                                     
+0046ab86  mov     edx, eax                                     
+0046ab88  mov     eax, dword ptr [0x479518]                    ; [&FrmSockets]
+0046ab8d  mov     eax, dword ptr [eax]                         
+0046ab8f  mov     eax, dword ptr [eax + 0x1dc]                 
+0046ab95  call    0x448bc4                                     
+0046ab9a  mov     eax, dword ptr [ebp - 4]                     
+0046ab9d  mov     edx, 0x46aca0                                ; 'azacom'
+0046aba2  call    0x403c10                                     ; @LStrCmp
+0046aba7  je      0x46ac5b                                     
+0046abad  mov     eax, 0x46acb0                                ; 'Addr.adr'
+0046abb2  call    0x406f84                                     ; FileExists
+0046abb7  test    al, al                                       
+0046abb9  je      0x46ac5b                                     
+0046abbf  mov     dl, 1                                        
+0046abc1  mov     eax, dword ptr [0x40abe0]                    
+0046abc6  call    0x402cf0                                     ; TObject.Create
+0046abcb  mov     ebx, eax                                     
+0046abcd  mov     edx, 0x46acb0                                ; 'Addr.adr'
+0046abd2  mov     eax, ebx                                     
+0046abd4  mov     ecx, dword ptr [eax]                         
+0046abd6  call    dword ptr [ecx + 0x58]                       
+0046abd9  lea     ecx, [ebp - 4]                               
+0046abdc  xor     edx, edx                                     
+0046abde  mov     eax, ebx                                     
+0046abe0  mov     esi, dword ptr [eax]                         
+0046abe2  call    dword ptr [esi + 0xc]                        
+0046abe5  lea     eax, [ebp - 0xc]                             
+0046abe8  push    eax                                          
+0046abe9  lea     edx, [ebp - 8]                               
+0046abec  mov     cl, 0x2c                                     
+0046abee  mov     eax, dword ptr [ebp - 4]                     
+0046abf1  call    0x434aa0                                     
+0046abf6  mov     edx, dword ptr [ebp - 0xc]                   
+0046abf9  lea     eax, [ebp - 4]                               
+0046abfc  call    0x40391c                                     ; @LStrAsg
+0046ac01  mov     eax, dword ptr [0x479518]                    ; [&FrmSockets]
+0046ac06  mov     eax, dword ptr [eax]                         
+0046ac08  mov     eax, dword ptr [eax + 0x1dc]                 
+0046ac0e  mov     edx, dword ptr [ebp - 8]                     
+0046ac11  call    0x448a94                                     
+0046ac16  lea     eax, [ebp - 0xc]                             
+0046ac19  push    eax                                          
+0046ac1a  lea     edx, [ebp - 8]                               
+0046ac1d  mov     cl, 0x2c                                     
+0046ac1f  mov     eax, dword ptr [ebp - 4]                     
+0046ac22  call    0x434aa0                                     
+0046ac27  mov     edx, dword ptr [ebp - 0xc]                   
+0046ac2a  lea     eax, [ebp - 4]                               
+0046ac2d  call    0x40391c                                     ; @LStrAsg
+0046ac32  cmp     dword ptr [ebp - 8], 0                       
+0046ac36  je      0x46ac54                                     
+0046ac38  mov     eax, dword ptr [ebp - 8]                     
+0046ac3b  call    0x406dbc                                     
+0046ac40  mov     edx, eax                                     
+0046ac42  mov     eax, dword ptr [0x479518]                    ; [&FrmSockets]
+0046ac47  mov     eax, dword ptr [eax]                         
+0046ac49  mov     eax, dword ptr [eax + 0x1dc]                 
+0046ac4f  call    0x448bc4                                     
+0046ac54  mov     eax, ebx                                     
+0046ac56  call    0x402d18                                     ; TObject.Free
+0046ac5b  mov     eax, dword ptr [0x479518]                    ; [&FrmSockets]
+0046ac60  mov     eax, dword ptr [eax]                         
+0046ac62  mov     eax, dword ptr [eax + 0x1dc]                 
+0046ac68  mov     dl, 1                                        
+0046ac6a  call    0x448a54                                     
+0046ac6f  xor     eax, eax                                     
+0046ac71  pop     edx                                          
+0046ac72  pop     ecx                                          
+0046ac73  pop     ecx                                          
+0046ac74  mov     dword ptr fs:[eax], edx                      
+0046ac77  push    0x46ac91                                     
+0046ac7c  lea     eax, [ebp - 0xc]                             
+0046ac7f  mov     edx, 3                                       
+0046ac84  call    0x4038a8                                     ; @LStrArrayClr
+0046ac89  ret                                                  
+0046ac8a  jmp     0x4032a4                                     
+0046ac8f  jmp     0x46ac7c                                     
+0046ac91  pop     esi                                          
+0046ac92  pop     ebx                                          
+0046ac93  mov     esp, ebp                                     
+0046ac95  pop     ebp                                          
+0046ac96  ret                                                  
+0046ac97  add     bh, bh                                       
+
+; ==== 0046da18 TFrmHpMain.Timer1Timer  (size 368)
+0046da18  push    ebx                                          
+0046da19  push    esi                                          
+0046da1a  mov     ebx, eax                                     
+0046da1c  call    0x4342c0                                     ; timeGetTime
+0046da21  mov     esi, eax                                     
+0046da23  mov     edx, esi                                     
+0046da25  mov     eax, dword ptr [ebx + 0x20e]                 
+0046da2b  call    0x44ced4                                     
+0046da30  mov     eax, dword ptr [ebx + 0x21e]                 
+0046da36  add     eax, dword ptr [ebx + 0x222]                 
+0046da3c  cmp     esi, eax                                     
+0046da3e  jle     0x46da94                                     
+0046da40  mov     dword ptr [ebx + 0x21e], esi                 
+0046da46  cmp     byte ptr [ebx + 0x200], 0                    
+0046da4d  je      0x46da86                                     
+0046da4f  mov     byte ptr [ebx + 0x200], 0                    
+0046da56  mov     eax, dword ptr [0x47973c]                    ; [&FrmBottom]
+0046da5b  mov     eax, dword ptr [eax]                         
+0046da5d  mov     eax, dword ptr [eax + 0x1e4]                 
+0046da63  mov     edx, 0x46db80                                ; 'Send'
+0046da68  call    0x41c8cc                                     ; TControl.SetText
+0046da6d  mov     eax, dword ptr [0x479518]                    ; [&FrmSockets]
+0046da72  mov     eax, dword ptr [eax]                         
+0046da74  mov     dl, 0x34                                     
+0046da76  call    0x464674                                     
+0046da7b  call    0x4342c0                                     ; timeGetTime
+0046da80  mov     dword ptr [ebx + 0x22a], eax                 
+0046da86  mov     eax, dword ptr [0x479518]                    ; [&FrmSockets]
+0046da8b  mov     eax, dword ptr [eax]                         
+0046da8d  mov     edx, esi                                     
+0046da8f  call    0x46417c                                     
+0046da94  mov     eax, dword ptr [0x479518]                    ; [&FrmSockets]
+0046da99  mov     eax, dword ptr [eax]                         
+0046da9b  mov     edx, esi                                     
+0046da9d  call    0x464184                                     
+0046daa2  mov     eax, dword ptr [ebx + 0x2241]                
+0046daa8  cmp     dword ptr [eax + 0x12], 0                    
+0046daac  je      0x46dad1                                     
+0046daae  mov     eax, dword ptr [ebx + 0x2241]                
+0046dab4  mov     edx, dword ptr [eax + 0x12]                  
+0046dab7  mov     eax, dword ptr [0x47973c]                    ; [&FrmBottom]
+0046dabc  mov     eax, dword ptr [eax]                         
+0046dabe  call    0x46e8f0                                     
+0046dac3  mov     eax, dword ptr [ebx + 0x2241]                
+0046dac9  add     eax, 0x12                                    
+0046dacc  call    0x403884                                     ; @LStrClr
+0046dad1  mov     eax, dword ptr [0x57c440]                    ; [FrmHpMain]
+0046dad6  mov     eax, dword ptr [eax + 0x2241]                
+0046dadc  mov     edx, esi                                     
+0046dade  call    0x471fec                                     
+0046dae3  dec     eax                                          
+0046dae4  sete    al                                           
+0046dae7  or      al, byte ptr [0x57c444]                      ; [g_57c444]
+0046daed  jne     0x46db09                                     
+0046daef  mov     eax, dword ptr [0x479568]                    ; [&g_57c48c]
+0046daf4  mov     eax, dword ptr [eax]                         
+0046daf6  cmp     byte ptr [eax + 4], 0                        
+0046dafa  jne     0x46db09                                     
+0046dafc  mov     eax, dword ptr [0x479718]                    ; [&g_57c488]
+0046db01  mov     eax, dword ptr [eax]                         
+0046db03  cmp     byte ptr [eax + 0x14], 0                     
+0046db07  je      0x46db17                                     
+0046db09  mov     byte ptr [0x57c444], 0                       ; [g_57c444]
+0046db10  mov     eax, ebx                                     
+0046db12  call    0x46ae88                                     
+0046db17  cmp     byte ptr [ebx + 0x201], 0                    
+0046db1e  je      0x46db4e                                     
+0046db20  mov     eax, dword ptr [ebx + 0x202]                 
+0046db26  add     eax, 0x708                                   
+0046db2b  cmp     esi, eax                                     
+0046db2d  jle     0x46db4e                                     
+0046db2f  mov     eax, dword ptr [ebx + 0x206]                 
+0046db35  mov     dword ptr [ebx + 0x2239], eax                
+0046db3b  mov     eax, dword ptr [ebx + 0x20a]                 
+0046db41  mov     dword ptr [ebx + 0x223d], eax                
+0046db47  mov     byte ptr [ebx + 0x2238], 1                   
+0046db4e  cmp     byte ptr [ebx + 0x2238], 1                   
+0046db55  jne     0x46db5e                                     
+0046db57  mov     byte ptr [ebx + 0x201], 0                    
+0046db5e  mov     eax, ebx                                     
+0046db60  call    0x46d0ac                                     
+0046db65  cmp     byte ptr [0x57c445], 0                       ; [g_57c445]
+0046db6c  je      0x46db75                                     
+0046db6e  mov     eax, ebx                                     
+0046db70  call    0x42a1b4                                     
+0046db75  pop     esi                                          
+0046db76  pop     ebx                                          
+0046db77  ret                                                  
+
+; ==== 0046d8b0 TFrmHpMain.DXDrawInitialize  (size 320)
+0046d8b0  push    ebx                                          
+0046d8b1  push    esi                                          
+0046d8b2  push    edi                                          
+0046d8b3  push    ebp                                          
+0046d8b4  push    ecx                                          
+0046d8b5  mov     esi, eax                                     
+0046d8b7  mov     byte ptr [esp], 0                            
+0046d8bb  mov     eax, dword ptr [esi + 0x1fc]                 
+0046d8c1  mov     eax, dword ptr [eax + 0x198]                 
+0046d8c7  call    0x43e8d4                                     
+0046d8cc  mov     edi, eax                                     
+0046d8ce  dec     edi                                          
+0046d8cf  test    edi, edi                                     
+0046d8d1  jl      0x46d91b                                     
+0046d8d3  inc     edi                                          
+0046d8d4  xor     ebp, ebp                                     
+0046d8d6  mov     eax, dword ptr [esi + 0x1fc]                 
+0046d8dc  mov     eax, dword ptr [eax + 0x198]                 
+0046d8e2  mov     edx, ebp                                     
+0046d8e4  call    0x43e8f4                                     
+0046d8e9  mov     ebx, eax                                     
+0046d8eb  mov     eax, ebx                                     
+0046d8ed  call    0x43e7e8                                     
+0046d8f2  cmp     eax, 0x280                                   
+0046d8f7  jne     0x46d917                                     
+0046d8f9  mov     eax, ebx                                     
+0046d8fb  call    0x43e7e4                                     
+0046d900  cmp     eax, 0x1e0                                   
+0046d905  jne     0x46d917                                     
+0046d907  mov     eax, ebx                                     
+0046d909  call    0x43e7e0                                     
+0046d90e  cmp     eax, 0x10                                    
+0046d911  jne     0x46d917                                     
+0046d913  mov     byte ptr [esp], 1                            
+0046d917  inc     ebp                                          
+0046d918  dec     edi                                          
+0046d919  jne     0x46d8d6                                     
+0046d91b  cmp     byte ptr [esp], 0                            
+0046d91f  jne     0x46d928                                     
+0046d921  mov     byte ptr [0x57c445], 1                       ; [g_57c445]
+0046d928  mov     eax, dword ptr [esi + 0x1fc]                 
+0046d92e  mov     eax, dword ptr [eax + 0x1c0]                 
+0046d934  xor     edx, edx                                     
+0046d936  call    0x43dfc4                                     
+0046d93b  mov     eax, dword ptr [esi + 0x1fc]                 
+0046d941  call    0x44197c                                     
+0046d946  mov     dl, 1                                        
+0046d948  mov     eax, dword ptr [esi + 0x1fc]                 
+0046d94e  call    0x41c7f8                                     ; TControl.SetVisible
+0046d953  mov     eax, dword ptr [esi + 0x1fc]                 
+0046d959  mov     eax, dword ptr [eax + 0x1c0]                 
+0046d95f  call    0x43dff4                                     ; TDirectDrawSurface.GetCanvas
+0046d964  mov     edx, eax                                     
+0046d966  mov     eax, dword ptr [0x479568]                    ; [&g_57c48c]
+0046d96b  mov     eax, dword ptr [eax]                         
+0046d96d  call    0x475520                                     
+0046d972  mov     eax, dword ptr [esi + 0x1fc]                 
+0046d978  mov     eax, dword ptr [eax + 0x1c0]                 
+0046d97e  call    0x43dff4                                     ; TDirectDrawSurface.GetCanvas
+0046d983  call    0x43dbc4                                     
+0046d988  pop     edx                                          
+0046d989  pop     ebp                                          
+0046d98a  pop     edi                                          
+0046d98b  pop     esi                                          
+0046d98c  pop     ebx                                          
+0046d98d  ret                                                  
+0046d98e  mov     eax, eax                                     
+0046d990  push    ebx                                          
+0046d991  mov     ebx, eax                                     
+0046d993  mov     eax, dword ptr [ebx + 0x1fc]                 
+0046d999  call    0x4417f8                                     
+0046d99e  mov     eax, dword ptr [ebx + 0x1fc]                 
+0046d9a4  mov     eax, dword ptr [eax + 0x198]                 
+0046d9aa  mov     edx, 0x280                                   
+0046d9af  call    0x43edd8                                     
+0046d9b4  mov     eax, dword ptr [ebx + 0x1fc]                 
+0046d9ba  mov     eax, dword ptr [eax + 0x198]                 
+0046d9c0  mov     edx, 0x1e0                                   
+0046d9c5  call    0x43edc0                                     
+0046d9ca  mov     eax, dword ptr [ebx + 0x1fc]                 
+0046d9d0  mov     eax, dword ptr [eax + 0x198]                 
+0046d9d6  mov     edx, 0x10                                    
+0046d9db  call    0x43ed50                                     
+0046d9e0  mov     eax, dword ptr [ebx + 0x1fc]                 
+0046d9e6  call    0x441b38                                     
+0046d9eb  pop     ebx                                          
+0046d9ec  ret                                                  
+0046d9ed  lea     eax, [eax]                                   
+

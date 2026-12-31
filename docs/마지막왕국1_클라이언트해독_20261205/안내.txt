@@ -1,0 +1,15 @@
+마지막왕국1 원본 client.exe 해독 자료 (2026-12-05 묶음)
+
+1. 문서
+  - 인수인계_클라이언트분석.md (Claude, 10-17): 파일 형식. .map, .Til, .Obj, .atz, .atd, .fnt 등. 모든 파일을 읽고 다시 쓰면 바이트가 같은 것까지 검증. 가장 완벽함
+  - 인수인계_원본클라이언트해부.md (Claude, 10-17): exe 정적 분석. 통신 opcode 양쪽 전체표, 맵 충돌, 그리기, 외형 코드, 입력. 남은 것은 15절
+  - GPT_인수인계_원본클라이언트분석.md (GPT, 10-17): 로그인, exe 내장 이미지와 사운드 추출, 다른 빌드 비교
+
+2. 클라분석: Claude의 분석 도구와 결과(out\game.asm 전체 주석 디스어셈블, classes.json, db.json, send_layout.txt, f_*.txt)
+  - 다시 돌리려면 README.md대로 libs에 capstone 5.0.9, pefile을 설치(pip install --target libs capstone pefile). libs는 이 묶음에서 뺌
+  - 주소는 SHA256 50f8a113...1df96a인 client.exe에만 맞음
+
+3. GPT_analysis: GPT analysis 폴더의 맨 위 파일(조사 문서 .md, 디스어셈블 조각 .txt, 증거 .json, 스크립트 .py)
+  - 하위 폴더(마법 성능 시험, 설치 파일 사본, 파이썬 라이브러리 등 약 150MB)는 뺌. 원본은 D:\게임제작\analysis
+
+원본 client.exe와 설치 파일은 넣지 않았다.
