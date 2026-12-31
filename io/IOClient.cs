@@ -352,7 +352,6 @@ namespace LKCamelot.io
                 {
                     player.m_Loc = new Point2D(gotoMap.Loc.X + X, gotoMap.Loc.Y + Y);
                     player.Map = gotoMap.Map;
-                    player.MarkOrigin(null);
                 }
             }
             else
@@ -362,7 +361,6 @@ namespace LKCamelot.io
                 {
                     player.m_Loc = new Point2D(guildmap.Board.m_Loc.X + X, guildmap.Board.m_Loc.Y + Y + 2);
                     player.Map = guildmap.Board.m_Map;
-                    player.MarkOrigin(null);
                 }
             }
             #region V1

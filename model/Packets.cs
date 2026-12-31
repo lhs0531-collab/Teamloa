@@ -531,18 +531,23 @@ namespace LKCamelot.model
     public sealed class CreateChar : Packet
     {
         public CreateChar(Player play, Serial key)
+            : this(play, key, play.Loc, play.Transparancy)
+        {
+        }
+
+        public CreateChar(Player play, Serial key, Point2D loc, byte transparancy)
             : base(0x1D)
         {
             m_Stream.Write((int)key);
             m_Stream.Write((short)play.Face);
-            m_Stream.Write((short)play.Loc.X);
-            m_Stream.Write((short)play.Loc.Y);
+            m_Stream.Write((short)loc.X);
+            m_Stream.Write((short)loc.Y);
             m_Stream.Write(play.Appearance, 0, 10);
             m_Stream.Write((byte)1);//1byte ukn
             m_Stream.Write((byte)play.Color); // color
             m_Stream.Write((byte)0); //thickness
             m_Stream.Write((byte)0);//uk
-            m_Stream.Write((byte)play.Transparancy);//1byte transp
+            m_Stream.Write((byte)transparancy);//1byte transp
 
             m_Stream.Write(play.BuffArray, 0, 4); //buffs
             m_Stream.Write((byte)0x00); //uk 

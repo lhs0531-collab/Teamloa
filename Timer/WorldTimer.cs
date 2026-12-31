@@ -489,7 +489,6 @@ namespace LKCamelot.Timer
                         int Y = Util.RandomMinMax(-2, 2);
                         p.Value.m_Loc = new Point2D(86 + X, 10 + Y);
                         p.Value.Map = "Qweak1";
-                        p.Value.MarkOrigin(null);
                     }
                 }
             }
