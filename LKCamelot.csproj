@@ -573,6 +573,7 @@
     <Compile Include="script\spells\common\FireWall.cs" />
     <Compile Include="script\spells\common\FlameRound.cs" />
     <Compile Include="script\spells\common\Heal.cs" />
+    <Compile Include="script\spells\common\Origin.cs" />
     <Compile Include="script\spells\common\Pickup.cs" />
     <Compile Include="script\spells\common\PlusHeal.cs" />
     <Compile Include="script\spells\common\FlameWave.cs" />

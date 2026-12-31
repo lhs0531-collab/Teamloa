@@ -23,6 +23,7 @@ namespace LKCamelot.script.spells
             { "ICE WALL", "얼음벽" },
             { "LIGHTNING WALL", "전기벽" },
             { "OBLIVION", "망각" },
+            { "ORIGIN", "원점" },
             { "PICK UP", "줍기" },
             { "PLUS HEAL", "공력주입" },
             { "TELEPORT", "공간이동" },

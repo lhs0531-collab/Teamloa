@@ -423,6 +423,8 @@ namespace LKCamelot.model
         public string IP { get; set; }                  // IP 주소
         public Point2D CombackLoc;                      // 컴백 위치
         public string CombackMap;                       // 컴백 맵
+        // 원점 마법이 돌아갈 자리(맵 이름 → 그 사냥터에 처음 들어온 맵과 좌표). 저장하지 않는다.
+        public ConcurrentDictionary<string, Tuple<string, Point2D>> Origins = new ConcurrentDictionary<string, Tuple<string, Point2D>>();
         public bool Ben;
         public bool neighbor = true;                    // 서버 이웃
         public bool BenNeighbor = false;                // 벤 이웃
@@ -1634,7 +1636,9 @@ namespace LKCamelot.model
                     {
                         m_Loc = new Point2D(CheckStep.Locs.X, CheckStep.Locs.Y);
                         World.SendToAll(new QueDele(this.m_Serial, this.m_Channel, this.m_Map, new DeleteObject(m_Serial).Compile()));
+                        string from = m_Map;
                         Map = CheckStep.Dest;
+                        MarkOrigin(from);
                     }
                 }
 
@@ -1654,6 +1658,21 @@ namespace LKCamelot.model
                 }
                 LoadInstance();
             }
+        }
+
+        /// <summary>
+        /// 원점 마법이 돌아갈 자리를 적는다. 맵을 옮긴 뒤에 부른다.
+        /// 여러 맵으로 나뉜 사냥터는 포탈로 다음 맵에 가도 처음 들어온 자리를 이어 간다.
+        /// </summary>
+        /// <param name="from">포탈로 넘어왔으면 떠나온 맵, @이동이나 이벤트로 들어왔으면 null</param>
+        public void MarkOrigin(string from)
+        {
+            // PK 불가 맵(마을, 상점, 가보자 등)은 사냥터가 아니므로 거기서 넘어온 맵이 새 사냥터의 첫 맵이다.
+            Tuple<string, Point2D> first;
+            if (from == null || model.Map.FullMaps[m_Channel][from].PKable == model.Map.PKType.ImpossiblePK)
+                Origins[Map] = Tuple.Create(Map, new Point2D(m_Loc.X, m_Loc.Y));
+            else if (model.Map.FullMaps[m_Channel][Map].PKable != model.Map.PKType.ImpossiblePK && Origins.TryGetValue(from, out first))
+                Origins[Map] = first;
         }
 
         public void LoadInstance()
@@ -2989,6 +3008,7 @@ namespace LKCamelot.model
             RefreshTransparency();      // 은신 마법이 지워졌으므로 투명도를 되돌린다 (운영자 은신은 유지)
             CombackLoc = null;
             CombackMap = string.Empty;
+            Origins.Clear();
             GuildJoinFlag = false;
             WhispBlock = false;
             SoundFlag = false;

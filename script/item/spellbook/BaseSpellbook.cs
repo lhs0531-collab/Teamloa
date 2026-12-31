@@ -198,6 +198,29 @@ namespace LKCamelot.script.item
             m_ItemID = 3;
         }
     }
+    public class OriginBook : BaseSpellbook
+    {
+        public override string Name { get { return "BOOK OF ORIGIN"; } }
+        public override int MenReq { get { return 25; } }
+        public override int MenReqPl { get { return 6; } }
+        public override Class ClassReq { get { return Class.Wizard | Class.Beginner | Class.Knight | Class.Shaman | Class.Swordsman; } }
+
+        public override ulong BuyPrice { get { return 5000; } }
+        public override int SellPrice { get { return 2500; } }
+
+        public override spells.Spell SpellTaught { get { return new spells.Origin(); } }
+
+        public OriginBook()
+            : base(3)
+        {
+        }
+
+        public OriginBook(Serial serial)
+            : base(serial)
+        {
+            m_ItemID = 3;
+        }
+    }
     public class ElectronicBallBook : BaseSpellbook
     {
         public override string Name { get { return "BOOK OF ELECTRONIC BALL"; } }

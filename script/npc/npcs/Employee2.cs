@@ -53,6 +53,7 @@ namespace LKCamelot.script.npc
             {
                 new script.item.ComeBackBook(1),
                 new script.item.TraceBook(1),
+                new script.item.OriginBook(1),
                 new script.item.ElectronicBallBook(1),
                 new script.item.FireBallBook(1),                
 

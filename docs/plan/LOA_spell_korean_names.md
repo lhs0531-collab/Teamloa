@@ -24,6 +24,7 @@
 | ICE WALL | 얼음벽 | `script/spells/common/IceWall.cs` |
 | LIGHTNING WALL | 전기벽 | `script/spells/common/LightningWall.cs` |
 | OBLIVION | 망각 | `script/spells/common/Oblivion.cs` |
+| ORIGIN | 원점 | `script/spells/common/Origin.cs` |
 | PICK UP | 줍기 | `script/spells/common/Pickup.cs` |
 | PLUS HEAL | 공력주입 | `script/spells/common/PlusHeal.cs` |
 | TELEPORT | 공간이동 | `script/spells/common/Teleport.cs` |
